@@ -63,7 +63,7 @@ def offer(a):
 def cta(slug,name,a=None,cls='cta-aff'):
     o=offer(a); lab='Get Deal →' if o else 'Visit Official Site →'
     return f'<a class="{cls}" href="/go/{slug}" data-tool="{slug}" data-deal-cta target="_blank" rel="sponsored nofollow noopener" aria-label="{E(lab[:-2]+" for "+name)}">{lab}</a>'
-GO='https://vibestack-rankings.vercel.app/go/'
+GO=os.environ.get('SITE_BASE','https://vibestack-rankings.vercel.app').rstrip('/')+'/go/'
 def dealbox(slug,name,a=None):
     o=offer(a)
     timer=f'<p class="deal-timer" data-expires="{E(o["expires"])}">Ends in <b class="cd">…</b></p>' if o and o['expires'] else ''

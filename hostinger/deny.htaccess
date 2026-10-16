@@ -1,0 +1,5 @@
+# Private directory: never serve anything from here.
+Require all denied
+<IfModule !mod_authz_core.c>
+Deny from all
+</IfModule>
