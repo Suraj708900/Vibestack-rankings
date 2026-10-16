@@ -9,7 +9,7 @@ const VS_SUPPORT = 'kamdevsuraj03@gmail.com';
 function vs_private_dir(): string {
   static $d = null; if ($d !== null) return $d;
   $pub = dirname(__DIR__);
-  $cands = array_filter([getenv('VS_PRIVATE_DIR') ?: null, dirname($pub) . '/private', $pub . '/_private']);
+  $cands = array_filter([getenv('VS_PRIVATE_DIR') ?: null, dirname($pub) . '/private', $pub . '/_data', $pub . '/_private']);
   foreach ($cands as $c) if (is_file($c . '/config.php')) return $d = rtrim($c, '/');
   vs_fail500('private dir/config.php not found');
 }

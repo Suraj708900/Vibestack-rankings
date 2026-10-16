@@ -24,7 +24,7 @@ RewriteRule ^ https://aiuseflow.com%{REQUEST_URI} [R=301,L,NE]
 
 # Block private / source / dot files (403 -> served as 404 page)
 RewriteRule (^|/)\. - [F,L]
-RewriteRule ^(_private|private|storage|products)(/|$) - [F,L]
+RewriteRule ^(_data|_private|private|storage|products)(/|$) - [F,L]
 RewriteRule ^api/_ - [F,L]
 RewriteRule \.(py|pyc|md|sqlite|sqlite-wal|sqlite-shm|log|sh|ini|bak|tmp)$ - [F,L]
 RewriteRule ^(package(-lock)?\.json|vercel\.json|config\.php)$ - [F,L]

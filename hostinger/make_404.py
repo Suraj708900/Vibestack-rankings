@@ -1,7 +1,7 @@
 import sys,re,os
 P=sys.argv[1]; s=open(os.path.join(P,'privacy.html')).read()
 head=re.search(r'<head>.*?</head>',s,re.S).group(0)
-head=re.sub(r'<title>.*?</title>','<title>Page not found | VibeStack Rankings</title>',head,flags=re.S)
+head=re.sub(r'<title>.*?</title>','<title>Page not found | AIUseFlow</title>',head,flags=re.S)
 head=re.sub(r'<link rel="canonical"[^>]*>|<meta (property|name)="(og|twitter):[^>]*>|<meta name="description"[^>]*>','',head)
 head=head.replace('</head>','<meta name="robots" content="noindex"></head>')
 nav=(re.search(r'<header>.*?</header>',s,re.S) or [''])[0]; foot=(re.search(r'<footer>.*?</footer>',s,re.S) or [''])[0]

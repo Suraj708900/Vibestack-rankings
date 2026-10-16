@@ -8,7 +8,7 @@ function vs_mail_order(array $o, string $link, int $hours): array {
   $from = (string) vs_cfg('RESEND_FROM'); // only set once a sending domain is verified
   if (vs_cfg('RESEND_API_KEY') === '' || $from === '') return ['sent' => false, 'reason' => 'No verified Resend sending domain configured (RESEND_FROM).'];
   [$code] = vs_resend('/emails', ['from' => $from, 'to' => [$o['email']], 'subject' => "Your download: {$o['product_name']} (order {$o['id']})",
-    'text' => "Hi {$o['name']},\n\nThanks for your payment of {$o['currency']} {$o['amount']} for {$o['product_name']}. Your download link (valid {$hours} hours):\n{$link}\n\nOrder: {$o['id']}\nQuestions? Reply to this email.\n\nVibeStack Rankings / Suraj Kamdev"]);
+    'text' => "Hi {$o['name']},\n\nThanks for your payment of {$o['currency']} {$o['amount']} for {$o['product_name']}. Your download link (valid {$hours} hours):\n{$link}\n\nOrder: {$o['id']}\nQuestions? Reply to this email.\n\nAIUseFlow / Suraj Kamdev"]);
   return ($code >= 200 && $code < 300) ? ['sent' => true] : ['sent' => false, 'reason' => 'Resend error ' . $code];
 }
 $m = vs_method();

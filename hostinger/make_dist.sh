@@ -8,6 +8,10 @@ TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 cp -a "$SITE" "$TMP/site"; rm -rf "$TMP/site/.git" "$TMP/site/hostinger"; find "$TMP/site" -name __pycache__ -prune -exec rm -rf {} +
 ( cd "$TMP/site" && SITE_BASE="$BASE" python3 build.py )
 sed -i "s#https://vibestack-rankings.vercel.app#$BASE#g" "$TMP/site/embed.js"
+# Rebrand (hostinger build only): VibeStack Rankings / VibeStack -> AIUseFlow in all text assets
+BRAND="${SITE_NAME:-AIUseFlow}"
+sed -i "s/vibestack-embed/aiuseflow-embed/g; s/vibestackEmbed/aiuseflowEmbed/g" "$TMP/site/embed.js" "$TMP/site/embed.html"
+grep -rlZ --include='*.html' --include='*.js' --include='*.json' --include='*.txt' --include='*.xml' --include='*.css' --include='*.svg' --include='*.webmanifest' -e VibeStack "$TMP/site" | xargs -0 -r sed -i "s/VibeStack Rankings/$BRAND/g; s/VibeStack/$BRAND/g"
 # keep any previously deployed private config/storage when rebuilding locally
 [ -f "$OUT/private/config.php" ] && cp -a "$OUT/private/config.php" "$TMP/config.keep"
 rm -rf "$OUT/public_html"; mkdir -p "$OUT/public_html" "$OUT/private/products" "$OUT/private/storage"
