@@ -5,6 +5,8 @@ set -euo pipefail
 SITE="$(cd "$(dirname "$0")/.." && pwd)"; HOST="$SITE/hostinger"
 VARIANT="${VARIANT:-prod}"  # prod | preview (staging build for preview.aiuseflow.com)
 [ "$VARIANT" = preview ] && DEF_OUT=/workspace/aiuseflow-dist-preview || DEF_OUT=/workspace/aiuseflow-dist
+# EEA cookie banner + Google Consent Mode v2 (hostinger/consent/, ga_tag.py): ON for preview only. Production stays unchanged unless built with GA_CONSENT=1 (prepared, not deployed).
+[ "$VARIANT" = preview ] && export GA_CONSENT="${GA_CONSENT:-1}" || export GA_CONSENT="${GA_CONSENT:-0}"
 OUT="${1:-$DEF_OUT}"; PRODUCTS="${2:-/workspace/products}"; BASE="${SITE_BASE:-https://aiuseflow.com}"
 # Unsplash photos: fetched into the REPO (data/unsplash.json + img/photos/us-*.webp) so the cache persists; 0 requests when cached
 [ -n "${UNSPLASH_ACCESS_KEY:-}" ] && ( cd "$SITE" && python3 unsplash_fetch.py ) || true
@@ -26,6 +28,10 @@ P="$OUT/public_html"
     --exclude='./vercel.json' --exclude='./.vercelignore' --exclude='./.gitignore' --exclude='./content' --exclude='__pycache__' -cf - . ) | ( cd "$P" && tar -xf - )
 mkdir -p "$P/api"; cp "$HOST"/api/*.php "$P/api/"; cp "$HOST/htaccess" "$P/.htaccess"; cp "$HOST/ads.txt" "$P/ads.txt"
 printf '<FilesMatch "^_">\n  Require all denied\n</FilesMatch>\n' > "$P/api/.htaccess"
+if [ "$GA_CONSENT" = 1 ]; then  # banner script, free geo endpoint, Hostinger GeoIP (fills $_SERVER[GEOIP_COUNTRY_CODE] for api/geo.php)
+  cp "$HOST/consent/consent.js" "$P/consent.js"; cp "$HOST/consent/geo.php" "$P/api/geo.php"
+  { printf '# Hostinger GeoIP (free, server-side country for /api/geo.php -> EEA cookie banner)\nGeoIPEnable On\n\n'; cat "$P/.htaccess"; } > "$TMP/ht" && mv "$TMP/ht" "$P/.htaccess"
+fi
 LASTMOD="$HOST/lastmod.json"; if [ "$VARIANT" = preview ]; then cp "$HOST/lastmod.json" "$TMP/lastmod.json"; LASTMOD="$TMP/lastmod.json"; fi  # preview never touches the prod lastmod store
 python3 "$HOST/seo_pass.py" "$P" "$LASTMOD" "$BASE"
 python3 "$HOST/make_404.py" "$P"

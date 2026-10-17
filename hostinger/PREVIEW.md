@@ -15,3 +15,10 @@ Owner steps (hPanel):
 4. For contact mail on production: create the mailbox contact@aiuseflow.com (Emails -> Mailboxes), enable DKIM, then set CONTACT_TO / CONTACT_FROM in the live `_data/config.php` (or keep the defaults).
 
 Files the live site was missing on 2026-10-17 (now asserted by make_dist.sh): t/harbor.html, t/harmonai.html, t/have-i-been-trained.html, assets/logos/cursor.png, assets/logos/custompod-io.png (+ new favicon.ico, favicon.svg, apple-touch-icon.png).
+
+## EEA cookie banner + Google Consent Mode v2 (preview only for now)
+- Files: `hostinger/consent/consent.js` (banner, copied to `/consent.js`), `hostinger/consent/geo.php` (copied to `/api/geo.php`), consent snippet in `hostinger/ga_tag.py`. Enabled by `GA_CONSENT=1`, which `make_dist.sh` sets automatically for `VARIANT=preview` only.
+- `<head>` (before any gtag config): `gtag('consent','default', {...all 4 denied, region:[EU-27 + IS/LI/NO + GB/CH], wait_for_update:500})`, then a stored choice (`localStorage.aiuf_consent` or cookie `aiuf_consent`) is re-applied with `gtag('consent','update',...)`. Non-EEA regions keep Google's default (granted).
+- Country: `/api/geo.php` reads Hostinger GeoIP (`GeoIPEnable On` is prepended to `.htaccess`), `CF-IPCountry` or other CDN headers; unknown -> browser timezone `Europe/*`. `?cc=DE` / `?cc=IN` override only when `_data/config.php` has `STAGING=true`.
+- Local test: `php -S 127.0.0.1:8080 -t /workspace/aiuseflow-dist-preview/public_html /workspace/aiuseflow-dist-preview/dev/router.php`, open `http://127.0.0.1:8080/?cc=DE` (banner) or `?cc=IN` (no banner). Reset: clear localStorage key `aiuf_consent` + cookie `aiuf_consent`. Reopen: footer "Cookie settings" or `#cookie-settings`.
+- Production (prepared, NOT deployed): `GA_CONSENT=1 SITE_BASE=https://aiuseflow.com hostinger/make_dist.sh` puts the same consent snippet before the live GA config on every page.

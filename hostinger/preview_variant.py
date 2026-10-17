@@ -47,6 +47,11 @@ left=[os.path.join(dp,f) for dp,_,fs in os.walk(P) for f in fs if f.endswith('.h
 assert not left, f'AdSense still present: {left[:3]}'
 left=[os.path.join(dp,f) for dp,_,fs in os.walk(P) for f in fs if f.endswith('.html') and 'googletagmanager.com/gtag' in open(os.path.join(dp,f),errors='ignore').read()]
 assert not left, f'GA still present: {left[:3]}'
+# Consent Mode v2 + EEA banner (ga_tag.CONSENT_SNIPPET survives the GA strip; its dataLayer/gtag stub records consent commands with no Google request)
+if os.path.exists(os.path.join(P,'consent.js')):
+    cm=[1 for dp,_,fs in os.walk(P) if '/_data' not in dp for f in fs if f.endswith('.html') and '<!-- Consent Mode v2 (aiuseflow) -->' in open(os.path.join(dp,f),errors='ignore').read()]
+    assert cm and os.path.exists(os.path.join(P,'api','geo.php')), 'consent snippet / geo.php missing'
+    print(f'preview variant: consent mode v2 + EEA banner on {len(cm)} pages (GA loader stripped, gtag stub only)')
 # ---- private dir -> public_html/_data (inside the preview web root, denied by .htaccess + index.php guards)
 src=os.path.join(OUT,'private'); dst=os.path.join(P,'_data')
 if os.path.isdir(dst): shutil.rmtree(dst)
