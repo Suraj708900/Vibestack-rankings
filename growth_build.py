@@ -283,7 +283,7 @@ for e in _ENT[:60]:
     up=e[6] if e[6] and 'T' in e[6] else e[0]+'T00:00:00+05:30'
     _feed.append(f'<entry><title>{_X(e[3])}</title><link href="{BASE}{e[4]}"/><id>{BASE}{e[4]}</id><updated>{up}</updated><category term="{e[2]}"/><summary>{_X(e[5])}</summary></entry>')
 open('feed.xml','w').write(f'<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>{_X(SITE)}: recently added</title><link href="{BASE}/feed.xml" rel="self"/><link href="{BASE}/recently-added.html"/><id>{BASE}/feed.xml</id>'
-  f'<updated>{(_ENT[0][6] if _ENT[0][6] and "T" in _ENT[0][6] else _ENT[0][0]+"T00:00:00+05:30")}</updated><author><name>Suraj Kamdev</name></author>'+''.join(_feed)+'</feed>\n')
+  f'<updated>{(_ENT[0][6] if _ENT[0][6] and "T" in _ENT[0][6] else _ENT[0][0]+"T00:00:00+05:30")}</updated><author><name>Suraj Kumar</name></author>'+''.join(_feed)+'</feed>\n')
 # ---------------- compare index (all tools) + valid slugs for votes/reviews ----------------
 _CI={}
 for t in _DIR['tools']:

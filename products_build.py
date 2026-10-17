@@ -66,11 +66,11 @@ function tab(){var h=location.hash==='#ai-plus'?'ai-plus':'ai-free';document.que
 
 page('/products.html',f'AI Kits, Prompt Libraries & Toolkits · {SITE}','AI learning kits, prompt libraries, vibe coding starter kit, business toolkits, live training and AI receptionist setup. Pay by UPI or PayPal; guide book included.',
  '<section class="p-hero"><h1>AI products for learners and small businesses</h1><p class="p-hi">Practical AI tools and training, in plain English.</p>'
- '<p class="sub">Our own products, built by Suraj Kamdev. All products are paid; each includes its guide book. Pay by UPI (India) or PayPal (international), then submit your transaction ID and we email your download link after confirming the payment.</p></section>'
+ '<p class="sub">Our own products, built by Suraj Kumar. All products are paid; each includes its guide book. Pay by UPI (India) or PayPal (international), then submit your transaction ID and we email your download link after confirming the payment.</p></section>'
  '<h2>Our paid AI products</h2><div class="sc-grid p-grid">'+''.join(_pcard(p,i<2) for i,p in enumerate(P_LIST))+'</div>'+_TOOLSEC+_TJS,extra=_LD)
 print('products: AI Free',len(_FREE),'AI Plus',len(_PLUS),'skipped-conflict',_SKIP)
 urls.append('/products.html')
-_TZ=('<!--products--><section class="showcase p-teaser"><h2>Our own AI products <span class="tag">Paid</span></h2><p class="sub">AI kits, toolkits and guides from Suraj Kamdev. Pay by UPI or PayPal; guide book included.</p><div class="sc-grid">'
+_TZ=('<!--products--><section class="showcase p-teaser"><h2>Our own AI products <span class="tag">Paid</span></h2><p class="sub">AI kits, toolkits and guides from Suraj Kumar. Pay by UPI or PayPal; guide book included.</p><div class="sc-grid">'
  +''.join(f'<article class="card sc-card p-card">{_PH.picture(p[2],p[1])}<div class="sc-body"><h3><a href="/products.html#{p[0]}">{E(p[1])}</a></h3><p class="p-price">{_price(p)}</p><p class="sub l1">{E(p[7])}</p></div></article>' for p in P_LIST[:4])
  +f'</div><p class="sc-actions"><a class="cta-aff sm" href="/products.html">See all {len(P_LIST)} products →</a></p></section><!--/products-->')
 _ix=open('index.html').read(); _ix=re.sub(r'<!--products-->.*?<!--/products-->','',_ix,flags=re.S)

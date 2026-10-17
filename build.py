@@ -201,7 +201,7 @@ _TZ_=lambda x:x if 'T' in x else x+'T00:00:00+05:30'
 _fmtd=lambda x:datetime.date.fromisoformat(x[:10]).strftime('%-d %b %Y')
 LOGO_URL=BASE+'/img/logo.png'
 ORG={"@type":"Organization","@id":BASE+"/#org","name":SITE,"url":BASE+"/","logo":{"@type":"ImageObject","url":LOGO_URL,"width":512,"height":512}}
-AUTHOR={"@type":"Person","name":"Suraj Kamdev","url":BASE+"/about.html"}
+AUTHOR={"@type":"Person","name":"Suraj Kumar","url":BASE+"/about.html"}
 _PCF0=json.load(open(os.path.join(ROOT,'data','products-config.json')))['products']
 PROD_BY_CAT={'coding-agents':['vibe-coding-starter-kit'],'app-builders':['vibe-coding-starter-kit'],'vibe-coding':['vibe-coding-starter-kit','ai-learning-kit'],'hosting':['vibe-coding-starter-kit'],'databases':['vibe-coding-starter-kit'],
  'video':['content-creator-ai-pack'],'voice':['content-creator-ai-pack'],'agent-frameworks':['ai-receptionist-setup','ai-business-toolkit'],'ai-apis':['ai-prompt-library','ai-learning-kit']}
@@ -266,19 +266,19 @@ for p in posts:
     bc={"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE+"/"},{"@type":"ListItem","position":2,"name":"Blog","item":BASE+"/blog/"}]
         +([{"@type":"ListItem","position":3,"name":c['name'],"item":BASE+f"/category/{c['id']}.html"}] if c else [])+[{"@type":"ListItem","position":4 if c else 3,"name":p['title']}]}
     extra=ld({"@context":"https://schema.org","@graph":[art,bc]})+(ld({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub(r'\[(.+?)\]\(.+?\)',r'\1',a)}} for q,a in faqs]}) if faqs else '')
-    extra+=f'<meta property="article:published_time" content="{pub}"><meta property="article:modified_time" content="{mod}"><meta property="article:author" content="Suraj Kamdev">'
+    extra+=f'<meta property="article:published_time" content="{pub}"><meta property="article:modified_time" content="{mod}"><meta property="article:author" content="Suraj Kumar">'
     same=[x for x in posts if x is not p and x['category']==p['category']]; other=[x for x in posts if x is not p and x['category']!=p['category']]
     more=(same+other)[:5]
     extra+=f'<link rel="preload" as="image" imagesrcset="/img/photos/{ck}-480.webp 480w, /img/photos/{ck}-960.webp 960w, /img/photos/{ck}-1600.webp 1600w" imagesizes="(max-width:900px) 100vw, 900px">'
     hero=f'<figure class="post-hero">'+PH.picture(ck,p.get('cover_alt') or p['title'],eager=True,sizes='(max-width:900px) 100vw, 900px')+f'<figcaption class="sub">{E(p.get("cover_credit") or PH.credit(ck))} · <a href="/credits.html">credits</a></figcaption></figure>'
     upd=p.get('updated')
-    byline=(f'<p class="sub byline">By <a href="/about.html">Suraj Kamdev</a> · Published <time datetime="{pub}">{_fmtd(pub)}</time>'
+    byline=(f'<p class="sub byline">By <a href="/about.html">Suraj Kumar</a> · Published <time datetime="{pub}">{_fmtd(pub)}</time>'
             +(f' · Updated <time datetime="{mod}">{_fmtd(mod)}</time>' if upd else '')+f' · {max(1,words//220)} min read</p>')
     crumbs=f'<nav class="crumbs sub" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a>'+(f' › <a href="/category/{c["id"]}.html">{E(c["name"])}</a>' if c else '')+'</nav>'
     body=(crumbs+'<article class="post">'+hero+f'<h1>{E(p["title"])}</h1>'+byline
       +share(path,p['title'])+htmlbody
       +(f'<p class="pillar">See the full ranking: <a href="/category/{c["id"]}.html">best {E(c["name"])} tools, ranked</a>.</p>' if c else '')
-      +'<section class="card author-box"><h2>About the author</h2><p><b>Suraj Kamdev</b> builds and edits AIUseFlow, a directory of AI tools for vibe coders, agent builders and creators. <a href="/about.html">How we rank tools</a>.</p></section>'
+      +'<section class="card author-box"><h2>About the author</h2><p><b>Suraj Kumar</b> builds and edits AIUseFlow, a directory of AI tools for vibe coders, agent builders and creators. <a href="/about.html">How we rank tools</a>.</p></section>'
       +share(path,p['title'])+'</article>'+_prodbox(p)+NL+'<div data-promo="sidebar-card"></div><section class="related"><h2>Related guides</h2><ul>'+''.join(f'<li><a href="/blog/{x["slug"]}.html">{E(x["title"])}</a></li>' for x in more)+'</ul></section>')
     page(path,stitle,sdesc,body,typ='article',extra=extra,bodyattr=' data-page="post"',image=f'/img/photos/{ck}-1600.webp')
 urls.append('/blog/')
