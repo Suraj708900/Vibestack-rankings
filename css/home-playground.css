@@ -1,0 +1,47 @@
+/* AIUseFlow homepage: AI Playground hero widget (scoped .hpg-*). Reuses /api/chat (same contract as /ai-playground). */
+.hpg{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(20px,3.2vw,44px);align-items:center;margin:4px 0 26px;padding:clamp(18px,2.6vw,34px);border:1px solid var(--bd);border-radius:22px;
+ background:radial-gradient(900px 380px at 0% 0%,color-mix(in srgb,var(--ac) 16%,transparent),transparent 62%),radial-gradient(700px 360px at 100% 100%,color-mix(in srgb,var(--ac2) 10%,transparent),transparent 60%),var(--card);box-shadow:var(--sh2);position:relative;overflow:hidden}
+.hpg-copy{min-width:0}
+.hpg-pill{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--tx2);border:1px solid var(--bd2);background:color-mix(in srgb,var(--card2) 80%,transparent);border-radius:999px;padding:5px 12px}
+.hpg-dot{width:8px;height:8px;border-radius:50%;background:#2fd17c;box-shadow:0 0 0 0 #2fd17c88;animation:hpg-pulse 2s infinite}
+@keyframes hpg-pulse{0%{box-shadow:0 0 0 0 #2fd17c88}70%{box-shadow:0 0 0 8px #2fd17c00}100%{box-shadow:0 0 0 0 #2fd17c00}}
+.hpg h1{font-size:clamp(30px,4.1vw,50px);line-height:1.06;letter-spacing:-.035em;margin:.42em 0 .34em}
+.hpg-grad{background:linear-gradient(92deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hpg-lead{color:var(--tx2);font-size:clamp(15px,1.5vw,17.5px);line-height:1.6;margin:0 0 18px;max-width:560px}
+.hpg-ctas{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.hpg-cta,.hpg-cta2{display:inline-flex;align-items:center;gap:6px;border-radius:12px;padding:12px 18px;font-weight:650;font-size:15px;text-decoration:none;letter-spacing:-.01em}
+.hpg-cta{background:var(--ac);color:var(--ac-tx,#fff)!important;border:1px solid color-mix(in srgb,var(--ac) 80%,#000);box-shadow:0 1px 0 #ffffff26 inset,0 6px 18px color-mix(in srgb,var(--ac) 35%,transparent)}
+.hpg-cta:hover{background:var(--ac-h,var(--ac));text-decoration:none}
+.hpg-cta2{color:var(--tx)!important;border:1px solid var(--bd2);background:color-mix(in srgb,var(--card2) 70%,transparent)}
+.hpg-cta2:hover{border-color:var(--ac);text-decoration:none}
+.hpg-feats{list-style:none;padding:0;margin:0;display:grid;gap:7px;color:var(--tx2);font-size:14px}
+.hpg-feats li{display:flex;gap:9px;align-items:flex-start}.hpg-feats li:before{content:"✓";color:var(--ac2);font-weight:800}
+.hpg-card{min-width:0;display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--bd2);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
+.hpg-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--bd);background:var(--card2)}
+.hpg-modes{display:inline-flex;gap:4px;padding:3px;border-radius:11px;background:var(--bg2);border:1px solid var(--bd)}
+.hpg-modes button{background:none;color:var(--tx2);border:0;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:650}
+.hpg-modes button[aria-selected=true]{background:var(--ac);color:var(--ac-tx,#fff)}
+.hpg-st{font-size:12px;color:var(--tx3);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.hpg-st:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--tx3)}
+.hpg-st[data-on]:before{background:#2fd17c}
+.hpg-log{display:flex;flex-direction:column;gap:10px;padding:14px;min-height:210px;height:clamp(210px,34vh,330px);overflow-y:auto;scroll-behavior:smooth}
+.hpg-log .pg-m{max-width:92%}
+.hpg-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.hpg-chips button{background:var(--card2);border:1px solid var(--bd2);color:var(--tx2);font-size:12.5px;padding:6px 11px;border-radius:99px;font-weight:550;text-align:left}
+.hpg-chips button:hover{border-color:var(--ac);color:var(--tx)}
+.hpg-form{display:flex;gap:8px;align-items:flex-end;padding:10px 12px;border-top:1px solid var(--bd);background:var(--card)}
+.hpg-form textarea{flex:1;min-width:0;resize:none;background:var(--bg2);border:1px solid var(--bd2);color:var(--tx);border-radius:12px;padding:11px 12px;font:inherit;font-size:15px;min-height:48px;max-height:160px}
+.hpg-form textarea:focus{outline:none;border-color:var(--ac);box-shadow:var(--ring)}
+.hpg-form button{background:var(--ac);color:var(--ac-tx,#fff);border-radius:12px;padding:13px 18px;font-size:15px;min-height:48px}
+.hpg-form button:disabled{opacity:.55;cursor:wait}
+.hpg-fine{font-size:12px;color:var(--tx3);margin:0;padding:0 14px 12px;background:var(--card)}.hpg-fine a{color:var(--link)}
+.hpg-off{padding:16px;margin:14px;border:1px dashed var(--bd2);border-radius:12px;color:var(--tx2)}.hpg-off[hidden]{display:none}
+.hpg-typing{display:inline-flex;gap:4px}.hpg-typing i{width:6px;height:6px;border-radius:50%;background:var(--tx3);animation:hpg-b 1s infinite}.hpg-typing i:nth-child(2){animation-delay:.15s}.hpg-typing i:nth-child(3){animation-delay:.3s}
+@keyframes hpg-b{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.hpg-more{margin-top:6px;font-size:12.5px}.hpg-more a{color:var(--link)}
+.hpg-jump{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;margin:0 0 6px;scrollbar-width:thin}
+.hpg-jump a{flex:none;font-size:13px;font-weight:550;color:var(--tx2);text-decoration:none;border:1px solid var(--bd);background:var(--card);border-radius:99px;padding:6px 12px}
+.hpg-jump a:hover{color:var(--tx);border-color:var(--ac)}
+.hpg-rank-intro{margin-top:18px}.hpg-rank-intro h2{font-size:clamp(22px,2.6vw,30px);margin:.2em 0 .2em}
+@media(max-width:900px){.hpg{grid-template-columns:minmax(0,1fr);padding:16px;border-radius:18px;gap:16px}.hpg-lead{margin-bottom:14px}.hpg-feats{display:none}.hpg-log{height:auto;min-height:150px;max-height:52vh}}
+@media(max-width:520px){.hpg{margin:0 -6px 20px}.hpg-ctas{gap:8px}.hpg-cta,.hpg-cta2{padding:11px 14px;font-size:14px;flex:1 1 auto;justify-content:center}.hpg-form button{padding:12px 14px}.hpg-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:12px}.hpg-chips button{flex:none}}
+@media(prefers-reduced-motion:reduce){.hpg-dot,.hpg-typing i{animation:none}.hpg-log{scroll-behavior:auto}}
