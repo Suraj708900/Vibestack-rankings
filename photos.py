@@ -28,11 +28,26 @@ BLOG={'ai-agent-hosting-options':'p-11086520','ai-api-pricing-guide':'p-5466250'
  'free-hosting-for-side-projects':'p-1148820','github-copilot-vs-cursor':'p-3861972','how-to-build-a-saas-with-ai':'p-30494308','how-to-build-an-ai-agent':'p-8294557',
  'how-to-deploy-a-vibe-coded-app':'p-586087','how-to-vibe-code-an-app':'p-32601817','mcp-explained':'p-39808538','neon-vs-supabase':'p-5480781','openrouter-guide':'p-7130552',
  'prompt-tips-for-coding-agents':'p-5380584','supabase-vs-firebase':'p-4033964','vibe-coding-security-checklist':'p-38486967','vibe-coding-tools-list':'p-37607989','windsurf-vs-cursor':'p-9553909','best-ai-agent-builders-2026':'p-8386440','best-ai-image-generators-2026':'p-7387935','best-ai-tools-for-streamers-and-gamers':'p-30111699','best-ai-music-generators':'p-8132809','best-ai-research-tools':'p-6549865','best-ai-chatbots-2026':'p-15940006','best-ai-ui-design-tools':'p-3471423','best-ai-customer-support-agents':'p-7709109','best-tools-to-run-llms-locally':'p-33798621','best-ai-avatar-video-generators':'p-29708241','claude-code-alternatives':'p-1586150','claude-code-vs-antigravity':'p-23764','best-mcp-servers-for-claude-code':'p-2881224','opencode-vs-claude-code':'p-37657434','vibe-coding-kya-hai':'p-5475748','ai-se-app-kaise-banaye':'p-7129064'}
+# Unsplash API photos chosen at build time by unsplash_fetch.py (cache: data/unsplash.json). Keys: us-<photo id>.
+UTM='utm_source=aiuseflow&utm_medium=referral'
+try: US=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','unsplash.json'))).get('targets',{})
+except Exception: US={}
+US_BY_KEY={v['key']:v for v in US.values()}
+def us(target):
+    v=US.get(target)
+    return v if v and os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'img','photos',v['key']+'-960.webp')) else None
+def credit_html(k):
+    """Attribution per the Unsplash API guidelines: photographer + Unsplash, both linked with UTM params."""
+    v=US_BY_KEY.get(k)
+    if not v: return E(credit(k))
+    return (f'Photo by <a href="https://unsplash.com/@{E(v["username"])}?{UTM}" rel="noopener" target="_blank">{E(v["name"])}</a>'
+            f' on <a href="https://unsplash.com/?{UTM}" rel="noopener" target="_blank">Unsplash</a>')
 def src_url(k):
+    if k in US_BY_KEY: return US_BY_KEY[k]['html']+'?'+UTM
     s,i=k.split('-',1)
     return f'https://unsplash.com/' if s=='u' else f'https://www.pexels.com/photo/{i}/'
-def site(k): return 'Unsplash' if k.startswith('u-') else 'Pexels'
-def credit(k): return (f'Photo by {CREDIT[k]} on {site(k)}' if k in CREDIT else f'Photo via {site(k)}')
+def site(k): return 'Unsplash' if k.startswith(('u-','us-')) else 'Pexels'
+def credit(k): return (f'Photo by {US_BY_KEY[k]["name"]} on Unsplash' if k in US_BY_KEY else f'Photo by {CREDIT[k]} on {site(k)}' if k in CREDIT else f'Photo via {site(k)}')
 import os as _os,json as _json
 try: BRAND=_json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'data','brand-images.json')))
 except Exception: BRAND={}
@@ -77,5 +92,5 @@ def sticky(slug,name,a=None):
 def voteline(slug): return ''  # helpful-vote widget removed sitewide
 PRODUCT_PHOTOS={'p-4050315','p-6693655','p-1181244','p-4144923','p-8867482','p-3756679','p-3184465'}
 def credits_rows():
-    keys=sorted({k for L in THEMES.values() for k in L}|set(BLOG.values())|PRODUCT_PHOTOS)
+    keys=sorted({k for L in THEMES.values() for k in L}|set(BLOG.values())|PRODUCT_PHOTOS|set(US_BY_KEY))
     return keys

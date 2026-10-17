@@ -105,16 +105,21 @@ _TG=[('Start here','Beginner-friendly walkthroughs: no prior AI tooling needed.'
      ('Agents, APIs & MCP','Build agents, pick model APIs and connect tools with MCP.',lambda p:p['category'] in ('agent-frameworks','ai-apis')),
      ('Deploy & backend','Ship it: hosting, databases and going live.',lambda p:p['category'] in ('hosting','databases')),
      ('हिन्दी / Hinglish','Guides written for Hindi speakers.',lambda p:bool(re.search(r'kaise|kya-hai',p['slug'])))]
+_tu=_OPH.us('page:tutorials')
+_tut_hero=(f'<figure class="cat-hero tut-hero">'+_OPH.picture(_tu['key'],(_tu['alt'][:1].upper()+_tu['alt'][1:]) if _tu['alt'] else 'Tutorials',eager=True,sizes='(max-width:1100px) 100vw, 1100px')+f'<figcaption class="sub">{_OPH.credit_html(_tu["key"])}</figcaption></figure>') if _tu else ''
+def _tthumb(p):
+    k=p.get('cover') or _OPH.BLOG.get(p['slug'])
+    return f'<span class="tut-th">{_OPH.picture(k,"",sizes="160px")}</span>' if k else ''
 _used=set(); _tb=''
 for _n,_d,_f in _TG:
     _ps=[p for p in _tut if p['slug'] not in _used and _f(p)]
     if not _ps: continue
     _used|={p['slug'] for p in _ps}
-    _tb+=f'<section class="tut-g"><h2>{E(_n)}</h2><p class="sub">{E(_d)}</p><ol class="tut-list">'+''.join(f'<li><a href="/blog/{p["slug"]}.html"><b>{E(p["title"])}</b></a><span class="sub l1">{E(p["description"])}</span></li>' for p in _ps)+'</ol></section>'
+    _tb+=f'<section class="tut-g"><h2>{E(_n)}</h2><p class="sub">{E(_d)}</p><ol class="tut-list">'+''.join(f'<li class="tut-i">{_tthumb(p)}<span class="tut-tx"><a href="/blog/{p["slug"]}.html"><b>{E(p["title"])}</b></a><span class="sub l1">{E(p["description"])}</span></span></li>' for p in _ps)+'</ol></section>'
 _rest=[p for p in _tut if p['slug'] not in _used]
-if _rest: _tb+='<section class="tut-g"><h2>More tutorials</h2><ol class="tut-list">'+''.join(f'<li><a href="/blog/{p["slug"]}.html"><b>{E(p["title"])}</b></a><span class="sub l1">{E(p["description"])}</span></li>' for p in _rest)+'</ol></section>'
+if _rest: _tb+='<section class="tut-g"><h2>More tutorials</h2><ol class="tut-list">'+''.join(f'<li class="tut-i">{_tthumb(p)}<span class="tut-tx"><a href="/blog/{p["slug"]}.html"><b>{E(p["title"])}</b></a><span class="sub l1">{E(p["description"])}</span></span></li>' for p in _rest)+'</ol></section>'
 page('/tutorials/','AI Tool Tutorials: Step-by-Step Guides for Builders','Step-by-step AI tool tutorials: vibe code an app, set up Claude Code and Cursor, build an AI agent, use MCP, and deploy your app. Free and beginner-friendly.',
- _crumb([('Home','/'),('Tutorials',None)])+f'<h1>Tutorials</h1><p class="sub">{len(_tut)} hands-on, step-by-step guides. Every tutorial links to the official tools it uses. Looking for opinions instead? See the <a href="/blog/">blog</a>.</p>'+_tb,
+ _crumb([('Home','/'),('Tutorials',None)])+_tut_hero+f'<h1>Tutorials</h1><p class="sub">{len(_tut)} hands-on, step-by-step guides. Every tutorial links to the official tools it uses. Looking for opinions instead? See the <a href="/blog/">blog</a>.</p>'+_tb,
  extra=ld({"@context":"https://schema.org","@type":"ItemList","name":"AIUseFlow tutorials","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+f'/blog/{p["slug"]}.html',"name":p['title']} for i,p in enumerate(_tut)]})+ld(bcld([('Home','/'),('Tutorials',None)])))
 urls.append('/tutorials/')
 

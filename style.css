@@ -581,3 +581,15 @@ html[lang=hi] body{line-height:1.7}
 /* footer owner line + 16 categories in two columns */
 .ft-cats ul{columns:2;column-gap:18px}.ft-cats li{break-inside:avoid}
 .ft-grid{grid-template-columns:1.3fr 1fr 1.5fr 1fr 1fr}@media (max-width:900px){.ft-grid{grid-template-columns:1fr 1fr}}
+/* Unsplash heroes (category pages, tutorials hub) + tutorial thumbnails */
+.cat-hero{margin:14px 0 22px;border-radius:16px;overflow:hidden;position:relative;background:var(--card,#111)}
+.cat-hero img{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:340px;object-fit:cover}
+.cat-hero figcaption{position:absolute;inset-inline-end:10px;bottom:8px;margin:0;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:.75rem}
+.cat-hero figcaption a{color:#fff;text-decoration:underline}
+.post-hero figcaption a{color:inherit;text-decoration:underline}
+.tut-list{list-style:none;padding-inline-start:0}
+.tut-list li.tut-i{display:flex;gap:14px;align-items:center;padding:8px;border-radius:12px;border:1px solid var(--line,rgba(127,127,127,.2))}
+.tut-th{flex:0 0 132px;border-radius:9px;overflow:hidden;line-height:0}.tut-th img{width:132px;height:74px;object-fit:cover}
+.tut-tx{min-width:0}.tut-tx>span{display:block}
+@media (max-width:520px){.tut-th{flex-basis:96px}.tut-th img{width:96px;height:54px}}
+.cat-hero figcaption.sub{color:#fff;opacity:1}

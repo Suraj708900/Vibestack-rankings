@@ -6,6 +6,8 @@ SITE="$(cd "$(dirname "$0")/.." && pwd)"; HOST="$SITE/hostinger"
 VARIANT="${VARIANT:-prod}"  # prod | preview (staging build for preview.aiuseflow.com)
 [ "$VARIANT" = preview ] && DEF_OUT=/workspace/aiuseflow-dist-preview || DEF_OUT=/workspace/aiuseflow-dist
 OUT="${1:-$DEF_OUT}"; PRODUCTS="${2:-/workspace/products}"; BASE="${SITE_BASE:-https://aiuseflow.com}"
+# Unsplash photos: fetched into the REPO (data/unsplash.json + img/photos/us-*.webp) so the cache persists; 0 requests when cached
+[ -n "${UNSPLASH_ACCESS_KEY:-}" ] && ( cd "$SITE" && python3 unsplash_fetch.py ) || true
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 cp -a "$SITE" "$TMP/site"; rm -rf "$TMP/site/.git" "$TMP/site/hostinger"; find "$TMP/site" -name __pycache__ -prune -exec rm -rf {} +
 ( cd "$TMP/site" && SITE_BASE="$BASE" LEGAL_VARIANT=hostinger python3 build.py )

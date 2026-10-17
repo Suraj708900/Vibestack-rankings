@@ -118,6 +118,9 @@ posts=[]
 for f in sorted(glob.glob('content/blog/*.md')):
     raw=open(f).read(); fm,body=raw.split('\n---\n',1); meta=dict(l.split(': ',1) for l in fm.strip().splitlines())
     meta['slug']=os.path.basename(f)[:-3]; meta['md']=body; posts.append(meta)
+for p in posts:  # Unsplash API cover (unsplash_fetch.py) replaces generic/shared theme photos
+    _u=__import__('photos').us('blog:'+p['slug'])
+    if _u: p['cover']=_u['key']; p['cover_alt']=(_u['alt'][:1].upper()+_u['alt'][1:]) if _u['alt'] else p['title']; p.pop('cover_credit',None)
 pbycat={}
 SEO=json.load(open('seo.json')) if os.path.exists('seo.json') else {}
 for p in posts: pbycat.setdefault(p['category'],[]).append(p)
@@ -142,7 +145,7 @@ for c in cats:
     rel=''.join(f'<li><a href="/blog/{p["slug"]}.html">{E(p["title"])}</a></li>' for p in pbycat.get(c['id'],[]))
     faq_html='<section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">FAQ</h2>'+''.join(
       f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in faq_pairs)+'</section>'
-    body=(f'<nav class="crumbs sub" aria-label="Breadcrumb"><a href="/">Home</a> › {E(c["name"])}</nav><h1>{E(c["name"])}</h1><p class="sub">{E(c["q"])} Updated {UPD}.</p>'
+    body=(f'<nav class="crumbs sub" aria-label="Breadcrumb"><a href="/">Home</a> › {E(c["name"])}</nav><h1>{E(c["name"])}</h1><p class="sub">{E(c["q"])} Updated {UPD}.</p>'+((lambda _u:f'<figure class="cat-hero">'+__import__('photos').picture(_u['key'],(_u['alt'][:1].upper()+_u['alt'][1:]) if _u['alt'] else c['name'],eager=True,sizes='(max-width:1100px) 100vw, 1100px')+f'<figcaption class="sub">{__import__("photos").credit_html(_u["key"])}</figcaption></figure>' if _u else '')(__import__('photos').us('cat:'+c['id'])))
       +share(path,title)+'<div data-promo="category-top" data-cat="'+c['id']+'"></div><h2>Ranked picks: top '+str(len(c['tools']))+' '+E(c['name'])+'</h2><div class="grid">'+''.join(tcard(t,i+1) for i,t in enumerate(c['tools']))+'</div>'
       +faq_html+(f'<h2>Guides</h2><ul>{rel}</ul>' if rel else '')+'<h2>Other categories</h2><p>'+' · '.join(f'<a href="/category/{x["id"]}.html">{E(x["name"])}</a>' for x in cats if x is not c)+'</p><aside data-promo="sidebar-card"></aside>')
     page(path,title,desc,body,extra=ld(faq)+ld(il)+ld(bcld([('Home','/'),(c['name'],None)])))
@@ -270,7 +273,7 @@ for p in posts:
     same=[x for x in posts if x is not p and x['category']==p['category']]; other=[x for x in posts if x is not p and x['category']!=p['category']]
     more=(same+other)[:5]
     extra+=f'<link rel="preload" as="image" imagesrcset="/img/photos/{ck}-480.webp 480w, /img/photos/{ck}-960.webp 960w, /img/photos/{ck}-1600.webp 1600w" imagesizes="(max-width:900px) 100vw, 900px">'
-    hero=f'<figure class="post-hero">'+PH.picture(ck,p.get('cover_alt') or p['title'],eager=True,sizes='(max-width:900px) 100vw, 900px')+f'<figcaption class="sub">{E(p.get("cover_credit") or PH.credit(ck))} · <a href="/credits.html">credits</a></figcaption></figure>'
+    hero=f'<figure class="post-hero">'+PH.picture(ck,p.get('cover_alt') or p['title'],eager=True,sizes='(max-width:900px) 100vw, 900px')+f'<figcaption class="sub">{PH.credit_html(ck) if ck in PH.US_BY_KEY else E(p.get("cover_credit") or PH.credit(ck))} · <a href="/credits.html">credits</a></figcaption></figure>'
     upd=p.get('updated')
     byline=(f'<p class="sub byline">By <a href="/about.html">Suraj Kumar</a> · Published <time datetime="{pub}">{_fmtd(pub)}</time>'
             +(f' · Updated <time datetime="{mod}">{_fmtd(mod)}</time>' if upd else '')+f' · {max(1,words//220)} min read</p>')

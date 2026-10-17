@@ -85,7 +85,7 @@ _ix=re.sub(r'<!--showcase-->.*?<!--/showcase-->','',_ix,flags=re.S)
 if '<!--/trend-->' in _ix: _ix=_ix.replace('<!--/trend-->','<!--/trend-->'+SC,1)
 open('index.html','w').write(_ix)
 # photo credits
-_rows=''.join(f'<li><a href="/img/photos/{k}-1600.webp">{k}</a>: {E(PH.credit(k))} · <a href="{PH.src_url(k)}" rel="noopener nofollow" target="_blank">source</a> · {"Unsplash License" if k.startswith("u-") else "Pexels License"}</li>' for k in PH.credits_rows())
+_rows=''.join(f'<li><a href="/img/photos/{k}-1600.webp">{k}</a>: {PH.credit_html(k)} · <a href="{PH.src_url(k)}" rel="noopener nofollow" target="_blank">source</a> · {"Unsplash License" if k.startswith(("u-","us-")) else "Pexels License"}</li>' for k in PH.credits_rows())
 page('/credits.html',f'Photo credits · {SITE}','Photo credits and licenses for the Unsplash and Pexels stock photography used on VibeStack Rankings, with links to every original photo.',
  '<h1>Photo credits</h1><p class="sub">Category and blog photos are free-license stock images from <a href="https://unsplash.com/license" rel="noopener nofollow">Unsplash (Unsplash License)</a> and <a href="https://www.pexels.com/license/" rel="noopener nofollow">Pexels (Pexels License)</a>, downloaded and resized locally. Tool logos belong to their respective owners. Where we know the photographer it is named; thank you to all of them.</p><ul>'+_rows+'</ul>')
 urls.append('/credits.html')
