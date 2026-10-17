@@ -29,6 +29,10 @@ for f in ('sitemap.xml','ads.txt'):
 # ---- HTML: noindex, no AdSense, ribbon
 GA=re.compile(r'<!-- Google tag \(gtag\.js\) --><script async src="https://www\.googletagmanager\.com/gtag/js\?id=G-[A-Z0-9]+"></script><script>window\.dataLayer.*?</script>',re.S)
 ADS=re.compile(r'<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js[^"]*"[^>]*></script>')
+# GitHub awesome-list link: PREVIEW ONLY until the owner approves it for production (not on the live site).
+GH_URL='https://github.com/Suraj708900/awesome-free-ai-apis-and-open-source-tools'
+GH_LI=f'<li><a href="{GH_URL}" rel="noopener" target="_blank">GitHub</a></li>'
+GH_FOOT=re.compile(r'(<footer class="ft">.*?/featured\.html">[^<]*</a></li>)(</ul>)',re.S)
 RIB='<div class="staging-ribbon" role="note" style="position:relative;z-index:9999;padding:4px 10px;background:#b45309;color:#fff;font:600 12px/1.4 system-ui;text-align:center">PREVIEW (staging): not the live site · noindex</div>'
 n=0
 for dp,ds,fs in os.walk(P):
@@ -42,6 +46,7 @@ for dp,ds,fs in os.walk(P):
         s=re.sub(r'<meta name="robots" content="[^"]*">','',s)
         if '</head>' in s: s=s.replace('</head>','<meta name="robots" content="noindex, nofollow"></head>',1)
         if 'staging-ribbon' not in s: s=re.sub(r'(<body[^>]*>)',lambda m:m.group(1)+RIB,s,count=1)
+        if GH_URL not in s: s=GH_FOOT.sub(lambda m:m.group(1)+GH_LI+m.group(2),s,count=1)  # preview-only footer link to the awesome-list repo
         if s!=o: open(p,'w',encoding='utf-8',errors='surrogateescape').write(s); n+=1
 left=[os.path.join(dp,f) for dp,_,fs in os.walk(P) for f in fs if f.endswith('.html') and 'ca-pub-5844991183992728' in open(os.path.join(dp,f),errors='ignore').read()]
 assert not left, f'AdSense still present: {left[:3]}'
