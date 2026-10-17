@@ -16,29 +16,54 @@ SITE='VibeStack Rankings'; ROOT=os.path.dirname(os.path.abspath(__file__)); os.c
 E=lambda s:html.escape(str(s),quote=True)
 slug=lambda s:re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-')
 d=json.load(open('tools.json')); cats=d['categories']; UPD=d['updated']
-NAV='<header><nav><a class="logo" href="/">VibeStack Rankings</a><a href="/">Rankings</a><a href="/new.html">New this week</a><a href="/blog/">Blog</a><a href="/submit.html">Submit a tool</a><a href="/directory/">Directory</a><a href="/agent-tools.html">Agent Tools</a><a href="/hosting/hostinger.html">Hosting</a><a href="/deals/">Deals</a><a href="/compare.html">Compare</a><a href="/products.html">Products</a><a href="/featured.html">Get featured</a><a class="nav-auth" href="/login">Log in</a><a href="https://devresources-showcase.vercel.app" rel="noopener">Showcase</a><a href="/#newsletter">Newsletter</a><button class="sx-btn" data-search aria-label="Search (Ctrl+K)">🔍 Search <kbd>Ctrl K</kbd></button></nav></header>'
+_NAVP=[('/','Rankings'),('/new.html','New this week'),('/blog/','Blog'),('/directory/','Directory'),('/agent-tools.html','Agent Tools'),('/compare.html','Compare'),('/products.html','Products')]
+_NAVM=[('/deals/','Deals'),('/submit.html','Submit a tool'),('/hosting/hostinger.html','Hosting'),('/featured.html','Get featured'),('https://devresources-showcase.vercel.app','Showcase'),('/#newsletter','Newsletter')]
+_SUN='<svg class="ti ti-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>'
+_MOON='<svg class="ti ti-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>'
+_AUTO='<svg class="ti ti-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" class="fill"/></svg>'
+NAV=('<header class="site-hdr"><nav class="nav" aria-label="Main"><a class="logo" href="/">VibeStack Rankings</a>'
+ '<div class="nav-menu" id="nav-menu">'+''.join(f'<a class="np" href="{u}">{t}</a>' for u,t in _NAVP)
+ +'<div class="nav-more"><button type="button" class="np nav-more-btn" aria-expanded="false" aria-controls="nav-more-list">More <svg viewBox="0 0 24 24" aria-hidden="true" class="chev"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-more-list" id="nav-more-list">'
+ +''.join(f'<a class="np" href="{u}"'+(' rel="noopener"' if u.startswith('http') else '')+f'>{t}</a>' for u,t in _NAVM)+'</div></div>'
+ '<a class="np nav-auth" href="/login">Log in</a></div>'
+ '<div class="nav-tools"><button type="button" class="sx-btn" data-search aria-label="Search AI tools, guides and categories (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="sx-ph">Search AI tools, guides…</span><kbd>Ctrl K</kbd></button>'
+ '<button type="button" class="theme-btn" data-theme-btn aria-label="Theme: follow system (click for light)" title="Theme">'+_SUN+_MOON+_AUTO+'</button>'
+ '<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button></div></nav></header>')
 FOOT=('<footer><p><b>Affiliate disclosure:</b> some links may be affiliate links, so we may earn a commission at no extra cost to you. Rankings are never sold; sponsored listings are always labeled.</p>'
  '<p><a href="/blog/">Blog</a> · '+' · '.join(f'<a href="/category/{c["id"]}.html">{E(c["name"])}</a>' for c in cats)+'</p>'
- '<p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refund">Refund policy</a> · <a href="/disclaimer">Disclaimer</a></p>'
+ '<p><a href="/about.html">About &amp; how we rank</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refund">Refund policy</a> · <a href="/disclaimer">Disclaimer</a></p>'
  '<p>© 2026 VibeStack Rankings by Suraj Kamdev · <a href="mailto:kamdevsuraj03@gmail.com">kamdevsuraj03@gmail.com</a></p></footer>')
-def head(title,desc,path,typ='website',extra=''):
-    url=BASE+path
+THEME_JS='<script>(function(){try{var t=localStorage.getItem("vs-theme");var m=matchMedia("(prefers-color-scheme: light)").matches;document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:(m?"light":"dark");document.documentElement.dataset.themePref=(t==="light"||t==="dark")?t:"auto"}catch(e){}})()</script>'
+OG_DEFAULT='/img/og-default.png'
+def head(title,desc,path,typ='website',extra='',image=None):
+    url=BASE+path; img=BASE+(image or OG_DEFAULT)
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-     f'<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{url}">'
+     f'{THEME_JS}<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{url}">'
      f'<meta property="og:type" content="{typ}"><meta property="og:site_name" content="{SITE}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">'
-     f'<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}">'
+     f'<meta property="og:image" content="{img}"><meta property="og:image:alt" content="{E(title)}"><meta property="og:locale" content="en_US">'
+     f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{img}">'
      f'<link rel="preconnect" href="https://www.google.com"><link rel="dns-prefetch" href="https://www.google.com"><link rel="stylesheet" href="/style.min.css">{GSCM}{extra}</head>')
 ld=lambda o:'<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('</','<\\/')+'</script>'
+def clip(t,n=160):
+    t=re.sub(r'\s+',' ',t).strip()
+    if len(t)<=n: return t
+    t=t[:n-1].rsplit(' ',1)[0].rstrip(',;:-'); return t+'…'
+def fit(*opts):
+    for o in opts:
+        if len(o)<=60: return o
+    return opts[-1]
+def bcld(items):
+    return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[dict({"@type":"ListItem","position":i+1,"name":n},**({"item":BASE+u} if u else {})) for i,(n,u) in enumerate(items)]}
 def share(path,title):
     u=urllib.parse.quote(BASE+path,safe='');t=urllib.parse.quote(title,safe='')
     return (f'<div class="share" aria-label="Share"><span class="sub">Share:</span> <a href="https://twitter.com/intent/tweet?url={u}&text={t}" target="_blank" rel="noopener">X</a> <a href="https://www.linkedin.com/sharing/share-offsite/?url={u}" target="_blank" rel="noopener">LinkedIn</a> <a href="https://wa.me/?text={t}%20{u}" target="_blank" rel="noopener">WhatsApp</a> <button class="s" data-copy>Copy link</button></div>')
 NL=('<section id="post-newsletter" class="card nl-box"><h2>Get the weekly stack</h2><p class="sub">Rank movers and new AI tools for builders, once a week. Free, no spam, unsubscribe anytime.</p>'
  '<form class="bar nlf"><input type="email" name="email" placeholder="you@example.com" required aria-label="Email"><input name="company" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button type="submit">Subscribe</button><span class="nlmsg sub" style="align-self:center"></span></form></section>')
 SCRIPTS='<script src="/auth.js" defer></script><script src="/site.min.js" defer></script><script src="/features.min.js" defer></script><script src="/promos.min.js" defer></script><script src="/feed.min.js" defer></script><script defer src="/_vercel/insights/script.js"></script><script defer src="/_vercel/speed-insights/script.js"></script>'
-def page(path,title,desc,body,typ='website',extra='',bodyattr=''):
+def page(path,title,desc,body,typ='website',extra='',bodyattr='',image=None):
     full=os.path.join(ROOT,path.lstrip('/')); full=full+'index.html' if full.endswith('/') else full
     os.makedirs(os.path.dirname(full),exist_ok=True)
-    open(full,'w').write(head(title,desc,path,typ,extra)+f'<body{bodyattr}>'+NAV+'<main>'+body+'</main>'+FOOT+SCRIPTS+'</body></html>')
+    open(full,'w').write(head(title,desc,path,typ,extra,image)+f'<body{bodyattr}>'+NAV+'<main>'+body+'</main>'+FOOT+SCRIPTS+'</body></html>')
 urls=[]
 # tools
 tools={}
@@ -76,10 +101,10 @@ for c in cats:
     rel=''.join(f'<li><a href="/blog/{p["slug"]}.html">{E(p["title"])}</a></li>' for p in pbycat.get(c['id'],[]))
     faq_html='<section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">FAQ</h2>'+''.join(
       f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in faq_pairs)+'</section>'
-    body=(f'<p class="sub"><a href="/">Rankings</a> › {E(c["name"])}</p><h1>{E(c["name"])}</h1><p class="sub">{E(c["q"])} Updated {UPD}.</p>'
-      +share(path,title)+'<div data-promo="category-top" data-cat="'+c['id']+'"></div><div class="grid">'+''.join(tcard(t,i+1) for i,t in enumerate(c['tools']))+'</div>'
+    body=(f'<nav class="crumbs sub" aria-label="Breadcrumb"><a href="/">Home</a> › {E(c["name"])}</nav><h1>{E(c["name"])}</h1><p class="sub">{E(c["q"])} Updated {UPD}.</p>'
+      +share(path,title)+'<div data-promo="category-top" data-cat="'+c['id']+'"></div><h2>Ranked picks: top '+str(len(c['tools']))+' '+E(c['name'])+'</h2><div class="grid">'+''.join(tcard(t,i+1) for i,t in enumerate(c['tools']))+'</div>'
       +faq_html+(f'<h2>Guides</h2><ul>{rel}</ul>' if rel else '')+'<h2>Other categories</h2><p>'+' · '.join(f'<a href="/category/{x["id"]}.html">{E(x["name"])}</a>' for x in cats if x is not c)+'</p><aside data-promo="sidebar-card"></aside>')
-    page(path,title,desc,body,extra=ld(faq)+ld(il))
+    page(path,title,desc,body,extra=ld(faq)+ld(il)+ld(bcld([('Home','/'),(c['name'],None)])))
 # tool pages
 exec(open(os.path.join(ROOT,'tool_rich.py')).read())
 for s,v in tools.items():
@@ -90,7 +115,9 @@ for s,v in tools.items():
     dom=t['url'].split('/')[2]
     sw={"@context":"https://schema.org","@type":"SoftwareApplication","name":t['name'],"url":t['url'],"applicationCategory":"DeveloperApplication","description":t['verdict']}
     body=rich_tool(s,v,rk,alts,rel)
-    page(path,f'{t["name"]}: review, pricing notes & alternatives · {SITE}',f'{t["name"]}: {t["verdict"]} Ranked {", ".join(f"#{r} in {c["name"]}" for c,r in v["ranks"])}.',body,extra=ld(sw))
+    _n=t['name']; _d=f'{_n} review: {t["verdict"]} Ranked {", ".join(f"#{r} in {c["name"]}" for c,r in v["ranks"])}.'
+    if len(_d)<140: _d+=f' Pricing notes, free plan, pros and cons, and the best {_n} alternatives.'
+    page(path,fit(f'{_n} Review: Pricing, Features & Alternatives · {SITE}',f'{_n} Review: Pricing, Features & Alternatives',f'{_n} Review, Pricing & Alternatives',f'{_n} Review'),clip(_d),body,extra=ld(sw)+ld(bcld([('Home','/'),(v['ranks'][0][0]['name'],f'/category/{v["ranks"][0][0]["id"]}.html'),(_n,None)])))
 
 # deals (only real, cited offers; codes only when Suraj adds them to affiliates.json)
 AFF=json.load(open('affiliates.json'))['tools']
@@ -108,8 +135,8 @@ codes=''.join(offer_html(s,a) for s,a in AFF.items())
 db=('<h1>AI tool deals &amp; discount codes</h1><p class="sub">We only list offers we can verify on a public page, with the source linked. No invented codes or percentages. Last checked '+UPD+'.</p>'
   +'<h2>Verified public offers</h2><div class="grid">'+''.join(f'<div class="card"><h3><a href="/tools/{s}.html">{E(n)}</a></h3><p>{E(t)}</p><p class="sub">Source: <a href="{E(u)}" rel="noopener nofollow" target="_blank">{E(u.split("/")[2])}</a></p><a href="/go/{s}" data-tool="{s}" target="_blank" rel="sponsored nofollow noopener">Visit ↗</a></div>' for s,n,t,u in VERIFIED)+'</div>'
   +'<h2>Exclusive codes</h2>'+(f'<div class="grid">{codes}</div>' if codes else '<p class="card">No exclusive codes yet. When we get a real code from a tool\'s partner program it will appear here with its terms. Makers: <a href="/featured.html">get in touch</a>.</p>')
-  +'<h2>Pricing, free trial &amp; alternatives by tool</h2><ul>'+''.join(f'<li><a href="/deals/{s}.html">{E(a["name"])} discount code, pricing &amp; free trial</a></li>' for s,a in AFF.items())+'</ul>')
-page('/deals/',f'AI tool deals, discount codes & free trials · {SITE}','Verified deals, free trials and pricing notes for AI coding, app-builder, video and voice tools. Only real offers with sources.',db); urls.append('/deals/')
+  +'<h2>Pricing, free trial &amp; alternatives by tool</h2><ul>'+''.join(f'<li><a href="/deals/{s}.html">{E(a["name"])} discount code, pricing &amp; free trial</a></li>' for s,a in AFF.items() if s in tools)+'</ul>')
+page('/deals/',f'AI Tool Deals, Discount Codes & Free Trials · {SITE}','Verified AI tool deals, free trials and pricing notes for coding agents, app builders, video and voice tools. Only real offers with sources, never fake codes.',db,extra=ld(bcld([('Home','/'),('Deals',None)]))); urls.append('/deals/')
 for s,a in AFF.items():
     if s not in tools: continue
     t=tools[s]['t']; v=tools[s]; path=f'/deals/{s}.html'; urls.append(path)
@@ -123,46 +150,102 @@ for s,a in AFF.items():
     fl={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub('<[^>]+>','',x)}} for q,x in faq]}
     body=(f'<p class="sub"><a href="/deals/">Deals</a> › {E(t["name"])}</p><h1>{E(t["name"])} discount code, pricing, free trial &amp; alternatives</h1>'+share(path,t["name"]+' deals & pricing · '+SITE)
       +(code or '<div class="card"><p><b>No verified discount code right now.</b> We never publish made-up codes.</p></div>')
-      +''.join(f'<div class="card"><h3>{E(n)}</h3><p>{E(x)}</p><p class="sub">Source: <a href="{E(u)}" rel="noopener nofollow" target="_blank">{E(u.split("/")[2])}</a></p></div>' for _,n,x,u in ver)
+      +''.join(f'<div class="card"><h2>{E(n)}</h2><p>{E(x)}</p><p class="sub">Source: <a href="{E(u)}" rel="noopener nofollow" target="_blank">{E(u.split("/")[2])}</a></p></div>' for _,n,x,u in ver)
       +f'<div class="card"><h2>Pricing</h2><p>{E(t["price"])}</p><p>{E(t["verdict"])}</p><p><a href="/go/{s}" data-tool="{s}" target="_blank" rel="sponsored nofollow noopener">Check current {E(t["name"])} pricing ↗</a> · <a href="/tools/{s}.html">Full review</a></p></div>'
       +('<h2>Alternatives</h2><ul>'+''.join(f'<li><a href="/tools/{slug(x["name"])}.html">{E(x["name"])}</a> (<a href="/deals/{slug(x["name"])}.html">deals</a>): {E(x["verdict"])}</li>' for x in alts)+'</ul>' if alts else '')
       +'<h2>FAQ</h2>'+''.join(f'<h3>{E(q)}</h3><p>{E(x)}</p>' for q,x in faq))
-    page(path,f'{t["name"]} discount code, pricing & free trial (2026) · {SITE}',f'Is there a {t["name"]} discount code? Honest answer, pricing notes, free trial info and the best {t["name"]} alternatives.',body,extra=ld(fl))
+    page(path,fit(f'{t["name"]} Discount Code, Pricing & Free Trial · {SITE}',f'{t["name"]} Discount Code, Pricing & Free Trial',f'{t["name"]} Deals, Pricing & Free Trial',f'{t["name"]} Deals'),clip(f'Is there a {t["name"]} discount code? Honest answer (no fake codes), current pricing notes, free trial or free tier info and the best {t["name"]} alternatives.'),body,extra=ld(fl)+ld(bcld([('Home','/'),('Deals','/deals/'),(t['name'],None)])))
 # blog
+_TZ_=lambda x:x if 'T' in x else x+'T00:00:00+05:30'
+_fmtd=lambda x:datetime.date.fromisoformat(x[:10]).strftime('%-d %b %Y')
+LOGO_URL=BASE+'/img/logo.png'
+ORG={"@type":"Organization","@id":BASE+"/#org","name":SITE,"url":BASE+"/","logo":{"@type":"ImageObject","url":LOGO_URL,"width":512,"height":512}}
+AUTHOR={"@type":"Person","name":"Suraj Kamdev","url":BASE+"/about.html"}
+_PCF0=json.load(open(os.path.join(ROOT,'data','products-config.json')))['products']
+PROD_BY_CAT={'coding-agents':['vibe-coding-starter-kit'],'app-builders':['vibe-coding-starter-kit'],'vibe-coding':['vibe-coding-starter-kit','ai-learning-kit'],'hosting':['vibe-coding-starter-kit'],'databases':['vibe-coding-starter-kit'],
+ 'video':['content-creator-ai-pack'],'voice':['content-creator-ai-pack'],'agent-frameworks':['ai-receptionist-setup','ai-business-toolkit'],'ai-apis':['ai-prompt-library','ai-learning-kit']}
+PROD_BY_POST={'best-ai-customer-support-agents':['ai-receptionist-setup','ai-business-toolkit'],'best-ai-chatbots-2026':['ai-prompt-library','ai-learning-kit'],'best-ai-research-tools':['ai-learning-kit','ai-prompt-library'],
+ 'best-tools-to-run-llms-locally':['ai-learning-kit'],'best-ai-tools-for-streamers-and-gamers':['content-creator-ai-pack'],'ai-tools-for-solo-founders':['ai-business-toolkit','freelancer-ai-proposal-kit'],
+ 'how-to-build-a-saas-with-ai':['vibe-coding-starter-kit','ai-business-toolkit'],'best-ai-tools-for-beginners-to-build-apps':['vibe-coding-starter-kit','ai-learning-kit'],'how-to-vibe-code-an-app':['vibe-coding-starter-kit']}
+def post_products(p): return [k for k in (PROD_BY_POST.get(p['slug']) or PROD_BY_CAT.get(p['category'],[])) if k in _PCF0]
+POSTS_BY_PRODUCT={}
+for p in posts:
+    for k in post_products(p): POSTS_BY_PRODUCT.setdefault(k,[]).append(p)
+def _prodbox(p):
+    L=post_products(p)
+    if not L: return ''
+    return ('<aside class="card prod-box" aria-labelledby="pb-'+p['slug']+'"><h2 id="pb-'+p['slug']+'">Our related products</h2><ul>'
+      +''.join(f'<li><a href="/products.html#{k}"><b>{E(_PCF0[k]["name"])}</b></a>: {E(_PCF0[k].get("tagline",""))} <span class="sub">(paid, ₹{_PCF0[k]["price"]:,})</span></li>' for k in L)+'</ul></aside>')
+def _top_table(md):
+    rows=re.findall(r'^### (\d+)\. ([^:\n]+): (.+)$\n+(.*)$',md,re.M)
+    if len(rows)<3: return ''
+    out=[]
+    for n,name,best,para in rows:
+        m=re.search(r'\[([^\]]+)\]\((/(?:t|tools)/[a-z0-9-]+\.html)\)',para)
+        nm=f'<a href="{m.group(2)}">{E(name)}</a>' if m else E(name)
+        out.append(f'<tr><td>{n}</td><td>{nm}</td><td>{E(best[0].upper()+best[1:])}</td></tr>')
+    return '<h2 id="at-a-glance">The top picks at a glance</h2><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>#</th><th>Tool</th><th>Best for</th></tr></thead><tbody>'+''.join(out)+'</tbody></table></div>'
+def _how(p):
+    return ('<h2 id="how-we-ranked">How we ranked these tools</h2><p>Rankings are editorial and never sold; sponsored placements are always labelled. '
+      'We rank each tool for the specific job named in its heading, using what the tool\'s own website, docs and pricing page state. Pricing notes reflect the official pricing page at the time of writing ('+_fmtd(p.get('updated',p['date']))+'); prices and plans change, so confirm on the official site before you buy. '
+      'Read more about <a href="/about.html">how AIUseFlow ranks tools</a>.</p>')
 for p in posts:
     path=f'/blog/{p["slug"]}.html'; urls.append(path)
     md=p['md']; faqs=[]
     if '## FAQ' in md:
         for q,a in re.findall(r'### (.+?)\n(.+?)(?=\n###|\Z)',md.split('## FAQ',1)[1],re.S): faqs.append((q.strip(),a.strip()))
-    htmlbody=markdown.markdown(md,extensions=['extra']) if markdown else '<p>'+E(md)+'</p>'
+    htmlbody=markdown.markdown(md,extensions=['extra','toc']) if markdown else '<p>'+E(md)+'</p>'
     words=len(md.split())
+    tt=_top_table(md)
+    if tt:
+        i=htmlbody.find('<h2'); htmlbody=(htmlbody[:i]+tt+htmlbody[i:]) if i>=0 else htmlbody+tt
+        fq=htmlbody.find('<h2 id="faq">'); hw=_how(p)
+        htmlbody=(htmlbody[:fq]+hw+htmlbody[fq:]) if fq>=0 else htmlbody+hw
     if p.get('youtube'):
         yv=p['youtube'].strip(); yt=p.get('youtube_title','Video'); ych=p.get('youtube_channel','')
         emb=(f'<figure class="post-video" style="margin:1.5em 0"><div style="position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;border-radius:12px;background:#000">'
              f'<iframe src="https://www.youtube-nocookie.com/embed/{E(yv)}" title="{E(yt)}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" '
              f'allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
              f'<figcaption class="sub">Video: &ldquo;{E(yt)}&rdquo; by {E(ych)} on YouTube.</figcaption></figure>')
-        htmlbody=htmlbody.replace('<h2>FAQ</h2>',emb+'<h2>FAQ</h2>',1) if '<h2>FAQ</h2>' in htmlbody else htmlbody+emb
-    art={"@context":"https://schema.org","@type":"Article","headline":p['title'],"description":p['description'],"datePublished":p['date'],"dateModified":p['date'],
-         "author":{"@type":"Person","name":"Suraj Kamdev"},"publisher":{"@type":"Organization","name":SITE,"url":BASE},"mainEntityOfPage":BASE+path,"keywords":p['keyword'],"wordCount":words}
-    extra=ld(art)+(ld({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub(r'\[(.+?)\]\(.+?\)',r'\1',a)}} for q,a in faqs]}) if faqs else '')
-    extra+=f'<meta property="article:published_time" content="{p["date"]}">'
-    more=[x for x in posts if x is not p and x['category']==p['category']]+[x for x in posts if x is not p and x['category']!=p['category']]
+        fq=htmlbody.find('<h2 id="faq">')
+        htmlbody=htmlbody[:fq]+emb+htmlbody[fq:] if fq>=0 else htmlbody+emb
+    h2s=re.findall(r'<h2 id="([^"]+)">(.*?)</h2>',htmlbody)
+    if len(h2s)>=5 or words>1200:
+        toc='<nav class="toc card" aria-label="Table of contents"><b>In this guide</b><ol>'+''.join(f'<li><a href="#{i}">{t}</a></li>' for i,t in h2s)+'</ol></nav>'
+        i=htmlbody.find('<h2'); htmlbody=htmlbody[:i]+toc+htmlbody[i:] if i>=0 else htmlbody
+    pub=_TZ_(p.get('published_at',p['date'])); mod=_TZ_(p.get('updated_at',p.get('published_at',p['date'])))
     c=next((c for c in cats if c['id']==p['category']),None)
     import photos as PH
     ck=p.get('cover') or PH.BLOG.get(p['slug']) or PH.pick(p['category'],p['slug'])
-    extra+=f'<meta property="og:image" content="{BASE}/img/photos/{ck}-1600.webp"><meta name="twitter:image" content="{BASE}/img/photos/{ck}-1600.webp"><link rel="preload" as="image" imagesrcset="/img/photos/{ck}-480.webp 480w, /img/photos/{ck}-960.webp 960w, /img/photos/{ck}-1600.webp 1600w" imagesizes="(max-width:900px) 100vw, 900px">'
-    hero=f'<figure class="post-hero">'+PH.picture(ck,p['title'],eager=True,sizes='(max-width:900px) 100vw, 900px')+f'<figcaption class="sub">{E(p.get("cover_credit") or PH.credit(ck))} · <a href="/credits.html">credits</a></figcaption></figure>'
-    body=(f'<p class="sub"><a href="/blog/">Blog</a>{f" › <a href=/category/{c["id"]}.html>{E(c["name"])}</a>" if c else ""}</p><article class="post">'+hero+f'<h1>{E(p["title"])}</h1><p class="sub">By Suraj Kamdev · {p["date"]} · {max(1,words//220)} min read</p>'
-      +share(path,p['title'])+htmlbody+share(path,p['title'])+'</article>'+NL+'<div data-promo="sidebar-card"></div><h2>Related posts</h2><ul>'+''.join(f'<li><a href="/blog/{x["slug"]}.html">{E(x["title"])}</a></li>' for x in more[:5])+'</ul>'
-      +(f'<p>See the full ranking: <a href="/category/{c["id"]}.html">{E(c["name"])}</a>.</p>' if c else ''))
-    page(path,p.get('seo_title',p['title']),p.get('seo_description',p['description']),body,typ='article',extra=extra,bodyattr=' data-page="post"')
+    img=f'{BASE}/img/photos/{ck}-1600.webp'
+    stitle=p.get('seo_title',p['title']); sdesc=p.get('seo_description',p['description'])
+    art={"@type":"BlogPosting","@id":BASE+path+"#article","headline":p['title'][:110],"description":sdesc,"image":[img],"datePublished":pub,"dateModified":mod,
+         "author":AUTHOR,"publisher":ORG,"mainEntityOfPage":{"@type":"WebPage","@id":BASE+path},"keywords":p['keyword'],"wordCount":words,"inLanguage":"en",
+         "articleSection":c['name'] if c else 'Guides'}
+    bc={"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE+"/"},{"@type":"ListItem","position":2,"name":"Blog","item":BASE+"/blog/"}]
+        +([{"@type":"ListItem","position":3,"name":c['name'],"item":BASE+f"/category/{c['id']}.html"}] if c else [])+[{"@type":"ListItem","position":4 if c else 3,"name":p['title']}]}
+    extra=ld({"@context":"https://schema.org","@graph":[art,bc]})+(ld({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub(r'\[(.+?)\]\(.+?\)',r'\1',a)}} for q,a in faqs]}) if faqs else '')
+    extra+=f'<meta property="article:published_time" content="{pub}"><meta property="article:modified_time" content="{mod}"><meta property="article:author" content="Suraj Kamdev">'
+    same=[x for x in posts if x is not p and x['category']==p['category']]; other=[x for x in posts if x is not p and x['category']!=p['category']]
+    more=(same+other)[:5]
+    extra+=f'<link rel="preload" as="image" imagesrcset="/img/photos/{ck}-480.webp 480w, /img/photos/{ck}-960.webp 960w, /img/photos/{ck}-1600.webp 1600w" imagesizes="(max-width:900px) 100vw, 900px">'
+    hero=f'<figure class="post-hero">'+PH.picture(ck,p.get('cover_alt') or p['title'],eager=True,sizes='(max-width:900px) 100vw, 900px')+f'<figcaption class="sub">{E(p.get("cover_credit") or PH.credit(ck))} · <a href="/credits.html">credits</a></figcaption></figure>'
+    upd=p.get('updated')
+    byline=(f'<p class="sub byline">By <a href="/about.html">Suraj Kamdev</a> · Published <time datetime="{pub}">{_fmtd(pub)}</time>'
+            +(f' · Updated <time datetime="{mod}">{_fmtd(mod)}</time>' if upd else '')+f' · {max(1,words//220)} min read</p>')
+    crumbs=f'<nav class="crumbs sub" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a>'+(f' › <a href="/category/{c["id"]}.html">{E(c["name"])}</a>' if c else '')+'</nav>'
+    body=(crumbs+'<article class="post">'+hero+f'<h1>{E(p["title"])}</h1>'+byline
+      +share(path,p['title'])+htmlbody
+      +(f'<p class="pillar">See the full ranking: <a href="/category/{c["id"]}.html">best {E(c["name"])} tools, ranked</a>.</p>' if c else '')
+      +'<section class="card author-box"><h2>About the author</h2><p><b>Suraj Kamdev</b> builds and edits AIUseFlow, a directory of AI tools for vibe coders, agent builders and creators. <a href="/about.html">How we rank tools</a>.</p></section>'
+      +share(path,p['title'])+'</article>'+_prodbox(p)+NL+'<div data-promo="sidebar-card"></div><section class="related"><h2>Related guides</h2><ul>'+''.join(f'<li><a href="/blog/{x["slug"]}.html">{E(x["title"])}</a></li>' for x in more)+'</ul></section>')
+    page(path,stitle,sdesc,body,typ='article',extra=extra,bodyattr=' data-page="post"',image=f'/img/photos/{ck}-1600.webp')
 urls.append('/blog/')
-page('/blog/',f'Blog: guides for vibe coders and AI builders · {SITE}','Practical, honest guides on AI coding agents, app builders, databases, hosting, AI APIs, agents, video and voice tools.',
-  '<h1>Blog</h1><p class="sub">Practical guides for vibe coders and builders. No invented stats; prices always point to official pages.</p><div class="sc-grid">'
-  +''.join(f'<a class="card sc-card blog-card" style="text-decoration:none;color:inherit" href="/blog/{p["slug"]}.html"><div class="ph">'+__import__('photos').picture(p.get('cover') or __import__('photos').BLOG.get(p['slug'],'p-35445090'))+f'<span class="ph-ov"></span></div><div class="sc-body"><span class="tag">{E(next((c["name"] for c in cats if c["id"]==p["category"]),""))}</span><h3>{E(p["title"])}</h3><p class="sub">{E(p["description"])}</p></div></a>' for p in sorted(posts,key=lambda x:x['title']))
+page('/blog/',f'AI Tools Blog: Guides for Vibe Coders · {SITE}','Practical, honest guides on AI coding agents, app builders, MCP, databases, hosting, AI APIs, agents, video, voice and music tools for builders and creators.',
+  '<nav class="crumbs sub" aria-label="Breadcrumb"><a href="/">Home</a> › Blog</nav><h1>AI tools blog: guides for vibe coders and builders</h1><p class="sub">Practical guides for vibe coders and builders. No invented stats; prices always point to official pages.</p><h2 class="vh">All guides</h2><div class="sc-grid">'
+  +''.join(f'<a class="card sc-card blog-card" style="text-decoration:none;color:inherit" href="/blog/{p["slug"]}.html"><div class="ph">'+__import__('photos').picture(p.get('cover') or __import__('photos').BLOG.get(p['slug'],'p-35445090'),p.get('cover_alt',''))+f'<span class="ph-ov"></span></div><div class="sc-body"><span class="tag">{E(next((c["name"] for c in cats if c["id"]==p["category"]),""))}</span><h3>{E(p["title"])}</h3><p class="sub">{E(p["description"])}</p></div></a>' for p in sorted(posts,key=lambda x:x['title']))
   +'</div><div data-feed="/feed.json" data-count="3"></div>',
-  extra=ld({"@context":"https://schema.org","@type":"Blog","name":SITE+" Blog","url":BASE+"/blog/"}))
+  extra=ld({"@context":"https://schema.org","@graph":[{"@type":"Blog","name":SITE+" Blog","url":BASE+"/blog/","publisher":ORG},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE+"/"},{"@type":"ListItem","position":2,"name":"Blog"}]}]}))
 posts_by_new=sorted(posts,key=lambda p:(p['date'],os.path.getmtime(f"content/blog/{p['slug']}.md")),reverse=True)
 LATEST='<section class="latest"><h2>Latest from the blog</h2><div class="sc-grid">'+''.join(f'<a class="card sc-card blog-card" style="text-decoration:none;color:inherit" href="/blog/{p["slug"]}.html"><div class="ph">'+__import__('photos').picture(p.get('cover') or __import__('photos').BLOG.get(p['slug'],'p-35445090'))+f'<span class="ph-ov"></span></div><div class="sc-body"><h3 style="margin:.2em 0">{E(p["title"])}</h3><p class="sub l1">{E(p["description"])}</p></div></a>' for p in posts_by_new[:6])+'</div><p><a href="/blog/">All guides →</a></p></section>'
 urls.append('/submit.html')
@@ -170,16 +253,31 @@ import legal
 for k,(lt,ld_,lb) in legal.PAGES.items():
     page(f'/{k}.html',f'{lt} · {SITE}',ld_,f'<article class="post"><h1>{lt}</h1>'+getattr(legal,'NOTES',{}).get(k,legal.NOTE)+lb+'</article>'); urls.append(f'/{k}')
     _f=open(f'{k}.html').read().replace(f'{BASE}/{k}.html',f'{BASE}/{k}'); open(f'{k}.html','w').write(_f)
-page('/submit.html',f'Submit a tool · {SITE}','Suggest an AI tool for VibeStack Rankings. Rankings are editorial and never sold.',
+page('/submit.html',f'Submit an AI Tool for Review · {SITE}','Suggest an AI tool for VibeStack Rankings: what to include, which categories we cover and how review works. Rankings are editorial and never sold.',
  '<h1>Submit a tool</h1><p class="sub">Know an AI tool vibe coders should know about? Send it in. Every submission is reviewed; rankings are editorial and never sold. Want a paid, clearly labelled placement instead? See <a href="/featured.html">Get featured</a>.</p>'
  '<div class="card"><h2>What to include</h2><ul><li>Tool name and official link</li><li>Which category it fits ('+', '.join(E(c['name']) for c in cats)+')</li><li>One or two sentences on what it is best for</li><li>Pricing model (free tier? link to the pricing page)</li><li>Are you the maker? (fine, just tell us)</li></ul>'
  '<p><a class="promo-cta" style="display:inline-block" href="mailto:kamdevsuraj03@gmail.com?subject=Tool%20submission%3A%20&body=Tool%20name%3A%0AOfficial%20link%3A%0ACategory%3A%0ABest%20for%3A%0APricing%3A%0AAre%20you%20the%20maker%3F%3A">Email your submission →</a></p></div>'
  '<h2>Popular guides</h2><ul>'+''.join(f'<li><a href="/blog/{p["slug"]}.html">{E(p["title"])}</a></li>' for p in posts_by_new[:5])+'</ul>')
+page('/about.html',f'About AIUseFlow & How We Rank AI Tools · {SITE}','Who builds VibeStack Rankings, how we rank AI tools for vibe coders and builders, how affiliate links and sponsored placements work, and how to suggest a tool.',
+ '<nav class="crumbs sub" aria-label="Breadcrumb"><a href="/">Home</a> › About</nav><article class="post"><h1>About VibeStack Rankings and how we rank tools</h1>'
+ '<p>VibeStack Rankings is an AI tools directory for vibe coders, agent builders, creators and gamers. It is built and edited by <b>Suraj Kamdev</b>.</p>'
+ '<h2>How we rank</h2><ul><li>Rankings are editorial: we pick the top tools per task (for example coding agents, app builders, databases, hosting, AI APIs, agent frameworks, video and voice) and write a short verdict for each.</li>'
+ '<li>Pricing notes always point to the official pricing page. Prices and free tiers change often, so confirm on the official site before you buy.</li>'
+ '<li>We do not invent statistics, user counts or discount codes. Directory listings link to official sites that were checked live, and descriptions come from each tool&rsquo;s own website.</li>'
+ '<li>Popularity hints in the directory use the public <a href="https://tranco-list.eu/" rel="noopener">Tranco list</a> and GitHub data; we never estimate traffic.</li></ul>'
+ '<h2>Affiliate links and sponsored placements</h2><p>Some links are affiliate links, so we may earn a commission at no extra cost to you. Rankings are never sold, and sponsored listings are always labelled. See the <a href="/disclaimer">disclaimer</a> and <a href="/featured.html">sponsored placement options</a>.</p>'
+ '<h2>Our own products</h2><p>We also sell a few paid digital products (kits and guides). They are listed on the <a href="/products.html">products page</a> and are clearly marked as our own.</p>'
+ '<h2>Suggest a tool or correction</h2><p>Know a tool we should cover, or spotted an outdated price? <a href="/submit.html">Submit a tool</a>.</p></article>',
+ extra=ld(bcld([('Home','/'),('About',None)])))
+urls.append('/about.html')
 # search index
 six=[{"y":"category","t":c['name'],"d":c['q'],"u":f"/category/{c['id']}.html","k":' '.join(t['name'] for t in c['tools'])} for c in cats]
 six+=[{"y":"tool","t":v['t']['name'],"d":v['t']['verdict'],"u":f"/tools/{s_}.html","k":' '.join(v['t']['tags'])+' '+' '.join(c['name'] for c,_ in v['ranks'])} for s_,v in tools.items()]
 six+=[{"y":"guide","t":p['title'],"d":p['description'],"u":f"/blog/{p['slug']}.html","k":p['keyword']} for p in posts_by_new]
-six+=[{"y":"page","t":t_,"d":d_,"u":u_} for t_,d_,u_ in [("Get featured","Sponsored placements","/featured.html"),("Submit a tool","Suggest a tool for the rankings","/submit.html"),("New this week","Notable AI releases","/new.html"),("Blog","All guides","/blog/"),("Showcase","Gallery of tool logos and designs","https://devresources-showcase.vercel.app")]]
+six=[dict(x,c=1) if x['y']=='tool' else x for x in six]
+_DIRT=json.load(open('data/directory.json'));_seen={x['u'].split('/')[-1][:-5] for x in six if x['y']=='tool'}
+six+=[{"y":"tool","t":t['name'],"d":t['description'][:110],"u":f"/t/{t['slug']}.html","k":_DIRT['departments'].get(t['department'],'')} for t in _DIRT['tools'] if t['slug'] not in _seen]
+six+=[{"y":"page","t":t_,"d":d_,"u":u_} for t_,d_,u_ in [("Agent Tools","Open-source MCP servers and CLIs with setup code","/agent-tools.html"),("AI tool directory","Browse every AI tool by department","/directory/"),("Compare AI tools","Side-by-side comparisons","/compare.html"),("Products","Our paid AI kits and guides","/products.html"),("Deals","Verified AI tool deals and free trials","/deals/"),("New this week","Notable AI releases","/new.html"),("Blog","All guides","/blog/"),("Submit a tool","Suggest a tool for the rankings","/submit.html"),("Get featured","Sponsored placements","/featured.html"),("About & how we rank","Who we are and how rankings work","/about.html")]]
 json.dump(six,open('search-index.json','w'),ensure_ascii=False,separators=(',',':'))
 # trending (editor picks fallback; site.js swaps in real click data when there is enough)
 picks=[(c,c['tools'][0]) for c in cats][:6]
@@ -219,24 +317,25 @@ def minify():
 minify()
 # inject meta into hand-written top-level pages + prerender homepage list
 TOP={'index.html':('/','VibeStack Rankings: AI tools for vibe coders, ranked','Ranked AI tools for vibe coders and builders: coding agents, app builders, databases, hosting, AI APIs, agents, video and voice. Honest verdicts and official links.'),
- 'new.html':('/new.html','New this week in AI for builders · VibeStack Rankings','Notable AI releases for builders this week, every item linked to its source.'),
- 'featured.html':('/featured.html','Get your AI tool featured · VibeStack Rankings','Sponsored placements on VibeStack Rankings: homepage hero, category top slot, sidebar, new-this-week and sitewide strip. Always labelled.'),
- 'thanks.html':('/thanks.html','Thanks · VibeStack Rankings','Thanks for subscribing.'),
+ 'new.html':('/new.html','New AI Tools This Week for Builders · VibeStack Rankings','New AI tools and notable AI releases for builders this week: coding agents, models, app builders and APIs, every item linked to its primary source.'),
+ 'featured.html':('/featured.html','Get Your AI Tool Featured · VibeStack Rankings','Sponsored placements on VibeStack Rankings for AI tool makers: homepage hero, category top slot, sidebar, new-this-week and sitewide strip. Always labelled.'),
+ 'thanks.html':('/thanks.html','Thanks for subscribing · VibeStack Rankings','Thanks for subscribing to the weekly stack.'),
  'category.html':('/category.html','Categories · VibeStack Rankings','Ranked AI tool categories for vibe coders.'),
  'admin-promos.html':(None,None,None)}
 for f,(path,title,desc) in TOP.items():
     s=open(f).read(); s=re.sub(r'<!--seo-->.*?<!--/seo-->','',s,flags=re.S)
-    s=re.sub(r'<header><nav>.*?</nav></header>',NAV,s,count=1,flags=re.S)
+    s=re.sub(r'<header[^>]*>\s*<nav.*?</nav>\s*</header>',NAV,s,count=1,flags=re.S)
     s=re.sub(r'<footer>.*?</footer>',FOOT,s,count=1,flags=re.S)
     if path:
         if f=='index.html' and 'home' in SEO: title,desc=SEO['home']
         s=re.sub(r'<meta name="description" content="[^"]*">','',s)
         s=re.sub(r'<title>.*?</title>','<title>'+E(title)+'</title>',s,count=1,flags=re.S)
         h=head(title,desc,path); tags=re.search(r'<link rel="canonical".*?(?=<link rel="stylesheet")',h).group(0)
-        noidx='<meta name="robots" content="noindex">' if f=='thanks.html' else ''
+        noidx='<meta name="robots" content="noindex, follow">' if f in ('thanks.html','category.html') else ''
         s=s.replace('</title>','</title><!--seo--><meta name="description" content="'+E(desc)+'">'+tags+noidx+'<!--/seo-->',1)
         if f=='index.html':
-            s=s.replace('</head>','<!--seo-->'+ld({"@context":"https://schema.org","@type":"WebSite","name":SITE,"url":BASE})+'<!--/seo--></head>',1)
+            s=s.replace('</head>','<!--seo-->'+ld({"@context":"https://schema.org","@graph":[ORG,{"@type":"WebSite","@id":BASE+"/#website","name":SITE,"url":BASE+"/","publisher":{"@id":BASE+"/#org"},"inLanguage":"en",
+              "potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":BASE+"/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]})+'<!--/seo--></head>',1)
             pre='<!--seo-->'+''.join(f'<section class="cat"><h2><a href="/category/{c["id"]}.html">{E(c["name"])} →</a></h2><p class="sub">{E(c["q"])}</p><div class="grid">'+''.join(tcard(t,i+1) for i,t in enumerate(c['tools']))+'</div></section>' for c in cats)+'<!--/seo-->'
             s=re.sub(r'<div id="app">.*?</div><div data-feed','<div id="app">'+pre+'</div><div data-feed',s,count=1,flags=re.S)
             s=re.sub(r'<!--latest-->.*?<!--/latest-->','',s,flags=re.S);s=re.sub(r'<!--trend-->.*?<!--/trend-->','',s,flags=re.S)
@@ -248,6 +347,8 @@ for f,(path,title,desc) in TOP.items():
     for js in ['app','promos','feed']: s=s.replace(f'src="/{js}.js"',f'src="/{js}.min.js"')
     s=re.sub(r'<!--rt-->.*?<!--/rt-->','',s,flags=re.S)
     s=s.replace('</body>','<!--rt--><script src="/auth.js" defer></script><script src="/site.min.js" defer></script><script src="/features.min.js" defer></script><script defer src="/_vercel/insights/script.js"></script><script defer src="/_vercel/speed-insights/script.js"></script><!--/rt--></body>',1)
+    s=re.sub(r'<script>\(function\(\)\{try\{var t=localStorage.getItem\("vs-theme"\).*?</script>','',s,flags=re.S)
+    s=s.replace('<head>','<head>'+THEME_JS,1) if '<head>' in s else re.sub(r'(<head[^>]*>)',lambda m:m.group(1)+THEME_JS,s,count=1)
     if 'preconnect' not in s: s=s.replace('<link rel="stylesheet"','<link rel="preconnect" href="https://www.google.com"><link rel="stylesheet"',1)
     if GSCM and 'google-site-verification' not in s: s=s.replace('</head>',GSCM+'</head>',1)
     open(f,'w').write(s)
@@ -263,7 +364,7 @@ open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset x
 open(INDEXNOW_KEY+'.txt','w').write(INDEXNOW_KEY)
 # Preserve GSC HTML verification file at site root (not listed in sitemap urls)
 open(GSC_HTML_FILE,'w').write(GSC_HTML_BODY)
-open('robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: /admin-promos.html\nDisallow: /admin-stats.html\nDisallow: /account\nDisallow: /checkout.html\nDisallow: /admin-orders.html\nDisallow: /login\nDisallow: /signup\nDisallow: /api/\n\nSitemap: {BASE}/sitemap.xml\n')
+open('robots.txt','w').write(f'# {SITE}: crawling allowed. Login/signup/account/checkout stay crawlable so their noindex is seen.\nUser-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /_data/\nDisallow: /go/\nDisallow: /admin-orders.html\nDisallow: /admin-promos.html\nDisallow: /admin-stats.html\n\nSitemap: {BASE}/sitemap.xml\n')
 news=d.get('news',[])
 open('llms.txt','w').write(f'# {SITE}\n\n> Opinionated, ranked AI tools for vibe coders and builders, with honest verdicts, pricing notes (always pointing to official pricing) and official links. Sponsored placements are always labelled and never affect rankings.\n\n## Rankings\n'
  +''.join(f'- [{c["name"]}]({BASE}/category/{c["id"]}.html): {c["q"]} Picks: {", ".join(t["name"] for t in c["tools"])}\n' for c in cats)

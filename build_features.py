@@ -15,22 +15,36 @@ def _table(sl):
     return '<div style="overflow-x:auto"><table class="tbl cmp-tbl">'+hdr+body+'</table></div>'
 PAIRS=[('cursor','windsurf'),('cursor','github-copilot'),('claude-code','openai-codex'),('lovable','bolt'),('supabase','firebase'),('vercel','netlify'),('openai-api','anthropic-api'),('claude-code','cursor')]
 PAIRS=[p for p in PAIRS if all(x in tools for x in p)]
-cmp_links=''.join(f'<li><a href="/compare/{a}-vs-{b}.html">{E(tools[a]["t"]["name"])} vs {E(tools[b]["t"]["name"])}</a></li>' for a,b in PAIRS)
+# compare pages that duplicate a longer blog post: the blog post is canonical (301 in hostinger/htaccess + vercel.json); the table is merged into the post
+TWINS={('claude-code','openai-codex'):'claude-code-vs-codex',('claude-code','cursor'):'cursor-vs-claude-code',('cursor','github-copilot'):'github-copilot-vs-cursor',('cursor','windsurf'):'windsurf-vs-cursor',('supabase','firebase'):'supabase-vs-firebase'}
+_cmpurl=lambda a,b:f'/blog/{TWINS[(a,b)]}.html' if (a,b) in TWINS else f'/compare/{a}-vs-{b}.html'
+cmp_links=''.join(f'<li><a href="{_cmpurl(a,b)}">{E(tools[a]["t"]["name"])} vs {E(tools[b]["t"]["name"])}</a></li>' for a,b in PAIRS)
 opts=''.join(f'<option value="{s}">{E(v["t"]["name"])}</option>' for s,v in sorted(tools.items(),key=lambda x:x[1]['t']['name'].lower()))
-page('/compare.html',f'Compare AI tools side by side · {SITE}','Pick 2 or 3 AI tools and compare category rank, pricing notes, free tier, best use and our verdict side by side. Shareable links.',
+page('/compare.html',f'Compare AI Tools Side by Side · {SITE}','Compare AI tools side by side: pick 2 or 3 coding agents, app builders, databases or APIs and see rank, pricing notes, free tier and our verdict. Shareable links.',
  '<p class="sub"><a href="/">Rankings</a> › Compare</p><h1>Compare AI tools</h1><p class="sub">Pick 2–3 tools. The URL updates so you can share the comparison.</p>'
  +'<div class="bar" id="cmp-pick">'+''.join(f'<select data-cmp="{i}" aria-label="Tool {i+1}"><option value="">{"— optional third tool —" if i==2 else "Choose a tool"}</option>{opts}</select>' for i in range(3))+'<button class="s" data-copy>Copy link</button></div>'
  +'<div id="cmp-out"><p class="sub">Choose at least two tools above.</p></div><h2>Popular comparisons</h2><ul>'+cmp_links+'</ul>')
 urls.append('/compare.html')
 for a,b in PAIRS:
-    A,B=tools[a]['t']['name'],tools[b]['t']['name']; path=f'/compare/{a}-vs-{b}.html'; urls.append(path)
-    page(path,f'{A} vs {B}: side-by-side comparison · {SITE}',f'{A} vs {B} compared: category rank, pricing notes, free tier, best use and our verdict, side by side.',
-     f'<p class="sub"><a href="/">Rankings</a> › <a href="/compare.html">Compare</a> › {E(A)} vs {E(B)}</p><h1>{E(A)} vs {E(B)}</h1>'+share(path,f'{A} vs {B} · {SITE}')
-     +_table([a,b])+f'<p class="sub">Pricing changes often; always check each official pricing page. <a href="/compare.html?tools={a},{b}">Add a third tool →</a></p><h2>More comparisons</h2><ul>{cmp_links}</ul>')
+    A,B=tools[a]['t']['name'],tools[b]['t']['name']
+    if (a,b) in TWINS:
+        bp=f'blog/{TWINS[(a,b)]}.html'; h=open(bp).read()
+        sec=f'<h2 id="side-by-side">{E(A)} vs {E(B)}: side-by-side comparison</h2>'+_table([a,b])+f'<p class="sub">Pricing changes often; always check each official pricing page. <a href="/compare.html?tools={a},{b}">Add a third tool to this comparison →</a></p>'
+        if 'id="side-by-side"' not in h:
+            i=h.find('<h2 id="faq">'); h=(h[:i]+sec+h[i:]) if i>=0 else h.replace('</article>',sec+'</article>',1); open(bp,'w').write(h)
+        continue
+    path=f'/compare/{a}-vs-{b}.html'; urls.append(path)
+    ttl=f'{A} vs {B}: Pricing, Free Tier & Verdict'
+    page(path,ttl+(f' · {SITE}' if len(ttl)+3+len(SITE)<=60 else ''),f'{A} vs {B} compared side by side: category rank, pricing notes, free tier, best use case and our verdict, with official links. Pick the right one for your project.'[:160],
+     f'<nav class="crumbs sub" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/compare.html">Compare</a> › {E(A)} vs {E(B)}</nav><h1>{E(A)} vs {E(B)}: side-by-side comparison</h1>'
+     +f'<p><b>Quick answer:</b> {E(A)}: {E(tools[a]["t"]["verdict"])} {E(B)}: {E(tools[b]["t"]["verdict"])}</p>'+share(path,f'{A} vs {B} · {SITE}')
+     +f'<h2>{E(A)} vs {E(B)} at a glance</h2>'+_table([a,b])+f'<p class="sub">Pricing changes often; always check each official pricing page. <a href="/compare.html?tools={a},{b}">Add a third tool →</a></p>'
+     +f'<h2>Full reviews</h2><ul><li><a href="/tools/{a}.html">{E(A)} review, pricing and alternatives</a></li><li><a href="/tools/{b}.html">{E(B)} review, pricing and alternatives</a></li></ul><h2>More comparisons</h2><ul>{cmp_links}</ul>',
+     extra=ld(bcld([('Home','/'),('Compare','/compare.html'),(f'{A} vs {B}',None)])))
 # embed docs
 catopts=' · '.join(f'<code>{c["id"]}</code>' for c in cats)
 snip=E(f'<div data-vibestack-embed="coding-agents" data-count="3"></div>\n<script src="{BASE}/embed.js" async></script>')
-page('/embed.html',f'Embed a Top picks widget · {SITE}','Free embeddable widget: show our current top AI tool picks for any category on your site with one copy-paste snippet.',
+page('/embed.html',f'Free AI Tools Widget: Embed Our Top Picks · {SITE}','Free embeddable widget: show our current top AI tool picks for any category on your blog or docs with one copy-paste snippet. Updates automatically.',
  '<p class="sub"><a href="/">Rankings</a> › Embed</p><h1>Embed our top picks</h1><p class="sub">Show a live “Top picks” card for any category on your blog or docs. It updates automatically when our rankings change. Free; just keep the credit link.</p>'
  +'<div class="card"><div class="bar"><select id="emb-cat" aria-label="Category">'+''.join(f'<option value="{c["id"]}">{E(c["name"])}</option>' for c in cats)+'</select><select id="emb-n" aria-label="Count"><option>3</option><option>5</option></select><select id="emb-th" aria-label="Theme"><option value="dark">Dark</option><option value="light">Light</option></select></div>'
  +f'<h2>Snippet</h2><pre id="emb-code" style="white-space:pre-wrap;overflow-x:auto"><code>{snip}</code></pre><button class="s" id="emb-copy">Copy snippet</button><h2>Preview</h2><div id="emb-prev"><div data-vibestack-embed="coding-agents" data-count="3"></div></div></div>'
@@ -72,6 +86,6 @@ if '<!--/trend-->' in _ix: _ix=_ix.replace('<!--/trend-->','<!--/trend-->'+SC,1)
 open('index.html','w').write(_ix)
 # photo credits
 _rows=''.join(f'<li><a href="/img/photos/{k}-1600.webp">{k}</a>: {E(PH.credit(k))} · <a href="{PH.src_url(k)}" rel="noopener nofollow" target="_blank">source</a> · {"Unsplash License" if k.startswith("u-") else "Pexels License"}</li>' for k in PH.credits_rows())
-page('/credits.html',f'Photo credits · {SITE}','Credits and licenses for the stock photography used on VibeStack Rankings.',
+page('/credits.html',f'Photo credits · {SITE}','Photo credits and licenses for the Unsplash and Pexels stock photography used on VibeStack Rankings, with links to every original photo.',
  '<h1>Photo credits</h1><p class="sub">Category and blog photos are free-license stock images from <a href="https://unsplash.com/license" rel="noopener nofollow">Unsplash (Unsplash License)</a> and <a href="https://www.pexels.com/license/" rel="noopener nofollow">Pexels (Pexels License)</a>, downloaded and resized locally. Tool logos belong to their respective owners. Where we know the photographer it is named; thank you to all of them.</p><ul>'+_rows+'</ul>')
 urls.append('/credits.html')

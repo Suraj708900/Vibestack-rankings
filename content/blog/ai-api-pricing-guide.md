@@ -5,6 +5,8 @@ date: 2026-10-16
 category: ai-apis
 cover: p-5466250
 cover_credit: Photo via Pexels
+cover_alt: Laptop showing a bar chart dashboard next to printed reports
+published_at: 2026-10-16T01:09:26+05:30
 ---
 Almost every AI API, from [OpenAI](/tools/openai-api.html) to [Anthropic](/tools/anthropic-api.html) and [Google Gemini](/tools/google-gemini-api.html), charges per token. Understanding what that means is the difference between a side project that costs pocket change and one that sends you a surprise bill. This guide explains the pricing model, how to estimate your costs, and how to keep them down. We intentionally do not quote per-token prices: they change frequently and differ by model, so always use each provider's official pricing page for the numbers.
 

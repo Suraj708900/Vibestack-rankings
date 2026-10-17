@@ -27,15 +27,15 @@ _N=len(_ATL); _STARS=sum(t['stars'] for t in _ATL if isinstance(t['stars'],int))
 _fd=_AT['fetched'][:10]
 _ATSTATS=[(str(_N),'Open-source tools'),(_fs(_STARS),'Combined GitHub stars'),(str(_NMCP),'MCP servers'),(f'{_NLIC}/{_N}','OSI license on GitHub')]
 _stats=''.join(f'<div class="at-stat"><b>{v}</b><span>{l}</span></div>' for v,l in _ATSTATS)
-_body=(f'<section class="at-hero"><span class="at-pill">◆ Open Source · Curated by VibeStack</span><h1 class="at-h1">Agent Tools</h1>'
+_body=(f'<section class="at-hero"><span class="at-pill">◆ Open Source · Curated by VibeStack</span><h1 class="at-h1">Agent Tools: open-source MCP servers &amp; CLIs for AI agents</h1>'
  f'<p class="at-lead">Open-source CLI tools and MCP servers that give AI agents programmatic control of your stack. <b>Every tool here is open source</b> and linked to its official repo.</p>'
  f'<p class="at-built">Built for <span>Cursor</span>, <span>Claude Code</span>, and any MCP-compatible agent. Install, configure in your agent, and let it work.</p>'
  f'<div class="at-stats">{_stats}</div><p class="at-src">Stars and licenses from the GitHub API, fetched {_fd}. N/A means GitHub reports no standard license.</p></section>'
- '<div class="at-tabs" role="tablist">'+''.join(f'<button role="tab" data-at="{k}"{" class=on" if k=="all" else ""}>{l}</button>' for k,l in _ATTABS)+'</div>'
+ '<h2 class="at-h2">Browse all '+str(_N)+' tools</h2><div class="at-tabs" role="tablist">'+''.join(f'<button role="tab" data-at="{k}"{" class=on" if k=="all" else ""}>{l}</button>' for k,l in _ATTABS)+'</div>'
  '<div class="at-grid" id="atg">'+''.join(_atcard(t,i) for i,t in enumerate(_ATL))+'</div>'+_ATJS+
  '<script>document.querySelectorAll(".at-tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".at-tabs button").forEach(x=>x.classList.toggle("on",x===b));const k=b.dataset.at;document.querySelectorAll("#atg .at-card").forEach(c=>c.hidden=k!=="all"&&!c.dataset.tags.split(" ").includes(k))})</script>')
 _ATLD=ld({"@context":"https://schema.org","@type":"ItemList","name":"Agent Tools: open-source MCP servers and CLIs","itemListElement":[{"@type":"ListItem","position":i+1,"name":t['name'],"url":t['url']} for i,t in enumerate(_ATL)]})
-page('/agent-tools.html',f'Agent Tools: {_N} open-source MCP servers & CLIs for AI agents · {SITE}',f'{_N} open-source MCP servers and CLI tools that give Cursor, Claude Code and other AI agents programmatic control. Real GitHub stars and licenses.',_body,extra=_ATLD,bodyattr=' class="at-page"')
+page('/agent-tools.html',f'{_N} Open-Source MCP Servers & CLIs for AI Agents',f'{_N} open-source MCP servers and CLI tools that give Cursor, Claude Code and other AI agents programmatic control. Real GitHub stars and licenses.',_body,extra=_ATLD,bodyattr=' class="at-page"')
 urls.append('/agent-tools.html')
 _top=sorted(_ATL,key=lambda t:-t['stars'])[:6]
 _ATZ=('<!--agenttools--><section class="at-teaser"><span class="at-pill">◆ Open Source · Curated by VibeStack</span><h2>Agent Tools</h2><p class="sub">'+str(_N)+' open-source MCP servers and CLIs for Cursor, Claude Code and any MCP-compatible agent.</p>'

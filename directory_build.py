@@ -69,14 +69,20 @@ fetch("/data/directory-index.json").then(function(r){return r.json()}).then(func
     body=(CSS+f'<p class="sub"><a href="/">Rankings</a> › Directory</p><h1>AI tool directory: {len(T)} tools by department</h1>'
       f'<p class="sub">Every listing links to a verified, live official site (checked {D["updated"]}). Descriptions come from each tool\'s own site. Looking for opinionated picks? See our <a href="/">curated rankings</a>.</p>'
       +chips(None)+f'<div class="bar"><input id="dq" type="search" placeholder="Search {len(T)} AI tools…" aria-label="Search tools"><select id="df" aria-label="Department"><option value="">All departments</option>{opts}</select> <span id="dc" class="sub" style="align-self:center"></span></div>'
-      +'<div class="sc-grid" id="dg">'+''.join(card(t) for t in T[:48])+'</div><p style="text-align:center"><button id="dm">Load more</button></p>'+js)
+      +'<h2>Browse all tools</h2><div class="sc-grid" id="dg">'+''.join(card(t) for t in T[:48])+'</div><p style="text-align:center"><button id="dm">Load more</button></p>'+js)
     page('/directory/',f'AI tool directory: {len(T)} AI tools by department · {SITE}',f'Browse {len(T)} AI tools across {len(by)} departments: coding agents, app builders, hosting, image, video, voice, writing and more. Verified official links.',body); urls.append('/directory/')
     for k in order:
         L=by[k]; path=f'/directory/{k}.html'; urls.append(path)
         il={"@context":"https://schema.org","@type":"ItemList","name":DN[k],"itemListElement":[{"@type":"ListItem","position":i+1,"name":t['name'],"url":BASE+f'/t/{t["slug"]}.html'} for i,t in enumerate(L)]}
         extra=' <a href="/hosting/hostinger.html">Hostinger overview</a>.' if k=='hosting' else ''
-        page(path,f'{DN[k]} AI tools ({len(L)}) · {SITE}',f'{len(L)} {DN[k].lower()} tools with verified official links: '+', '.join(t['name'] for t in L[:6])+'…',
-             CSS+f'<p class="sub"><a href="/directory/">Directory</a> › {E(DN[k])}</p><h1>{E(DN[k])} ({len(L)})</h1>'+chips(k)+(f'<p class="sub">{extra}</p>' if extra else '')+'<div class="sc-grid">'+''.join(card(t) for t in L)+'</div>'+g['ld'](il))
+        page(path,g['fit'](f'{len(L)} Best {DN[k]} AI Tools: Pricing & Links · {SITE}',f'{len(L)} {DN[k]} AI Tools: Pricing & Official Links',f'{DN[k]} AI Tools ({len(L)})'),g['clip'](f'Browse {len(L)} {DN[k].lower()} AI tools with verified official links, free-plan and pricing notes: '+', '.join(t['name'] for t in L[:6])+' and more.'),
+             CSS+f'<p class="sub"><a href="/directory/">Directory</a> › {E(DN[k])}</p><h1>{E(DN[k])} AI tools ({len(L)})</h1>'+chips(k)+(f'<p class="sub">{extra}</p>' if extra else '')+f'<h2>All {len(L)} {E(DN[k].lower())} tools</h2><div class="sc-grid">'+''.join(card(t) for t in L)+'</div>'+g['ld'](il))
+    NAMECOUNT={}
+    for t in T: NAMECOUNT[t['name'].lower().replace(' ','')]=NAMECOUNT.get(t['name'].lower().replace(' ',''),0)+1
+    NAMECOUNT={k:v for k,v in NAMECOUNT.items()}
+    class _NC(dict):
+        def __missing__(self,k): return NAMECOUNT.get(k.replace(' ',''),1)
+    NAMECOUNT=_NC()
     for t in T:
         s=t['slug']; path=f'/t/{s}.html'; urls.append(path); a=A.get(s,{})
         code=a.get('discount_code') if a.get('status')=='active' and a.get('discount_code') else ''
@@ -89,7 +95,11 @@ fetch("/data/directory-index.json").then(function(r){return r.json()}).then(func
           +detail_html(t,E)+PH.dealbox(s,t['name'],a)
           +('<h2>More in '+E(DN[t['department']])+'</h2><div class="sc-grid">'+''.join(card(x) for x in rel)+'</div>' if rel else ''))
         ld_={"@context":"https://schema.org","@type":"SoftwareApplication","name":t['name'],"url":t['url'],"description":t['description'],"applicationCategory":DN[t['department']]}
-        page(path,f'{t["name"]}: {DN[t["department"]]} AI tool · {SITE}',t['description'][:155],body+PH.sticky(s,t['name'],a)+VOTEJS+g['ld'](ld_))
+        nm=t['name']+(f' ({t["url"].split("/")[2].replace("www.","")})' if NAMECOUNT[t['name'].lower()]>1 else '')
+        fit,clip,bcld=g['fit'],g['clip'],g['bcld']
+        dsc=f'{nm}: {t["description"].rstrip(".")}.'
+        if len(dsc)<140: dsc+=f' Pricing, free plan, key features and {DN[t["department"]].lower()} alternatives.'
+        page(path,fit(f'{nm}: Pricing, Features & Alternatives · {SITE}',f'{nm}: Pricing, Features & Alternatives',f'{nm}: Pricing & Alternatives',f'{nm} Review'),clip(dsc),body+PH.sticky(s,t['name'],a)+VOTEJS+g['ld'](ld_)+g['ld'](bcld([('Home','/'),('Directory','/directory/'),(DN[t['department']],f'/directory/{t["department"]}.html'),(t['name'],None)])))
     for a,b in AL.items():  # merged duplicates: keep old URLs working
         if b in U:
             os.makedirs('t',exist_ok=True)

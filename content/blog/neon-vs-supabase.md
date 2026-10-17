@@ -5,6 +5,8 @@ date: 2026-10-16
 category: databases
 cover: p-5480781
 cover_credit: Photo via Pexels
+cover_alt: Server racks with red and blue cables in a data centre aisle
+published_at: 2026-10-16T01:09:26+05:30
 ---
 Both Neon and Supabase give you Postgres, the most popular open-source relational database, and both rank in our [Databases & backends category](/category/databases.html). But they are different products. Neon is a database. Supabase is a backend platform built around a database. Choosing well is mostly about knowing which of those you need.
 

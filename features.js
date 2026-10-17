@@ -5,12 +5,7 @@ const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const post=o=>fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),keepalive:true}).catch(()=>{});
 let TJ;const tj=()=>TJ||(TJ=fetch('/tools.json').then(r=>r.json()));
 const all=d=>{const m={};d.categories.forEach(c=>c.tools.forEach((t,i)=>{const s=slug(t.name);(m[s]=m[s]||{s,t,ranks:[]}).ranks.push([c,i+1])}));return m};
-// ---- theme toggle
-const root=document.documentElement;let th=localStorage.getItem('vs-theme');if(th)root.dataset.theme=th;
-const nav=document.querySelector('header nav');
-if(nav){const b=document.createElement('button');b.className='theme-btn';b.setAttribute('aria-label','Toggle light/dark theme');
- const lab=()=>b.textContent=root.dataset.theme==='light'?'🌙':'☀️';lab();
- b.onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';localStorage.setItem('vs-theme',root.dataset.theme);lab()};nav.appendChild(b)}
+// theme toggle lives in site.js (auto/light/dark)
 // ---- tool of the day (homepage)
 if(document.body.dataset.page==='home'){tj().then(d=>{const L=Object.values(all(d)).sort((a,b)=>a.s<b.s?-1:1);
  const day=new Date();const k=day.getFullYear()*10000+(day.getMonth()+1)*100+day.getDate();

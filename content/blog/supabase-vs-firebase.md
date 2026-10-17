@@ -5,6 +5,8 @@ date: 2026-10-16
 category: databases
 cover: p-4033964
 cover_credit: Photo via Pexels
+cover_alt: Person in a dark suit typing on a laptop in low light
+published_at: 2026-10-16T01:09:26+05:30
 ---
 If you are building an app with AI, sooner or later you need a backend: a database, user accounts, file storage and maybe realtime updates. The two most popular all-in-one answers are Supabase and Firebase. Both rank in our [Databases & backends category](/category/databases.html). Here is how they differ and which suits which kind of project.
 

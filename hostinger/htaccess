@@ -34,6 +34,42 @@ RewriteRule ^(package(-lock)?\.json|vercel\.json|config\.php)$ - [F,L]
 RewriteCond %{QUERY_STRING} (^|&)c=([a-z0-9-]+)(&|$)
 RewriteRule ^category\.html$ /category/%2.html? [R=301,L]
 
+# SEO: consolidated duplicates (one-hop 301s; keep in sync with build_features.TWINS and data/directory.json aliases)
+RewriteRule ^compare/claude-code-vs-openai-codex(\.html)?$ https://aiuseflow.com/blog/claude-code-vs-codex.html [R=301,L]
+RewriteRule ^compare/claude-code-vs-cursor(\.html)?$ https://aiuseflow.com/blog/cursor-vs-claude-code.html [R=301,L]
+RewriteRule ^compare/cursor-vs-github-copilot(\.html)?$ https://aiuseflow.com/blog/github-copilot-vs-cursor.html [R=301,L]
+RewriteRule ^compare/cursor-vs-windsurf(\.html)?$ https://aiuseflow.com/blog/windsurf-vs-cursor.html [R=301,L]
+RewriteRule ^compare/supabase-vs-firebase(\.html)?$ https://aiuseflow.com/blog/supabase-vs-firebase.html [R=301,L]
+RewriteRule ^t/auto-gpt(\.html)?$ https://aiuseflow.com/t/autogpt.html [R=301,L]
+RewriteRule ^t/avatar-ai(\.html)?$ https://aiuseflow.com/t/photo-ai.html [R=301,L]
+RewriteRule ^t/bing-chat(\.html)?$ https://aiuseflow.com/t/microsoft-copilot.html [R=301,L]
+RewriteRule ^t/chatgpt-writer(\.html)?$ https://aiuseflow.com/t/jetwriter.html [R=301,L]
+RewriteRule ^t/co-here(\.html)?$ https://aiuseflow.com/t/cohere.html [R=301,L]
+RewriteRule ^t/codeium(\.html)?$ https://aiuseflow.com/t/windsurf.html [R=301,L]
+RewriteRule ^t/codiumai(\.html)?$ https://aiuseflow.com/t/qodo.html [R=301,L]
+RewriteRule ^t/eleven-labs(\.html)?$ https://aiuseflow.com/t/elevenlabs.html [R=301,L]
+RewriteRule ^t/elevenlabs-api(\.html)?$ https://aiuseflow.com/t/elevenlabs.html [R=301,L]
+RewriteRule ^t/headlinesai-pro(\.html)?$ https://aiuseflow.com/t/trolly-ai.html [R=301,L]
+RewriteRule ^t/hex-magic(\.html)?$ https://aiuseflow.com/t/hex.html [R=301,L]
+RewriteRule ^t/imagine-by-magic-studio(\.html)?$ https://aiuseflow.com/t/magic-eraser.html [R=301,L]
+RewriteRule ^t/kilo(\.html)?$ https://aiuseflow.com/t/kilo-code.html [R=301,L]
+RewriteRule ^t/klingai(\.html)?$ https://aiuseflow.com/t/kling-ai.html [R=301,L]
+RewriteRule ^t/metaphor(\.html)?$ https://aiuseflow.com/t/exa.html [R=301,L]
+RewriteRule ^t/mistral(\.html)?$ https://aiuseflow.com/t/mistral-ai.html [R=301,L]
+RewriteRule ^t/notion-ai(\.html)?$ https://aiuseflow.com/t/notion.html [R=301,L]
+RewriteRule ^t/opendevin(\.html)?$ https://aiuseflow.com/t/openhands.html [R=301,L]
+RewriteRule ^t/roocode(\.html)?$ https://aiuseflow.com/t/roo-code.html [R=301,L]
+RewriteRule ^t/v0-by-vercel(\.html)?$ https://aiuseflow.com/t/v0.html [R=301,L]
+RewriteRule ^t/wellsaid(\.html)?$ https://aiuseflow.com/t/wellsaid-labs.html [R=301,L]
+# Legacy /category.html without ?c= (JS-only page) -> home
+RewriteCond %{QUERY_STRING} !(^|&)c=
+RewriteRule ^category\.html$ https://aiuseflow.com/ [R=301,L]
+# One URL per page: /index.html -> directory, /privacy.html etc -> clean URL (THE_REQUEST avoids loops with internal rewrites)
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+RewriteRule ^(.*/)?index\.html$ https://aiuseflow.com/$1 [R=301,L,NE]
+RewriteCond %{THE_REQUEST} \s/+(privacy|terms|refund|disclaimer|login|signup|account)\.html[\s?] [NC]
+RewriteRule ^(privacy|terms|refund|disclaimer|login|signup|account)\.html$ https://aiuseflow.com/$1 [R=301,L,QSA]
+
 # Alias
 RewriteRule ^privacy-policy/?$ https://aiuseflow.com/privacy [R=301,L]
 
@@ -83,6 +119,20 @@ Header always set Strict-Transport-Security "max-age=31536000"
 </FilesMatch>
 </IfModule>
 
+<IfModule mod_brotli.c>
+AddOutputFilterByType BROTLI_COMPRESS text/html text/css application/javascript text/javascript application/json application/manifest+json image/svg+xml text/plain application/xml text/xml
+</IfModule>
 <IfModule mod_deflate.c>
-AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml text/plain application/xml
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json application/manifest+json image/svg+xml text/plain application/xml text/xml
+</IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "\.(html?|css|js|json|xml|txt|svg)$">
+  Header append Vary Accept-Encoding
+</FilesMatch>
+<FilesMatch "^(sitemap\.xml|robots\.txt)$">
+  Header set Cache-Control "public, max-age=3600"
+</FilesMatch>
+<FilesMatch "^(404|thanks)\.html$">
+  Header set X-Robots-Tag "noindex"
+</FilesMatch>
 </IfModule>

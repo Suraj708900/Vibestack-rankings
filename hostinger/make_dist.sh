@@ -20,6 +20,7 @@ P="$OUT/public_html"
     --exclude='./vercel.json' --exclude='./.vercelignore' --exclude='./.gitignore' --exclude='./content' --exclude='__pycache__' -cf - . ) | ( cd "$P" && tar -xf - )
 mkdir -p "$P/api"; cp "$HOST"/api/*.php "$P/api/"; cp "$HOST/htaccess" "$P/.htaccess"; cp "$HOST/ads.txt" "$P/ads.txt"
 printf '<FilesMatch "^_">\n  Require all denied\n</FilesMatch>\n' > "$P/api/.htaccess"
+python3 "$HOST/seo_pass.py" "$P" "$HOST/lastmod.json" "$BASE"
 python3 "$HOST/make_404.py" "$P"
 python3 "$HOST/scrub_email.py" "$P"
 cp "$HOST/deny.htaccess" "$OUT/private/.htaccess"; cp "$HOST/deny.htaccess" "$OUT/private/storage/.htaccess"; cp "$HOST/deny.htaccess" "$OUT/private/products/.htaccess"

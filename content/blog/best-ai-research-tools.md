@@ -8,7 +8,15 @@ cover_credit: Photo by Tima Miroshnichenko on Pexels
 youtube: jzQq0QrLJng
 youtube_title: Meet Google's Newest Productivity Boost | NotebookLM
 youtube_channel: Google
+cover_alt: Person reading at a desk in a library lined with tall bookshelves
+seo_title: Best AI Research Tools: Perplexity, NotebookLM & More
+seo_description: Best AI research tools ranked: Perplexity, NotebookLM, Elicit, Consensus and Exa for answers, papers, your own documents and agent web search, with verdicts.
+updated: 2026-10-17
+published_at: 2026-10-16T16:34:48+05:30
+updated_at: 2026-10-17T11:44:41+05:30
 ---
+**Quick answer:** the best AI research tools are Perplexity (everyday answers with sources), NotebookLM (studying your own documents), Elicit (research papers), Consensus ("what does the science say?") and Exa (a search API for AI agents). For model and API picks, see our [AI APIs rankings](/category/ai-apis.html).
+
 Research with AI goes wrong in one predictable way: a confident answer with no source. The tools below all try to fix that, either by citing the web, sticking to documents you upload, or searching peer-reviewed papers. The last pick is not for humans at all. It is a search API your agents can call. All five are in our [research directory](/directory/research.html).
 
 ## The top 5 AI research tools

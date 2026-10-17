@@ -29,7 +29,7 @@ PAGES={
  S('Acceptable use','Do not misuse the site: no scraping that harms performance, no attempts to manipulate click or submission data, and no unlawful activity.')+
  S('No warranty','The site is provided "as is" without warranties of any kind. To the extent permitted by law, we are not liable for losses arising from your use of the site or of any tool listed on it.')+
  S('Changes','We may update these terms; the date above shows the latest version.')+CONTACT),
-'refund':('Refund Policy','Refund and delivery policy for our digital products (UPI / PayPal) and paid featured or sponsored listings on VibeStack Rankings: when refunds apply, cancellations, and how to request one by email.',
+'refund':('Refund Policy','Refund and delivery policy for our digital products (UPI / PayPal) and paid featured listings on VibeStack Rankings: when refunds apply and how to request one.',
  S('Scope','Using VibeStack Rankings is free. This policy covers our own paid digital products and paid featured or sponsored listings purchased by tool makers. Prices and terms for each placement are agreed in writing before payment.')+
  S('Before a placement goes live','If you cancel before your placement is published, you can request a full refund.')+
  S('After a placement goes live','Once a placement is live, fees are generally non-refundable, because the slot was reserved for you. If we fail to run the placement as agreed (for example it is missing for part of the period because of our error), we will extend the placement or refund the affected portion.')+
@@ -55,7 +55,7 @@ if _os.environ.get('LEGAL_VARIANT')=='hostinger':
   _PU='17 Oct 2026'
   NOTES['privacy']=f'<p class="sub">Last updated {_PU}. This page is a plain-language summary provided for transparency and is not legal advice.</p>'
   _A=lambda u,t=None:f'<a href="{u}" rel="noopener" target="_blank">{t or u}</a>'
-  PAGES['privacy']=('Privacy Policy','How AIUseFlow handles data: accounts, product orders, first-party analytics events, newsletter, cookies, Google AdSense and third-party advertising, and your choices.',
+  PAGES['privacy']=('Privacy Policy','How AIUseFlow handles data: accounts, product orders, first-party analytics, newsletter, cookies, Google AdSense and third-party ads, and your choices.',
    S('Who we are','AIUseFlow ("we", "us") at aiuseflow.com is an independent directory of AI tools for builders, run by Suraj Kamdev. The site is hosted by Hostinger.')+
    S('Data we collect',
      '<b>Accounts:</b> if you create an account we store your name, email address, a salted one-way hash of your password (Argon2id; never the password itself), your saved tools, your sign-up date and basic login-security counters, in private storage on our web server. You can delete your account and this data from the Account page at any time.',

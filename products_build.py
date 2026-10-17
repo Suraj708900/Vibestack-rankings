@@ -14,6 +14,7 @@ def _pcard(p,eager=False):
     return (f'<article class="card sc-card p-card" id="{p[0]}"><div class="ph">{_PH.picture(p[2],p[1],eager)}<span class="ph-ov"></span><span class="rank-badge listed">Paid</span></div>'
       f'<div class="sc-body"><h3>{E(p[1])}</h3><p class="p-hi" >{E(p[6])}</p><p class="p-price">{_price(p)}</p><p class="sub">{E(p[7])}</p>'
       f'<p class="sub p-incl">Paid product · guide book included</p>'
+      +(('<p class="sub p-rel">Related guides: '+' · '.join(f'<a href="/blog/{x["slug"]}.html">{E(x["title"])}</a>' for x in POSTS_BY_PRODUCT.get(p[0],[])[:3])+'</p>') if POSTS_BY_PRODUCT.get(p[0]) else '')+
       f'<p class="p-cta p-pay"><a class="cta-aff sm" href="/checkout.html?p={p[0]}&amp;m=upi">Buy now — {_inr(_PC[p[0]]["price"])} · Pay with UPI</a> <a class="btn-ghost p-pp" href="/checkout.html?p={p[0]}&amp;m=paypal">Pay with PayPal — {_usd(_PC[p[0]]["price_usd"])} USD</a>{wa}</p></div></article>')
 _LD=ld({'@context':'https://schema.org','@graph':[{'@type':'Product','name':p[1],'description':p[7],'image':BASE+f'/img/photos/{p[2]}-1600.webp','url':BASE+f'/products.html#{p[0]}','brand':{'@type':'Brand','name':SITE},
   'offers':{'@type':'Offer','priceCurrency':'INR','price':_PC[p[0]]['price'],'availability':'https://schema.org/InStock','url':BASE+f'/checkout.html?p={p[0]}'}} for p in P_LIST]})
@@ -63,10 +64,10 @@ _TJS=r"""<script>(function(){var secs=document.querySelectorAll('.pt-sec');funct
 secs.forEach(function(sec){sec.querySelectorAll('.pt-chips button').forEach(function(b){b.onclick=function(){sec.querySelectorAll('.pt-chips button').forEach(function(x){x.classList.toggle('on',x===b)});sec.dataset.dep=b.dataset.dep;sec.dataset.lim=24;apply(sec)}});sec.querySelector('.pt-more').onclick=function(){sec.dataset.lim=(+(sec.dataset.lim||24))+24;apply(sec)};apply(sec)});
 function tab(){var h=location.hash==='#ai-plus'?'ai-plus':'ai-free';document.querySelectorAll('.pt-tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.tab===h)})}window.addEventListener('hashchange',tab);tab()})();</script>"""
 
-page('/products.html',f'AI Products by Suraj Kamdev · {SITE}','AI learning kits, business toolkits, prompt libraries, live training and AI receptionist setup. Pay by UPI or PayPal; guide book included.',
+page('/products.html',f'AI Kits, Prompt Libraries & Toolkits · {SITE}','AI learning kits, prompt libraries, vibe coding starter kit, business toolkits, live training and AI receptionist setup. Pay by UPI or PayPal; guide book included.',
  '<section class="p-hero"><h1>AI products for learners and small businesses</h1><p class="p-hi">Practical AI tools and training, in plain English.</p>'
  '<p class="sub">Our own products, built by Suraj Kamdev. All products are paid; each includes its guide book. Pay by UPI (India) or PayPal (international), then submit your transaction ID and we email your download link after confirming the payment.</p></section>'
- '<div class="sc-grid p-grid">'+''.join(_pcard(p,i<2) for i,p in enumerate(P_LIST))+'</div>'+_TOOLSEC+_TJS,extra=_LD)
+ '<h2>Our paid AI products</h2><div class="sc-grid p-grid">'+''.join(_pcard(p,i<2) for i,p in enumerate(P_LIST))+'</div>'+_TOOLSEC+_TJS,extra=_LD)
 print('products: AI Free',len(_FREE),'AI Plus',len(_PLUS),'skipped-conflict',_SKIP)
 urls.append('/products.html')
 _TZ=('<!--products--><section class="showcase p-teaser"><h2>Our own AI products <span class="tag">Paid</span></h2><p class="sub">AI kits, toolkits and guides from Suraj Kamdev. Pay by UPI or PayPal; guide book included.</p><div class="sc-grid">'

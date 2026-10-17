@@ -5,6 +5,10 @@ date: 2026-10-16
 category: coding-agents
 cover: p-5380584
 cover_credit: Photo by Tima Miroshnichenko on Pexels
+cover_alt: Hands typing on a backlit RGB keyboard in the dark
+seo_title: Prompt Tips for Coding Agents: Get Better AI Code
+seo_description: Prompting tips for AI coding agents like Cursor, Claude Code, Copilot and Codex: give context, plan first, work in small steps and review every diff.
+published_at: 2026-10-16T01:16:54+05:30
 ---
 Two developers can use the same AI coding agent and get very different results. The difference is rarely luck; it is how they brief the agent. These techniques work across [Cursor](/tools/cursor.html), [Claude Code](/tools/claude-code.html), [GitHub Copilot](/tools/github-copilot.html), [OpenAI Codex](/tools/openai-codex.html) and [Windsurf](/tools/windsurf.html), because they address how all language-model agents work: they only know what you give them and what they can find.
 

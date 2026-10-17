@@ -3,25 +3,58 @@
 const H=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const beacon=(o)=>{try{const b=JSON.stringify(o);navigator.sendBeacon?navigator.sendBeacon('/api/track',new Blob([b],{type:'application/json'})):fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true})}catch(e){}};
 window.VS_TRACK=beacon;
-// ---- search
-let idx=null,box,inp,list,sel=0,items=[];
+// ---- theme: auto (system) / light / dark; pre-paint value set by the inline <head> script
+(function(){const R=document.documentElement,K='vs-theme',mq=matchMedia('(prefers-color-scheme: light)');
+ const pref=()=>{const t=localStorage.getItem(K);return t==='light'||t==='dark'?t:'auto'};
+ const apply=()=>{const p=pref();R.dataset.themePref=p;R.dataset.theme=p==='auto'?(mq.matches?'light':'dark'):p;
+  const nx={auto:'light',light:'dark',dark:'auto'}[p],lab={auto:'follow system',light:'light',dark:'dark'};
+  document.querySelectorAll('[data-theme-btn]').forEach(b=>{b.setAttribute('aria-label','Theme: '+lab[p]+' (click for '+lab[nx]+')');b.title='Theme: '+lab[p]})};
+ const set=v=>{R.classList.add('theme-anim');v==='auto'?localStorage.removeItem(K):localStorage.setItem(K,v);apply();setTimeout(()=>R.classList.remove('theme-anim'),400)};
+ (mq.addEventListener?mq.addEventListener('change',()=>{if(pref()==='auto')set('auto')}):mq.addListener(()=>{if(pref()==='auto')set('auto')}));
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-theme-btn]');if(!b)return;set({auto:'light',light:'dark',dark:'auto'}[pref()])});
+ addEventListener('storage',e=>{if(e.key===K)apply()});apply()})();
+// ---- nav: hamburger (mobile), "More" dropdown, current page
+(function(){const nav=document.querySelector('header nav');if(!nav)return;
+ const tg=nav.querySelector('.nav-toggle'),menu=nav.querySelector('.nav-menu'),mb=nav.querySelector('.nav-more-btn'),ml=nav.querySelector('.nav-more-list');
+ const here=location.pathname.replace(/index\.html$/,'');
+ nav.querySelectorAll('.nav-menu a[href^="/"]').forEach(a=>{const h=a.getAttribute('href').split('#')[0];if(h&&h!=='/'&&(here===h||here.startsWith(h.endsWith('/')?h:h.replace(/\.html$/,'')+'/'))||(h==='/'&&here==='/'&&!a.getAttribute('href').includes('#')))a.setAttribute('aria-current','page')});
+ const setOpen=o=>{if(!tg)return;tg.setAttribute('aria-expanded',o);tg.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.classList.toggle('nav-open',o);if(o){const f=menu.querySelector('a,button');f&&f.focus()}};
+ tg&&tg.addEventListener('click',()=>setOpen(tg.getAttribute('aria-expanded')!=='true'));
+ const more=o=>{if(!mb)return;mb.setAttribute('aria-expanded',o);ml.classList.toggle('open',o)};
+ mb&&mb.addEventListener('click',e=>{e.stopPropagation();more(mb.getAttribute('aria-expanded')!=='true')});
+ document.addEventListener('click',e=>{if(mb&&!e.target.closest('.nav-more'))more(false);if(e.target.closest('.nav-menu a'))setOpen(false)});
+ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(mb&&mb.getAttribute('aria-expanded')==='true'){more(false);mb.focus()}if(tg&&tg.getAttribute('aria-expanded')==='true'){setOpen(false);tg.focus()}});
+ matchMedia('(min-width:900px)').addEventListener&&matchMedia('(min-width:900px)').addEventListener('change',e=>{if(e.matches)setOpen(false)});
+ const mac=/Mac|iPhone|iPad/.test(navigator.platform||'');nav.querySelectorAll('.sx-btn kbd').forEach(k=>k.textContent=mac?'⌘ K':'Ctrl K')})();
+// ---- search: instant results grouped by Tools / Guides / Categories / Pages
+let idx=null,box,inp,list,sel=0,items=[],lastFocus=null;
+const GROUPS=[['tool','Tools'],['guide','Blog guides'],['category','Categories'],['page','Pages']];
 function build(){
  box=document.createElement('div');box.className='sx';box.hidden=true;
- box.innerHTML='<div class="sx-panel" role="dialog" aria-label="Search"><input class="sx-in" placeholder="Search tools, categories, guides…" aria-label="Search" autocomplete="off"><div class="sx-list" role="listbox"></div><div class="sx-foot">↑↓ to move · Enter to open · Esc to close</div></div>';
+ box.innerHTML='<div class="sx-panel" role="dialog" aria-modal="true" aria-label="Search AIUseFlow"><div class="sx-top"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input class="sx-in" type="search" placeholder="Search AI tools, guides, categories…" aria-label="Search AI tools, guides, categories" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="sx-list" aria-autocomplete="list"><button type="button" class="sx-x" aria-label="Close search">Esc</button></div><div class="sx-list" id="sx-list" role="listbox" aria-label="Search results"></div><div class="sx-foot"><span>↑↓ move</span><span>Enter open</span><span>Esc close</span></div></div>';
  document.body.appendChild(box);inp=box.querySelector('.sx-in');list=box.querySelector('.sx-list');
- box.addEventListener('click',e=>{if(e.target===box)close()});
+ box.addEventListener('click',e=>{if(e.target===box||e.target.closest('.sx-x'))close()});
  inp.addEventListener('input',run);
- inp.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){sel=Math.min(sel+1,items.length-1);paint();e.preventDefault()}else if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);paint();e.preventDefault()}else if(e.key==='Enter'&&items[sel]){location.href=items[sel].u}else if(e.key==='Escape')close()});
+ box.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){sel=Math.min(sel+1,items.length-1);paint(true);e.preventDefault()}else if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);paint(true);e.preventDefault()}
+  else if(e.key==='Enter'&&items[sel]&&document.activeElement===inp){e.preventDefault();location.href=items[sel].u}else if(e.key==='Escape'){e.preventDefault();close()}
+  else if(e.key==='Tab'){const f=[...box.querySelectorAll('input,button,a[href]')];if(!f.length)return;const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){f[f.length-1].focus();e.preventDefault()}else if(!e.shiftKey&&i===f.length-1){inp.focus();e.preventDefault()}}});
 }
-function score(d,q){const t=d.t.toLowerCase(),k=(d.t+' '+d.d+' '+(d.k||'')).toLowerCase();let s=0;for(const w of q){if(t.startsWith(w))s+=6;else if(t.includes(w))s+=4;else if(k.includes(w))s+=1;else return 0}return s+(d.y==='tool'?0.5:0)}
+function score(d,q){const t=d.t.toLowerCase(),k=(d.t+' '+d.d+' '+(d.k||'')).toLowerCase();let s=0;for(const w of q){if(t.startsWith(w))s+=6;else if(t.includes(w))s+=4;else if(k.includes(w))s+=1;else return 0}return s+(d.y==='tool'?0.5:0)+(d.c?1:0)}
 function run(){const q=inp.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
- items=!q.length?idx.filter(d=>d.y!=='tool').slice(0,8):idx.map(d=>[score(d,q),d]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,12).map(x=>x[1]);sel=0;paint()}
-function paint(){list.innerHTML=items.length?items.map((d,i)=>`<a class="sx-it${i===sel?' on':''}" href="${H(d.u)}" role="option"><span class="tag">${H(d.y)}</span> <b>${H(d.t)}</b><span class="sub">${H(d.d)}</span></a>`).join(''):'<p class="sub" style="padding:12px">No results. Try "database", "video" or "free".</p>'}
-async function open(){if(!box)build();box.hidden=false;inp.focus();if(!idx){try{idx=await fetch('/search-index.json').then(r=>r.json())}catch(e){idx=[]}}run()}
-function close(){box.hidden=true}
+ let res;if(!q.length){res=[...idx.filter(d=>d.y==='category'),...idx.filter(d=>d.y==='guide').slice(0,4),...idx.filter(d=>d.y==='page').slice(0,3)]}
+ else{const sc=idx.map(d=>[score(d,q),d]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]);const lim={tool:8,guide:6,category:5,page:4};const n={};res=sc.map(x=>x[1]).filter(d=>(n[d.y]=(n[d.y]||0)+1)<=(lim[d.y]||4))}
+ items=[];GROUPS.forEach(([y])=>res.filter(d=>d.y===y).forEach(d=>items.push(d)));sel=0;paint()}
+function paint(scroll){if(!items.length){list.innerHTML='<div class="sx-empty"><b>No results for “'+H(inp.value.trim())+'”</b><p class="sub">Try a tool name (Cursor, Supabase), a task (“video”, “database”, “mcp”) or <a href="/directory/?q='+encodeURIComponent(inp.value.trim())+'">search the full directory</a>.</p></div>';inp.removeAttribute('aria-activedescendant');return}
+ let h='',i=0;GROUPS.forEach(([y,lab])=>{const g=items.filter(d=>d.y===y);if(!g.length)return;h+='<div class="sx-grp" role="group" aria-label="'+lab+'"><div class="sx-gh">'+lab+'</div>';
+  g.forEach(d=>{const j=items.indexOf(d);h+=`<a class="sx-it${j===sel?' on':''}" id="sx-o${j}" href="${H(d.u)}" role="option" aria-selected="${j===sel}"><b>${H(d.t)}</b><span class="sub">${H(d.d)}</span></a>`});h+='</div>'});
+ list.innerHTML=h;inp.setAttribute('aria-activedescendant','sx-o'+sel);if(scroll){const o=document.getElementById('sx-o'+sel);o&&o.scrollIntoView({block:'nearest'})}}
+async function open(q){if(!box)build();lastFocus=document.activeElement;box.hidden=false;document.body.classList.add('sx-open');if(typeof q==='string')inp.value=q;inp.focus();
+ if(!idx){list.innerHTML='<p class="sub sx-empty">Loading…</p>';try{idx=await fetch('/search-index.json').then(r=>r.json())}catch(e){idx=[]}}run()}
+function close(){if(!box)return;box.hidden=true;document.body.classList.remove('sx-open');lastFocus&&lastFocus.focus&&lastFocus.focus()}
 window.VS_SEARCH=open;
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();box&&!box.hidden?close():open()}else if(e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName)){e.preventDefault();open()}});
-document.querySelectorAll('[data-search]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();open()}));
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();box&&!box.hidden?close():open()}else if(e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName)&&!document.activeElement.isContentEditable){e.preventDefault();open()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-search]');if(b){e.preventDefault();open()}});
+try{const q0=new URLSearchParams(location.search).get('q');if(q0&&location.pathname==='/')open(q0)}catch(e){}
 // ---- tool click tracking (outbound official links)
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-tool]');if(a)beacon({kind:'tool',type:'click',id:a.dataset.tool})});
 // ---- copy link buttons
