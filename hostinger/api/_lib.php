@@ -4,7 +4,7 @@ if (!defined('VS_API')) { http_response_code(404); exit; }
 const VS_COOKIE = 'vs_session';
 const VS_MAX_AGE = 2592000; // 30 days
 const VS_ORDER_RE = '/^VS[0-9A-Z]{6,14}$/';
-const VS_SUPPORT = 'kamdevsuraj03@gmail.com';
+function vs_support(): string { $e = (string) vs_cfg('SUPPORT_EMAIL'); return $e !== '' ? 'Email ' . $e : 'Contact us via aiuseflow.com'; }
 
 function vs_private_dir(): string {
   static $d = null; if ($d !== null) return $d;
@@ -31,7 +31,9 @@ function vs_write_json_file(string $p, array $v, bool $overwrite = true): bool {
   $tmp = $p . '.' . bin2hex(random_bytes(4)) . '.tmp';
   if (file_put_contents($tmp, json_encode($v, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), LOCK_EX) === false) return false;
   @chmod($tmp, 0600);
-  if (!$overwrite) { if (!@link($tmp, $p)) { @unlink($tmp); return false; } @unlink($tmp); return true; } // atomic create-if-absent
+  if (!$overwrite) { // atomic create-if-absent without link() (disabled on some shared hosts)
+    @unlink($tmp); $fh = @fopen($p, 'x'); if (!$fh) return false;
+    flock($fh, LOCK_EX); $ok = fwrite($fh, json_encode($v, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) !== false; flock($fh, LOCK_UN); fclose($fh); @chmod($p, 0600); return $ok; }
   return rename($tmp, $p);
 }
 
@@ -106,7 +108,8 @@ function vs_db(): PDO {
     CREATE INDEX IF NOT EXISTS ev_day ON ev(day);
     CREATE TABLE IF NOT EXISTS interest (id TEXT NOT NULL, ts INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS hits (k TEXT NOT NULL, ts INTEGER NOT NULL);
-    CREATE INDEX IF NOT EXISTS hits_k ON hits(k, ts);');
+    CREATE INDEX IF NOT EXISTS hits_k ON hits(k, ts);
+    CREATE TABLE IF NOT EXISTS subscribers (email TEXT PRIMARY KEY, ts INTEGER NOT NULL, synced INTEGER NOT NULL DEFAULT 0);');
   return $db;
 }
 function vs_log_event(string $kind, string $type, string $id): void {
@@ -161,3 +164,6 @@ function vs_resend(string $path, array $payload): array {
   return [$code, $r === false ? null : $r];
 }
 function vs_iso_now(): string { $t = microtime(true); return gmdate('Y-m-d\TH:i:s', (int) $t) . sprintf('.%03dZ', (int) (($t - floor($t)) * 1000)); }
+// mbstring is optional on some shared hosts: minimal UTF-8 fallbacks
+if (!function_exists('mb_substr')) { function mb_substr($s, $start, $len = null) { $a = preg_split('//u', (string) $s, -1, PREG_SPLIT_NO_EMPTY) ?: []; return implode('', array_slice($a, $start, $len)); } }
+if (!function_exists('mb_strlen')) { function mb_strlen($s) { return (int) preg_match_all('/./us', (string) $s); } }

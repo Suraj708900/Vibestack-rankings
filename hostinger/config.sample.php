@@ -10,6 +10,8 @@ return [
   'RESEND_AUDIENCE_ID' => '',
   // Sender on a VERIFIED Resend domain, e.g. 'AIUseFlow <orders@aiuseflow.com>'. Leave '' until verified (paid orders then return the link without emailing).
   'RESEND_FROM' => '',
+  // Public contact address shown in download error messages. '' = "Contact us via aiuseflow.com".
+  'SUPPORT_EMAIL' => '',
   // Public base URL used in emailed download links.
   'SITE_URL' => 'https://aiuseflow.com',
 ];

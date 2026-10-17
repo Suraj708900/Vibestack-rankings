@@ -1,0 +1,22 @@
+# Hostinger build only: strip the old contact address until the owner supplies a new one.
+# Keeps the PayPal payee field ("paypal_email") so PayPal checkout keeps working.
+import sys,os,re
+P=sys.argv[1]; OLD='kamdevsuraj03@gmail.com'; PH='[contact email coming soon]'
+n=0
+for dp,_,fs in os.walk(P):
+  for f in fs:
+    if not f.endswith(('.html','.js','.json','.txt','.xml')): continue
+    p=os.path.join(dp,f); s=open(p,encoding='utf-8',errors='surrogateescape').read()
+    if OLD not in s: continue
+    o=s
+    s=s.replace(f' · <a href="mailto:{OLD}">{OLD}</a>','')
+    s=re.sub(r'<a [^>]*href="mailto:'+re.escape(OLD)+r'[^"]*"[^>]*>.*?</a>',f'<span class="email-placeholder">{PH}</span>',s,flags=re.S)
+    s=re.sub(r'("paypal_email"\s*:\s*")'+re.escape(OLD),r'\1@@PAYPAL@@',s)
+    s=s.replace(OLD,PH).replace('@@PAYPAL@@',OLD)
+    if s!=o: open(p,'w',encoding='utf-8',errors='surrogateescape').write(s); n+=1
+print('email scrub: files changed',n)
+# checkout.js: don't display the PayPal payee address (link still works)
+cj=os.path.join(P,'checkout.js')
+if os.path.exists(cj):
+  s=open(cj).read(); s2=s.replace("to <b>'+H(C.paypal_email)+'</b> on PayPal","via the PayPal button below")
+  if s2!=s: open(cj,'w').write(s2); print('checkout.js: payee address hidden')
