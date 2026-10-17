@@ -26,4 +26,4 @@ def rich_tool(s,v,rk,alts,rel):
       +f'<div class="card"><h2>Features</h2>{fh}</div>'+pricing+promo+pc
       +('<h2>Alternatives</h2><ul>'+''.join(f'<li><a href="/tools/{slug(x["name"])}.html">{E(x["name"])}</a>: {E(x["verdict"])} <a class="sub" href="/compare.html?tools={s},{slug(x["name"])}">compare</a></li>' for x in alts)+'</ul>' if alts else '')
       +('<h2>Related guides</h2><ul>'+''.join(f'<li><a href="/blog/{p["slug"]}.html">{E(p["title"])}</a></li>' for p in rel)+'</ul>' if rel else '')
-      +f'<div id="vote" data-vote="{s}"></div><div class="card cta-end"><h2>Ready to try {E(t["name"])}?</h2>{PH.cta(s,t["name"],a)}</div>'+PH.sticky(s,t['name'],a)+'<aside data-promo="sidebar-card"></aside>')
+      +f'<div class="card cta-end"><h2>Ready to try {E(t["name"])}?</h2>{PH.cta(s,t["name"],a)}</div>'+PH.sticky(s,t['name'],a)+'<aside data-promo="sidebar-card"></aside>')

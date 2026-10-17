@@ -37,6 +37,12 @@ for dp,ds,fs in os.walk(P):
                 for suf in (' · '+SITE,' | '+SITE,' - '+SITE):
                     if t.endswith(suf): t=t[:-len(suf)]; break
                 s=s.replace(m.group(0),'<title>'+html.escape(t,quote=False)+'</title>',1); fixed['title']+=1
+        # every Hostinger link goes through the tracked referral redirect /go/hostinger
+        def _hg(m):
+            a=re.sub(r'href="https?://(?:www\.)?hostinger\.[a-z.]+[^"]*"','href="/go/hostinger"',m.group(0))
+            a=re.sub(r'\srel="[^"]*"','',a); a=re.sub(r'\starget="[^"]*"','',a)
+            return a[:-1]+' target="_blank" rel="sponsored nofollow noopener">'
+        s=re.sub(r'<a\s[^>]*href="https?://(?:www\.)?hostinger\.[a-z.]+[^"]*"[^>]*>',_hg,s); fixed['hostinger']=fixed.get('hostinger',0)+(s.count('/go/hostinger')-o.count('/go/hostinger'))
         head_end=s.find('</head>')
         # noindex
         if rel in NOINDEX and 'name="robots"' not in s[:head_end]:

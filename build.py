@@ -29,10 +29,14 @@ NAV=('<header class="site-hdr"><nav class="nav" aria-label="Main"><a class="logo
  '<div class="nav-tools"><button type="button" class="sx-btn" data-search aria-label="Search AI tools, guides and categories (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="sx-ph">Search AI tools, guides…</span><kbd>Ctrl K</kbd></button>'
  '<button type="button" class="theme-btn" data-theme-btn aria-label="Theme: follow system (click for light)" title="Theme">'+_SUN+_MOON+_AUTO+'</button>'
  '<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button></div></nav></header>')
-FOOT=('<footer><p><b>Affiliate disclosure:</b> some links may be affiliate links, so we may earn a commission at no extra cost to you. Rankings are never sold; sponsored listings are always labeled.</p>'
- '<p><a href="/blog/">Blog</a> · '+' · '.join(f'<a href="/category/{c["id"]}.html">{E(c["name"])}</a>' for c in cats)+'</p>'
- '<p><a href="/about.html">About &amp; how we rank</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refund">Refund policy</a> · <a href="/disclaimer">Disclaimer</a></p>'
- '<p>© 2026 VibeStack Rankings by Suraj Kamdev · <a href="mailto:kamdevsuraj03@gmail.com">kamdevsuraj03@gmail.com</a></p></footer>')
+FOOT=('<footer class="ft"><div class="ft-in"><div class="ft-grid">'
+ '<div class="ft-brand"><a class="logo" href="/">VibeStack Rankings</a><p>Opinionated, hands-on picks of AI tools for vibe coders and indie builders: honest verdicts, pricing notes and official links.</p></div>'
+ '<div class="ft-col"><h2>Explore</h2><ul><li><a href="/">Rankings</a></li><li><a href="/new.html">New this week</a></li><li><a href="/directory/">Directory</a></li><li><a href="/agent-tools.html">Agent Tools</a></li><li><a href="/compare.html">Compare</a></li><li><a href="/deals/">Deals</a></li></ul></div>'
+ '<div class="ft-col"><h2>Categories</h2><ul>'+''.join(f'<li><a href="/category/{c["id"]}.html">{E(c["name"])}</a></li>' for c in cats)+'</ul></div>'
+ '<div class="ft-col"><h2>Resources</h2><ul><li><a href="/blog/">Blog</a></li><li><a href="/products.html">Products</a></li><li><a href="/hosting/hostinger.html">Hosting</a></li><li><a href="/submit.html">Submit a tool</a></li><li><a href="/featured.html">Advertise / Get featured</a></li></ul></div>'
+ '<div class="ft-col"><h2>Company</h2><ul><li><a href="/about.html">About &amp; how we rank</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/refund">Refund policy</a></li><li><a href="/disclaimer">Disclaimer</a></li></ul></div>'
+ '</div><p class="ft-disc"><b>Affiliate disclosure:</b> some links may be affiliate links, so we may earn a commission at no extra cost to you. Rankings are never sold; sponsored listings are always labeled.</p>'
+ '<div class="ft-bot"><span>© 2026 VibeStack Rankings by Suraj Kamdev</span><a href="mailto:kamdevsuraj03@gmail.com">kamdevsuraj03@gmail.com</a></div></div></footer>')
 THEME_JS='<script>(function(){try{var t=localStorage.getItem("vs-theme");var m=matchMedia("(prefers-color-scheme: light)").matches;document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:(m?"light":"dark");document.documentElement.dataset.themePref=(t==="light"||t==="dark")?t:"auto"}catch(e){}})()</script>'
 OG_DEFAULT='/img/og-default.png'
 def head(title,desc,path,typ='website',extra='',image=None):
@@ -42,7 +46,7 @@ def head(title,desc,path,typ='website',extra='',image=None):
      f'<meta property="og:type" content="{typ}"><meta property="og:site_name" content="{SITE}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">'
      f'<meta property="og:image" content="{img}"><meta property="og:image:alt" content="{E(title)}"><meta property="og:locale" content="en_US">'
      f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{img}">'
-     f'<link rel="preconnect" href="https://www.google.com"><link rel="dns-prefetch" href="https://www.google.com"><link rel="stylesheet" href="/style.min.css">{GSCM}{extra}</head>')
+     f'<link rel="preconnect" href="https://www.google.com"><link rel="dns-prefetch" href="https://www.google.com"><link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.min.css">{GSCM}{extra}</head>')
 ld=lambda o:'<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('</','<\\/')+'</script>'
 def clip(t,n=160):
     t=re.sub(r'\s+',' ',t).strip()
@@ -325,7 +329,7 @@ TOP={'index.html':('/','VibeStack Rankings: AI tools for vibe coders, ranked','R
 for f,(path,title,desc) in TOP.items():
     s=open(f).read(); s=re.sub(r'<!--seo-->.*?<!--/seo-->','',s,flags=re.S)
     s=re.sub(r'<header[^>]*>\s*<nav.*?</nav>\s*</header>',NAV,s,count=1,flags=re.S)
-    s=re.sub(r'<footer>.*?</footer>',FOOT,s,count=1,flags=re.S)
+    s=re.sub(r'<footer[^>]*>.*?</footer>',FOOT,s,count=1,flags=re.S)
     if path:
         if f=='index.html' and 'home' in SEO: title,desc=SEO['home']
         s=re.sub(r'<meta name="description" content="[^"]*">','',s)

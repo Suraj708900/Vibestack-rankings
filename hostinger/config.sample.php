@@ -12,6 +12,14 @@ return [
   'RESEND_FROM' => '',
   // Public contact address shown in download error messages. '' = "Contact us via aiuseflow.com".
   'SUPPORT_EMAIL' => '',
+  // Social login (buttons stay hidden until set). Google: OAuth Web client ID (public), Authorized JavaScript origins https://aiuseflow.com and https://www.aiuseflow.com.
+  'GOOGLE_CLIENT_ID' => '',
+  // GitHub OAuth App. Authorization callback URL: https://aiuseflow.com/api/oauth_github.php
+  'GITHUB_CLIENT_ID' => '',
+  'GITHUB_CLIENT_SECRET' => '',
+  // Facebook Login app. Valid OAuth Redirect URI: https://aiuseflow.com/api/oauth_facebook.php
+  'FB_APP_ID' => '',
+  'FB_APP_SECRET' => '',
   // Public base URL used in emailed download links.
   'SITE_URL' => 'https://aiuseflow.com',
 ];

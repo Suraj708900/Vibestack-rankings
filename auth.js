@@ -30,4 +30,16 @@ if(acc){fetch('/api/account',{credentials:'same-origin',cache:'no-store'}).then(
  document.getElementById('acc-logout').onclick=function(){post('/api/auth/logout').then(function(){location.href='/'})};
  acc.querySelectorAll('[data-un]').forEach(function(b){b.onclick=function(){post('/api/account',{action:'unsave',slug:b.dataset.un}).then(function(){b.parentNode.remove()})}});
  document.getElementById('acc-del').onsubmit=function(e){e.preventDefault();if(!confirm('Delete your account permanently?'))return;post('/api/account',{password:this.password.value},'DELETE').then(function(r){if(r.deleted)location.href='/';else e.target.querySelector('.af-msg').textContent=r.error||'Could not delete.'})}})}
+
+// social login: buttons appear only for providers configured server-side (/api/auth/providers)
+(function(){var box=document.querySelector('[data-social]');if(!box)return;
+ var ERR={cancelled:'Sign-in was cancelled.',state:'Your sign-in session expired. Please try again.',rate_limited:'Too many attempts. Try again later.',github_noemail:'Your GitHub account has no verified primary email. Add one on GitHub or use email sign-up.',facebook_noemail:'Facebook did not share an email address, so we cannot create your account. Allow email access or use email sign-up.',github_failed:'GitHub sign-in failed. Please try again.',facebook_failed:'Facebook sign-in failed. Please try again.'};
+ var e=new URLSearchParams(location.search).get('oauth_error');if(e){var p=document.createElement('p');p.className='so-err';p.setAttribute('role','alert');p.textContent=ERR[e]||'Sign-in failed. Please try again.';box.parentNode.insertBefore(p,box)}
+ fetch('/api/auth/providers',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():{}}).then(function(c){var any=false;
+  ['github','facebook'].forEach(function(k){if(c[k]){any=true;box.querySelector('[data-p="'+k+'"]').hidden=false}});
+  if(c.google){any=true;var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=function(){
+    google.accounts.id.initialize({client_id:c.google,ux_mode:'popup',callback:function(res){post('/api/google.php',{credential:res.credential}).then(function(r){if(r.ok)location.href=next();else{var m=document.querySelector('.af-msg');if(m)m.textContent=r.error||'Google sign-in failed.'}})}});
+    var el=document.getElementById('g-btn');google.accounts.id.renderButton(el,{theme:document.documentElement.dataset.theme==='dark'?'filled_black':'outline',size:'large',text:'continue_with',shape:'rectangular',width:Math.min(420,el.offsetWidth||360)})};document.head.appendChild(s)}
+  else{var g=document.getElementById('g-btn');if(g)g.remove()}
+  box.hidden=!any}).catch(function(){})})();
 })();

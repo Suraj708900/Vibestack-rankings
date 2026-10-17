@@ -1,12 +1,12 @@
 {
   "updated": "2026-10-16",
-  "note": "Promotions for VibeStack Rankings. Entries with id starting 'example-' are placeholders, NOT real sponsors. See PROMOTIONS.md.",
+  "note": "Promotions for AIUseFlow. Entries with house:true are our own 'Advertise' slots, not sponsors. See PROMOTIONS.md.",
   "promotions": [
     {
       "id": "example-hero",
-      "tool": "Your tool here (EXAMPLE)",
+      "tool": "Your tool here",
       "logo": "",
-      "headline": "EXAMPLE slot: put your AI tool in front of builders deciding what to use.",
+      "headline": "Feature your AI tool in front of builders deciding what to use.",
       "cta": "Book this slot",
       "link": "/featured.html",
       "placement": "homepage-hero",
@@ -15,14 +15,15 @@
       "end": "2027-12-31",
       "priority": 1,
       "active": true,
-      "example": true,
-      "sponsor_contact": "kamdevsuraj03@gmail.com"
+      "example": false,
+      "sponsor_contact": "kamdevsuraj03@gmail.com",
+      "house": true
     },
     {
       "id": "example-category-top",
-      "tool": "Your tool here (EXAMPLE)",
+      "tool": "Your tool here",
       "logo": "",
-      "headline": "EXAMPLE slot: be the first card people see in this category.",
+      "headline": "Feature your AI tool in front of builders deciding what to use.",
       "cta": "Get featured",
       "link": "/featured.html",
       "placement": "category-top",
@@ -31,14 +32,15 @@
       "end": "2027-12-31",
       "priority": 1,
       "active": true,
-      "example": true,
-      "sponsor_contact": "kamdevsuraj03@gmail.com"
+      "example": false,
+      "sponsor_contact": "kamdevsuraj03@gmail.com",
+      "house": true
     },
     {
       "id": "example-strip",
-      "tool": "Your tool here (EXAMPLE)",
+      "tool": "Advertise on AIUseFlow",
       "logo": "",
-      "headline": "EXAMPLE sitewide strip: advertise on VibeStack Rankings.",
+      "headline": "Feature your AI tool in front of builders deciding what to use: homepage hero, category top slots and this sitewide strip.",
       "cta": "See options",
       "link": "/featured.html",
       "placement": "sitewide-strip",
@@ -47,8 +49,9 @@
       "end": "2027-12-31",
       "priority": 1,
       "active": true,
-      "example": true,
-      "sponsor_contact": "kamdevsuraj03@gmail.com"
+      "example": false,
+      "sponsor_contact": "kamdevsuraj03@gmail.com",
+      "house": true
     }
   ]
 }

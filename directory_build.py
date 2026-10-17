@@ -37,10 +37,9 @@ def detail_html(t,E):
     o+=f'<li><b>Popularity:</b> {pop_short(t,E)} <a class="src" href="{TRANCO}" target="_blank" rel="noopener" title="About the Tranco list">&#9432;</a></li>' if isinstance(pp,dict) else '<li><b>Popularity:</b> N/A</li>'
     gh=t.get('github')
     if gh: o+=f'<li><b>GitHub:</b> ★ {gh["stars"]:,} stars · last updated {E(gh["last_push"])}'+(f' · license {E(gh["license"])}' if gh.get('license') and gh['license']!='NOASSERTION' else '')+f'{SRC(gh["repo"],E)}</li>'
-    o+=f'<li class="vline" data-slug="{E(t["slug"])}" hidden></li>'
     o+='</ul>'+(f'<p>{badges(t,E)}</p>' if t.get('badges') else '')+'<p class="sub">Listing stats come from each tool&rsquo;s own website, GitHub and the public Tranco list; we do not estimate traffic.</p></section>'
     return o
-VOTEJS='<script>(function(){var l=document.querySelector(".vline");if(!l)return;fetch("/api/stats?days=30").then(function(r){return r.json()}).then(function(d){var v=d.votes&&d.votes[l.dataset.slug];if(v&&(v.up+v.down)>0){l.innerHTML="<b>Reader votes (30 days):</b> "+v.up+" of "+(v.up+v.down)+" found it helpful";l.hidden=false}}).catch(function(){})})()</script>'
+VOTEJS=''  # helpful-vote widget removed
 def run(g):
     E,page,urls,BASE,SITE=g['E'],g['page'],g['urls'],g['BASE'],g['SITE']
     D=json.load(open('data/directory.json')); DN=D['departments']; T=D['tools']

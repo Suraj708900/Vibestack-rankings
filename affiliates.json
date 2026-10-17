@@ -424,14 +424,14 @@
   "hostinger": {
    "name": "Hostinger",
    "official_url": "https://www.hostinger.com/web-hosting",
-   "affiliate_url": "",
+   "affiliate_url": "https://www.hostinger.com/in?REFERRALCODE=7JUKAMDEVN11",
    "program": "Hostinger Affiliate Program (https://www.hostinger.com/affiliates, signup https://affiliates.hostinger.com)",
-   "commission_note": "Official page: commission starts at 40% and grows with sales volume (checked 2026-10-16)",
+   "commission_note": "Official page: commission starts at 40% and grows with sales volume (checked 2026-10-16); owner referral link added 2026-10-17",
    "discount_code": "",
    "discount_text": "",
-   "start": "",
+   "start": "2026-10-17",
    "end": "",
-   "status": "pending"
+   "status": "active"
   }
  }
 }

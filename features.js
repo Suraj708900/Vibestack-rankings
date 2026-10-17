@@ -1,4 +1,4 @@
-/* Tool of the day, compare page, helpful votes, admin vote stats, theme toggle. */
+/* Tool of the day, compare page, theme toggle. */
 (function(){
 const H=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -29,20 +29,6 @@ if(pick){const sels=[...pick.querySelectorAll('select')],out=document.getElement
     +row('Best for',x=>H(x.ranks[0][0].q))+row('Tags',x=>H((x.t.tags||[]).join(', ')))+row('Verdict',x=>H(x.t.verdict))
     +row('Official site',x=>`<a href="/go/${x.s}" data-tool="${x.s}" target="_blank" rel="sponsored nofollow noopener">Visit ${H(x.t.name)} ↗</a>`)+'</table></div><p class="sub">Pricing changes often; always check each official pricing page.</p>'};
   sels.forEach(s=>s.addEventListener('change',draw));draw()})}
-// ---- helpful votes (tool pages)
-const v=document.querySelector('[data-vote]');
-if(v){const s=v.dataset.vote,key='vs-vote-'+s;v.className='card vote';
- v.innerHTML='<b>Was this pick helpful?</b> <button data-v="up" aria-label="Helpful">👍 Yes</button> <button data-v="down" aria-label="Not helpful">👎 No</button> <span class="sub vmsg"></span>';
- const msg=v.querySelector('.vmsg');let cnt={up:0,down:0};
- const show=()=>{const n=cnt.up+cnt.down;msg.textContent=(localStorage.getItem(key)?'Thanks for voting! ':'')+(n?`${cnt.up} of ${n} readers found this helpful (last 30 days).`:'')};
- if(localStorage.getItem(key))v.querySelectorAll('button').forEach(b=>b.disabled=true);
- fetch('/api/stats?days=30').then(r=>r.json()).then(j=>{cnt=Object.assign({up:0,down:0},(j.votes||{})[s]);show()}).catch(()=>{});
- v.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b||localStorage.getItem(key))return;localStorage.setItem(key,b.dataset.v);cnt[b.dataset.v]++;
-  post({kind:'vote',type:b.dataset.v,id:s});v.querySelectorAll('button').forEach(x=>x.disabled=true);show()});show()}
-// ---- admin stats: votes table
-if(location.pathname==='/admin-stats.html'){const box=document.createElement('section');box.innerHTML='<h2>Helpful votes (30 days)</h2><div id="votes-tbl" class="sub">Loading…</div>';document.querySelector('main').appendChild(box);
- fetch('/api/stats?days=30').then(r=>r.json()).then(j=>{const e=Object.entries(j.votes||{}).sort((a,b)=>(b[1].up+b[1].down)-(a[1].up+a[1].down));
-  document.getElementById('votes-tbl').innerHTML=e.length?'<table class="tbl"><tr><th>Tool</th><th>👍</th><th>👎</th><th>% helpful</th></tr>'+e.map(([k,x])=>`<tr><td><a href="/tools/${H(k)}.html">${H(k)}</a></td><td>${x.up}</td><td>${x.down}</td><td>${Math.round(100*x.up/(x.up+x.down))}%</td></tr>`).join('')+'</table>':'No votes yet.'}).catch(()=>{document.getElementById('votes-tbl').textContent='Stats unavailable.'})}
 })();
 /* staggered scroll reveal (skipped for reduced motion / no IntersectionObserver) */
 (function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
@@ -71,14 +57,6 @@ const tick=()=>document.querySelectorAll('[data-expires]').forEach(el=>{const t=
   const sl=box.dataset&&box.dataset.deal;if(sl)document.querySelectorAll('.sticky-cta a[data-deal-cta]').forEach(x=>{x.setAttribute('aria-disabled','true');x.classList.add('is-disabled');x.removeAttribute('href')});return}
  const s=Math.floor(d/1e3);if(cd)cd.textContent=`${Math.floor(s/86400)}d ${pad(Math.floor(s%86400/3600))}h ${pad(Math.floor(s%3600/60))}m ${pad(s%60)}s`});
 tick();setInterval(tick,1000);new MutationObserver(()=>{if(document.querySelector('[data-expires]:not([data-done])'))tick()}).observe(document.body,{childList:true,subtree:true});
-// vote lines on cards: real counts only, else invite
-let V=null;const paintV=()=>{document.querySelectorAll('[data-vote-line]:not([data-p])').forEach(el=>{el.dataset.p=1;const s=el.dataset.voteLine,x=(V||{})[s],key='vs-vote-'+s;
- if(x&&(x.up+x.down)>0)el.innerHTML=`👍 ${x.up} of ${x.up+x.down} readers found this helpful`;
- else el.innerHTML=localStorage.getItem(key)?'Thanks for rating!':`<span>Be the first to rate</span> <button class="vb" data-vb="up" aria-label="Helpful">👍</button><button class="vb" data-vb="down" aria-label="Not helpful">👎</button>`})};
-if(document.querySelector('[data-vote-line]'))fetch('/api/stats?days=30').then(r=>r.json()).then(j=>{V=j.votes||{};paintV()}).catch(()=>{V={};paintV()});
-new MutationObserver(()=>{if(V&&document.querySelector('[data-vote-line]:not([data-p])'))paintV()}).observe(document.body,{childList:true,subtree:true});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-vb]');if(!b)return;const el=b.closest('[data-vote-line]'),s=el.dataset.voteLine;localStorage.setItem('vs-vote-'+s,b.dataset.vb);
- fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'vote',type:b.dataset.vb,id:s}),keepalive:true}).catch(()=>{});el.textContent='Thanks for rating!'});
 // show more (homepage coding agents)
 document.querySelectorAll('[data-show-more]').forEach(b=>b.addEventListener('click',()=>{const g=b.closest('section').querySelector('[data-more-grid]');g.classList.add('expanded');b.remove()}));
 // admin: per-tool clicks / copies

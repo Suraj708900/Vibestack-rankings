@@ -1,9 +1,10 @@
 <?php
-// /api/auth/{signup,login,logout,me}  (rewritten to auth.php?action=...)
+// /api/auth/{signup,login,logout,me,providers}  (rewritten to auth.php?action=...)
 require __DIR__ . '/_boot.php';
 const GENERIC = 'Invalid email or password.';
 $action = (string) ($_GET['action'] ?? '');
 if ($action === 'me') { $u = vs_current_user(); vs_send_json(200, ['user' => $u ? ['name' => $u['name'], 'email' => $u['email'], 'saved' => $u['saved'] ?? []] : null]); }
+if ($action === 'providers') { header('Cache-Control: public, max-age=300'); vs_raw_json(200, ['google' => (string) vs_cfg('GOOGLE_CLIENT_ID') ?: null, 'github' => vs_cfg('GITHUB_CLIENT_ID') !== '' && vs_cfg('GITHUB_CLIENT_SECRET') !== '', 'facebook' => vs_cfg('FB_APP_ID') !== '' && vs_cfg('FB_APP_SECRET') !== '']); }
 if (vs_method() !== 'POST') vs_send_json(405, ['error' => 'Method not allowed.']);
 if (!vs_same_origin()) vs_send_json(403, ['error' => 'Forbidden.']);
 $b = vs_body();
