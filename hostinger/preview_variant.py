@@ -27,6 +27,7 @@ open(os.path.join(P,'robots.txt'),'w').write(f'# {HOST} is a staging copy of aiu
 for f in ('sitemap.xml','ads.txt'):
     if os.path.exists(os.path.join(P,f)): os.remove(os.path.join(P,f))
 # ---- HTML: noindex, no AdSense, ribbon
+GA=re.compile(r'<!-- Google tag \(gtag\.js\) --><script async src="https://www\.googletagmanager\.com/gtag/js\?id=G-[A-Z0-9]+"></script><script>window\.dataLayer.*?</script>',re.S)
 ADS=re.compile(r'<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js[^"]*"[^>]*></script>')
 RIB='<div class="staging-ribbon" role="note" style="position:relative;z-index:9999;padding:4px 10px;background:#b45309;color:#fff;font:600 12px/1.4 system-ui;text-align:center">PREVIEW (staging): not the live site · noindex</div>'
 n=0
@@ -36,6 +37,7 @@ for dp,ds,fs in os.walk(P):
         if not f.endswith('.html'): continue
         p=os.path.join(dp,f); s=open(p,encoding='utf-8',errors='surrogateescape').read(); o=s
         s=ADS.sub('',s)
+        s=GA.sub('',s)  # staging must not report to Google Analytics
         s=re.sub(r'<script defer src="/_vercel/[^"]+"></script>','',s)
         s=re.sub(r'<meta name="robots" content="[^"]*">','',s)
         if '</head>' in s: s=s.replace('</head>','<meta name="robots" content="noindex, nofollow"></head>',1)
@@ -43,6 +45,8 @@ for dp,ds,fs in os.walk(P):
         if s!=o: open(p,'w',encoding='utf-8',errors='surrogateescape').write(s); n+=1
 left=[os.path.join(dp,f) for dp,_,fs in os.walk(P) for f in fs if f.endswith('.html') and 'ca-pub-5844991183992728' in open(os.path.join(dp,f),errors='ignore').read()]
 assert not left, f'AdSense still present: {left[:3]}'
+left=[os.path.join(dp,f) for dp,_,fs in os.walk(P) for f in fs if f.endswith('.html') and 'googletagmanager.com/gtag' in open(os.path.join(dp,f),errors='ignore').read()]
+assert not left, f'GA still present: {left[:3]}'
 # ---- private dir -> public_html/_data (inside the preview web root, denied by .htaccess + index.php guards)
 src=os.path.join(OUT,'private'); dst=os.path.join(P,'_data')
 if os.path.isdir(dst): shutil.rmtree(dst)

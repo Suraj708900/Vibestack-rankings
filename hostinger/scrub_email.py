@@ -40,3 +40,6 @@ for dp,_,fs in os.walk(P):
     if 'http-equiv="refresh"' in s or 'ca-pub-5844991183992728' in s or '</head>' not in s: continue
     open(p,'w',encoding='utf-8',errors='surrogateescape').write(s.replace('</head>',ADS+'</head>',1)); a+=1
 print('adsense head: files changed',a)
+# Google Analytics 4 right after <head> (same page rules as AdSense)
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import ga_tag
+print('ga4 tag: files changed',len(ga_tag.inject(P)))

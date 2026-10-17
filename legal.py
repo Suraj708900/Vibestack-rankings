@@ -55,7 +55,7 @@ if _os.environ.get('LEGAL_VARIANT')=='hostinger':
   _PU='17 Oct 2026'
   NOTES['privacy']=f'<p class="sub">Last updated {_PU}. This page is a plain-language summary provided for transparency and is not legal advice.</p>'
   _A=lambda u,t=None:f'<a href="{u}" rel="noopener" target="_blank">{t or u}</a>'
-  PAGES['privacy']=('Privacy Policy','How AIUseFlow handles data: accounts, product orders, first-party analytics, newsletter, cookies, Google AdSense and third-party ads, and your choices.',
+  PAGES['privacy']=('Privacy Policy','How AIUseFlow handles data: accounts, product orders, first-party analytics, Google Analytics, newsletter, cookies, Google AdSense and third-party ads, and your choices.',
    S('Who we are','AIUseFlow ("we", "us") at aiuseflow.com is an independent directory of AI tools for builders, run by Suraj Kumar. The site is hosted by Hostinger.')+
    S('Data we collect',
      '<b>Accounts:</b> if you create an account we store your name, email address, a salted one-way hash of your password (Argon2id; never the password itself), your saved tools, your sign-up date and basic login-security counters, in private storage on our web server. You can delete your account and this data from the Account page at any time.',
@@ -67,6 +67,7 @@ if _os.environ.get('LEGAL_VARIANT')=='hostinger':
    S('Cookies and local storage',
      '<b>Session cookie:</b> when you log in we set one first-party, HttpOnly, signed cookie (<code>vs_session</code>) that keeps you signed in. It expires after 30 days or when you log out. It is strictly necessary for accounts and is not used for advertising.',
      '<b>Analytics:</b> our first-party analytics does not set cookies. The site may use browser storage (for example session storage) to avoid counting the same promo impression twice in one visit, and to remember preferences such as the light/dark theme.',
+     '<b>Google Analytics:</b> we use Google Analytics 4 (measurement ID G-CBP9BS8996) to understand aggregate traffic, such as which pages are visited and how visitors find the site. Google Analytics sets first-party cookies (<code>_ga</code> and <code>_ga_CBP9BS8996</code>) that store a random identifier to distinguish visitors; they expire after up to 2 years. Google processes this data under its own privacy policy (<a href="https://policies.google.com/privacy" rel="noopener nofollow" target="_blank">policies.google.com/privacy</a>); see <a href="https://policies.google.com/technologies/partner-sites" rel="noopener nofollow" target="_blank">how Google uses information from sites that use its services</a>. You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener nofollow" target="_blank">Google Analytics opt-out browser add-on</a> or by blocking cookies in your browser.',
      'You can clear or block cookies and site storage in your browser settings; if you block the session cookie you will not be able to stay logged in.')+
    S('Google AdSense and third-party advertising',
      'We may show ads served by Google AdSense and other third-party advertising vendors. Third-party vendors, including Google, use cookies to serve ads based on a user\'s prior visits to this website or other websites.',
