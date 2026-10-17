@@ -1,0 +1,777 @@
+{
+ "generated": "2026-10-17",
+ "method": "Each free_tier was read from the official pricing/limits page on 2026-10-17 (curl, or headless Chrome for JS-rendered pages). Anything not stated on the page is marked unknown. Limits change often; re-verify before publishing.",
+ "excluded_after_check": {
+  "GitHub Models": "Retired July 30, 2026 (docs.github.com/en/github-models)",
+  "Hugging Face Inference Providers": "Free users get no monthly credits now (only PRO $2/mo, Team/Enterprise); free users must buy credits (huggingface.co/docs/inference-providers/pricing)",
+  "SambaNova Cloud": "Docs and plans page conflict on whether a free tier exists without a payment method; not verified",
+  "Together AI / Fireworks / Replicate / fal.ai": "No free inference tier stated on their pricing pages today (Fireworks only a time-limited free fine-tune promo)",
+  "OpenAI / Anthropic / DeepSeek / Perplexity APIs": "No free API tier",
+  "MailerSend / SendGrid": "Only a 14-day / free trial stated, no ongoing free quota",
+  "Pollinations": "Official pricing page 404 today; not verified"
+ },
+ "count": 56,
+ "apis": [
+  {
+   "name": "Google Gemini API",
+   "category": "llm",
+   "free_tier": "Free tier (no billing) on Flash/Flash-Lite models incl. gemini-3.8-flash, gemini-3.6-flash, gemini-3.5-flash-lite, gemini-2.5-pro/flash/flash-lite, plus Flash TTS: input/output \"Free of charge\". Not free: Gemini 4 Argon, 3.1 Pro preview, image models. Per-model RPM/RPD for the free tier are not published on the page (\"can be viewed in Google AI Studio\"); RPD resets at midnight Pacific.",
+   "auth": "API key (x-goog-api-key)",
+   "signup_url": "https://aistudio.google.com/apikey",
+   "pricing_source": [
+    "https://ai.google.dev/gemini-api/docs/pricing",
+    "https://ai.google.dev/gemini-api/docs/rate-limits",
+    "https://ai.google.dev/gemini-api/terms"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Allowed, but terms say: \"You may use only Paid Services when making API Clients available to users in the European Economic Area, Switzerland, or the United Kingdom.\"",
+   "notes": "Free-tier (\"Unpaid Services\") prompts and outputs are used by Google to improve products; don't send sensitive data.",
+   "already_on_site": "google-ai-studio"
+  },
+  {
+   "name": "Groq API",
+   "category": "llm",
+   "free_tier": "Free plan per-model limits, e.g. openai/gpt-oss-120b and gpt-oss-20b: 30 RPM, 1K RPD, 8K TPM, 200K TPD; qwen/qwen3.8-27b: 30 RPM, 1K RPD, 8K TPM, 200K TPD; whisper-large-v3(-turbo): 20 RPM, 2K RPD, 7.2K audio-sec/hour, 28.8K audio-sec/day; Orpheus TTS: 10 RPM, 100 RPD.",
+   "auth": "API key (Bearer), OpenAI-compatible",
+   "signup_url": "https://console.groq.com/keys",
+   "pricing_source": [
+    "https://console.groq.com/docs/rate-limits",
+    "https://console.groq.com/docs/legal/services-agreement"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Services agreement grants the right to make the services available to End Users through your Customer Applications; no reselling of account access.",
+   "notes": "Page says limits are a \"high level summary\" and exact org limits are on the console Limits page.",
+   "already_on_site": "groq"
+  },
+  {
+   "name": "OpenRouter (free models)",
+   "category": "llm",
+   "free_tier": "Models with IDs ending in \":free\": 20 requests/min; 50 requests/day if you have purchased <10 credits all-time, 1000 requests/day if you have purchased ≥10 credits. FAQ: \"usually not suitable for production use\".",
+   "auth": "API key (Bearer), OpenAI-compatible",
+   "signup_url": "https://openrouter.ai/settings/keys",
+   "pricing_source": [
+    "https://openrouter.ai/docs/api-reference/limits",
+    "https://openrouter.ai/docs/faq",
+    "https://openrouter.ai/terms"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Terms don't explicitly cover serving public end users; each underlying provider's terms apply. Free model providers may log prompts.",
+   "notes": "A negative credit balance can block free models too.",
+   "already_on_site": "openrouter"
+  },
+  {
+   "name": "Mistral AI API (Free mode)",
+   "category": "llm",
+   "free_tier": "\"Free mode\": API access enabled by default, no credit card; \"usage and rate limits apply\". Exact free limits (requests/sec, tokens/min, tokens/month per model) are not published publicly, only on Admin Panel › API › Limits. Exact limits: unknown.",
+   "auth": "API key (Bearer)",
+   "signup_url": "https://console.mistral.ai/",
+   "pricing_source": [
+    "https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key",
+    "https://docs.mistral.ai/admin/billing-usage/usage-limits"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Unknown for production; free mode is positioned for evaluation/prototyping.",
+   "notes": "Mistral help center describes Free mode as intended for evaluation and prototyping.",
+   "already_on_site": "mistral-ai"
+  },
+  {
+   "name": "Cloudflare Workers AI",
+   "category": "llm",
+   "free_tier": "10,000 Neurons per day free on both Workers Free and Paid plans (resets 00:00 UTC); beyond that requires Workers Paid at $0.011 per 1,000 Neurons. Some models require a paid billing method.",
+   "auth": "Cloudflare API token (Bearer) or Workers binding",
+   "signup_url": "https://dash.cloudflare.com/sign-up",
+   "pricing_source": [
+    "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes (standard Cloudflare service; built for production apps).",
+   "notes": "Covers text, image (e.g. FLUX/SDXL), speech and embedding models in one quota.",
+   "already_on_site": null
+  },
+  {
+   "name": "NVIDIA API Catalog (build.nvidia.com)",
+   "category": "llm",
+   "free_tier": "\"All models on build.nvidia.com are free to prototype with\"; free tier is rate-limited \"up to 40 requests per minute (RPM) for most models, with no per-token billing\".",
+   "auth": "API key (Bearer), OpenAI-compatible",
+   "signup_url": "https://build.nvidia.com/",
+   "pricing_source": [
+    "https://build.nvidia.com/faq"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Prototyping only per FAQ wording.",
+   "notes": "Positioned for prototyping; production means partner endpoints or self-hosted NIM.",
+   "already_on_site": null
+  },
+  {
+   "name": "Cohere API (trial key)",
+   "category": "llm",
+   "free_tier": "Trial (evaluation) keys: 1,000 API calls per month; per-endpoint trial rate limits (e.g. Command A+ chat 20 req/min, audio transcription 5 req/min).",
+   "auth": "API key (Bearer)",
+   "signup_url": "https://dashboard.cohere.com/api-keys",
+   "pricing_source": [
+    "https://docs.cohere.com/docs/rate-limits"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Trial keys are described as \"evaluation keys\"; production use needs a paid production key.",
+   "notes": "Includes Embed and Rerank endpoints under the same trial key.",
+   "already_on_site": "cohere"
+  },
+  {
+   "name": "Cerebras Inference (Free Trial)",
+   "category": "llm",
+   "free_tier": "Not permanently free: new accounts get $5 in credits after adding a verified payment method, expiring 30 days after grant; per-model Free Trial rate limits apply.",
+   "auth": "API key (Bearer), OpenAI-compatible",
+   "signup_url": "https://cloud.cerebras.ai/",
+   "pricing_source": [
+    "https://inference-docs.cerebras.ai/support/rate-limits"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Trial only.",
+   "notes": "FAQ: \"Is there a permanently free tier? No.\"",
+   "already_on_site": "cerebras"
+  },
+  {
+   "name": "Vercel AI Gateway",
+   "category": "llm",
+   "free_tier": "Every Vercel team gets $5/month in AI Gateway credits on \"Free Tier eligible models\" (a subset); free-tier requests are rate-limited per model, lower than paid. Credits start at first request.",
+   "auth": "API key or Vercel OIDC token, OpenAI-compatible",
+   "signup_url": "https://vercel.com/ai-gateway",
+   "pricing_source": [
+    "https://vercel.com/docs/ai-gateway/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes (Vercel product), within free-tier limits.",
+   "notes": "Paid tier: provider list price, zero markup.",
+   "already_on_site": "vercel"
+  },
+  {
+   "name": "Z.ai (GLM) API",
+   "category": "llm",
+   "free_tier": "GLM-4.7-Flash, GLM-4.5-Flash and GLM-4.6V-Flash listed as \"Free\" (input, cached input, output). Several larger GLM models show \"Limited-time Free\" only for cached-input storage. Rate limits for free models: unknown.",
+   "auth": "API key (Bearer), OpenAI-compatible",
+   "signup_url": "https://z.ai/manage-apikey/apikey-list",
+   "pricing_source": [
+    "https://docs.z.ai/guides/overview/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Unknown.",
+   "already_on_site": "z-ai"
+  },
+  {
+   "name": "Scaleway Generative APIs",
+   "category": "llm",
+   "free_tier": "Free tier: 1 million tokens and 60 minutes of audio transcription (to try models); some models (e.g. lightonocr) listed as Free.",
+   "auth": "API key (Bearer), OpenAI-compatible",
+   "signup_url": "https://console.scaleway.com/register",
+   "pricing_source": [
+    "https://www.scaleway.com/en/pricing/model-as-a-service/"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes (commercial cloud service).",
+   "notes": "EU-hosted (France). Period of the 1M-token free tier (one-time vs monthly) not stated: unknown.",
+   "already_on_site": null
+  },
+  {
+   "name": "Ollama Cloud",
+   "category": "llm",
+   "free_tier": "Free plan: run models locally plus \"starter usage credits\" for cloud models and access to starter models. Credit amount and limits: unknown (not stated).",
+   "auth": "API key (Bearer)",
+   "signup_url": "https://ollama.com/settings/keys",
+   "pricing_source": [
+    "https://ollama.com/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Unknown.",
+   "already_on_site": "ollama"
+  },
+  {
+   "name": "Cloudflare AI Gateway",
+   "category": "llm-tooling",
+   "free_tier": "Core features (analytics, caching, rate limiting, DLP) free on all plans; log storage on Workers Free: 100,000 logs total across all gateways.",
+   "auth": "Cloudflare account; proxies your provider keys",
+   "signup_url": "https://dash.cloudflare.com/sign-up",
+   "pricing_source": [
+    "https://developers.cloudflare.com/ai-gateway/reference/pricing/"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "notes": "Handy as a caching/rate-limit layer in front of free LLM APIs.",
+   "already_on_site": null
+  },
+  {
+   "name": "Voyage AI Embeddings",
+   "category": "embeddings",
+   "free_tier": "First 200 million tokens free per account for voyage-4-large, voyage-4, voyage-4-lite, voyage-context-4, voyage-code-4; 50M free for voyage-finance-2/law-2/code-2; free tokens/pixels also on multimodal models and free tokens on rerank-2/2-lite. Not for Batch API or older models.",
+   "auth": "API key (Bearer)",
+   "signup_url": "https://dashboard.voyageai.com/",
+   "pricing_source": [
+    "https://docs.voyageai.com/docs/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes (one-time free allotment, then paid).",
+   "already_on_site": "voyage-ai"
+  },
+  {
+   "name": "Jina AI Embeddings / Reranker",
+   "category": "embeddings",
+   "free_tier": "\"Start with a free trial\"; free API key with lower rate limits than paid. Free token amount not stated in static page text: unknown. jina-embeddings-v4 is free but non-commercial (Qwen Research License).",
+   "auth": "API key (Bearer)",
+   "signup_url": "https://jina.ai/api-dashboard/",
+   "pricing_source": [
+    "https://jina.ai/embeddings/"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Check model license; v4 non-commercial.",
+   "already_on_site": "jina-ai"
+  },
+  {
+   "name": "Stability AI Platform API",
+   "category": "image",
+   "free_tier": "25 free credits at signup (1 credit = $0.01); e.g. Stable Image Ultra costs 8 credits per image.",
+   "auth": "API key (Bearer)",
+   "signup_url": "https://platform.stability.ai/account/keys",
+   "pricing_source": [
+    "https://platform.stability.ai/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes (paid after credits).",
+   "notes": "One-time credits.",
+   "already_on_site": "stability-ai"
+  },
+  {
+   "name": "Cloudinary",
+   "category": "image",
+   "free_tier": "Free plan \"free forever\", no credit card: 25 monthly credits, 3 users / 1 account; upload, transformations, CDN delivery, free add-ons.",
+   "auth": "API key + secret (signed requests) / unsigned upload presets",
+   "signup_url": "https://cloudinary.com/users/register_free",
+   "pricing_source": [
+    "https://cloudinary.com/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "notes": "Includes AI background removal etc. as add-ons (separate quotas).",
+   "already_on_site": null
+  },
+  {
+   "name": "Deepgram",
+   "category": "speech",
+   "free_tier": "Free $200 credit, no credit card required, no expiration stated (\"No minimums. No expiration.\"), then pay-as-you-go.",
+   "auth": "API key (Token)",
+   "signup_url": "https://console.deepgram.com/signup",
+   "pricing_source": [
+    "https://deepgram.com/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "notes": "STT, TTS and voice agent APIs share the credit.",
+   "already_on_site": "deepgram"
+  },
+  {
+   "name": "AssemblyAI",
+   "category": "speech",
+   "free_tier": "Free tier, no credit card: up to 185 hours of pre-recorded transcription and up to 333 hours of streaming transcription.",
+   "auth": "API key (Authorization header)",
+   "signup_url": "https://www.assemblyai.com/dashboard/signup",
+   "pricing_source": [
+    "https://www.assemblyai.com/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "already_on_site": "assemblyai"
+  },
+  {
+   "name": "ElevenLabs API",
+   "category": "speech",
+   "free_tier": "Free plan: 10,000 characters/month included (~10 minutes of TTS).",
+   "auth": "API key (xi-api-key)",
+   "signup_url": "https://elevenlabs.io/app/sign-up",
+   "pricing_source": [
+    "https://elevenlabs.io/pricing/api"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Unknown on this page (check free-plan licence).",
+   "notes": "Commercial-use/attribution terms for the free plan are not stated on this page: unknown.",
+   "already_on_site": "elevenlabs"
+  },
+  {
+   "name": "Gladia",
+   "category": "speech",
+   "free_tier": "Start with €50 free credits (self-serve async and real-time STT).",
+   "auth": "API key (x-gladia-key)",
+   "signup_url": "https://app.gladia.io/",
+   "pricing_source": [
+    "https://www.gladia.io/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "already_on_site": null
+  },
+  {
+   "name": "Speechmatics",
+   "category": "speech",
+   "free_tier": "Start free with $100 in credits, no card required; real-time free accounts limited to 2 concurrent sessions; TTS: first 1 million characters free (~20 hours).",
+   "auth": "API key (Bearer)",
+   "signup_url": "https://portal.speechmatics.com/",
+   "pricing_source": [
+    "https://www.speechmatics.com/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "already_on_site": null
+  },
+  {
+   "name": "Groq Whisper (speech-to-text)",
+   "category": "speech",
+   "free_tier": "Part of Groq free plan: whisper-large-v3 and whisper-large-v3-turbo at 20 RPM, 2K RPD, 7,200 audio-seconds/hour, 28,800 audio-seconds/day.",
+   "auth": "API key (Bearer), OpenAI-compatible /audio/transcriptions",
+   "signup_url": "https://console.groq.com/keys",
+   "pricing_source": [
+    "https://console.groq.com/docs/rate-limits"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "See Groq API.",
+   "notes": "Same key/account as Groq LLM API.",
+   "already_on_site": "groq"
+  },
+  {
+   "name": "Tavily Search API",
+   "category": "search",
+   "free_tier": "1,000 free API credits every month, no credit card.",
+   "auth": "API key (Bearer)",
+   "signup_url": "https://app.tavily.com/",
+   "pricing_source": [
+    "https://docs.tavily.com/documentation/api-credits"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "already_on_site": "tavily"
+  },
+  {
+   "name": "Exa Search API",
+   "category": "search",
+   "free_tier": "Starter (Free): $10 credits every month plus a $10 onboarding bonus, no payment method required.",
+   "auth": "API key (x-api-key)",
+   "signup_url": "https://dashboard.exa.ai/",
+   "pricing_source": [
+    "https://exa.ai/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "already_on_site": "exa"
+  },
+  {
+   "name": "Brave Search API",
+   "category": "search",
+   "free_tier": "\"Up to $20 in free calls every month\"; prepaid credits, no subscription.",
+   "auth": "API key (X-Subscription-Token)",
+   "signup_url": "https://api-dashboard.search.brave.com/",
+   "pricing_source": [
+    "https://brave.com/search/api/"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "notes": "Exact per-request price/plan split not captured: see page.",
+   "already_on_site": null
+  },
+  {
+   "name": "Serper (Google SERP API)",
+   "category": "search",
+   "free_tier": "2,500 free queries, no credit card required (one-time vs monthly not stated: assume one-time; unknown).",
+   "auth": "API key (X-API-KEY)",
+   "signup_url": "https://serper.dev/signup",
+   "pricing_source": [
+    "https://serper.dev/"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "already_on_site": null
+  },
+  {
+   "name": "SerpApi",
+   "category": "search",
+   "free_tier": "Free plan $0/month: 250 searches per month, 50 throughput per hour.",
+   "auth": "API key (query param)",
+   "signup_url": "https://serpapi.com/users/sign_up",
+   "pricing_source": [
+    "https://serpapi.com/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "already_on_site": null
+  },
+  {
+   "name": "Linkup",
+   "category": "search",
+   "free_tier": "\"Run 4,000 queries for free\" (period not stated: unknown).",
+   "auth": "API key (Bearer)",
+   "signup_url": "https://app.linkup.so/",
+   "pricing_source": [
+    "https://www.linkup.so/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "notes": "Startup credits up to $5,000 by application.",
+   "already_on_site": null
+  },
+  {
+   "name": "Firecrawl",
+   "category": "scraping",
+   "free_tier": "Free plan: 1,000 credits/month, no card.",
+   "auth": "API key (Bearer)",
+   "signup_url": "https://www.firecrawl.dev/signin",
+   "pricing_source": [
+    "https://www.firecrawl.dev/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "already_on_site": "firecrawl"
+  },
+  {
+   "name": "ScrapingBee",
+   "category": "scraping",
+   "free_tier": "1,000 free API credits at signup, no credit card.",
+   "auth": "API key (query param)",
+   "signup_url": "https://app.scrapingbee.com/account/register",
+   "pricing_source": [
+    "https://www.scrapingbee.com/pricing/"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "notes": "One-time trial credits.",
+   "already_on_site": null
+  },
+  {
+   "name": "Browserbase",
+   "category": "scraping",
+   "free_tier": "Free plan $0/mo: 3 concurrent browsers, 1 browser hour, 3 agent runs, 1,000 search calls, 1,000 fetch calls, 15 min/session, $5 in model tokens.",
+   "auth": "API key (X-BB-API-Key)",
+   "signup_url": "https://www.browserbase.com/sign-up",
+   "pricing_source": [
+    "https://www.browserbase.com/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "already_on_site": null
+  },
+  {
+   "name": "Apify",
+   "category": "scraping",
+   "free_tier": "Free plan $0: $5/month to spend in Apify Store or on your own Actors; $0.2 per compute unit; no credit card.",
+   "auth": "API token (Bearer)",
+   "signup_url": "https://console.apify.com/sign-up",
+   "pricing_source": [
+    "https://apify.com/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "already_on_site": null
+  },
+  {
+   "name": "ScraperAPI",
+   "category": "scraping",
+   "free_tier": "7-day trial with 5,000 API credits, no credit card (trial, not a permanent free tier).",
+   "auth": "API key (query param)",
+   "signup_url": "https://dashboard.scraperapi.com/signup",
+   "pricing_source": [
+    "https://www.scraperapi.com/pricing/"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Trial only.",
+   "already_on_site": null
+  },
+  {
+   "name": "Steel",
+   "category": "scraping",
+   "free_tier": "Launch plan $0/month + usage: $30 of credits one time, 10 concurrent browser sessions, sessions up to 15 minutes.",
+   "auth": "API key (steel-api-key header)",
+   "signup_url": "https://app.steel.dev/",
+   "pricing_source": [
+    "https://steel.dev/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "notes": "Open-source browser also self-hostable.",
+   "already_on_site": "steel-browser"
+  },
+  {
+   "name": "Supabase",
+   "category": "database",
+   "free_tier": "Free plan: unlimited API requests, 50,000 MAU (auth), 500 MB database, shared CPU/500 MB RAM, 5 GB egress, 5 GB cached egress, 1 GB file storage; paused after 1 week inactivity; 2 active projects.",
+   "auth": "anon/publishable key + service key; JWT",
+   "signup_url": "https://supabase.com/dashboard/sign-up",
+   "pricing_source": [
+    "https://supabase.com/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "notes": "Also covers Auth, Storage, Edge Functions.",
+   "already_on_site": "supabase"
+  },
+  {
+   "name": "Neon Postgres",
+   "category": "database",
+   "free_tier": "Free plan, no time limit, no card: 100 projects, 100 CU-hours/month per project, 1 GB storage per project, autoscaling up to 2 CU (8 GB RAM); Neon Auth up to 60k MAU.",
+   "auth": "Postgres connection string / API key",
+   "signup_url": "https://console.neon.tech/signup",
+   "pricing_source": [
+    "https://neon.com/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "already_on_site": "neon"
+  },
+  {
+   "name": "Turso (libSQL/SQLite)",
+   "category": "database",
+   "free_tier": "Free $0/month: 100 databases, 5 GB storage, 500 million monthly rows read, 10 million monthly rows written, 3 GB monthly syncs, 1 day point-in-time restore.",
+   "auth": "Database auth token",
+   "signup_url": "https://app.turso.tech/",
+   "pricing_source": [
+    "https://turso.tech/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "already_on_site": "turso"
+  },
+  {
+   "name": "Upstash Redis",
+   "category": "database",
+   "free_tier": "Free: 250 MB data, 10 GB monthly bandwidth, 500K monthly commands.",
+   "auth": "REST token (Bearer) / Redis password",
+   "signup_url": "https://console.upstash.com/",
+   "pricing_source": [
+    "https://upstash.com/pricing/redis"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "notes": "Good for per-IP rate limiting of an AI proxy.",
+   "already_on_site": "upstash"
+  },
+  {
+   "name": "MongoDB Atlas (M0)",
+   "category": "database",
+   "free_tier": "M0 cluster \"Free forever\": 512 MB storage, shared RAM/vCPU.",
+   "auth": "Connection string; Atlas Data/Admin API keys",
+   "signup_url": "https://www.mongodb.com/cloud/atlas/register",
+   "pricing_source": [
+    "https://www.mongodb.com/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes (learning/exploration positioning).",
+   "already_on_site": "mongodb-atlas"
+  },
+  {
+   "name": "Pinecone (Starter)",
+   "category": "vector-db",
+   "free_tier": "Starter plan free: up to 2 GB storage, up to 2M write units/month, up to 1M read units/month (plus inference allowances).",
+   "auth": "API key (Api-Key header)",
+   "signup_url": "https://app.pinecone.io/",
+   "pricing_source": [
+    "https://www.pinecone.io/pricing/"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes (small apps).",
+   "already_on_site": "pinecone"
+  },
+  {
+   "name": "Qdrant Cloud",
+   "category": "vector-db",
+   "free_tier": "Free tier \"free forever\": single-node cluster 0.5 vCPU / 1 GB RAM / 4 GB disk; free cloud inference with selected models.",
+   "auth": "API key (api-key header)",
+   "signup_url": "https://cloud.qdrant.io/",
+   "pricing_source": [
+    "https://qdrant.tech/pricing/"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes (testing/prototypes positioning).",
+   "already_on_site": "qdrant"
+  },
+  {
+   "name": "Firebase (Spark plan)",
+   "category": "database",
+   "free_tier": "No-cost Spark plan, no payment method: Firestore 1 GiB stored, 50K document reads/day (more quotas on page); Authentication up to 50K MAU (SAML/OIDC 50 MAU).",
+   "auth": "Firebase config + service account",
+   "signup_url": "https://console.firebase.google.com/",
+   "pricing_source": [
+    "https://firebase.google.com/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "already_on_site": "firebase"
+  },
+  {
+   "name": "Convex",
+   "category": "database",
+   "free_tier": "Free & Starter: $0/month (then pay as you go), 1-6 developers; 1M function calls included, 0.5 GB database storage, 20 GB-hours action compute; file storage, text + vector search, crons, auth.",
+   "auth": "Deploy key / client URL",
+   "signup_url": "https://dashboard.convex.dev/",
+   "pricing_source": [
+    "https://www.convex.dev/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "already_on_site": "convex"
+  },
+  {
+   "name": "Cloudflare D1",
+   "category": "database",
+   "free_tier": "Workers Free: 5 million rows read/day, 100,000 rows written/day, 5 GB total storage.",
+   "auth": "Workers binding / API token",
+   "signup_url": "https://dash.cloudflare.com/sign-up",
+   "pricing_source": [
+    "https://developers.cloudflare.com/d1/platform/pricing/"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "already_on_site": null
+  },
+  {
+   "name": "Cloudflare R2",
+   "category": "storage",
+   "free_tier": "Free each month: 10 GB-month storage, 1 million Class A ops, 10 million Class B ops; egress free. Standard storage only.",
+   "auth": "S3 access keys / API token",
+   "signup_url": "https://dash.cloudflare.com/sign-up",
+   "pricing_source": [
+    "https://developers.cloudflare.com/r2/pricing/"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "already_on_site": null
+  },
+  {
+   "name": "UploadThing",
+   "category": "storage",
+   "free_tier": "$0/month app: 2 GB storage (shared across apps), unlimited uploads and downloads, 7 days audit log retention.",
+   "auth": "API key / token",
+   "signup_url": "https://uploadthing.com/dashboard",
+   "pricing_source": [
+    "https://uploadthing.com/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "already_on_site": null
+  },
+  {
+   "name": "Clerk",
+   "category": "auth",
+   "free_tier": "Hobby (Free, no card): 50,000 MRU per app, unlimited applications, up to 3 dashboard seats, prebuilt sign-in/up UIs, custom domain, fixed 7-day sessions.",
+   "auth": "Publishable + secret key",
+   "signup_url": "https://dashboard.clerk.com/sign-up",
+   "pricing_source": [
+    "https://clerk.com/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "notes": "MRU = monthly retained users.",
+   "already_on_site": "clerk"
+  },
+  {
+   "name": "Auth0",
+   "category": "auth",
+   "free_tier": "Free $0/month, no card: up to 25,000 monthly active users, 1 custom domain, passwordless, unlimited social connections.",
+   "auth": "Client ID/secret (OAuth/OIDC)",
+   "signup_url": "https://auth0.com/signup",
+   "pricing_source": [
+    "https://auth0.com/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "already_on_site": "auth0"
+  },
+  {
+   "name": "WorkOS AuthKit",
+   "category": "auth",
+   "free_tier": "User management free up to 1 million users (then $2,500/mo per additional 1M); Radar free tier 1K.",
+   "auth": "API key + client ID",
+   "signup_url": "https://dashboard.workos.com/signup",
+   "pricing_source": [
+    "https://workos.com/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "notes": "SSO/Directory Sync are paid per connection.",
+   "already_on_site": null
+  },
+  {
+   "name": "Resend",
+   "category": "email",
+   "free_tier": "Free $0/mo: 3,000 emails/month, 100 emails/day, 3 domains, 3 inboxes.",
+   "auth": "API key (Bearer)",
+   "signup_url": "https://resend.com/signup",
+   "pricing_source": [
+    "https://resend.com/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "already_on_site": "resend"
+  },
+  {
+   "name": "Brevo (transactional email)",
+   "category": "email",
+   "free_tier": "Free plan forever, no card; once account is approved, send up to 300 emails per day.",
+   "auth": "API key (api-key header) / SMTP",
+   "signup_url": "https://onboarding.brevo.com/account/register",
+   "pricing_source": [
+    "https://www.brevo.com/pricing/"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "already_on_site": null
+  },
+  {
+   "name": "Mailgun",
+   "category": "email",
+   "free_tier": "Free $0/mo: 100 emails/day included.",
+   "auth": "API key (Basic auth)",
+   "signup_url": "https://signup.mailgun.com/new/signup",
+   "pricing_source": [
+    "https://www.mailgun.com/pricing/"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "already_on_site": null
+  },
+  {
+   "name": "Postmark",
+   "category": "email",
+   "free_tier": "Free developer tier: 100 emails/month, no overages, no credit card.",
+   "auth": "Server token (X-Postmark-Server-Token)",
+   "signup_url": "https://account.postmarkapp.com/sign_up",
+   "pricing_source": [
+    "https://postmarkapp.com/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes (low volume).",
+   "notes": "Testing/low-volume only.",
+   "already_on_site": null
+  },
+  {
+   "name": "Sentry",
+   "category": "observability",
+   "free_tier": "Developer plan free: one user, error monitoring and tracing, email alerts, 10 custom dashboards (event quotas on page).",
+   "auth": "DSN (public key) + auth token",
+   "signup_url": "https://sentry.io/signup/",
+   "pricing_source": [
+    "https://sentry.io/pricing/"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "notes": "New users: 5,000 free session replays/month for first 3 months.",
+   "already_on_site": null
+  },
+  {
+   "name": "PostHog",
+   "category": "observability",
+   "free_tier": "Free every month (with or without card): 1M analytics events, 5K session recordings, 1M feature-flag requests, 100K exceptions, 1,500 survey responses, 1M rows data sources.",
+   "auth": "Project API key (public) + personal API key",
+   "signup_url": "https://us.posthog.com/signup",
+   "pricing_source": [
+    "https://posthog.com/pricing"
+   ],
+   "verified": "2026-10-17",
+   "serving_public_users": "Yes.",
+   "notes": "Includes LLM analytics/AI observability products.",
+   "already_on_site": "posthog"
+  }
+ ]
+}

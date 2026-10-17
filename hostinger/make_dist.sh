@@ -7,6 +7,7 @@ OUT="${1:-/workspace/aiuseflow-dist}"; PRODUCTS="${2:-/workspace/products}"; BAS
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 cp -a "$SITE" "$TMP/site"; rm -rf "$TMP/site/.git" "$TMP/site/hostinger"; find "$TMP/site" -name __pycache__ -prune -exec rm -rf {} +
 ( cd "$TMP/site" && SITE_BASE="$BASE" LEGAL_VARIANT=hostinger python3 build.py )
+cp "$TMP/site/data/first-seen.json" "$SITE/data/first-seen.json"  # persist first-seen dates (recently-added feed)
 sed -i "s#https://vibestack-rankings.vercel.app#$BASE#g" "$TMP/site/embed.js"
 # Rebrand (hostinger build only): VibeStack Rankings / VibeStack -> AIUseFlow in all text assets
 BRAND="${SITE_NAME:-AIUseFlow}"

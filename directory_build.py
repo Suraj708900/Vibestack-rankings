@@ -40,6 +40,11 @@ def detail_html(t,E):
     o+='</ul>'+(f'<p>{badges(t,E)}</p>' if t.get('badges') else '')+'<p class="sub">Listing stats come from each tool&rsquo;s own website, GitHub and the public Tranco list; we do not estimate traffic.</p></section>'
     return o
 VOTEJS=''  # helpful-vote widget removed
+def _facets(t):
+    p=t.get('pricing') if isinstance(t.get('pricing'),dict) else {}
+    pop=t.get('popularity') if isinstance(t.get('popularity'),dict) else {}
+    usd=p.get('amount') if p.get('currency')=='USD' and p.get('period')=='month' and isinstance(p.get('amount'),(int,float)) else None
+    return [p.get('free_plan') or '',usd,pop.get('tranco_rank'),t.get('verified') or '',p.get('checked') or '',1 if p.get('starting_price') else 0]
 def run(g):
     E,page,urls,BASE,SITE=g['E'],g['page'],g['urls'],g['BASE'],g['SITE']
     D=json.load(open('data/directory.json')); DN=D['departments']; T=D['tools']
@@ -47,7 +52,7 @@ def run(g):
     # /go/ fallback data (affiliates.json still wins in api/go.js)
     AL=D.get('aliases',{}); U={t['slug']:t['url'] for t in T}
     json.dump({**{a:U[b] for a,b in AL.items() if b in U},**U},open('data/go-directory.json','w'),separators=(',',':'))
-    json.dump([[t['name'],t['slug'],t['department'],t['description'][:160],t['logo'],PH.pick(t['department'],t['slug']),1 if PH.offer(A.get(t['slug'])) else 0,meta_html(t,g['E'])] for t in T],open('data/directory-index.json','w'),separators=(',',':'),ensure_ascii=False)
+    json.dump([[t['name'],t['slug'],t['department'],t['description'][:160],t['logo'],PH.pick(t['department'],t['slug']),1 if PH.offer(A.get(t['slug'])) else 0,meta_html(t,g['E'])]+_facets(t) for t in T],open('data/directory-index.json','w'),separators=(',',':'),ensure_ascii=False)
     by={}
     for t in T: by.setdefault(t['department'],[]).append(t)
     order=sorted(by,key=lambda k:-len(by[k]))
@@ -58,16 +63,17 @@ def run(g):
     # browse page (client-side filter/search/pagination over data/directory-index.json)
     js='''<script>(function(){var D=[],dep="",q="",n=48,DN=%s,g=document.getElementById("dg"),m=document.getElementById("dm"),i=document.getElementById("dq"),f=document.getElementById("df");
 function H(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function R(){var L=D.filter(function(t){return(!dep||t[2]==dep)&&(!q||(t[0]+" "+t[3]+" "+DN[t[2]]).toLowerCase().indexOf(q)>=0)});
+var fr="",mx="",dl=false,so="";function S(a,b){if(so=="tr"){return(a[10]||1e9)-(b[10]||1e9)}if(so=="price"){return(a[9]==null?1e9:a[9])-(b[9]==null?1e9:b[9])}if(so=="az"){return a[0].localeCompare(b[0])}if(so=="ver"){return(b[11]||"").localeCompare(a[11]||"")}return 0}
+function R(){var L=D.filter(function(t){return(!dep||t[2]==dep)&&(!q||(t[0]+" "+t[3]+" "+DN[t[2]]).toLowerCase().indexOf(q)>=0)&&(!fr||(fr=="yes"?t[8]=="yes":fr=="priced"?t[13]:t[8]!="yes"&&!t[13]))&&(!mx||(t[9]!=null&&t[9]<=+mx))&&(!dl||t[6])});if(so)L=L.slice().sort(S);
 g.innerHTML=L.slice(0,n).map(function(t){return'<article class="card sc-card dcard2"><div class="ph"><picture><source type="image/webp" srcset="/img/photos/'+t[5]+'-480.webp 480w, /img/photos/'+t[5]+'-960.webp 960w" sizes="(max-width:600px) 100vw, 480px"><img class="ph-img" src="/img/photos/'+t[5]+'-480.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></picture><span class="ph-ov"></span><img class="ph-logo" src="'+t[4]+'" width="56" height="56" alt="'+H(t[0])+' logo" loading="lazy"></div><div class="sc-body"><h3><a href="/t/'+t[1]+'.html">'+H(t[0])+'</a></h3><p class="sub l1">'+H(t[3])+'</p><a class="cta-aff sm" href="/go/'+t[1]+'" data-tool="'+t[1]+'" target="_blank" rel="sponsored nofollow noopener">'+(t[6]?'Get Deal →':'Visit Official Site →')+'</a></div></article>'}).join("");
 m.style.display=L.length>n?"":"none";document.getElementById("dc").textContent=L.length+" tools"}
-i.oninput=function(){q=i.value.trim().toLowerCase();n=48;R()};f.onchange=function(){dep=f.value;n=48;R()};m.onclick=function(){n+=48;R()};
-var p=new URLSearchParams(location.search);if(p.get("q")){i.value=p.get("q");q=i.value.toLowerCase()}if(p.get("d")){f.value=p.get("d");dep=f.value}
+i.oninput=function(){q=i.value.trim().toLowerCase();n=48;R()};f.onchange=function(){dep=f.value;n=48;R()};function U(){var u=new URL(location.href),P={q:q,d:dep,free:fr,max:mx,deal:dl?"1":"",sort:so};for(var k in P){P[k]?u.searchParams.set(k,P[k]):u.searchParams.delete(k)}history.replaceState(null,"",u.pathname+u.search)}["dfr","dmx","dso"].forEach(function(id){document.getElementById(id).onchange=function(){fr=document.getElementById("dfr").value;mx=document.getElementById("dmx").value;so=document.getElementById("dso").value;n=48;R();U()}});document.getElementById("ddl").onchange=function(){dl=this.checked;n=48;R();U()};i.addEventListener("change",U);f.addEventListener("change",U);m.onclick=function(){n+=48;R()};
+var p=new URLSearchParams(location.search);if(p.get("q")){i.value=p.get("q");q=i.value.toLowerCase()}if(p.get("d")){f.value=p.get("d");dep=f.value}if(p.get("free")){fr=p.get("free");document.getElementById("dfr").value=fr}if(p.get("max")){mx=p.get("max");document.getElementById("dmx").value=mx}if(p.get("sort")){so=p.get("sort");document.getElementById("dso").value=so}if(p.get("deal")){dl=true;document.getElementById("ddl").checked=true}
 fetch("/data/directory-index.json").then(function(r){return r.json()}).then(function(j){D=j;R()})})()</script>'''%json.dumps(DN)
     opts=''.join(f'<option value="{k}">{E(DN[k])} ({len(by[k])})</option>' for k in order)
     body=(CSS+f'<p class="sub"><a href="/">Rankings</a> › Directory</p><h1>AI tool directory: {len(T)} tools by department</h1>'
       f'<p class="sub">Every listing links to a verified, live official site (checked {D["updated"]}). Descriptions come from each tool\'s own site. Looking for opinionated picks? See our <a href="/">curated rankings</a>.</p>'
-      +chips(None)+f'<div class="bar"><input id="dq" type="search" placeholder="Search {len(T)} AI tools…" aria-label="Search tools"><select id="df" aria-label="Department"><option value="">All departments</option>{opts}</select> <span id="dc" class="sub" style="align-self:center"></span></div>'
+      +chips(None)+f'<div class="bar"><input id="dq" type="search" placeholder="Search {len(T)} AI tools…" aria-label="Search tools"><select id="df" aria-label="Department"><option value="">All departments</option>{opts}</select> <span id="dc" class="sub" style="align-self:center"></span></div><div class="bar g-facets" aria-label="Filters and sort"><select id="dfr" aria-label="Pricing"><option value="">Any pricing</option><option value="yes">Free plan (verified)</option><option value="priced">Has a listed price</option><option value="unknown">Pricing unknown</option></select><select id="dmx" aria-label="Max price"><option value="">Any price</option><option value="10">Up to $10/mo</option><option value="25">Up to $25/mo</option><option value="50">Up to $50/mo</option></select><label class="g-check"><input type="checkbox" id="ddl"> Has a verified deal</label><select id="dso" aria-label="Sort"><option value="">Sort: default</option><option value="tr">Most popular (Tranco rank)</option><option value="price">Cheapest listed price (USD/mo)</option><option value="ver">Recently verified</option><option value="az">A–Z</option></select></div><p class="sub g-fnote">Free plan and prices are read from each official pricing page (date on each tool page). &ldquo;Most popular&rdquo; uses the public Tranco top-1M site list, not our traffic. Tools with unknown values sort last.</p>'
       +'<h2>Browse all tools</h2><div class="sc-grid" id="dg">'+''.join(card(t) for t in T[:48])+'</div><p style="text-align:center"><button id="dm">Load more</button></p>'+js)
     page('/directory/',f'AI tool directory: {len(T)} AI tools by department · {SITE}',f'Browse {len(T)} AI tools across {len(by)} departments: coding agents, app builders, hosting, image, video, voice, writing and more. Verified official links.',body); urls.append('/directory/')
     for k in order:
@@ -92,6 +98,7 @@ fetch("/data/directory-index.json").then(function(r){return r.json()}).then(func
           f'<p>{E(t["description"])}</p><p class="sub">Source: {E(t["description_source"])}. Link verified live on {t["verified"]}.</p>'+PH.cta(s,t['name'],a)+'</div></section>'
           +(f'<p><b>Our full review:</b> <a href="{t["curated_page"]}">{E(t["name"])} ranking & verdict</a></p>' if t['curated_page'] else '')
           +detail_html(t,E)+PH.dealbox(s,t['name'],a)
+          +(f'<p class="alt-link"><a href="/alternatives/{s}.html">See all {E(t["name"])} alternatives compared →</a></p>' if s in g['tools'] else '')+g['COMMUNITY'](s,t['name'])
           +('<h2>More in '+E(DN[t['department']])+'</h2><div class="sc-grid">'+''.join(card(x) for x in rel)+'</div>' if rel else ''))
         ld_={"@context":"https://schema.org","@type":"SoftwareApplication","name":t['name'],"url":t['url'],"description":t['description'],"applicationCategory":DN[t['department']]}
         nm=t['name']+(f' ({t["url"].split("/")[2].replace("www.","")})' if NAMECOUNT[t['name'].lower()]>1 else '')

@@ -16,8 +16,8 @@ SITE='VibeStack Rankings'; ROOT=os.path.dirname(os.path.abspath(__file__)); os.c
 E=lambda s:html.escape(str(s),quote=True)
 slug=lambda s:re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-')
 d=json.load(open('tools.json')); cats=d['categories']; UPD=d['updated']
-_NAVP=[('/','Rankings'),('/new.html','New this week'),('/blog/','Blog'),('/directory/','Directory'),('/agent-tools.html','Agent Tools'),('/compare.html','Compare'),('/products.html','Products')]
-_NAVM=[('/deals/','Deals'),('/submit.html','Submit a tool'),('/hosting/hostinger.html','Hosting'),('/featured.html','Get featured'),('https://devresources-showcase.vercel.app','Showcase'),('/#newsletter','Newsletter')]
+_NAVP=[('/','Rankings'),('/new.html','New this week'),('/blog/','Blog'),('/directory/','Directory'),('/open-source/','Open Source'),('/ai-playground','Playground'),('/compare.html','Compare')]
+_NAVM=[('/agent-tools.html','Agent Tools'),('/products.html','Products'),('/free-apis/','Free APIs'),('/alternatives/','Alternatives'),('/recently-added.html','Recently added'),('/deals/','Deals'),('/submit.html','Submit a tool'),('/hosting/hostinger.html','Hosting'),('/featured.html','Get featured'),('https://devresources-showcase.vercel.app','Showcase'),('/#newsletter','Newsletter')]
 _SUN='<svg class="ti ti-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>'
 _MOON='<svg class="ti ti-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>'
 _AUTO='<svg class="ti ti-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" class="fill"/></svg>'
@@ -31,7 +31,7 @@ NAV=('<header class="site-hdr"><nav class="nav" aria-label="Main"><a class="logo
  '<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button></div></nav></header>')
 FOOT=('<footer class="ft"><div class="ft-in"><div class="ft-grid">'
  '<div class="ft-brand"><a class="logo" href="/">VibeStack Rankings</a><p>Opinionated, hands-on picks of AI tools for vibe coders and indie builders: honest verdicts, pricing notes and official links.</p></div>'
- '<div class="ft-col"><h2>Explore</h2><ul><li><a href="/">Rankings</a></li><li><a href="/new.html">New this week</a></li><li><a href="/directory/">Directory</a></li><li><a href="/agent-tools.html">Agent Tools</a></li><li><a href="/compare.html">Compare</a></li><li><a href="/deals/">Deals</a></li></ul></div>'
+ '<div class="ft-col"><h2>Explore</h2><ul><li><a href="/">Rankings</a></li><li><a href="/new.html">New this week</a></li><li><a href="/directory/">Directory</a></li><li><a href="/agent-tools.html">Agent Tools</a></li><li><a href="/open-source/">Open source</a></li><li><a href="/free-apis/">Free APIs</a></li><li><a href="/ai-playground">AI Playground</a></li><li><a href="/alternatives/">Alternatives</a></li><li><a href="/recently-added.html">Recently added</a></li><li><a href="/compare.html">Compare</a></li><li><a href="/deals/">Deals</a></li></ul></div>'
  '<div class="ft-col"><h2>Categories</h2><ul>'+''.join(f'<li><a href="/category/{c["id"]}.html">{E(c["name"])}</a></li>' for c in cats)+'</ul></div>'
  '<div class="ft-col"><h2>Resources</h2><ul><li><a href="/blog/">Blog</a></li><li><a href="/products.html">Products</a></li><li><a href="/hosting/hostinger.html">Hosting</a></li><li><a href="/submit.html">Submit a tool</a></li><li><a href="/featured.html">Advertise / Get featured</a></li></ul></div>'
  '<div class="ft-col"><h2>Company</h2><ul><li><a href="/about.html">About &amp; how we rank</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/refund">Refund policy</a></li><li><a href="/disclaimer">Disclaimer</a></li></ul></div>'
@@ -69,6 +69,8 @@ def page(path,title,desc,body,typ='website',extra='',bodyattr='',image=None):
     os.makedirs(os.path.dirname(full),exist_ok=True)
     open(full,'w').write(head(title,desc,path,typ,extra,image)+f'<body{bodyattr}>'+NAV+'<main>'+body+'</main>'+FOOT+SCRIPTS+'</body></html>')
 urls=[]
+GJS='<script src="/growth.js" defer></script>'
+def COMMUNITY(s,n): return (f'<section class="card cm" id="reviews" data-community="{s}" data-name="{E(n)}"><h2>Builder upvotes &amp; reviews</h2><p class="sub">Only logged-in AIUseFlow users can upvote or review {E(n)}: one upvote and one review per account. Nothing here is seeded, imported or paid for.</p><div class="cm-body"></div></section>'+GJS)
 # tools
 tools={}
 for c in cats:
@@ -118,7 +120,7 @@ for s,v in tools.items():
     rel=[p for c,_ in v['ranks'] for p in pbycat.get(c['id'],[])][:4]
     dom=t['url'].split('/')[2]
     sw={"@context":"https://schema.org","@type":"SoftwareApplication","name":t['name'],"url":t['url'],"applicationCategory":"DeveloperApplication","description":t['verdict']}
-    body=rich_tool(s,v,rk,alts,rel)
+    body=rich_tool(s,v,rk,alts,rel)+f'<p class="alt-link"><a href="/alternatives/{s}.html">See all {E(t["name"])} alternatives compared →</a></p>'+COMMUNITY(s,t['name'])
     _n=t['name']; _d=f'{_n} review: {t["verdict"]} Ranked {", ".join(f"#{r} in {c["name"]}" for c,r in v["ranks"])}.'
     if len(_d)<140: _d+=f' Pricing notes, free plan, pros and cons, and the best {_n} alternatives.'
     page(path,fit(f'{_n} Review: Pricing, Features & Alternatives · {SITE}',f'{_n} Review: Pricing, Features & Alternatives',f'{_n} Review, Pricing & Alternatives',f'{_n} Review'),clip(_d),body,extra=ld(sw)+ld(bcld([('Home','/'),(v['ranks'][0][0]['name'],f'/category/{v["ranks"][0][0]["id"]}.html'),(_n,None)])))
@@ -257,11 +259,15 @@ import legal
 for k,(lt,ld_,lb) in legal.PAGES.items():
     page(f'/{k}.html',f'{lt} · {SITE}',ld_,f'<article class="post"><h1>{lt}</h1>'+getattr(legal,'NOTES',{}).get(k,legal.NOTE)+lb+'</article>'); urls.append(f'/{k}')
     _f=open(f'{k}.html').read().replace(f'{BASE}/{k}.html',f'{BASE}/{k}'); open(f'{k}.html','w').write(_f)
-page('/submit.html',f'Submit an AI Tool for Review · {SITE}','Suggest an AI tool for VibeStack Rankings: what to include, which categories we cover and how review works. Rankings are editorial and never sold.',
- '<h1>Submit a tool</h1><p class="sub">Know an AI tool vibe coders should know about? Send it in. Every submission is reviewed; rankings are editorial and never sold. Want a paid, clearly labelled placement instead? See <a href="/featured.html">Get featured</a>.</p>'
- '<div class="card"><h2>What to include</h2><ul><li>Tool name and official link</li><li>Which category it fits ('+', '.join(E(c['name']) for c in cats)+')</li><li>One or two sentences on what it is best for</li><li>Pricing model (free tier? link to the pricing page)</li><li>Are you the maker? (fine, just tell us)</li></ul>'
- '<p><a class="promo-cta" style="display:inline-block" href="mailto:kamdevsuraj03@gmail.com?subject=Tool%20submission%3A%20&body=Tool%20name%3A%0AOfficial%20link%3A%0ACategory%3A%0ABest%20for%3A%0APricing%3A%0AAre%20you%20the%20maker%3F%3A">Email your submission →</a></p></div>'
- '<h2>Popular guides</h2><ul>'+''.join(f'<li><a href="/blog/{p["slug"]}.html">{E(p["title"])}</a></li>' for p in posts_by_new[:5])+'</ul>')
+page('/submit.html',f'Submit an AI Tool for Review · {SITE}','Submit an AI tool to VibeStack Rankings: send the official link, category and pricing page. Every submission is checked by hand; rankings are never sold.',
+ '<nav class="crumbs sub" aria-label="Breadcrumb"><a href="/">Home</a> › Submit a tool</nav><h1>Submit a tool</h1><p class="sub">Know an AI tool vibe coders should know about? Send it in. Every submission is checked by hand (live link, official description, pricing page) before it is listed; rankings are editorial and never sold. Want a paid, clearly labelled placement instead? See <a href="/featured.html">Get featured</a>.</p>'
+ '<form id="submit-form" class="card g-form" novalidate><label>Tool name<input name="name" required maxlength="80"></label><label>Official link<input name="url" type="url" required maxlength="300" placeholder="https://"></label>'
+ '<label>Category<select name="department" required><option value="">Choose a category</option>'+''.join(f'<option value="{k}">{E(v)}</option>' for k,v in sorted(json.load(open('data/directory.json'))['departments'].items(),key=lambda x:x[1]))+'</select></label>'
+ '<label>What is it best for? <span class="sub">(max 200 characters)</span><textarea name="best_for" required maxlength="200" rows="3"></textarea></label><label>Pricing page <span class="sub">(optional)</span><input name="pricing_url" type="url" maxlength="300" placeholder="https://"></label>'
+ '<label>Your email <span class="sub">(optional, only to tell you when it is listed)</span><input name="email" type="email" maxlength="254" autocomplete="email"></label><label class="g-check"><input type="checkbox" name="maker" value="1"> I am the maker of this tool</label>'
+ '<input name="company" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button type="submit">Submit tool</button><p class="g-msg" role="status"></p></form>'
+ '<div class="card"><h2>What happens next</h2><ul><li>We check the link is live and read the official site and pricing page.</li><li>If it fits, it is added to the <a href="/directory/">directory</a> and shows up in <a href="/recently-added.html">Recently added</a>.</li><li>Already listed tools are detected automatically, so you will see a link instead.</li></ul></div>'
+ '<h2>Popular guides</h2><ul>'+''.join(f'<li><a href="/blog/{p["slug"]}.html">{E(p["title"])}</a></li>' for p in posts_by_new[:5])+'</ul>'+GJS)
 page('/about.html',f'About AIUseFlow & How We Rank AI Tools · {SITE}','Who builds VibeStack Rankings, how we rank AI tools for vibe coders and builders, how affiliate links and sponsored placements work, and how to suggest a tool.',
  '<nav class="crumbs sub" aria-label="Breadcrumb"><a href="/">Home</a> › About</nav><article class="post"><h1>About VibeStack Rankings and how we rank tools</h1>'
  '<p>VibeStack Rankings is an AI tools directory for vibe coders, agent builders, creators and gamers. It is built and edited by <b>Suraj Kamdev</b>.</p>'
@@ -363,22 +369,23 @@ import accounts_build; accounts_build.run(globals())
 import payments_build; payments_build.run(globals())  # /checkout.html, /admin-orders.html  # /signup /login /account
 import directory_build; directory_build.run(globals())  # /directory/, /t/<slug>, /hosting/
 exec(open(os.path.join(ROOT,'agent_tools_build.py')).read())  # /agent-tools.html + homepage teaser
+exec(open(os.path.join(ROOT,'growth_build.py')).read())  # /open-source/, /free-apis/, /ai-playground, /alternatives/, /recently-added.html, feed.xml
 today=datetime.date.today().isoformat()
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)+'</urlset>\n')
 open(INDEXNOW_KEY+'.txt','w').write(INDEXNOW_KEY)
 # Preserve GSC HTML verification file at site root (not listed in sitemap urls)
 open(GSC_HTML_FILE,'w').write(GSC_HTML_BODY)
-open('robots.txt','w').write(f'# {SITE}: crawling allowed. Login/signup/account/checkout stay crawlable so their noindex is seen.\nUser-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /_data/\nDisallow: /go/\nDisallow: /admin-orders.html\nDisallow: /admin-promos.html\nDisallow: /admin-stats.html\n\nSitemap: {BASE}/sitemap.xml\n')
+open('robots.txt','w').write(f'# {SITE}: crawling allowed. Login/signup/account/checkout stay crawlable so their noindex is seen.\nUser-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /_data/\nDisallow: /go/\nDisallow: /admin-orders.html\nDisallow: /admin-promos.html\nDisallow: /admin-stats.html\nDisallow: /admin-submissions.html\n\nSitemap: {BASE}/sitemap.xml\n')
 news=d.get('news',[])
 open('llms.txt','w').write(f'# {SITE}\n\n> Opinionated, ranked AI tools for vibe coders and builders, with honest verdicts, pricing notes (always pointing to official pricing) and official links. Sponsored placements are always labelled and never affect rankings.\n\n## Rankings\n'
  +''.join(f'- [{c["name"]}]({BASE}/category/{c["id"]}.html): {c["q"]} Picks: {", ".join(t["name"] for t in c["tools"])}\n' for c in cats)
  +('\n## New this week\n'+''.join(f'- [{n["title"]}]({n["url"]}) ({n["date"]}, via {n["source"]})\n' for n in news) if news else '')
  +'\n## Guides\n'+''.join(f'- [{p["title"]}]({BASE}/blog/{p["slug"]}.html): {p["description"]}\n' for p in posts)
  +'\n## Agent Tools\n'+f'- [Agent Tools]({BASE}/agent-tools.html): open-source MCP servers and CLI tools for AI agents\n'+''.join(f'- [{t["name"]}]({t["url"]}): {t["tagline"]}\n' for t in _ATL)
- +f'\n## Data\n- [tools.json]({BASE}/tools.json): full ranking data\n- [New this week page]({BASE}/new.html)\n')
+ +_GROWTH_LLMS+f'\n## Data\n- [tools.json]({BASE}/tools.json): full ranking data\n- [New this week page]({BASE}/new.html)\n')
 # cache-bust static assets on every HTML page (?v=<content hash>)
 import hashlib
-_V={a:hashlib.md5(open(a,'rb').read()).hexdigest()[:10] for a in ['style.min.css','style.css','site.min.js','features.min.js','promos.min.js','feed.min.js','app.min.js','auth.js'] if os.path.exists(a)}
+_V={a:hashlib.md5(open(a,'rb').read()).hexdigest()[:10] for a in ['style.min.css','style.css','site.min.js','features.min.js','promos.min.js','feed.min.js','app.min.js','auth.js','growth.js','admin-submissions.js'] if os.path.exists(a)}
 for _f in glob.glob('**/*.html',recursive=True):
     if _f.startswith(('node_modules','vendor')): continue
     _s=open(_f).read(); _o=_s

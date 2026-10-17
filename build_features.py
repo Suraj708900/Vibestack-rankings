@@ -20,9 +20,9 @@ TWINS={('claude-code','openai-codex'):'claude-code-vs-codex',('claude-code','cur
 _cmpurl=lambda a,b:f'/blog/{TWINS[(a,b)]}.html' if (a,b) in TWINS else f'/compare/{a}-vs-{b}.html'
 cmp_links=''.join(f'<li><a href="{_cmpurl(a,b)}">{E(tools[a]["t"]["name"])} vs {E(tools[b]["t"]["name"])}</a></li>' for a,b in PAIRS)
 opts=''.join(f'<option value="{s}">{E(v["t"]["name"])}</option>' for s,v in sorted(tools.items(),key=lambda x:x[1]['t']['name'].lower()))
-page('/compare.html',f'Compare AI Tools Side by Side · {SITE}','Compare AI tools side by side: pick 2 or 3 coding agents, app builders, databases or APIs and see rank, pricing notes, free tier and our verdict. Shareable links.',
+page('/compare.html',f'Compare AI Tools Side by Side · {SITE}','Compare any AI tools side by side: pick 2 or 3 of 750+ tools and see verified free plans, starting prices, popularity, key features and our verdict. Shareable links.',
  '<p class="sub"><a href="/">Rankings</a> › Compare</p><h1>Compare AI tools</h1><p class="sub">Pick 2–3 tools. The URL updates so you can share the comparison.</p>'
- +'<div class="bar" id="cmp-pick">'+''.join(f'<select data-cmp="{i}" aria-label="Tool {i+1}"><option value="">{"— optional third tool —" if i==2 else "Choose a tool"}</option>{opts}</select>' for i in range(3))+'<button class="s" data-copy>Copy link</button></div>'
+ +'<div class="bar" id="cmp-pick">'+''.join(f'<input type="search" list="cmp-list" data-cmp="{i}" aria-label="Tool {i+1}" autocomplete="off" placeholder="{"Optional third tool" if i==2 else "Type a tool name…"}">' for i in range(3))+'<datalist id="cmp-list"></datalist><button class="s" data-copy>Copy link</button></div><p class="sub">Compare any of the 750+ tools in our directory. Free plan and price come from each official pricing page (date shown); our verdict appears only for tools we rank.</p>'
  +'<div id="cmp-out"><p class="sub">Choose at least two tools above.</p></div><h2>Popular comparisons</h2><ul>'+cmp_links+'</ul>')
 urls.append('/compare.html')
 for a,b in PAIRS:

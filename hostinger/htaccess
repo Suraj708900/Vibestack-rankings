@@ -7,6 +7,9 @@ AddType application/manifest+json .webmanifest
 AddType image/webp .webp
 AddType image/avif .avif
 AddType text/plain .txt
+<Files "feed.xml">
+  ForceType application/atom+xml
+</Files>
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
@@ -76,7 +79,7 @@ RewriteRule ^privacy-policy/?$ https://aiuseflow.com/privacy [R=301,L]
 # Serverless function equivalents
 RewriteRule ^go/([^/]+)/?$ api/go.php?slug=$1 [QSA,L]
 RewriteRule ^api/auth/([a-z]+)/?$ api/auth.php?action=$1 [QSA,L]
-RewriteRule ^api/(subscribe|track|stats|auth|account|interest|order|admin|download)/?$ api/$1.php [QSA,L]
+RewriteRule ^api/(subscribe|track|stats|auth|account|interest|order|admin|download|chat|community|submit|moderate)/?$ api/$1.php [QSA,L]
 RewriteRule ^api/[^.]*$ - [R=404,L]
 
 # Clean URLs (Vercel rewrites: /privacy /terms /refund /disclaimer /signup /login /account /deals, plus any /<page> with a .html file)
@@ -107,13 +110,13 @@ Header always set Strict-Transport-Security "max-age=31536000"
 <FilesMatch "\.(webp|avif|png|jpe?g|gif|svg|ico|woff2?)$">
   Header set Cache-Control "public, max-age=2592000"
 </FilesMatch>
-<FilesMatch "^(promotions|feed)\.json$">
+<FilesMatch "^(promotions|feed)\.json$|^feed\.xml$">
   Header set Cache-Control "public, max-age=300"
 </FilesMatch>
 <FilesMatch "^(tools\.json|embed\.js)$">
   Header set Access-Control-Allow-Origin "*"
 </FilesMatch>
-<FilesMatch "^(signup|login|account|checkout|admin-orders|admin-stats|admin-promos)\.html$">
+<FilesMatch "^(signup|login|account|checkout|admin-orders|admin-stats|admin-promos|admin-submissions)\.html$">
   Header set X-Robots-Tag "noindex, nofollow"
   Header set Cache-Control "no-store"
 </FilesMatch>

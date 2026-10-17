@@ -28,7 +28,7 @@ window.VS_TRACK=beacon;
  const mac=/Mac|iPhone|iPad/.test(navigator.platform||'');nav.querySelectorAll('.sx-btn kbd').forEach(k=>k.textContent=mac?'⌘ K':'Ctrl K')})();
 // ---- search: instant results grouped by Tools / Guides / Categories / Pages
 let idx=null,box,inp,list,sel=0,items=[],lastFocus=null;
-const GROUPS=[['tool','Tools'],['guide','Blog guides'],['category','Categories'],['page','Pages']];
+const GROUPS=[['tool','Tools'],['oss','Open source'],['api','Free APIs'],['guide','Blog guides'],['category','Categories'],['page','Pages']];
 function build(){
  box=document.createElement('div');box.className='sx';box.hidden=true;
  box.innerHTML='<div class="sx-panel" role="dialog" aria-modal="true" aria-label="Search AIUseFlow"><div class="sx-top"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input class="sx-in" type="search" placeholder="Search AI tools, guides, categories…" aria-label="Search AI tools, guides, categories" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="sx-list" aria-autocomplete="list"><button type="button" class="sx-x" aria-label="Close search">Esc</button></div><div class="sx-list" id="sx-list" role="listbox" aria-label="Search results"></div><div class="sx-foot"><span>↑↓ move</span><span>Enter open</span><span>Esc close</span></div></div>';
@@ -42,7 +42,7 @@ function build(){
 function score(d,q){const t=d.t.toLowerCase(),k=(d.t+' '+d.d+' '+(d.k||'')).toLowerCase();let s=0;for(const w of q){if(t.startsWith(w))s+=6;else if(t.includes(w))s+=4;else if(k.includes(w))s+=1;else return 0}return s+(d.y==='tool'?0.5:0)+(d.c?1:0)}
 function run(){const q=inp.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
  let res;if(!q.length){res=[...idx.filter(d=>d.y==='category'),...idx.filter(d=>d.y==='guide').slice(0,4),...idx.filter(d=>d.y==='page').slice(0,3)]}
- else{const sc=idx.map(d=>[score(d,q),d]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]);const lim={tool:8,guide:6,category:5,page:4};const n={};res=sc.map(x=>x[1]).filter(d=>(n[d.y]=(n[d.y]||0)+1)<=(lim[d.y]||4))}
+ else{const sc=idx.map(d=>[score(d,q),d]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]);const lim={tool:8,oss:4,api:4,guide:6,category:5,page:4};const n={};res=sc.map(x=>x[1]).filter(d=>(n[d.y]=(n[d.y]||0)+1)<=(lim[d.y]||4))}
  items=[];GROUPS.forEach(([y])=>res.filter(d=>d.y===y).forEach(d=>items.push(d)));sel=0;paint()}
 function paint(scroll){if(!items.length){list.innerHTML='<div class="sx-empty"><b>No results for “'+H(inp.value.trim())+'”</b><p class="sub">Try a tool name (Cursor, Supabase), a task (“video”, “database”, “mcp”) or <a href="/directory/?q='+encodeURIComponent(inp.value.trim())+'">search the full directory</a>.</p></div>';inp.removeAttribute('aria-activedescendant');return}
  let h='',i=0;GROUPS.forEach(([y,lab])=>{const g=items.filter(d=>d.y===y);if(!g.length)return;h+='<div class="sx-grp" role="group" aria-label="'+lab+'"><div class="sx-gh">'+lab+'</div>';

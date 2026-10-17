@@ -20,6 +20,8 @@ return [
   // Facebook Login app. Valid OAuth Redirect URI: https://aiuseflow.com/api/oauth_facebook.php
   'FB_APP_ID' => '',
   'FB_APP_SECRET' => '',
+  // AI Playground chat + agent demo (https://console.groq.com/keys). Leave '' to show "coming soon". Optional overrides: GROQ_MODEL, CHAT_PER_IP_HOUR (20), CHAT_PER_IP_DAY (60), CHAT_DAILY_CAP (800 upstream calls/day).
+  'GROQ_API_KEY' => '',
   // Public base URL used in emailed download links.
   'SITE_URL' => 'https://aiuseflow.com',
 ];

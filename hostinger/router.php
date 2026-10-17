@@ -6,7 +6,7 @@ if ($uri === '/category.html' && preg_match('/^[a-z0-9-]+$/', $_GET['c'] ?? ''))
 $run = function ($f, $q = []) use ($root) { $_GET = $q + $_GET; chdir("$root/api"); require "$root/api/$f.php"; return true; };
 if (preg_match('#^/go/([^/]+)/?$#', $uri, $m)) return $run('go', ['slug' => $m[1]]);
 if (preg_match('#^/api/auth/([a-z]+)/?$#', $uri, $m)) return $run('auth', ['action' => $m[1]]);
-if (preg_match('#^/api/(subscribe|track|stats|auth|account|interest|order|admin|download)/?$#', $uri, $m)) return $run($m[1]);
+if (preg_match('#^/api/(subscribe|track|stats|auth|account|interest|order|admin|download|chat|community|submit|moderate)/?$#', $uri, $m)) return $run($m[1]);
 if ($uri === '/deals') { readfile("$root/deals/index.html"); return true; }
 if (is_file($root . $uri)) return false;
 if (is_dir($root . $uri) && is_file($root . rtrim($uri, '/') . '/index.html')) return false;

@@ -97,7 +97,7 @@ function vs_current_user(): ?array {
 function vs_set_cookie(string $val, int $age): void {
   header('Set-Cookie: ' . VS_COOKIE . '=' . $val . '; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=' . $age, false);
 }
-function vs_public_user(array $u): array { return ['name' => $u['name'], 'email' => $u['email'], 'created' => $u['created'] ?? null, 'saved' => $u['saved'] ?? []]; }
+function vs_public_user(array $u): array { return ['name' => $u['name'], 'email' => $u['email'], 'created' => $u['created'] ?? null, 'saved' => $u['saved'] ?? [], 'has_password' => (string) ($u['pw'] ?? '') !== '', 'providers' => array_keys($u['providers'] ?? [])]; }
 
 // ---- SQLite: events, interest, rate limits (storage/vs.sqlite) ----
 function vs_db(): PDO {

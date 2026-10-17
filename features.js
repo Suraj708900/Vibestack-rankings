@@ -16,19 +16,23 @@ if(document.body.dataset.page==='home'){tj().then(d=>{const L=Object.values(all(
  const a=document.querySelector('[data-promo="homepage-hero"]');a?a.after(el):document.querySelector('main').prepend(el)})}
 // ---- compare page
 const pick=document.getElementById('cmp-pick');
-if(pick){const sels=[...pick.querySelectorAll('select')],out=document.getElementById('cmp-out');
- const q=(new URLSearchParams(location.search).get('tools')||'').split(',').filter(Boolean).slice(0,3);q.forEach((s,i)=>sels[i].value=s);
- tj().then(d=>{const M=all(d);
-  const draw=()=>{const ch=sels.map(s=>s.value).filter((v,i,a)=>v&&a.indexOf(v)===i&&M[v]);
+if(pick){const ins=[...pick.querySelectorAll('input[data-cmp]')],out=document.getElementById('cmp-out'),dl=document.getElementById('cmp-list');
+ fetch('/data/compare-index.json').then(r=>r.json()).then(M=>{const cnt={};Object.values(M).forEach(x=>cnt[x.n.toLowerCase()]=(cnt[x.n.toLowerCase()]||0)+1);
+  const lab={},bylab={};Object.entries(M).forEach(([s,x])=>{const l=cnt[x.n.toLowerCase()]>1?`${x.n} (${s})`:x.n;lab[s]=l;bylab[l.toLowerCase()]=s;bylab[s]=s});
+  dl.innerHTML=Object.keys(M).sort((a,b)=>lab[a].localeCompare(lab[b])).map(s=>`<option value="${H(lab[s])}"></option>`).join('');
+  const q=(new URLSearchParams(location.search).get('tools')||'').split(',').filter(s=>M[s]).slice(0,3);q.forEach((s,i)=>ins[i].value=lab[s]);
+  const fd=d=>d?new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+  const draw=()=>{const ch=ins.map(i=>bylab[i.value.trim().toLowerCase()]).filter((v,i,a)=>v&&a.indexOf(v)===i);
    const u=new URL(location.href);ch.length?u.searchParams.set('tools',ch.join(',')):u.searchParams.delete('tools');history.replaceState(null,'',u.pathname+u.search.replace(/%2C/g,','));
    if(ch.length<2){out.innerHTML='<p class="sub">Choose at least two tools above.</p>';return}
-   const R=ch.map(s=>M[s]);const fr=t=>(t.tags||[]).includes('free-tier')||/free/i.test(t.price)?'Yes (per listing; confirm on official site)':'Not listed';
-   const row=(l,f)=>`<tr><th>${l}</th>${R.map(x=>`<td>${f(x)}</td>`).join('')}</tr>`;
-   out.innerHTML=`<div style="overflow-x:auto"><table class="tbl cmp-tbl"><tr><th></th>${R.map(x=>`<th><a href="/tools/${x.s}.html">${H(x.t.name)}</a></th>`).join('')}</tr>`
-    +row('Category &amp; rank',x=>x.ranks.map(([c,r])=>`#${r} in <a href="/category/${c.id}.html">${H(c.name)}</a>`).join(' · '))+row('Pricing',x=>H(x.t.price))+row('Free tier',x=>fr(x.t))
-    +row('Best for',x=>H(x.ranks[0][0].q))+row('Tags',x=>H((x.t.tags||[]).join(', ')))+row('Verdict',x=>H(x.t.verdict))
-    +row('Official site',x=>`<a href="/go/${x.s}" data-tool="${x.s}" target="_blank" rel="sponsored nofollow noopener">Visit ${H(x.t.name)} ↗</a>`)+'</table></div><p class="sub">Pricing changes often; always check each official pricing page.</p>'};
-  sels.forEach(s=>s.addEventListener('change',draw));draw()})}
+   const R=ch.map(s=>Object.assign({s},M[s]));const row=(l,f)=>`<tr><th>${l}</th>${R.map(x=>`<td>${f(x)}</td>`).join('')}</tr>`;const na='<span class="sub">N/A</span>';
+   out.innerHTML=`<div style="overflow-x:auto"><table class="tbl cmp-tbl"><tr><th></th>${R.map(x=>`<th><a href="${x.u}">${H(x.n)}</a></th>`).join('')}</tr>`
+    +row('Our rank',x=>x.rk?H(x.rk):'<span class="sub">Not in our rankings</span>')+row('Department',x=>x.d?H(x.d):na)
+    +row('Free plan',x=>x.fp&&x.ck?`${H(x.fp)} <span class="sub">(checked ${fd(x.ck)})</span>`:na)+row('Starting price',x=>x.sp?H(x.sp):(x.pn?H(x.pn)+' <span class="sub">(our note)</span>':na))
+    +row('Popularity',x=>x.tr?`Top ${x.tr.toLocaleString()} sites <span class="sub">(Tranco)</span>`:na)+row('Key features',x=>x.kf&&x.kf.length?'<ul>'+x.kf.map(k=>`<li>${H(k)}</li>`).join('')+'</ul>':na)
+    +row('Our verdict',x=>x.v?H(x.v):'<span class="sub">Not reviewed</span>')+row('What it is',x=>x.ds?H(x.ds):na)
+    +row('Official site',x=>`<a href="/go/${x.s}" data-tool="${x.s}" target="_blank" rel="sponsored nofollow noopener">Visit ${H(x.n)} ↗</a>`)+'</table></div><p class="sub">Pricing changes often; always check each official pricing page. Tranco is a public top-1M site list, not visitor numbers.</p>'};
+  ins.forEach(i=>{i.addEventListener('change',draw);i.addEventListener('input',()=>{if(bylab[i.value.trim().toLowerCase()]||!i.value)draw()})});draw()})}
 })();
 /* staggered scroll reveal (skipped for reduced motion / no IntersectionObserver) */
 (function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
