@@ -47,3 +47,34 @@ PAGES={
  S('Trademarks','Product names and logos belong to their owners. Their use here does not imply endorsement.')+
  S('No warranty','The site is provided "as is", without warranties. Use any listed tool at your own risk.')+CONTACT),
 }
+
+# Hostinger (aiuseflow.com) variant: PHP backend, AdSense-ready privacy policy. Enabled by make_dist.sh via LEGAL_VARIANT=hostinger.
+import os as _os
+NOTES={}
+if _os.environ.get('LEGAL_VARIANT')=='hostinger':
+  _PU='17 Oct 2026'
+  NOTES['privacy']=f'<p class="sub">Last updated {_PU}. This page is a plain-language summary provided for transparency and is not legal advice.</p>'
+  _A=lambda u,t=None:f'<a href="{u}" rel="noopener" target="_blank">{t or u}</a>'
+  PAGES['privacy']=('Privacy Policy','How AIUseFlow handles data: accounts, product orders, first-party analytics events, newsletter, cookies, Google AdSense and third-party advertising, and your choices.',
+   S('Who we are','AIUseFlow ("we", "us") at aiuseflow.com is an independent directory of AI tools for builders, run by Suraj Kamdev. The site is hosted by Hostinger.')+
+   S('Data we collect',
+     '<b>Accounts:</b> if you create an account we store your name, email address, a salted one-way hash of your password (Argon2id; never the password itself), your saved tools, your sign-up date and basic login-security counters, in private storage on our web server. You can delete your account and this data from the Account page at any time.',
+     '<b>Orders:</b> when you buy one of our digital products we store the product, order ID, payment method (UPI or PayPal), amount, your name, email address, the transaction ID you enter, the order status and payment date, so we can verify your payment and deliver your download link. Payments happen in your UPI app or on PayPal; we never see your bank or card details.',
+     '<b>Analytics events:</b> our own first-party endpoint counts clicks on outbound tool links (including /go/ links), promo impressions and clicks, promo-code and link copies, votes and product-interest clicks. Each event stores only its type, the item it relates to and a timestamp: no name, email, IP address or cookie identifier. Counts are used in aggregate to improve the site and to report to partners.',
+     '<b>Newsletter:</b> if you subscribe we store your email address so we can send the newsletter, and we may use an email service provider to deliver it. You can unsubscribe at any time.',
+     '<b>Security logs:</b> to prevent abuse, sign-up, login and order attempts are briefly rate-limited by IP address; these records are deleted automatically within 24 hours. Our host may also keep standard server logs.',
+     '<b>Submissions and messages:</b> if you submit a tool or contact us, we keep what you send so we can respond.')+
+   S('Cookies and local storage',
+     '<b>Session cookie:</b> when you log in we set one first-party, HttpOnly, signed cookie (<code>vs_session</code>) that keeps you signed in. It expires after 30 days or when you log out. It is strictly necessary for accounts and is not used for advertising.',
+     '<b>Analytics:</b> our first-party analytics does not set cookies. The site may use browser storage (for example session storage) to avoid counting the same promo impression twice in one visit, and to remember preferences such as the light/dark theme.',
+     'You can clear or block cookies and site storage in your browser settings; if you block the session cookie you will not be able to stay logged in.')+
+   S('Google AdSense and third-party advertising',
+     'We may show ads served by Google AdSense and other third-party advertising vendors. Third-party vendors, including Google, use cookies to serve ads based on a user\'s prior visits to this website or other websites.',
+     'Google\'s use of advertising cookies, including the DoubleClick cookie, enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the Internet.',
+     f'You can opt out of personalised advertising by visiting Google Ads Settings at {_A("https://adssettings.google.com")}. You can also opt out of some third-party vendors\' use of cookies for personalised advertising at {_A("https://www.aboutads.info")} (www.aboutads.info/choices).',
+     f'To learn how Google uses information from sites that use its services, see {_A("https://policies.google.com/technologies/partner-sites","How Google uses information from sites or apps that use our services")}. Where required (for example in the EEA and UK), we will ask for your consent before personalised ads or advertising cookies are used.')+
+   S('Affiliate and third-party links','Some outbound links are affiliate links. When you click through, the destination site and any affiliate network may set their own cookies and process data under their own privacy policies, which we do not control.')+
+   S('Sharing','We do not sell your personal data. We share data only with service providers needed to run the site (such as our web host, payment providers you choose, an email provider and advertising partners as described above), or where required by law.')+
+   S('Retention and your choices','We keep account data until you delete your account, order records as long as needed for delivery, support and accounting, and newsletter addresses until you unsubscribe. You can ask us for access to, correction of or deletion of data we hold about you.')+
+   S('Children','The site is not directed at children under 13 and we do not knowingly collect their data.')+
+   S('Changes','We may update this policy; the date above shows the latest version.')+CONTACT)

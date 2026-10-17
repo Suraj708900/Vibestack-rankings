@@ -6,7 +6,7 @@ SITE="$(cd "$(dirname "$0")/.." && pwd)"; HOST="$SITE/hostinger"
 OUT="${1:-/workspace/aiuseflow-dist}"; PRODUCTS="${2:-/workspace/products}"; BASE="${SITE_BASE:-https://aiuseflow.com}"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 cp -a "$SITE" "$TMP/site"; rm -rf "$TMP/site/.git" "$TMP/site/hostinger"; find "$TMP/site" -name __pycache__ -prune -exec rm -rf {} +
-( cd "$TMP/site" && SITE_BASE="$BASE" python3 build.py )
+( cd "$TMP/site" && SITE_BASE="$BASE" LEGAL_VARIANT=hostinger python3 build.py )
 sed -i "s#https://vibestack-rankings.vercel.app#$BASE#g" "$TMP/site/embed.js"
 # Rebrand (hostinger build only): VibeStack Rankings / VibeStack -> AIUseFlow in all text assets
 BRAND="${SITE_NAME:-AIUseFlow}"
@@ -18,7 +18,7 @@ rm -rf "$OUT/public_html"; mkdir -p "$OUT/public_html" "$OUT/private/products" "
 P="$OUT/public_html"
 ( cd "$TMP/site" && tar --exclude='./api' --exclude='./node_modules' --exclude='*.py' --exclude='*.md' --exclude='./package.json' \
     --exclude='./vercel.json' --exclude='./.vercelignore' --exclude='./.gitignore' --exclude='./content' --exclude='__pycache__' -cf - . ) | ( cd "$P" && tar -xf - )
-mkdir -p "$P/api"; cp "$HOST"/api/*.php "$P/api/"; cp "$HOST/htaccess" "$P/.htaccess"
+mkdir -p "$P/api"; cp "$HOST"/api/*.php "$P/api/"; cp "$HOST/htaccess" "$P/.htaccess"; cp "$HOST/ads.txt" "$P/ads.txt"
 printf '<FilesMatch "^_">\n  Require all denied\n</FilesMatch>\n' > "$P/api/.htaccess"
 python3 "$HOST/make_404.py" "$P"
 python3 "$HOST/scrub_email.py" "$P"

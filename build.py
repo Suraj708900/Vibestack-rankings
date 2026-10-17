@@ -168,7 +168,7 @@ LATEST='<section class="latest"><h2>Latest from the blog</h2><div class="sc-grid
 urls.append('/submit.html')
 import legal
 for k,(lt,ld_,lb) in legal.PAGES.items():
-    page(f'/{k}.html',f'{lt} · {SITE}',ld_,f'<article class="post"><h1>{lt}</h1>'+legal.NOTE+lb+'</article>'); urls.append(f'/{k}')
+    page(f'/{k}.html',f'{lt} · {SITE}',ld_,f'<article class="post"><h1>{lt}</h1>'+getattr(legal,'NOTES',{}).get(k,legal.NOTE)+lb+'</article>'); urls.append(f'/{k}')
     _f=open(f'{k}.html').read().replace(f'{BASE}/{k}.html',f'{BASE}/{k}'); open(f'{k}.html','w').write(_f)
 page('/submit.html',f'Submit a tool · {SITE}','Suggest an AI tool for VibeStack Rankings. Rankings are editorial and never sold.',
  '<h1>Submit a tool</h1><p class="sub">Know an AI tool vibe coders should know about? Send it in. Every submission is reviewed; rankings are editorial and never sold. Want a paid, clearly labelled placement instead? See <a href="/featured.html">Get featured</a>.</p>'

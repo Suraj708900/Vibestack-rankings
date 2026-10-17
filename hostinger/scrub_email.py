@@ -20,3 +20,13 @@ cj=os.path.join(P,'checkout.js')
 if os.path.exists(cj):
   s=open(cj).read(); s2=s.replace("to <b>'+H(C.paypal_email)+'</b> on PayPal","via the PayPal button below")
   if s2!=s: open(cj,'w').write(s2); print('checkout.js: payee address hidden')
+# Footer label: "Privacy" -> "Privacy Policy" on every page; pages with a <footer> but no privacy link get one.
+m=0
+for dp,_,fs in os.walk(P):
+  for f in fs:
+    if not f.endswith('.html'): continue
+    p=os.path.join(dp,f); s=open(p,encoding='utf-8',errors='surrogateescape').read(); o=s
+    s=s.replace('<a href="/privacy">Privacy</a>','<a href="/privacy">Privacy Policy</a>')
+    if '<footer' in s and 'href="/privacy"' not in s: s=s.replace('</footer>','<p><a href="/privacy">Privacy Policy</a></p></footer>',1)
+    if s!=o: open(p,'w',encoding='utf-8',errors='surrogateescape').write(s); m+=1
+print('footer privacy label: files changed',m)

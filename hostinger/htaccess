@@ -6,6 +6,7 @@ AddDefaultCharset utf-8
 AddType application/manifest+json .webmanifest
 AddType image/webp .webp
 AddType image/avif .avif
+AddType text/plain .txt
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
@@ -32,6 +33,9 @@ RewriteRule ^(package(-lock)?\.json|vercel\.json|config\.php)$ - [F,L]
 # Legacy redirect: /category.html?c=<cat> -> /category/<cat>.html
 RewriteCond %{QUERY_STRING} (^|&)c=([a-z0-9-]+)(&|$)
 RewriteRule ^category\.html$ /category/%2.html? [R=301,L]
+
+# Alias
+RewriteRule ^privacy-policy/?$ https://aiuseflow.com/privacy [R=301,L]
 
 # Serverless function equivalents
 RewriteRule ^go/([^/]+)/?$ api/go.php?slug=$1 [QSA,L]
