@@ -30,3 +30,13 @@ for dp,_,fs in os.walk(P):
     if '<footer' in s and 'href="/privacy"' not in s: s=s.replace('</footer>','<p><a href="/privacy">Privacy Policy</a></p></footer>',1)
     if s!=o: open(p,'w',encoding='utf-8',errors='surrogateescape').write(s); m+=1
 print('footer privacy label: files changed',m)
+# Google AdSense loader in <head> (skip redirect stubs, admin pages, Google verification file)
+ADS='<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5844991183992728" crossorigin="anonymous"></script>'
+a=0
+for dp,_,fs in os.walk(P):
+  for f in fs:
+    if not f.endswith('.html') or f.startswith('admin') or re.match(r'google[0-9a-f]+\.html$',f): continue
+    p=os.path.join(dp,f); s=open(p,encoding='utf-8',errors='surrogateescape').read()
+    if 'http-equiv="refresh"' in s or 'ca-pub-5844991183992728' in s or '</head>' not in s: continue
+    open(p,'w',encoding='utf-8',errors='surrogateescape').write(s.replace('</head>',ADS+'</head>',1)); a+=1
+print('adsense head: files changed',a)
