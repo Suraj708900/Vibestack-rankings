@@ -43,13 +43,13 @@ page('/about.html',_at,_ad,
  '<p class="lead">Hi, I am Suraj Kumar. I started AIUseFlow so that anyone can find the right AI tool for the job without spending hours on research.</p>'
  '<h2>Our mission</h2><p>Help developers, creators, students and small-business owners choose the right AI tool quickly and with confidence, with clear verdicts, real pricing notes and direct links to official sites.</p>'
  '<h2>Our vision</h2><p>A trustworthy, free guide to AI tools in many Indian languages, so language is never a barrier to learning new technology. We are starting with <a href="/hi/" lang="hi">हिन्दी</a>.</p>'
- '<h2>How we rank</h2><ul><li>Rankings are editorial: we pick the top tools per task (coding agents, app builders, databases, hosting, AI APIs, agent frameworks, video and voice) and write a short verdict for each.</li>'
+ '<h2>How we rank</h2><ul><li>Rankings are editorial: we pick the top tools per task (<a href="/category/coding-agents.html">coding agents</a>, <a href="/category/app-builders.html">app builders</a>, databases, hosting, AI APIs, agent frameworks, video and voice) and write a short verdict for each.</li>'
  '<li>Pricing notes always point to the official pricing page. Prices and free tiers change often, so confirm on the official site before you buy.</li>'
- '<li>We do not invent statistics, user counts or discount codes. Directory listings link to official sites that were checked live, and descriptions come from each tool&rsquo;s own website.</li>'
+ '<li>We do not invent statistics, user counts or discount codes. <a href="/directory/">Directory listings</a> link to official sites that were checked live, and descriptions come from each tool&rsquo;s own website.</li>'
  '<li>Popularity hints in the directory use the public <a href="https://tranco-list.eu/" rel="noopener">Tranco list</a> and GitHub data; we never estimate traffic.</li></ul>'
  '<h2>Affiliate links and sponsored placements</h2><p>Some links are affiliate links, so we may earn a commission at no extra cost to you. Rankings are never sold, and sponsored listings are always labelled. See the <a href="/disclaimer">disclaimer</a> and <a href="/featured.html">sponsored placement options</a>.</p>'
  '<h2>Our own products</h2><p>We also sell a few paid digital products (kits and guides). They are listed on the <a href="/products.html">products page</a> and are clearly marked as our own.</p>'
- '<h2>Get in touch</h2><p>Questions, corrections or partnerships: use the <a href="/contact.html">contact page</a>. Know a tool we should cover? <a href="/submit.html">Submit a tool</a>.</p></article>',
+ '<h2>Get in touch</h2><p>Questions, corrections or partnerships: use the <a href="/contact.html">contact page</a>. Know a tool we should cover? <a href="/submit.html">Submit a tool</a>.</p><p>Want our current top picks on your own blog or docs? Use the free <a href="/embed.html">AI tools embed widget</a>, or browse our <a href="/agent-tools.html">open-source agent tools</a> with setup code.</p></article>',
  typ='profile',extra=_ABOUT_LD('/about.html','en',_at,_ad)+ld(bcld([('Home','/'),('About',None)])),image=OWNER['photo'],alts=_alts('/about.html'))
 urls.append('/about.html')
 

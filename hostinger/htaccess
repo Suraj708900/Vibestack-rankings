@@ -78,6 +78,7 @@ RewriteRule ^(privacy|terms|refund|disclaimer|login|signup|account)\.html$ https
 
 # Alias
 RewriteRule ^privacy-policy/?$ https://aiuseflow.com/privacy [R=301,L]
+RewriteRule ^playground/?$ https://aiuseflow.com/ai-playground [R=301,L]
 
 # Serverless function equivalents
 RewriteRule ^go/([^/]+)/?$ api/go.php?slug=$1 [QSA,L]

@@ -64,7 +64,7 @@ _TJS=r"""<script>(function(){var secs=document.querySelectorAll('.pt-sec');funct
 secs.forEach(function(sec){sec.querySelectorAll('.pt-chips button').forEach(function(b){b.onclick=function(){sec.querySelectorAll('.pt-chips button').forEach(function(x){x.classList.toggle('on',x===b)});sec.dataset.dep=b.dataset.dep;sec.dataset.lim=24;apply(sec)}});sec.querySelector('.pt-more').onclick=function(){sec.dataset.lim=(+(sec.dataset.lim||24))+24;apply(sec)};apply(sec)});
 function tab(){var h=location.hash==='#ai-plus'?'ai-plus':'ai-free';document.querySelectorAll('.pt-tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.tab===h)})}window.addEventListener('hashchange',tab);tab()})();</script>"""
 
-page('/products.html',f'AI Kits, Prompt Libraries & Toolkits · {SITE}','AI learning kits, prompt libraries, vibe coding starter kit, business toolkits, live training and AI receptionist setup. Pay by UPI or PayPal; guide book included.',
+page('/products.html',f'AI Kits, Prompt Libraries & Toolkits · {SITE}','AI learning kits, prompt libraries, vibe coding starter kit, business toolkits, live training and AI receptionist setup. Pay by UPI or PayPal.',
  '<section class="p-hero"><h1>AI products for learners and small businesses</h1><p class="p-hi">Practical AI tools and training, in plain English.</p>'
  '<p class="sub">Our own products, built by Suraj Kumar. All products are paid; each includes its guide book. Pay by UPI (India) or PayPal (international), then submit your transaction ID and we email your download link after confirming the payment.</p></section>'
  '<h2>Our paid AI products</h2><div class="sc-grid p-grid">'+''.join(_pcard(p,i<2) for i,p in enumerate(P_LIST))+'</div>'+_TOOLSEC+_TJS,extra=_LD)

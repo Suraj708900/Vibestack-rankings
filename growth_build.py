@@ -222,7 +222,7 @@ for s,v in tools.items():
 _altidx=('<nav class="crumbs sub" aria-label="Breadcrumb"><a href="/">Home</a> › Alternatives</nav><h1>AI tool alternatives</h1><p class="sub">Alternatives for every tool in our rankings, with verified free plans, prices and popularity. Prefer self-hosting? See <a href="/open-source/">open-source alternatives</a>.</p>'
   +''.join(f'<h2>{E(c["name"])}</h2><div class="g-list">'+''.join(f'<a class="card g-li" href="/alternatives/{slug(t["name"])}.html"><b>{E(t["name"])} alternatives</b><span class="sub">{_ALTN[slug(t["name"])]} options compared</span></a>' for t in c['tools'] if slug(t['name']) in _ALTN)+'</div>' for c in cats if any(slug(t['name']) in _ALTN for t in c['tools']))
   +'<h2>Open-source alternatives</h2><div class="g-list">'+''.join(f'<a class="card g-li" href="/open-source/alternatives/{a[0]}/"><b>Open-source {E(a[1])} alternatives</b><span class="sub">{E(a[2])}</span></a>' for a in _OALTS)+'</div>')
-page('/alternatives/',f'AI Tool Alternatives: Compare Free & Paid Options · {SITE}','Find alternatives to popular AI tools like Cursor, Claude Code, Lovable, Supabase and ElevenLabs, with verified free plans, starting prices and links to compare.',_altidx,extra=ld(bcld([('Home','/'),('Alternatives',None)])))
+page('/alternatives/',f'AI Tool Alternatives: Compare Free & Paid Options · {SITE}','Find alternatives to popular AI tools like Cursor, Claude Code, Lovable, Supabase and ElevenLabs, with verified free plans, starting prices and compare links.',_altidx,extra=ld(bcld([('Home','/'),('Alternatives',None)])))
 urls.append('/alternatives/')
 # ---------------- recently added (real first-seen dates) + Atom feed ----------------
 _FSP='data/first-seen.json'; _FS=json.load(open(_FSP)) if os.path.exists(_FSP) else {}
@@ -274,7 +274,7 @@ for dte in sorted(_byd,reverse=True)[:10]:
           +''.join(f'<a class="card g-li" href="{u}"><b>{E(n)}</b><span class="sub">{E(clip(d,110))}</span></a>' for _,_,_,n,u,d,_ in L[:cap])+'</div>'
           +(f'<p><a href="{hub}">See all {len(L)} →</a></p>' if len(L)>cap else '')+'</div>')
     _rec+='</section>'
-page('/recently-added.html',f'Recently Added AI Tools, APIs & Guides · {SITE}','The newest AI tools, open-source projects, free APIs and guides added to AIUseFlow, newest first, with the real date each one first appeared. Atom feed included.',_rec+_GJS,
+page('/recently-added.html',f'Recently Added AI Tools, APIs & Guides · {SITE}','The newest AI tools, open-source projects, free APIs and guides added to AIUseFlow, newest first, with the real date each one first appeared. Atom feed.',_rec+_GJS,
      extra=f'<link rel="alternate" type="application/atom+xml" title="{SITE}: recently added" href="{BASE}/feed.xml">'+ld(bcld([('Home','/'),('Recently added',None)])))
 urls.append('/recently-added.html')
 _X=lambda s:html.escape(str(s),quote=False)
