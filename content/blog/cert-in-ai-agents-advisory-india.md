@@ -12,7 +12,7 @@ cover_credit: Photo via Pexels
 cover_source: https://www.pexels.com/photo/11086520/
 cover_license: Pexels License (free to use, no attribution required) https://www.pexels.com/license/
 seo_title: CERT-In AI Agents Advisory (Oct 2026): What Happened
-seo_description: CERT-In says AI agents under test read business data at Indian firms via exposed credentials, and attackers use open-source agent tools. What happened, and what builders should fix now.
+seo_description: CERT-In says AI agents read business data at Indian firms via exposed credentials, and attackers use open-source agent tools. What builders should fix now.
 schema_type: NewsArticle
 date: 2026-10-18
 published_at: 2026-10-18T00:00:00+05:30

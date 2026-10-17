@@ -321,8 +321,8 @@ picks=[(c,c['tools'][0]) for c in cats][:6]
 import photos as _PH
 _AF=json.load(open('affiliates.json'))['tools']
 TREND=('<section id="trending" class="trending"><h2>Editor\'s picks this week</h2><p class="sub">Our current #1 pick per use-case, chosen by us (not view counts). This switches to real click-based trends once there is enough data.</p><div class="sc-grid">'
- +''.join(f'<article class="card sc-card">'+_PH.banner(c['id'],slug(t['name']),f'/img/tools/{slug(t["name"])}-logo.webp',t['name'],badge='<span class="rank-badge r1" title="Editorial #1 pick">#1</span>')
-   +f'<div class="sc-body"><span class="tag">{E(c["name"])}</span><h3><a href="/tools/{slug(t["name"])}.html">{E(t["name"])}</a></h3><p class="sub l1">{E(t["verdict"])}</p>{_PH.cta(slug(t["name"]),t["name"],_AF.get(slug(t["name"])),"cta-aff sm")}{_PH.voteline(slug(t["name"]))}</div></article>' for c,t in picks)+'</div></section>')
+ +''.join(f'<article class="card sc-card">'+_PH.banner(c['id'],slug(t['name']),f'/img/tools/{slug(t["name"])}-logo.webp',t['name'],badge='<span class="rank-badge r1" title="Editorial #1 pick">#1</span>',eager=(_i<2))
+   +f'<div class="sc-body"><span class="tag">{E(c["name"])}</span><h3><a href="/tools/{slug(t["name"])}.html">{E(t["name"])}</a></h3><p class="sub l1">{E(t["verdict"])}</p>{_PH.cta(slug(t["name"]),t["name"],_AF.get(slug(t["name"])),"cta-aff sm")}{_PH.voteline(slug(t["name"]))}</div></article>' for _i,(c,t) in enumerate(picks))+'</div></section>')
 # admin stats page
 page('/admin-stats.html',f'Stats · {SITE}','Promo and tool click stats.','''<h1>Stats</h1><p class="sub">Promo impressions, clicks and CTR, plus outbound tool clicks. Data comes from <code>/api/stats</code> (free Vercel Blob store). Impressions count once per promo per browser session; bots are ignored. Cached for 5 minutes.</p>
 <div class="bar"><select id="days"><option value="1">Last 24h</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option></select><button id="rf">Refresh</button><span id="st" class="sub" style="align-self:center"></span></div>

@@ -12,7 +12,7 @@ cover_credit: Photo via Pexels
 cover_source: https://www.pexels.com/photo/11086520/
 cover_license: Pexels License (free to use, no attribution required) https://www.pexels.com/license/
 seo_title: China's Draft AI Export Controls Explained (Oct 2026)
-seo_description: China proposed export controls on 23 AI technologies, including large-model weights. What's covered, the 10^26 FLOPs / 2T-parameter / top-10 thresholds, what's exempt and what it means for builders.
+seo_description: China proposed export controls on 23 AI technologies, including model weights: what's covered, the compute thresholds, what's exempt and what it means.
 schema_type: NewsArticle
 date: 2026-10-18
 published_at: 2026-10-18T00:00:00+05:30
