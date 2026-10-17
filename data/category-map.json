@@ -1,0 +1,21 @@
+{
+ "_note": "16 primary categories (owner brief) -> live directory departments. 'presentations' and 'business' have no department yet: curated slugs shown as hub sections until the taxonomy migration (growth/phase2-plan.md section 2a).",
+ "categories": [
+  {"id": "coding-agents", "dept": "coding-agents", "also": ["ides"], "en": "Coding agents, AI IDEs and code assistants that write, edit and review code.", "hi": "कोड लिखने, एडिट करने और रिव्यू करने वाले कोडिंग एजेंट, AI IDE और कोड असिस्टेंट।"},
+  {"id": "app-builders", "dept": "app-builders", "en": "Prompt-to-app builders for websites and web apps.", "hi": "प्रॉम्प्ट से वेबसाइट और वेब ऐप बनाने वाले बिल्डर।"},
+  {"id": "chatbots", "dept": "chatbots", "en": "AI assistants and chatbot platforms.", "hi": "AI असिस्टेंट और चैटबॉट प्लेटफ़ॉर्म।"},
+  {"id": "models", "dept": "ai-apis-models", "en": "Model APIs, routers and inference providers.", "hi": "मॉडल APIs, राउटर और इनफरेंस प्रोवाइडर।"},
+  {"id": "image", "dept": "image", "en": "Image generation, editing and upscaling.", "hi": "इमेज बनाना, एडिट करना और अपस्केल करना।"},
+  {"id": "video", "dept": "video", "en": "AI video generation, avatars and editing.", "hi": "AI वीडियो जनरेशन, अवतार और एडिटिंग।"},
+  {"id": "voice-audio", "dept": "audio-voice", "en": "Text-to-speech, speech-to-text, voice agents and music.", "hi": "टेक्स्ट-टू-स्पीच, स्पीच-टू-टेक्स्ट, वॉइस एजेंट और म्यूज़िक।"},
+  {"id": "writing", "dept": "writing", "en": "AI writing, copy and content tools.", "hi": "AI लेखन, कॉपी और कंटेंट टूल्स।"},
+  {"id": "research", "dept": "research", "en": "AI search and research assistants.", "hi": "AI सर्च और रिसर्च असिस्टेंट।"},
+  {"id": "productivity", "dept": "productivity", "en": "Notes, meetings, email and everyday productivity.", "hi": "नोट्स, मीटिंग, ईमेल और रोज़ के काम।"},
+  {"id": "marketing", "dept": "marketing-seo", "en": "Marketing, SEO and ad creative tools.", "hi": "मार्केटिंग, SEO और विज्ञापन क्रिएटिव टूल्स।"},
+  {"id": "design", "dept": "design", "en": "UI, graphic and brand design with AI.", "hi": "AI के साथ UI, ग्राफ़िक और ब्रांड डिज़ाइन।"},
+  {"id": "automation", "dept": "automation-agents", "en": "Workflow automation and autonomous agents.", "hi": "वर्कफ़्लो ऑटोमेशन और ऑटोनॉमस एजेंट।"},
+  {"id": "presentations", "dept": null, "slugs": ["gamma", "beautiful-ai", "pitch", "slideswizard", "ai-for-google-slides"], "en": "Slide decks and presentations from a prompt.", "hi": "प्रॉम्प्ट से स्लाइड डेक और प्रेज़ेंटेशन।"},
+  {"id": "education", "dept": "education", "en": "Learning, tutoring and study tools.", "hi": "पढ़ाई, ट्यूटरिंग और स्टडी टूल्स।"},
+  {"id": "business", "dept": null, "slugs": ["fireflies-ai", "sybill", "salesagent-chat", "fynk", "firmos", "power-bi", "metabase", "glide", "durable", "botpress", "workbot", "cald-ai", "ai-voice-agents", "cykel", "brevo"], "en": "Sales, support, finance, legal and analytics tools for small businesses.", "hi": "छोटे बिज़नेस के लिए सेल्स, सपोर्ट, फाइनेंस, लीगल और एनालिटिक्स टूल्स।"}
+ ]
+}

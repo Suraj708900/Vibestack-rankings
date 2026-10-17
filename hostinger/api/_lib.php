@@ -109,10 +109,13 @@ function vs_db(): PDO {
     CREATE TABLE IF NOT EXISTS interest (id TEXT NOT NULL, ts INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS hits (k TEXT NOT NULL, ts INTEGER NOT NULL);
     CREATE INDEX IF NOT EXISTS hits_k ON hits(k, ts);
-    CREATE TABLE IF NOT EXISTS subscribers (email TEXT PRIMARY KEY, ts INTEGER NOT NULL, synced INTEGER NOT NULL DEFAULT 0);');
+    CREATE TABLE IF NOT EXISTS subscribers (email TEXT PRIMARY KEY, ts INTEGER NOT NULL, synced INTEGER NOT NULL DEFAULT 0);
+    CREATE TABLE IF NOT EXISTS contact_messages (id TEXT PRIMARY KEY, ts INTEGER NOT NULL, name TEXT NOT NULL, email TEXT NOT NULL, subject TEXT NOT NULL, body TEXT NOT NULL, lang TEXT NOT NULL DEFAULT \'en\', ip_hash TEXT NOT NULL, ua TEXT NOT NULL DEFAULT \'\', mailed INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT \'new\');
+    CREATE INDEX IF NOT EXISTS contact_ts ON contact_messages(ts);');
   return $db;
 }
 function vs_log_event(string $kind, string $type, string $id): void {
+  if (vs_cfg('STAGING')) return; // preview.aiuseflow.com: never write analytics
   $st = vs_db()->prepare('INSERT INTO ev(day,kind,type,id,ts) VALUES(?,?,?,?,?)');
   $st->execute([gmdate('Y-m-d'), $kind, $type, $id, (int) (microtime(true) * 1000)]);
 }

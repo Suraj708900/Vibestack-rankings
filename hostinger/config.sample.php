@@ -12,6 +12,13 @@ return [
   'RESEND_FROM' => '',
   // Public contact address shown in download error messages. '' = "Contact us via aiuseflow.com".
   'SUPPORT_EMAIL' => '',
+  // Contact form (/api/contact): messages are stored in storage/vs.sqlite (table contact_messages) first, then mailed with PHP mail().
+  // CONTACT_FROM must be an address on aiuseflow.com (SPF). Create the contact@ mailbox in hPanel -> Emails first.
+  'CONTACT_TO' => 'contact@aiuseflow.com',
+  'CONTACT_FROM' => 'no-reply@aiuseflow.com',
+  'CONTACT_DAILY_CAP' => 100,
+  // true ONLY on preview.aiuseflow.com: no analytics writes, no contact e-mails (messages are still stored).
+  'STAGING' => false,
   // Social login (buttons stay hidden until set). Google: OAuth Web client ID (public), Authorized JavaScript origins https://aiuseflow.com and https://www.aiuseflow.com.
   'GOOGLE_CLIENT_ID' => '',
   // GitHub OAuth App. Authorization callback URL: https://aiuseflow.com/api/oauth_github.php

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="144" viewBox="0 0 700 144">
+<svg x="10" y="11" width="122" height="122" viewBox="0 0 128 128">
+<defs>
+ <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#162447"/><stop offset=".55" stop-color="#0A1330"/><stop offset="1" stop-color="#0B1029"/></linearGradient>
+ <linearGradient id="flow" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#6975FF"/><stop offset=".50" stop-color="#7C65F9"/><stop offset="1" stop-color="#30E3ED"/></linearGradient>
+ <linearGradient id="flow2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#66E5FC"/><stop offset=".57" stop-color="#2CBDEB"/><stop offset="1" stop-color="#7060F8"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#478AFB" stop-opacity=".15"/><stop offset="1" stop-color="#478AFB" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="0" y="0" width="128" height="128" rx="30" fill="url(#base)"/>
+<rect x="1" y="1" width="126" height="126" rx="29" fill="none" stroke="#FFFFFF" stroke-opacity=".11" stroke-width="2"/>
+<circle cx="62" cy="66" r="59" fill="url(#glow)"/>
+<!-- strong curve around nucleus / a flowing lowercase 'a' and orbit -->
+<path d="M88 42 C75 33 58 36 46 48 C28 66 35 91 55 99 C74 107 94 99 100 81" fill="none" stroke="url(#flow)" stroke-width="12" stroke-linecap="round"/>
+<path d="M40 87 C46 66 58 53 74 56 C89 59 93 75 82 82 C72 90 61 82 66 70" fill="none" stroke="url(#flow2)" stroke-width="10" stroke-linecap="round"/>
+<path d="M98 80 C108 69 107 51 96 40" fill="none" stroke="#70EFF7" stroke-width="9" stroke-linecap="round"/>
+<path d="M88 41 L97 36 L104 44" fill="none" stroke="#78EBFA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="39" cy="38" r="3.5" fill="#75F4F5"/>
+<circle cx="112" cy="89" r="2.9" fill="#786DFF"/>
+</svg>
+<text x="153" y="84" font-size="57" font-family="Inter, Inter Display, Arial, sans-serif" font-weight="800" letter-spacing="-2.5"><tspan fill="#F1F5FF">AI</tspan><tspan fill="#6DE8F6">Use</tspan><tspan fill="#F1F5FF">Flow</tspan></text>
+<text x="157" y="110" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="12" letter-spacing="2.8" fill="#9CADCC">DISCOVER  ·  COMPARE  ·  EXPLORE</text>
+</svg>

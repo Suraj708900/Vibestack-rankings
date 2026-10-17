@@ -16,35 +16,69 @@ SITE='VibeStack Rankings'; ROOT=os.path.dirname(os.path.abspath(__file__)); os.c
 E=lambda s:html.escape(str(s),quote=True)
 slug=lambda s:re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-')
 d=json.load(open('tools.json')); cats=d['categories']; UPD=d['updated']
-_NAVP=[('/','Rankings'),('/new.html','New this week'),('/blog/','Blog'),('/directory/','Directory'),('/open-source/','Open Source'),('/ai-playground','Playground'),('/compare.html','Compare')]
-_NAVM=[('/agent-tools.html','Agent Tools'),('/products.html','Products'),('/free-apis/','Free APIs'),('/alternatives/','Alternatives'),('/recently-added.html','Recently added'),('/deals/','Deals'),('/submit.html','Submit a tool'),('/hosting/hostinger.html','Hosting'),('/featured.html','Get featured'),('https://devresources-showcase.vercel.app','Showcase'),('/#newsletter','Newsletter')]
 _SUN='<svg class="ti ti-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>'
 _MOON='<svg class="ti ti-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>'
 _AUTO='<svg class="ti ti-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" class="fill"/></svg>'
-NAV=('<header class="site-hdr"><nav class="nav" aria-label="Main"><a class="logo" href="/">VibeStack Rankings</a>'
- '<div class="nav-menu" id="nav-menu">'+''.join(f'<a class="np" href="{u}">{t}</a>' for u,t in _NAVP)
- +'<div class="nav-more"><button type="button" class="np nav-more-btn" aria-expanded="false" aria-controls="nav-more-list">More <svg viewBox="0 0 24 24" aria-hidden="true" class="chev"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-more-list" id="nav-more-list">'
- +''.join(f'<a class="np" href="{u}"'+(' rel="noopener"' if u.startswith('http') else '')+f'>{t}</a>' for u,t in _NAVM)+'</div></div>'
- '<a class="np nav-auth" href="/login">Log in</a></div>'
- '<div class="nav-tools"><button type="button" class="sx-btn" data-search aria-label="Search AI tools, guides and categories (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="sx-ph">Search AI tools, guides…</span><kbd>Ctrl K</kbd></button>'
- '<button type="button" class="theme-btn" data-theme-btn aria-label="Theme: follow system (click for light)" title="Theme">'+_SUN+_MOON+_AUTO+'</button>'
- '<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button></div></nav></header>')
-FOOT=('<footer class="ft"><div class="ft-in"><div class="ft-grid">'
- '<div class="ft-brand"><a class="logo" href="/">VibeStack Rankings</a><p>Opinionated, hands-on picks of AI tools for vibe coders and indie builders: honest verdicts, pricing notes and official links.</p></div>'
- '<div class="ft-col"><h2>Explore</h2><ul><li><a href="/">Rankings</a></li><li><a href="/new.html">New this week</a></li><li><a href="/directory/">Directory</a></li><li><a href="/agent-tools.html">Agent Tools</a></li><li><a href="/open-source/">Open source</a></li><li><a href="/free-apis/">Free APIs</a></li><li><a href="/ai-playground">AI Playground</a></li><li><a href="/alternatives/">Alternatives</a></li><li><a href="/recently-added.html">Recently added</a></li><li><a href="/compare.html">Compare</a></li><li><a href="/deals/">Deals</a></li></ul></div>'
- '<div class="ft-col"><h2>Categories</h2><ul>'+''.join(f'<li><a href="/category/{c["id"]}.html">{E(c["name"])}</a></li>' for c in cats)+'</ul></div>'
- '<div class="ft-col"><h2>Resources</h2><ul><li><a href="/blog/">Blog</a></li><li><a href="/products.html">Products</a></li><li><a href="/hosting/hostinger.html">Hosting</a></li><li><a href="/submit.html">Submit a tool</a></li><li><a href="/featured.html">Advertise / Get featured</a></li></ul></div>'
- '<div class="ft-col"><h2>Company</h2><ul><li><a href="/about.html">About &amp; how we rank</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/refund">Refund policy</a></li><li><a href="/disclaimer">Disclaimer</a></li></ul></div>'
- '</div><p class="ft-disc"><b>Affiliate disclosure:</b> some links may be affiliate links, so we may earn a commission at no extra cost to you. Rankings are never sold; sponsored listings are always labeled.</p>'
- '<div class="ft-bot"><span>© 2026 VibeStack Rankings by Suraj Kamdev</span><a href="mailto:kamdevsuraj03@gmail.com">kamdevsuraj03@gmail.com</a></div></div></footer>')
+# ---- i18n (static string tables; see i18n/*.json) ----
+I18N={l:json.load(open(f'i18n/{l}.json')) for l in ('en','hi')}
+def T(lang,k): return I18N.get(lang,{}).get(k) or I18N['en'].get(k) or k
+LANGS_AVAILABLE=[('en','English','/'),('hi','हिन्दी','/hi/')]
+LANGS_PLANNED=[('bn','বাংলা'),('ta','தமிழ்'),('te','తెలుగు'),('mr','मराठी'),('gu','ગુજરાતી'),('es','Español'),('pt','Português'),('ar','العربية'),('ur','اردو')]
+HI_PATHS={'/':'/hi/','/about.html':'/hi/about.html','/contact.html':'/hi/contact.html','/categories/':'/hi/categories/'}  # extended in owner_build.py
+# 16 primary categories -> live directory department pages (presentations/business are hub sections until they get their own department)
+CAT16=[('coding-agents','/directory/coding-agents.html'),('app-builders','/directory/app-builders.html'),('chatbots','/directory/chatbots.html'),('models','/directory/ai-apis-models.html'),
+ ('image','/directory/image.html'),('video','/directory/video.html'),('voice-audio','/directory/audio-voice.html'),('writing','/directory/writing.html'),('research','/directory/research.html'),
+ ('productivity','/directory/productivity.html'),('marketing','/directory/marketing-seo.html'),('design','/directory/design.html'),('automation','/directory/automation-agents.html'),
+ ('presentations','/categories/#presentations'),('education','/directory/education.html'),('business','/categories/#business')]
+_GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>'
+def _hl(lang,u):  # link a page in the current language when a localized version exists
+    return HI_PATHS.get(u,u) if lang=='hi' else u
+def lang_menu(lang='en',alts=None):
+    alts=alts or {}
+    cur=dict((c,n) for c,n,_ in LANGS_AVAILABLE).get(lang,'English')
+    av=''.join(f'<a role="menuitem" class="lang-it" lang="{c}" hreflang="{c}" data-lang="{c}" href="{alts.get(c,h)}"'+(' aria-current="true"' if c==lang else '')+f'>{n}<span class="lang-st">{E(T(lang,"lang.available"))}</span></a>' for c,n,h in LANGS_AVAILABLE)
+    pl=''.join(f'<span role="menuitem" aria-disabled="true" class="lang-it soon" lang="{c}"'+(' dir="rtl"' if c in ('ar','ur') else '')+f'>{n}<span class="lang-st">{E(T(lang,"lang.soon"))}</span></span>' for c,n in LANGS_PLANNED)
+    return (f'<div class="lang"><button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-list" aria-label="{E(T(lang,"lang.button"))}: {E(cur)}" title="{E(T(lang,"lang.button"))}">{_GLOBE}<span class="lang-cur">{"हि" if lang=="hi" else "EN"}</span></button>'
+            f'<div class="lang-list" id="lang-list" role="menu"><p class="lang-h">{E(T(lang,"lang.available"))}</p>{av}<p class="lang-h">{E(T(lang,"lang.soon"))}</p>{pl}</div></div>')
+LOGO=lambda lang='en':(f'<a class="logo" href="{_hl(lang,"/")}" aria-label="{E(T(lang,"nav.home_aria"))}"><img class="logo-ic" src="/assets/brand/aiuseflow-icon.svg" width="32" height="32" alt="">'
+                       '<span class="logo-w">AI<b>Use</b>Flow</span></a>')
+def nav(lang='en',alts=None):
+    P=[('/','nav.rankings'),('/directory/','nav.directory'),('/categories/','nav.categories'),('/free.html','nav.free'),('/trending.html','nav.trending'),('/blog/','nav.blog'),('/compare.html','nav.compare')]
+    M=[('/new.html','nav.new'),('/recommend.html','nav.recommend'),('/tutorials/','nav.tutorials'),('/open-source/','nav.oss'),('/ai-playground','nav.playground'),('/agent-tools.html','nav.agent_tools'),
+       ('/products.html','nav.products'),('/free-apis/','nav.free_apis'),('/alternatives/','nav.alternatives'),('/recently-added.html','nav.recent'),('/deals/','nav.deals'),('/favorites.html','nav.favorites'),
+       ('/submit.html','nav.submit'),('/hosting/hostinger.html','nav.hosting'),('/featured.html','nav.featured'),('/about.html','nav.about'),('/contact.html','nav.contact'),('/faq.html','nav.faq')]
+    return ('<header class="site-hdr"><nav class="nav" aria-label="Main">'+LOGO(lang)+
+     '<div class="nav-menu" id="nav-menu">'+''.join(f'<a class="np" href="{_hl(lang,u)}">{E(T(lang,k))}</a>' for u,k in P)
+     +f'<div class="nav-more"><button type="button" class="np nav-more-btn" aria-expanded="false" aria-controls="nav-more-list">{E(T(lang,"nav.more"))} <svg viewBox="0 0 24 24" aria-hidden="true" class="chev"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-more-list" id="nav-more-list">'
+     +''.join(f'<a class="np" href="{_hl(lang,u)}">{E(T(lang,k))}</a>' for u,k in M)+'</div></div>'
+     f'<a class="np nav-auth" href="/login">{E(T(lang,"nav.login"))}</a></div>'
+     f'<div class="nav-tools"><button type="button" class="sx-btn" data-search aria-label="{E(T(lang,"nav.search_aria"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="sx-ph">{E(T(lang,"nav.search_ph"))}</span><kbd>Ctrl K</kbd></button>'
+     +lang_menu(lang,alts)+
+     '<button type="button" class="theme-btn" data-theme-btn aria-label="Theme: follow system (click for light)" title="Theme">'+_SUN+_MOON+_AUTO+'</button>'
+     f'<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="{E(T(lang,"nav.menu_open"))}"><span></span><span></span><span></span></button></div></nav></header>')
+def foot(lang='en'):
+    L=lambda u,k:f'<li><a href="{_hl(lang,u)}">{E(T(lang,k))}</a></li>'
+    return ('<footer class="ft"><div class="ft-in"><div class="ft-grid">'
+     f'<div class="ft-brand">{LOGO(lang)}<p>{E(T(lang,"foot.tagline"))}</p></div>'
+     f'<div class="ft-col"><h2>{E(T(lang,"foot.explore"))}</h2><ul>'+L('/directory/','foot.all_tools')+L('/categories/','foot.all_categories')+L('/free.html','foot.free')+L('/new.html','foot.new')+L('/','foot.top')+L('/trending.html','foot.trending')+L('/compare.html','foot.compare')+L('/recommend.html','foot.recommend')+'</ul></div>'
+     f'<div class="ft-col ft-cats"><h2>{E(T(lang,"foot.categories"))}</h2><ul>'+''.join(f'<li><a href="{_hl(lang,u)}">{E(T(lang,"cat."+k))}</a></li>' for k,u in CAT16)+'</ul></div>'
+     f'<div class="ft-col"><h2>{E(T(lang,"foot.resources"))}</h2><ul>'+L('/blog/','foot.blog')+L('/tutorials/','foot.tutorials')+L('/faq.html','foot.faq')+L('/submit.html','foot.submit')+L('/favorites.html','foot.favorites')+L('/deals/','foot.deals')+L('/products.html','foot.products')+L('/featured.html','foot.advertise')+'</ul></div>'
+     f'<div class="ft-col"><h2>{E(T(lang,"foot.company"))}</h2><ul>'+L('/about.html','foot.about')+L('/contact.html','foot.contact')+L('/privacy','foot.privacy')+L('/terms','foot.terms')+L('/disclaimer','foot.disclaimer')+L('/refund','foot.refund')+'</ul></div>'
+     f'</div><p class="ft-disc">{T(lang,"foot.disc")}</p>'
+     f'<div class="ft-bot"><span>© 2026 {E(T(lang,"foot.owner"))}</span></div></div></footer>')
+NAV=nav('en'); FOOT=foot('en')
 THEME_JS='<script>(function(){try{var t=localStorage.getItem("vs-theme");var m=matchMedia("(prefers-color-scheme: light)").matches;document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:(m?"light":"dark");document.documentElement.dataset.themePref=(t==="light"||t==="dark")?t:"auto"}catch(e){}})()</script>'
 OG_DEFAULT='/img/og-default.png'
-def head(title,desc,path,typ='website',extra='',image=None):
+FAVICONS='<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
+def alt_links(alts):
+    if not alts: return ''
+    return ''.join(f'<link rel="alternate" hreflang="{l}" href="{BASE}{u}">' for l,u in alts.items())+f'<link rel="alternate" hreflang="x-default" href="{BASE}{alts.get("en","/")}">'
+def head(title,desc,path,typ='website',extra='',image=None,lang='en',alts=None):
     url=BASE+path; img=BASE+(image or OG_DEFAULT)
-    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-     f'{THEME_JS}<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{url}">'
+    return (f'<!doctype html><html lang="{lang}" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+     f'{THEME_JS}<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{url}">{alt_links(alts)}{FAVICONS}'
      f'<meta property="og:type" content="{typ}"><meta property="og:site_name" content="{SITE}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">'
-     f'<meta property="og:image" content="{img}"><meta property="og:image:alt" content="{E(title)}"><meta property="og:locale" content="en_US">'
+     f'<meta property="og:image" content="{img}"><meta property="og:image:alt" content="{E(title)}"><meta property="og:locale" content="{I18N.get(lang,I18N["en"])["_meta"]["locale"]}">'
      f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{img}">'
      f'<link rel="preconnect" href="https://www.google.com"><link rel="dns-prefetch" href="https://www.google.com"><link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.min.css">{GSCM}{extra}</head>')
 ld=lambda o:'<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('</','<\\/')+'</script>'
@@ -63,11 +97,12 @@ def share(path,title):
     return (f'<div class="share" aria-label="Share"><span class="sub">Share:</span> <a href="https://twitter.com/intent/tweet?url={u}&text={t}" target="_blank" rel="noopener">X</a> <a href="https://www.linkedin.com/sharing/share-offsite/?url={u}" target="_blank" rel="noopener">LinkedIn</a> <a href="https://wa.me/?text={t}%20{u}" target="_blank" rel="noopener">WhatsApp</a> <button class="s" data-copy>Copy link</button></div>')
 NL=('<section id="post-newsletter" class="card nl-box"><h2>Get the weekly stack</h2><p class="sub">Rank movers and new AI tools for builders, once a week. Free, no spam, unsubscribe anytime.</p>'
  '<form class="bar nlf"><input type="email" name="email" placeholder="you@example.com" required aria-label="Email"><input name="company" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button type="submit">Subscribe</button><span class="nlmsg sub" style="align-self:center"></span></form></section>')
-SCRIPTS='<script src="/auth.js" defer></script><script src="/site.min.js" defer></script><script src="/features.min.js" defer></script><script src="/promos.min.js" defer></script><script src="/feed.min.js" defer></script><script defer src="/_vercel/insights/script.js"></script><script defer src="/_vercel/speed-insights/script.js"></script>'
-def page(path,title,desc,body,typ='website',extra='',bodyattr='',image=None):
+VERCEL_JS='' if os.environ.get('LEGAL_VARIANT')=='hostinger' else '<script defer src="/_vercel/insights/script.js"></script><script defer src="/_vercel/speed-insights/script.js"></script>'
+SCRIPTS='<script src="/auth.js" defer></script><script src="/site.min.js" defer></script><script src="/features.min.js" defer></script><script src="/promos.min.js" defer></script><script src="/feed.min.js" defer></script><script src="/owner.js" defer></script>'+VERCEL_JS
+def page(path,title,desc,body,typ='website',extra='',bodyattr='',image=None,lang='en',alts=None):
     full=os.path.join(ROOT,path.lstrip('/')); full=full+'index.html' if full.endswith('/') else full
     os.makedirs(os.path.dirname(full),exist_ok=True)
-    open(full,'w').write(head(title,desc,path,typ,extra,image)+f'<body{bodyattr}>'+NAV+'<main>'+body+'</main>'+FOOT+SCRIPTS+'</body></html>')
+    open(full,'w').write(head(title,desc,path,typ,extra,image,lang,alts)+f'<body{bodyattr}>'+(NAV if lang=='en' and not alts else nav(lang,alts))+'<main>'+body+'</main>'+(FOOT if lang=='en' else foot(lang))+SCRIPTS+'</body></html>')
 urls=[]
 GJS='<script src="/growth.js" defer></script>'
 def COMMUNITY(s,n): return (f'<section class="card cm" id="reviews" data-community="{s}" data-name="{E(n)}"><h2>Builder upvotes &amp; reviews</h2><p class="sub">Only logged-in AIUseFlow users can upvote or review {E(n)}: one upvote and one review per account. Nothing here is seeded, imported or paid for.</p><div class="cm-body"></div></section>'+GJS)
@@ -268,18 +303,7 @@ page('/submit.html',f'Submit an AI Tool for Review · {SITE}','Submit an AI tool
  '<input name="company" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button type="submit">Submit tool</button><p class="g-msg" role="status"></p></form>'
  '<div class="card"><h2>What happens next</h2><ul><li>We check the link is live and read the official site and pricing page.</li><li>If it fits, it is added to the <a href="/directory/">directory</a> and shows up in <a href="/recently-added.html">Recently added</a>.</li><li>Already listed tools are detected automatically, so you will see a link instead.</li></ul></div>'
  '<h2>Popular guides</h2><ul>'+''.join(f'<li><a href="/blog/{p["slug"]}.html">{E(p["title"])}</a></li>' for p in posts_by_new[:5])+'</ul>'+GJS)
-page('/about.html',f'About AIUseFlow & How We Rank AI Tools · {SITE}','Who builds VibeStack Rankings, how we rank AI tools for vibe coders and builders, how affiliate links and sponsored placements work, and how to suggest a tool.',
- '<nav class="crumbs sub" aria-label="Breadcrumb"><a href="/">Home</a> › About</nav><article class="post"><h1>About VibeStack Rankings and how we rank tools</h1>'
- '<p>VibeStack Rankings is an AI tools directory for vibe coders, agent builders, creators and gamers. It is built and edited by <b>Suraj Kamdev</b>.</p>'
- '<h2>How we rank</h2><ul><li>Rankings are editorial: we pick the top tools per task (for example coding agents, app builders, databases, hosting, AI APIs, agent frameworks, video and voice) and write a short verdict for each.</li>'
- '<li>Pricing notes always point to the official pricing page. Prices and free tiers change often, so confirm on the official site before you buy.</li>'
- '<li>We do not invent statistics, user counts or discount codes. Directory listings link to official sites that were checked live, and descriptions come from each tool&rsquo;s own website.</li>'
- '<li>Popularity hints in the directory use the public <a href="https://tranco-list.eu/" rel="noopener">Tranco list</a> and GitHub data; we never estimate traffic.</li></ul>'
- '<h2>Affiliate links and sponsored placements</h2><p>Some links are affiliate links, so we may earn a commission at no extra cost to you. Rankings are never sold, and sponsored listings are always labelled. See the <a href="/disclaimer">disclaimer</a> and <a href="/featured.html">sponsored placement options</a>.</p>'
- '<h2>Our own products</h2><p>We also sell a few paid digital products (kits and guides). They are listed on the <a href="/products.html">products page</a> and are clearly marked as our own.</p>'
- '<h2>Suggest a tool or correction</h2><p>Know a tool we should cover, or spotted an outdated price? <a href="/submit.html">Submit a tool</a>.</p></article>',
- extra=ld(bcld([('Home','/'),('About',None)])))
-urls.append('/about.html')
+# /about.html (owner About) is built in owner_build.py
 # search index
 six=[{"y":"category","t":c['name'],"d":c['q'],"u":f"/category/{c['id']}.html","k":' '.join(t['name'] for t in c['tools'])} for c in cats]
 six+=[{"y":"tool","t":v['t']['name'],"d":v['t']['verdict'],"u":f"/tools/{s_}.html","k":' '.join(v['t']['tags'])+' '+' '.join(c['name'] for c,_ in v['ranks'])} for s_,v in tools.items()]
@@ -287,7 +311,7 @@ six+=[{"y":"guide","t":p['title'],"d":p['description'],"u":f"/blog/{p['slug']}.h
 six=[dict(x,c=1) if x['y']=='tool' else x for x in six]
 _DIRT=json.load(open('data/directory.json'));_seen={x['u'].split('/')[-1][:-5] for x in six if x['y']=='tool'}
 six+=[{"y":"tool","t":t['name'],"d":t['description'][:110],"u":f"/t/{t['slug']}.html","k":_DIRT['departments'].get(t['department'],'')} for t in _DIRT['tools'] if t['slug'] not in _seen]
-six+=[{"y":"page","t":t_,"d":d_,"u":u_} for t_,d_,u_ in [("Agent Tools","Open-source MCP servers and CLIs with setup code","/agent-tools.html"),("AI tool directory","Browse every AI tool by department","/directory/"),("Compare AI tools","Side-by-side comparisons","/compare.html"),("Products","Our paid AI kits and guides","/products.html"),("Deals","Verified AI tool deals and free trials","/deals/"),("New this week","Notable AI releases","/new.html"),("Blog","All guides","/blog/"),("Submit a tool","Suggest a tool for the rankings","/submit.html"),("Get featured","Sponsored placements","/featured.html"),("About & how we rank","Who we are and how rankings work","/about.html")]]
+six+=[{"y":"page","t":t_,"d":d_,"u":u_} for t_,d_,u_ in [("Agent Tools","Open-source MCP servers and CLIs with setup code","/agent-tools.html"),("AI tool directory","Browse every AI tool by department","/directory/"),("Compare AI tools","Side-by-side comparisons","/compare.html"),("Products","Our paid AI kits and guides","/products.html"),("Deals","Verified AI tool deals and free trials","/deals/"),("New this week","Notable AI releases","/new.html"),("Blog","All guides","/blog/"),("Submit a tool","Suggest a tool for the rankings","/submit.html"),("Get featured","Sponsored placements","/featured.html"),("About & how we rank","Who we are and how rankings work","/about.html"),("Contact","Contact AIUseFlow","/contact.html"),("FAQ","Frequently asked questions","/faq.html"),("Tutorials","Step-by-step AI tool tutorials","/tutorials/"),("Free AI tools","AI tools with a free plan or open source","/free.html"),("Trending AI tools","What builders are clicking this week","/trending.html"),("Recommendations","Answer 3 questions, get 3 tool picks","/recommend.html"),("My favorites","Tools you saved in this browser","/favorites.html"),("All categories","16 AI tool categories","/categories/"),("हिन्दी (Hindi)","AIUseFlow हिन्दी में","/hi/")]]
 json.dump(six,open('search-index.json','w'),ensure_ascii=False,separators=(',',':'))
 # trending (editor picks fallback; site.js swaps in real click data when there is enough)
 picks=[(c,c['tools'][0]) for c in cats][:6]
@@ -356,7 +380,7 @@ for f,(path,title,desc) in TOP.items():
     s=s.replace('href="/style.css"','href="/style.min.css"')
     for js in ['app','promos','feed']: s=s.replace(f'src="/{js}.js"',f'src="/{js}.min.js"')
     s=re.sub(r'<!--rt-->.*?<!--/rt-->','',s,flags=re.S)
-    s=s.replace('</body>','<!--rt--><script src="/auth.js" defer></script><script src="/site.min.js" defer></script><script src="/features.min.js" defer></script><script defer src="/_vercel/insights/script.js"></script><script defer src="/_vercel/speed-insights/script.js"></script><!--/rt--></body>',1)
+    s=s.replace('</body>','<!--rt--><script src="/auth.js" defer></script><script src="/site.min.js" defer></script><script src="/features.min.js" defer></script><script src="/owner.js" defer></script>'+VERCEL_JS+'<!--/rt--></body>',1)
     s=re.sub(r'<script>\(function\(\)\{try\{var t=localStorage.getItem\("vs-theme"\).*?</script>','',s,flags=re.S)
     s=s.replace('<head>','<head>'+THEME_JS,1) if '<head>' in s else re.sub(r'(<head[^>]*>)',lambda m:m.group(1)+THEME_JS,s,count=1)
     if 'preconnect' not in s: s=s.replace('<link rel="stylesheet"','<link rel="preconnect" href="https://www.google.com"><link rel="stylesheet"',1)
@@ -370,6 +394,7 @@ import payments_build; payments_build.run(globals())  # /checkout.html, /admin-o
 import directory_build; directory_build.run(globals())  # /directory/, /t/<slug>, /hosting/
 exec(open(os.path.join(ROOT,'agent_tools_build.py')).read())  # /agent-tools.html + homepage teaser
 exec(open(os.path.join(ROOT,'growth_build.py')).read())  # /open-source/, /free-apis/, /ai-playground, /alternatives/, /recently-added.html, feed.xml
+exec(open(os.path.join(ROOT,'owner_build.py')).read())  # owner About, contact, FAQ, tutorials, free, trending, recommend, favorites, categories, /hi/
 today=datetime.date.today().isoformat()
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)+'</urlset>\n')
 open(INDEXNOW_KEY+'.txt','w').write(INDEXNOW_KEY)
@@ -385,7 +410,7 @@ open('llms.txt','w').write(f'# {SITE}\n\n> Opinionated, ranked AI tools for vibe
  +_GROWTH_LLMS+f'\n## Data\n- [tools.json]({BASE}/tools.json): full ranking data\n- [New this week page]({BASE}/new.html)\n')
 # cache-bust static assets on every HTML page (?v=<content hash>)
 import hashlib
-_V={a:hashlib.md5(open(a,'rb').read()).hexdigest()[:10] for a in ['style.min.css','style.css','site.min.js','features.min.js','promos.min.js','feed.min.js','app.min.js','auth.js','growth.js','admin-submissions.js'] if os.path.exists(a)}
+_V={a:hashlib.md5(open(a,'rb').read()).hexdigest()[:10] for a in ['style.min.css','style.css','site.min.js','features.min.js','promos.min.js','feed.min.js','app.min.js','auth.js','growth.js','admin-submissions.js','owner.js'] if os.path.exists(a)}
 for _f in glob.glob('**/*.html',recursive=True):
     if _f.startswith(('node_modules','vendor')): continue
     _s=open(_f).read(); _o=_s
