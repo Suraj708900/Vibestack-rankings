@@ -1,10 +1,20 @@
 <?php
 // Admin orders API (Authorization: Bearer ADMIN_TOKEN). GET list; POST {action:'paid'|'delete', id} | {action:'upload', product, data(base64 zip)}.
 require __DIR__ . '/_boot.php';
+require __DIR__ . '/_mail.php';
 header('X-Robots-Tag: noindex');
 if (!vs_is_admin()) vs_send_json(401, ['error' => 'Unauthorized.']);
 $CFG = vs_products_cfg(); $hours = (int) ($CFG['download_hours'] ?? 72);
 function vs_mail_order(array $o, string $link, int $hours): array {
+  if (vs_mail_enabled()) { // Resend transactional path (preview build): MAIL_FROM, sign-off MAIL_SIGNOFF
+    $amt = ($o['currency'] === 'INR' ? '₹' : '$') . $o['amount'] . ' ' . $o['currency'];
+    $first = preg_split('/\s+/', (string) $o['name'])[0] ?: (string) $o['name'];
+    $paras = ["Hi $first,", "Your payment of $amt for {$o['product_name']} is confirmed. Thank you!", "Your download link is valid for $hours hours. If it expires, use the contact form at " . vs_site_url() . "/contact.html with your order ID and we will send a new one.", "Order ID: {$o['id']}"];
+    $r = vs_send_mail(['kind' => 'order-download', 'to' => $o['email'], 'idem' => 'order-download:' . $o['id'] . ':' . substr(hash('sha256', $link), 0, 12),
+      'subject' => "Your download: {$o['product_name']} (order {$o['id']})", 'text' => vs_mail_text($paras, ['Download ' . $o['product_name'], $link]),
+      'html' => vs_mail_html('Your download is ready', $paras, ['Download ' . $o['product_name'], $link])]);
+    return $r['ok'] ? ['sent' => true, 'id' => $r['id']] : ['sent' => false, 'reason' => $r['skipped'] ?? ('Resend error ' . $r['code'])];
+  }
   $from = (string) vs_cfg('RESEND_FROM'); // only set once a sending domain is verified
   if (vs_cfg('RESEND_API_KEY') === '' || $from === '') return ['sent' => false, 'reason' => 'No verified Resend sending domain configured (RESEND_FROM).'];
   [$code] = vs_resend('/emails', ['from' => $from, 'to' => [$o['email']], 'subject' => "Your download: {$o['product_name']} (order {$o['id']})",

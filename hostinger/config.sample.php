@@ -29,6 +29,20 @@ return [
   'FB_APP_SECRET' => '',
   // AI Playground chat + agent demo (https://console.groq.com/keys). Leave '' to show "coming soon". Optional overrides: GROQ_MODEL, CHAT_PER_IP_HOUR (20), CHAT_PER_IP_DAY (60), CHAT_DAILY_CAP (800 upstream calls/day).
   'GROQ_API_KEY' => '',
+  // Transactional mail via Resend (contact notify + auto-ack, newsletter double opt-in, order emails). OFF unless true (see api/_mail.php).
+  'MAIL_VIA_RESEND' => false,
+  'MAIL_FROM' => 'AIUseFlow <noreply@aiuseflow.com>',
+  // Owner notifications (contact form, new orders). Switch here once a site mailbox is confirmed.
+  'OWNER_NOTIFY_TO' => '',
+  // Optional reply-to for customer emails ('' = none; customer emails point to the contact form instead).
+  'MAIL_REPLY_TO' => '',
+  'MAIL_SIGNOFF' => 'Suraj Kumar',
+  // Comma list; when non-empty ONLY these recipients get mail (staging safety). '' = everyone.
+  'MAIL_ALLOW_ONLY' => '',
+  // true = log to storage/mail.log, send nothing.
+  'MAIL_DRY_RUN' => false,
+  // Resend segment for confirmed newsletter subscribers (double opt-in path).
+  'RESEND_SEGMENT_ID' => '',
   // Public base URL used in emailed download links.
   'SITE_URL' => 'https://aiuseflow.com',
 ];

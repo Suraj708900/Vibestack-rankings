@@ -73,5 +73,33 @@ if not os.path.exists(cfg):
     sample=re.sub(r"'SITE_URL' => '[^']*'",f"'SITE_URL' => 'https://{HOST}'",sample)
     open(cfg,'w').write(sample.replace('// PRIVATE config','// PREVIEW (staging) config, generated; PRIVATE config'))
     os.chmod(cfg,0o600)
+# ---- preview mail (Resend): upsert keys into the PRIVATE preview config; the API key comes from the build env RESEND_API_KEY, never from the repo
+PREVIEW_MAIL={'MAIL_VIA_RESEND':True,'MAIL_FROM':'AIUseFlow <noreply@aiuseflow.com>','OWNER_NOTIFY_TO':os.environ.get('PREVIEW_OWNER_NOTIFY_TO','kamdevsuraj03@gmail.com'),
+  'MAIL_REPLY_TO':'','MAIL_SIGNOFF':'Suraj Kumar','MAIL_ALLOW_ONLY':os.environ.get('PREVIEW_MAIL_ALLOW_ONLY','kamdevsuraj03@gmail.com'),'MAIL_DRY_RUN':False,
+  'RESEND_SEGMENT_ID':os.environ.get('PREVIEW_RESEND_SEGMENT_ID','2be3d910-6d1b-4282-aefe-28e50431e5a6')}  # segment "VibeStack Newsletter"
+def php_val(v): return 'true' if v is True else 'false' if v is False else "'"+str(v).replace('\\','\\\\').replace("'","\\'")+"'"
+c=open(cfg).read(); c0=c; add=''
+for k,v in PREVIEW_MAIL.items():
+    if f"'{k}' =>" not in c: add+=f"  '{k}' => {php_val(v)},\n"
+if add: c=re.sub(r"\n\];\s*$","\n  // preview mail (added by preview_variant.py; MAIL_ALLOW_ONLY limits staging mail to the listed addresses, '' = everyone)\n"+add.replace('\\','\\\\')+"];\n",c)
+key=os.environ.get('RESEND_API_KEY','')
+if key and re.search(r"'RESEND_API_KEY' => ''",c): c=c.replace("'RESEND_API_KEY' => ''","'RESEND_API_KEY' => "+php_val(key),1)
+c=c.replace("// true ONLY on preview.aiuseflow.com: no analytics writes, no contact e-mails (messages are still stored).","// true ONLY on preview.aiuseflow.com: no analytics writes; contact e-mails only via Resend when MAIL_VIA_RESEND=true.")
+if c!=c0: open(cfg,'w').write(c)
+os.chmod(cfg,0o600)
+has_key="'RESEND_API_KEY' => ''" not in c
+print(f'preview variant: mail via Resend {"ON" if has_key else "configured but NO RESEND_API_KEY (export it before building)"}; owner notify -> {re.search(r"\x27OWNER_NOTIFY_TO\x27 => \x27([^\x27]*)",c).group(1)}')
+# newsletter forms: show the API's message (double opt-in "check your inbox") instead of the fixed "You're in!"
+NL=re.compile(r"""\b([a-z])\.ok\?("You're in! 🎉"|'You\\'re in! 🎉')""")
+nn=0
+for dp,ds,fs in os.walk(P):
+    ds[:]=[d for d in ds if d not in ('api','_data','img','assets','fonts')]
+    for f in fs:
+        if not (f.endswith('.html') or f.endswith('.js')): continue
+        p=os.path.join(dp,f); s2=open(p,encoding='utf-8',errors='surrogateescape').read()
+        if "re in! 🎉" not in s2: continue
+        t=NL.sub(lambda m:f"{m.group(1)}.ok?({m.group(1)}.message||{m.group(2)})",s2)
+        if t!=s2: open(p,'w',encoding='utf-8',errors='surrogateescape').write(t); nn+=1
+print(f'preview variant: newsletter message patched in {nn} files')
 os.makedirs(os.path.join(dst,'storage'),exist_ok=True)
 print(f'preview variant: host {HOST}, {n} html pages noindexed/ads removed, private dir at public_html/_data (config.php {"kept" if os.path.getsize(cfg) else "?"})')

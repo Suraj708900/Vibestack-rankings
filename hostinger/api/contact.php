@@ -1,8 +1,11 @@
 <?php
 // POST /api/contact {name, email, subject, message, website (honeypot), elapsed (ms since page load), lang}
-// 1) spam checks (honeypot, timing, rate limits)  2) store in SQLite contact_messages FIRST  3) notify CONTACT_TO via PHP mail().
-// A message is never lost if mail() is unavailable: it stays in storage/vs.sqlite (status 'new', mailed 0).
+// 1) spam checks (honeypot, timing, per-IP rate limits)  2) store in SQLite contact_messages FIRST  3) notify the owner.
+// Notify: when MAIL_VIA_RESEND is on (preview build), Resend sends the owner notification to OWNER_NOTIFY_TO (reply-to = visitor)
+// plus an auto-acknowledgement to the visitor (max 1 per address per 24h); otherwise the old PHP mail() path to CONTACT_TO (skipped on STAGING).
+// A message is never lost if mail fails: it stays in storage/vs.sqlite (status 'new', mailed 0).
 require __DIR__ . '/_boot.php';
+require __DIR__ . '/_mail.php';
 if (vs_method() !== 'POST') vs_send_json(405, ['error' => 'Method not allowed.']);
 if (!vs_same_origin()) vs_send_json(403, ['error' => 'Forbidden.']);
 $b = vs_body();
@@ -38,6 +41,28 @@ try {
 } catch (Throwable $e) { vs_fail500('contact store: ' . $e->getMessage()); }
 
 // notify the owner (best effort; stored copy above is the source of truth)
+if (vs_mail_enabled()) {
+  $owner = vs_mail_owner(); $mailed = 0; $ack = null;
+  if ($owner !== '') {
+    $r = vs_send_mail(['kind' => 'contact-owner', 'to' => $owner, 'reply_to' => $email, 'idem' => 'contact-owner:' . $id,
+      'subject' => '[AIUseFlow] ' . $subject . ' — ' . $name,
+      'text' => "New message from the AIUseFlow contact form\n\nID: $id\nName: $name\nEmail: $email\nSubject: $subject\nLanguage: $lang\nTime (UTC): " . gmdate('Y-m-d H:i') . "\n\n" . $msg . "\n\nReply to this email to answer $name directly.\n"]);
+    $mailed = $r['ok'] ? 1 : 0;
+  } else error_log('contact: OWNER_NOTIFY_TO not set');
+  // auto-acknowledgement; at most one per address per 24h so the form cannot be used to mail-bomb someone
+  try { $st = vs_db()->prepare('SELECT COUNT(*) FROM contact_messages WHERE email=? AND ts>=?'); $st->execute([$email, time() - 86400]); $recent = (int) $st->fetchColumn(); } catch (Throwable $e) { $recent = 99; }
+  if ($recent <= 1) {
+    $hi = $lang === 'hi'; $first = preg_split('/\s+/', $name)[0] ?: $name;
+    $paras = $hi
+      ? ["नमस्ते $first,", "AIUseFlow से संपर्क करने के लिए धन्यवाद। हमें आपका संदेश (\"$subject\") मिल गया है और हम आमतौर पर 2-3 कार्यदिवसों में जवाब देते हैं।", "संदर्भ ID: $id", "यह एक स्वचालित ईमेल है; कृपया इसका जवाब न दें। कुछ और जोड़ना हो तो " . vs_site_url() . "/contact.html पर फ़ॉर्म दोबारा भरें।"]
+      : ["Hi $first,", "Thanks for contacting AIUseFlow. We received your message (\"$subject\") and usually reply within 2-3 working days.", "Reference ID: $id", "This is an automatic email from a no-reply address. To add anything, please use the form again at " . vs_site_url() . "/contact.html."];
+    $title = $hi ? 'हमें आपका संदेश मिल गया' : 'We received your message';
+    $ack = vs_send_mail(['kind' => 'contact-ack', 'to' => $email, 'idem' => 'contact-ack:' . $id,
+      'subject' => $hi ? "हमें आपका संदेश मिल गया ($id)" : "We received your message ($id)", 'text' => vs_mail_text($paras), 'html' => vs_mail_html($title, $paras)])['ok'];
+  }
+  try { vs_db()->prepare('UPDATE contact_messages SET mailed=? WHERE id=?')->execute([$mailed, $id]); } catch (Throwable $e) {}
+  vs_send_json(200, ['ok' => true, 'id' => $id]);
+}
 $to = (string) vs_cfg('CONTACT_TO', 'contact@aiuseflow.com');
 $from = (string) vs_cfg('CONTACT_FROM', 'no-reply@aiuseflow.com');
 $mailed = 0;
