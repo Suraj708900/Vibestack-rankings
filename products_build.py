@@ -111,7 +111,7 @@ if _PE:
       '<label class="full">Comment<textarea name="body" maxlength="1000" required></textarea></label>'
       '<label class="pe-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>'
       '<p class="full" style="margin:0;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="cta-aff sm" type="submit">Post comment</button><span class="pe-msg sub" role="status"></span></p>'
-      '<p class="full sub" style="margin:0">Your name and comment are public. We store a one-way hash of your IP for spam limits. <button type="button" class="pe-del pe-forget">Remove my likes, views and comments on this product</button></p></form></section>')
+      '<p class="full sub" style="margin:0">Your name and comment are public. Views and likes are stored with a one-way hash of your IP; your IP itself is kept for up to 24 hours for spam limits. <button type="button" class="pe-del pe-forget">Remove my likes, views and comments on this product</button></p></form></section>')
     for i,p in enumerate(P_LIST):
         s_,n_=p[0],p[1]; c_=_PC[s_]; items=c_.get('items') or []
         wa=(f' <a class="btn-ghost p-wa" href="https://wa.me/{_wa}?text={urllib.parse.quote("Hi, I am interested in "+n_)}" target="_blank" rel="noopener">Ask on WhatsApp</a>' if _wa else '')
