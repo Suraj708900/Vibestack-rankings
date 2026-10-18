@@ -10,7 +10,7 @@ def _sync():
         s=it['slug']; c=dict(old.get(s,{}))
         b=(it.get('billing') or '').strip()
         c.update(name=it['name'],price=it['price_inr'],price_usd=it['price_usd'],tagline=it.get('tagline',''),description=it.get('description',''),
-                 file='products/'+os.path.basename(it['file']),cover='c-'+s,includes='Guide book included',
+                 file='products/'+os.path.basename(it['file']),cover='c-'+s,includes='Guide book included',items=[x for x in it.get('includes',[]) if x.strip().lower()!='cover image'],
                  unit=U.get(b,(' per participant' if b.startswith('per participant') else (' '+b if b else ''))))
         new[s]=c
     cfg['products']=new

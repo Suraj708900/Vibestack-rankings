@@ -7,6 +7,8 @@ VARIANT="${VARIANT:-prod}"  # prod | preview (staging build for preview.aiuseflo
 [ "$VARIANT" = preview ] && DEF_OUT=/workspace/aiuseflow-dist-preview || DEF_OUT=/workspace/aiuseflow-dist
 # EEA cookie banner + Google Consent Mode v2 (hostinger/consent/, ga_tag.py): ON for preview only. Production stays unchanged unless built with GA_CONSENT=1 (prepared, not deployed).
 [ "$VARIANT" = preview ] && export GA_CONSENT="${GA_CONSENT:-1}" || export GA_CONSENT="${GA_CONSENT:-0}"
+# Product covers + per-product views/likes/comments/verified reviews (products_build.py, api/product*.php): preview only for now.
+if [ "$VARIANT" = preview ]; then export PRODUCT_ENGAGE="${PRODUCT_ENGAGE:-1}" PRODUCT_ASSET_BASE="${PRODUCT_ASSET_BASE:-https://${PREVIEW_HOST:-preview.aiuseflow.com}}"; else export PRODUCT_ENGAGE="${PRODUCT_ENGAGE:-0}"; fi
 OUT="${1:-$DEF_OUT}"; PRODUCTS="${2:-/workspace/products}"; BASE="${SITE_BASE:-https://aiuseflow.com}"
 # Unsplash photos: fetched into the REPO (data/unsplash.json + img/photos/us-*.webp) so the cache persists; 0 requests when cached
 [ -n "${UNSPLASH_ACCESS_KEY:-}" ] && ( cd "$SITE" && python3 unsplash_fetch.py ) || true
@@ -27,6 +29,7 @@ P="$OUT/public_html"
 ( cd "$TMP/site" && tar --exclude='./api' --exclude='./node_modules' --exclude='*.py' --exclude='*.md' --exclude='./package.json' \
     --exclude='./vercel.json' --exclude='./.vercelignore' --exclude='./.gitignore' --exclude='./content' --exclude='__pycache__' -cf - . ) | ( cd "$P" && tar -xf - )
 mkdir -p "$P/api"; cp "$HOST"/api/*.php "$P/api/"; cp "$HOST/htaccess" "$P/.htaccess"; cp "$HOST/ads.txt" "$P/ads.txt"
+[ "$PRODUCT_ENGAGE" = 1 ] || rm -f "$P/api/product.php" "$P/api/product_page.php" "$P/product-engage.js"
 printf '<FilesMatch "^_">\n  Require all denied\n</FilesMatch>\n' > "$P/api/.htaccess"
 if [ "$GA_CONSENT" = 1 ]; then  # banner script, free geo endpoint, Hostinger GeoIP (fills $_SERVER[GEOIP_COUNTRY_CODE] for api/geo.php)
   cp "$HOST/consent/consent.js" "$P/consent.js"; cp "$HOST/consent/geo.php" "$P/api/geo.php"
