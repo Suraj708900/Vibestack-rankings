@@ -93,3 +93,9 @@ Notes:
 
 `cd <repo> && git checkout hostinger-php && hostinger/make_dist.sh /workspace/aiuseflow-dist /workspace/products`
 (keeps an existing `private/config.php` in the dist folder; never overwrites server storage when lftp excludes `storage/`).
+
+## 2026-10-22: products feature published live (targeted FTP)
+Commits 3aa8be8 + 5a0ebcc only. Live products.html and /product/*.html were built by patching the LIVE chrome (header/footer/head) with only the product
+parts, so unapproved preview changes (i18n, owner page, contact, consent, Resend, footer) did NOT go live. .htaccess: only the /product/<slug>.html ->
+api/product_page.php rewrite and `product` in the /api list were added. sitemap.xml: 11 /product/ URLs appended. Backup + rollback:
+/workspace/aiuseflow-backups/products-live-2026-10-22/ROLLBACK.md. Note: a future full prod build needs PRODUCT_ENGAGE=1 PRODUCT_ASSET_BASE=https://aiuseflow.com.
