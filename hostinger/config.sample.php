@@ -45,4 +45,16 @@ return [
   'RESEND_SEGMENT_ID' => '',
   // Public base URL used in emailed download links.
   'SITE_URL' => 'https://aiuseflow.com',
+  // ---- AI Studio (/api/ai, preview only) ----
+  // aiqana | groq | mock. Aiqana errors fall back to Groq (GROQ_API_KEY) when AI_FALLBACK_GROQ is true.
+  'AI_PROVIDER' => 'aiqana',
+  'AIQANA_API_KEY' => '',            // server-side only; never in frontend/repo. Env AIQANA_API_KEY also works.
+  'AIQANA_BASE_URL' => 'https://aiqana.com/v1',
+  'AI_FALLBACK_GROQ' => true,
+  'AI_DEFAULT_MODEL' => 'deepseek-v4.1-flash',
+  // Optional: narrow the built-in allowlist, e.g. ['groq-oss-20b','deepseek-v4.1-flash']. Cannot add new models.
+  // 'AI_MODELS' => [],
+  'AI_USER_DAILY' => 40,             // premium (Aiqana) requests per logged-in user per UTC day
+  'AI_DAILY_SPEND_CAP_USD' => 2.0,   // site-wide daily ESTIMATE cap from /v1/models token prices (worst case reserved before each call)
+  'AI_MAX_TOKENS_CHAT' => 800, 'AI_MAX_TOKENS_CODE' => 1500, 'AI_MAX_TOKENS_SITE' => 4000,
 ];

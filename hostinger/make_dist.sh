@@ -50,5 +50,6 @@ cp "$HOST/DEPLOY.md" "$OUT/DEPLOY.md"; mkdir -p "$OUT/dev"; cp "$HOST/router.php
 # sanity: no Vercel analytics on Hostinger, the 5 files missing on live 2026-10-17 must be present
 ! grep -rlq --include='*.html' "/_vercel/" "$P" || { echo "ERROR: /_vercel/ scripts left in dist"; exit 1; }
 for f in t/harbor.html t/harmonai.html t/have-i-been-trained.html assets/logos/cursor.png assets/logos/custompod-io.png favicon.ico favicon.svg apple-touch-icon.png; do [ -f "$P/$f" ] || { echo "ERROR: missing $f"; exit 1; }; done
+if [ "$VARIANT" = preview ]; then python3 "$HOST/ai_pages.py" "$P"; else rm -f "$P/api/ai.php" "$P/api/_ai.php"; fi  # AI Studio (Aiqana/Groq/mock): preview only
 if [ "$VARIANT" = preview ]; then python3 "$HOST/preview_variant.py" "$OUT" "${PREVIEW_HOST:-preview.aiuseflow.com}"; fi
 echo "dist ($VARIANT): $OUT  files=$(find "$OUT" -type f | wc -l)  size=$(du -sh "$OUT" | cut -f1)"
