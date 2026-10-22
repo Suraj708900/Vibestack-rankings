@@ -39,6 +39,8 @@ LASTMOD="$HOST/lastmod.json"; if [ "$VARIANT" = preview ]; then cp "$HOST/lastmo
 python3 "$HOST/seo_pass.py" "$P" "$LASTMOD" "$BASE"
 python3 "$HOST/make_404.py" "$P"
 python3 "$HOST/scrub_email.py" "$P"
+[ "$VARIANT" = preview ] && export CONTACT_EMAIL="${CONTACT_EMAIL:-contact@aiuseflow.com}" || true  # public contact mailbox (preview only for now)
+python3 "$HOST/contact_email.py" "$P"
 cp "$HOST/deny.htaccess" "$OUT/private/.htaccess"; cp "$HOST/deny.htaccess" "$OUT/private/storage/.htaccess"; cp "$HOST/deny.htaccess" "$OUT/private/products/.htaccess"
 cp "$HOST/config.sample.php" "$OUT/private/config.sample.php"
 cp "$HOST/data_index.php" "$OUT/private/index.php"; cp "$HOST/data_index.php" "$OUT/private/storage/index.php"; cp "$HOST/data_index.php" "$OUT/private/products/index.php"

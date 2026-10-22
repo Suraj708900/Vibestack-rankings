@@ -84,8 +84,8 @@ if not os.path.exists(cfg):
     open(cfg,'w').write(sample.replace('// PRIVATE config','// PREVIEW (staging) config, generated; PRIVATE config'))
     os.chmod(cfg,0o600)
 # ---- preview mail (Resend): upsert keys into the PRIVATE preview config; the API key comes from the build env RESEND_API_KEY, never from the repo
-PREVIEW_MAIL={'MAIL_VIA_RESEND':True,'MAIL_FROM':'AIUseFlow <noreply@aiuseflow.com>','OWNER_NOTIFY_TO':os.environ.get('PREVIEW_OWNER_NOTIFY_TO','kamdevsuraj03@gmail.com'),
-  'MAIL_REPLY_TO':'','MAIL_SIGNOFF':'Suraj Kumar','MAIL_ALLOW_ONLY':os.environ.get('PREVIEW_MAIL_ALLOW_ONLY','kamdevsuraj03@gmail.com'),'MAIL_DRY_RUN':False,
+PREVIEW_MAIL={'MAIL_VIA_RESEND':True,'MAIL_FROM':'AIUseFlow <noreply@aiuseflow.com>','OWNER_NOTIFY_TO':os.environ.get('PREVIEW_OWNER_NOTIFY_TO','contact@aiuseflow.com'),
+  'MAIL_REPLY_TO':'contact@aiuseflow.com','SUPPORT_EMAIL':'contact@aiuseflow.com','MAIL_SIGNOFF':'Suraj Kumar','MAIL_ALLOW_ONLY':os.environ.get('PREVIEW_MAIL_ALLOW_ONLY','kamdevsuraj03@gmail.com,contact@aiuseflow.com'),'MAIL_DRY_RUN':False,
   'RESEND_SEGMENT_ID':os.environ.get('PREVIEW_RESEND_SEGMENT_ID','2be3d910-6d1b-4282-aefe-28e50431e5a6')}  # segment "VibeStack Newsletter"
 def php_val(v): return 'true' if v is True else 'false' if v is False else "'"+str(v).replace('\\','\\\\').replace("'","\\'")+"'"
 c=open(cfg).read(); c0=c; add=''
