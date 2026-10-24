@@ -2998,5 +2998,29 @@
 "zenmic-com": {
 "kind": "hero",
 "src": "https://zenmic.com/images/creator_male.png"
+},
+"omnara": {
+"kind": "og",
+"src": "https://www.omnara.com/social-card.png"
+},
+"laminar": {
+"kind": "og",
+"src": "https://laminar.sh/opengraph-image.png"
+},
+"latch": {
+"kind": "og",
+"src": "https://latch.tools/og.png"
+},
+"multipeer": {
+"kind": "og",
+"src": "https://multipeer.sh/opengraph-image.jpg"
+},
+"sideos": {
+"kind": "og",
+"src": "https://sideos.ai/opengraph-image?00bd212035457c68"
+},
+"corgi": {
+"kind": "hero",
+"src": "screenshot of https://corgi.computer/ (2026-10-24)"
 }
 }

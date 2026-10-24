@@ -39,6 +39,15 @@ def detail_html(t,E):
     if gh: o+=f'<li><b>GitHub:</b> ★ {gh["stars"]:,} stars · last updated {E(gh["last_push"])}'+(f' · license {E(gh["license"])}' if gh.get('license') and gh['license']!='NOASSERTION' else '')+f'{SRC(gh["repo"],E)}</li>'
     o+='</ul>'+(f'<p>{badges(t,E)}</p>' if t.get('badges') else '')+'<p class="sub">Listing stats come from each tool&rsquo;s own website, GitHub and the public Tranco list; we do not estimate traffic.</p></section>'
     return o
+def OVERVIEW(t,E):
+    """Optional AIUseFlow-written overview + internal links (only for entries that have 'overview')."""
+    ov=t.get('overview')
+    if not ov: return ''
+    o=f'<section class="card dsec"><h2>What {E(t["name"])} does</h2>'+''.join(f'<p>{E(x)}</p>' for x in ov)
+    o+=f'<p class="sub">Written by AIUseFlow from the official site{", pricing page" if isinstance(t.get("pricing"),dict) else ""}{" and GitHub repo" if t.get("github") else ""}, checked {E(t["verified"])}. No ratings or usage numbers are invented.</p></section>'
+    sa=t.get('see_also') or []
+    if sa: o+='<section class="card dsec"><h2>Related on AIUseFlow</h2><ul>'+''.join(f'<li><a href="{E(h)}">{E(l)}</a></li>' for l,h in sa)+'</ul></section>'
+    return o
 VOTEJS=''  # helpful-vote widget removed
 def _facets(t):
     p=t.get('pricing') if isinstance(t.get('pricing'),dict) else {}
@@ -96,6 +105,7 @@ fetch("/data/directory-index.json").then(function(r){return r.json()}).then(func
         body=(CSS+f'<p class="sub"><a href="/directory/">Directory</a> › <a href="/directory/{t["department"]}.html">{E(DN[t["department"]])}</a></p>'
           +'<section class="tool-hero card">'+PH.banner(t['department'],s,t['logo'],t['name'],eager=True,sizes='(max-width:900px) 100vw, 1100px')+f'<div class="tool-hero-body"><h1>{E(t["name"])}</h1>'
           f'<p>{E(t["description"])}</p><p class="sub">Source: {E(t["description_source"])}. Link verified live on {t["verified"]}.</p>'+PH.cta(s,t['name'],a)+'</div></section>'
+          +OVERVIEW(t,E)
           +(f'<p><b>Our full review:</b> <a href="{t["curated_page"]}">{E(t["name"])} ranking & verdict</a></p>' if t['curated_page'] else '')
           +detail_html(t,E)+PH.dealbox(s,t['name'],a)
           +(f'<p class="alt-link"><a href="/alternatives/{s}.html">See all {E(t["name"])} alternatives compared →</a></p>' if s in g['tools'] else '')+g['COMMUNITY'](s,t['name'])

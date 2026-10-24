@@ -25068,6 +25068,430 @@
    "key_features_source": "https://theolvs.github.io/westworld/",
    "published_stats": "N/A",
    "popularity": "N/A"
+  },
+  {
+   "name": "Omnara",
+   "slug": "omnara",
+   "url": "https://www.omnara.com/",
+   "department": "automation-agents",
+   "description": "Omnara is the open-source alternative to Claude Managed Agents. Deploy agents with one API on any model and machine, host it anywhere, and own your data.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/omnara.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-24",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "github_url": "https://github.com/omnara-ai/omnara",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://www.omnara.com/pricing",
+    "checked": "2026-10-24"
+   },
+   "key_features": [
+    "One API to deploy and run long-running agents on any model",
+    "Self-host the open-source platform anywhere, or use the managed cloud",
+    "No platform fee: managed models are billed at provider token rates",
+    "Managed machines billed by memory per hour, plus storage for retained machines",
+    "Positioned as an alternative to Claude Managed Agents and the OpenAI Agents API"
+   ],
+   "key_features_source": "https://www.omnara.com/pricing",
+   "github": {
+    "repo": "https://github.com/omnara-ai/omnara",
+    "stars": 3216,
+    "last_push": "2026-10-24",
+    "license": "Apache-2.0",
+    "archived": false,
+    "checked": "2026-10-24"
+   },
+   "badges": [
+    "Open source",
+    "Actively maintained"
+   ],
+   "overview": [
+    "Omnara is an open-source platform for running AI agents as a service. Instead of wiring up your own sandbox, queue and state storage, you call one API to start an agent, pick the model and the machine it runs on, and keep its files and history. The project describes itself as a self-hostable alternative to Claude Managed Agents and OpenAI’s Agents API.",
+    "Pricing, as listed on the official pricing page on 24 Oct 2026: there is no platform fee and self-hosting is free (Apache-2.0). On the managed cloud, model usage is charged at the provider’s token rates, machines cost $0.0414 per GiB-hour while online, and retained machines cost $0.20016 per GiB per 30 days. Enterprise pricing is custom.",
+    "Best for: developers who want hosted, long-running agents without being locked into one model vendor. Check the GitHub repo for the current self-hosting setup before you commit."
+   ],
+   "see_also": [
+    [
+     "How to build an AI agent (step by step)",
+     "/blog/how-to-build-an-ai-agent.html"
+    ],
+    [
+     "AI agent hosting options compared",
+     "/blog/ai-agent-hosting-options.html"
+    ],
+    [
+     "OpenAI Agents SDK: pricing and review",
+     "/tools/openai-agents-sdk.html"
+    ],
+    [
+     "E2B: sandboxes for AI agents",
+     "/t/e2b.html"
+    ],
+    [
+     "All automation & agent tools",
+     "/directory/automation-agents.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "omnara.com",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-24"
+   }
+  },
+  {
+   "name": "Laminar",
+   "slug": "laminar",
+   "url": "https://laminar.sh/",
+   "department": "developer-tools",
+   "description": "Open-source platform to trace, evaluate, and debug AI agents. Laminar surfaces agent failures, and helps you fix them.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/laminar.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-24",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "github_url": "https://github.com/lmnr-ai/lmnr",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://laminar.sh/pricing",
+    "checked": "2026-10-24",
+    "starting_price": "$30 /mo",
+    "amount": 30.0,
+    "currency": "USD",
+    "period": "month"
+   },
+   "key_features": [
+    "Tracing for AI agent runs, including LLM calls and tool steps",
+    "Evaluations to test agent quality over time",
+    "Signals: model-based analysis of traces to surface failures (billed per token)",
+    "Open source (Apache-2.0) and self-hostable",
+    "Free tier with 1 GB of data and 7-day retention"
+   ],
+   "key_features_source": "https://laminar.sh/pricing",
+   "github": {
+    "repo": "https://github.com/lmnr-ai/lmnr",
+    "stars": 3437,
+    "last_push": "2026-10-24",
+    "license": "Apache-2.0",
+    "archived": false,
+    "checked": "2026-10-24"
+   },
+   "badges": [
+    "Open source",
+    "Actively maintained"
+   ],
+   "overview": [
+    "Laminar is an observability tool built for AI agents rather than single chat calls. It records traces of each agent run so you can see which model call or tool step went wrong, run evaluations, and use its Signals feature to have a model scan traces for failures. The team (YC S24) launched a trace-analysis model called flow-1 this week.",
+    "Pricing, as listed on the official pricing page on 24 Oct 2026: Free is $0 (1 GB data, 7-day retention, 1 project, 1 seat). Starter is $30/month with 3 GB included, then $2 per GB. Pro is $150/month with 10 GB included, then $1.50 per GB. Enterprise is custom. Signals are billed separately at $0.05 per million input tokens, $0.01 per million cached tokens and $0.30 per million output tokens, with a one-time $5 credit.",
+    "Best for: teams shipping agents who need to debug long, multi-step runs. If you only log simple prompts, a general LLM logger may be enough."
+   ],
+   "see_also": [
+    [
+     "Langfuse: open-source LLM observability",
+     "/t/langfuse.html"
+    ],
+    [
+     "LangSmith: tracing and evals",
+     "/t/langsmith.html"
+    ],
+    [
+     "Helicone: LLM request logging",
+     "/t/helicone.html"
+    ],
+    [
+     "How to build an AI agent",
+     "/blog/how-to-build-an-ai-agent.html"
+    ],
+    [
+     "All developer tools",
+     "/directory/developer-tools.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "laminar.sh",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-24"
+   }
+  },
+  {
+   "name": "Corgi",
+   "slug": "corgi",
+   "url": "https://corgi.computer/",
+   "department": "developer-tools",
+   "description": "Terminal multiplexer for humans (and agents). Run Claude Code, Codex, Pi and OpenCode side by side and see which agent needs you.",
+   "description_source": "official site tagline, plus agent list from the official site",
+   "logo": "/assets/logos/corgi.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-24",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "github_url": "https://github.com/tals/corgi",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://github.com/tals/corgi",
+    "checked": "2026-10-24"
+   },
+   "key_features": [
+    "Terminal multiplexer with workspaces, panes and an agents list",
+    "Agent-aware status: shows which agent is working, needs you or has unread output",
+    "Works with coding agents such as Claude Code, Codex, Pi and OpenCode",
+    "Runs on macOS, Linux and WSL",
+    "One-line install script; open source under the MIT license"
+   ],
+   "key_features_source": "https://corgi.computer/",
+   "github": {
+    "repo": "https://github.com/tals/corgi",
+    "stars": 68,
+    "last_push": "2026-10-24",
+    "license": "MIT",
+    "archived": false,
+    "checked": "2026-10-24"
+   },
+   "badges": [
+    "Open source",
+    "Actively maintained"
+   ],
+   "overview": [
+    "Corgi is a small, new terminal multiplexer (think tmux) designed around coding agents. You keep several agent sessions open in one window, and Corgi marks each one as working, waiting for you, unread or clear, so you know which terminal to look at next. It appeared as a Show HN this week; the GitHub repo was created in September 2026.",
+    "Pricing: Corgi is free and open source under the MIT license. There is no paid plan or pricing page as of 24 Oct 2026.",
+    "Best for: developers who run more than one CLI agent at a time and lose track of which one is blocked. It is an early project, so expect rough edges."
+   ],
+   "see_also": [
+    [
+     "Claude Code: pricing and review",
+     "/tools/claude-code.html"
+    ],
+    [
+     "OpenAI Codex: pricing and review",
+     "/tools/openai-codex.html"
+    ],
+    [
+     "Claude Code vs Codex",
+     "/blog/claude-code-vs-codex.html"
+    ],
+    [
+     "OpenCode: open-source coding agent",
+     "/t/opencode.html"
+    ],
+    [
+     "Warp: AI terminal",
+     "/t/warp.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "corgi.computer",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-24"
+   }
+  },
+  {
+   "name": "Latch",
+   "slug": "latch",
+   "url": "https://latch.tools/",
+   "department": "developer-tools",
+   "description": "Paste one line of code and your site's buttons, search, and forms become actions an AI agent can actually take. WebMCP, no server, no rewrite.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/latch.png",
+   "logo_generated": true,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-24",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "github_url": "https://github.com/r0bertini/latch",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://latch.tools/",
+    "checked": "2026-10-24",
+    "starting_price": "€19 /mo",
+    "amount": 19.0,
+    "currency": "EUR",
+    "period": "month"
+   },
+   "key_features": [
+    "One script tag adds WebMCP actions to an existing site",
+    "Exposes site search, cart, forms and navigation to AI browsers",
+    "No server and no rewrite of your site needed",
+    "Free plan includes the script and 14 days of analytics",
+    "Script is open source under the MIT license"
+   ],
+   "key_features_source": "https://latch.tools/",
+   "github": {
+    "repo": "https://github.com/r0bertini/latch",
+    "stars": 0,
+    "last_push": "2026-10-13",
+    "license": "MIT",
+    "archived": false,
+    "checked": "2026-10-24"
+   },
+   "badges": [
+    "Open source"
+   ],
+   "overview": [
+    "Latch is a drop-in script that makes an ordinary website usable by AI agents running in the browser. It uses WebMCP, a proposed browser standard, to turn your existing search box, cart, forms and navigation into actions an agent can call, so the agent does not have to guess by clicking around the page. The official site says it works in Chrome 146 and Edge 147.",
+    "Pricing, as listed on the official site on 24 Oct 2026: Free is €0 forever (the script plus 14 days of analytics). Pro is €19 per month per project.",
+    "Best for: shop and SaaS owners who want to test agent-friendly pages early. WebMCP is still new, so check browser support before relying on it. The project is very new (a Show HN this week)."
+   ],
+   "see_also": [
+    [
+     "MCP explained in plain English",
+     "/blog/mcp-explained.html"
+    ],
+    [
+     "Best MCP servers for Cursor",
+     "/blog/best-mcp-servers-for-cursor.html"
+    ],
+    [
+     "Browserbase: browsers for AI agents",
+     "/t/browserbase.html"
+    ],
+    [
+     "All developer tools",
+     "/directory/developer-tools.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "latch.tools",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-24"
+   }
+  },
+  {
+   "name": "Multipeer",
+   "slug": "multipeer",
+   "url": "https://multipeer.sh/",
+   "department": "coding-agents",
+   "description": "Run agents in multiplayer: your agents, terminals, files and notes, with everyone on one infinite canvas.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/multipeer.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-24",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": "N/A",
+   "key_features": [
+    "Infinite canvas that holds agents, terminals, files and notes",
+    "Multiplayer: teammates work on the same canvas together",
+    "Built for terminal coding agents",
+    "macOS app (v0.4.0 released 23 Oct 2026)"
+   ],
+   "key_features_source": "https://multipeer.sh/",
+   "overview": [
+    "Multipeer, from Multiplayer Labs, is a desktop app that puts your terminal agents, shells, files and notes on one shared infinite canvas. The idea is that a team can watch and steer the same agent sessions together instead of each person working in a separate terminal. It is macOS-only for now, and version 0.4.0 was released on 23 Oct 2026.",
+    "Pricing: not published. The official site has no pricing page as of 24 Oct 2026, so check multipeer.sh before you rely on it for team work.",
+    "Best for: small teams who pair on agent-driven coding and want a visual, shared workspace."
+   ],
+   "see_also": [
+    [
+     "Best AI coding agents",
+     "/blog/best-ai-coding-agents.html"
+    ],
+    [
+     "Claude Code: pricing and review",
+     "/tools/claude-code.html"
+    ],
+    [
+     "Warp: AI terminal",
+     "/t/warp.html"
+    ],
+    [
+     "All coding agents",
+     "/directory/coding-agents.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "multipeer.sh",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-24"
+   }
+  },
+  {
+   "name": "sideOS",
+   "slug": "sideos",
+   "url": "https://sideos.ai/",
+   "department": "productivity",
+   "description": "sideOS lives in your MacBook's notch. Hold Control + Option, say what you want, and it reads your screen, opens apps, clicks, types and reports back. One-time purchase, on-device dictation included.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/sideos.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-24",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "unknown",
+    "url": "https://sideos.ai/",
+    "checked": "2026-10-24",
+    "starting_price": "$89.90 one-time",
+    "amount": 89.9,
+    "currency": "USD",
+    "period": "lifetime licence"
+   },
+   "key_features": [
+    "Voice agent in the MacBook notch: reads the screen, opens apps, clicks and types",
+    "On-device dictation with Control + fn, using macOS speech engines",
+    "Bring your own key (Claude, OpenAI, Gemini or Grok) or run local models via MLX",
+    "Background tasks, meetings, memory, reminders and MCP servers",
+    "Needs Apple Silicon and macOS 14 or later"
+   ],
+   "key_features_source": "https://sideos.ai/",
+   "overview": [
+    "sideOS is a Mac app that sits in the MacBook notch. Hold Control + Option and speak, and the agent looks at your screen, opens apps, clicks and types to finish the task, then reports back. Holding Control + fn gives plain dictation, which runs on macOS’s own speech engines on your Mac.",
+    "Pricing, as listed on the official site on 24 Oct 2026: a $89.90 one-time lifetime licence for one Mac, with future updates included. You also pay your chosen AI provider directly for model use (the site estimates roughly 2–5 cents per command on default models), or nothing if you run a local model. No free plan for the agent is listed.",
+    "Best for: Mac users on Apple Silicon (macOS 14+) who want a voice-driven computer-use agent without a subscription. It needs Accessibility, microphone and speech permissions."
+   ],
+   "see_also": [
+    [
+     "Wispr Flow: AI voice dictation",
+     "/t/wispr-flow.html"
+    ],
+    [
+     "Raycast: Mac launcher with AI",
+     "/t/raycast.html"
+    ],
+    [
+     "Best AI voice tools",
+     "/blog/best-ai-voice-tools.html"
+    ],
+    [
+     "All productivity tools",
+     "/directory/productivity.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "sideos.ai",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-24"
+   }
   }
  ],
  "aliases": {
