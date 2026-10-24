@@ -15,7 +15,7 @@ seo_title: Nemotron 3.5 Bolt E4B: NVIDIA's 4GB Local Agent Model
 seo_description: NVIDIA's Nemotron 3.5 Bolt E4B runs in about 4GB of VRAM for voice agents, NPCs and robots. Specs, benchmarks vs Qwen 3.5 4B, the licence and how to run it.
 schema_type: NewsArticle
 date: 2026-10-24
-published_at: 2026-10-24T08:55:00+05:30
+published_at: 2026-10-24T08:12:00+05:30
 author: Suraj Kumar
 ---
 NVIDIA has released **Nemotron 3.5 Bolt E4B**, a small open model built to run conversational AI agents locally in about **4GB of memory**. Announced on **23 October 2026** on the [NVIDIA Nemotron research site](https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Bolt-E4B-4GB/), it is aimed at voice and device assistants, in-game characters (NPCs) and robot or IoT interfaces running on GeForce RTX cards, Jetson boards and DGX Spark.

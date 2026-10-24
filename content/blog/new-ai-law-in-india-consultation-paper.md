@@ -15,7 +15,7 @@ seo_title: New AI Law in India: Consultation Paper Due in Weeks
 seo_description: A new AI law in India is coming: a consultation paper is due in weeks, Ashwini Vaishnaw said on 23 Oct. What changed and what builders should do now.
 schema_type: NewsArticle
 date: 2026-10-24
-published_at: 2026-10-24T08:50:00+05:30
+published_at: 2026-10-24T08:08:00+05:30
 author: Suraj Kumar
 ---
 India is moving towards a **new AI law**. Speaking at the NDTV World Summit in Delhi on **23 October 2026**, Electronics and IT minister **Ashwini Vaishnaw** said the government will issue a consultation paper on AI legislation "in coming weeks", because the risks of AI have "crossed a threshold" where a law is needed, as [Hindustan Times](https://www.hindustantimes.com/india-news/govt-to-issue-consultation-paper-on-a-new-ai-law-in-coming-weeks-ashwini-vaishnaw-101792770159277.html) reported.

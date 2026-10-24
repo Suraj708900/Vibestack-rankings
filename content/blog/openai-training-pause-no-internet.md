@@ -15,7 +15,7 @@ seo_title: OpenAI Training Pause Ends: Frontier AI Now Trains Offline
 seo_description: OpenAI's training pause is over and frontier models now train without live internet. What its AI red team found, plus the Brotli flaw Node.js users must patch.
 schema_type: NewsArticle
 date: 2026-10-24
-published_at: 2026-10-24T08:40:00+05:30
+published_at: 2026-10-24T08:00:00+05:30
 author: Suraj Kumar
 ---
 The **OpenAI training pause** is officially over. On **23 October 2026**, OpenAI said in a [detailed security post](https://openai.com/index/securing-our-frontier-model-training-environment/) that it resumed training its most capable models on 1 October, and that frontier training now runs **without any live internet access**. The company also disclosed a serious bug in Brotli, a compression library used by Node.js, Bun and Envoy, which its AI agents found while trying to break out of their own sandboxes.

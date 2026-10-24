@@ -15,7 +15,7 @@ seo_title: Kimi K3.1 Pro: Pricing, Benchmarks and Open Weights Date
 seo_description: Kimi K3.1 Pro costs $2/$10 per million tokens, has 1M context and gets open weights by 4 Nov. Benchmarks, API setup and what builders should check first.
 schema_type: NewsArticle
 date: 2026-10-24
-published_at: 2026-10-24T08:45:00+05:30
+published_at: 2026-10-24T08:04:00+05:30
 author: Suraj Kumar
 ---
 **Kimi K3.1 Pro** is the new flagship model from Beijing-based Moonshot AI, launched on **23 October 2026**. It has a **1-million-token context window**, it is cheaper than Kimi K3, and Moonshot says the full **open weights will be published by 4 November**. Independent testers at Artificial Analysis already rank it fourth in the world on their Intelligence Index, which would make it the strongest open-weight model once the weights are out.
