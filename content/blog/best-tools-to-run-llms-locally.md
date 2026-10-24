@@ -13,7 +13,7 @@ seo_title: Best Tools to Run LLMs Locally: Ollama, LM Studio
 seo_description: Best tools to run LLMs locally: Ollama, LM Studio, Jan, GPT4All and Open WebUI ranked for running open models on your own Windows, Mac or Linux computer.
 updated: 2026-10-17
 published_at: 2026-10-16T16:34:48+05:30
-updated_at: 2026-10-17T11:44:41+05:30
+updated_at: 2026-10-24T15:00:00+05:30
 ---
 **Quick answer:** the best tools to run LLMs locally are Ollama (best for developers), LM Studio (best desktop app), Jan (open-source ChatGPT replacement), GPT4All (modest hardware) and Open WebUI (self-hosted interface). For cloud models, compare options in our [AI APIs rankings](/category/ai-apis.html).
 
@@ -54,6 +54,8 @@ Running a model on your own machine means no API bill, no rate limits and no dat
 ## Which setup should you pick?
 
 Developers: Ollama plus Open WebUI. Non-coders: LM Studio or Jan. Older hardware: GPT4All. When you need more power than your laptop has, a router like [OpenRouter](/tools/openrouter.html) gives cheap access to the same open models in the cloud; see our [OpenRouter guide](/blog/openrouter-guide.html) and the [AI API pricing guide](/blog/ai-api-pricing-guide.html). Hosted options are ranked in [AI APIs and models](/category/ai-apis.html), and local-friendly MCP servers are on [Agent Tools](/agent-tools.html).
+
+**Related reading:** [best free AI tools for developers](/blog/best-free-ai-tools-for-developers.html), [Claude Code alternatives](/blog/claude-code-alternatives.html) and [Recursive Flint, a local coding model](/blog/recursive-flint-local-coding-model.html).
 
 ## FAQ
 
