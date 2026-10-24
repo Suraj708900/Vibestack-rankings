@@ -44,6 +44,11 @@ for dp,ds,fs in os.walk(P):
             return a[:-1]+' target="_blank" rel="sponsored nofollow noopener">'
         s=re.sub(r'<a\s[^>]*href="https?://(?:www\.)?hostinger\.[a-z.]+[^"]*"[^>]*>',_hg,s); fixed['hostinger']=fixed.get('hostinger',0)+(s.count('/go/hostinger')-o.count('/go/hostinger'))
         head_end=s.find('</head>')
+        # tool pages (/t/) must stay indexable (owner approved 2026-10-24): strip any robots noindex
+        if rel.startswith('t/'):
+            s2=re.sub(r'<meta name="robots" content="[^"]*noindex[^"]*">','',s[:head_end])
+            if s2!=s[:head_end]: s=s2+s[head_end:]; fixed['t_indexable']=fixed.get('t_indexable',0)+1
+            head_end=s.find('</head>')
         # noindex
         if rel in NOINDEX and 'name="robots"' not in s[:head_end]:
             s=s.replace('</head>','<meta name="robots" content="noindex, follow"></head>',1); fixed['noindex']+=1
