@@ -41,6 +41,8 @@ Want a ranked comparison? See the [best AI chatbots of 2026](/blog/best-ai-chatb
 8. **[Consensus](/t/consensus.html)**: searches scientific papers.
 9. **[Elicit](/t/elicit.html)**: helps with literature reviews and extracting data from papers.
 
+Want a single tool instead of many? See [AI for everything free: 6 free assistants that can do almost anything](/blog/free-ai-that-can-do-anything.html).
+
 ## Images and design
 
 10. **[Canva](/t/canva.html)**: design templates plus built-in AI image and edit features.
@@ -94,7 +96,7 @@ Prefer nothing leaves your computer? **[Jan](/t/jan.html)** and **[Ollama](/t/ol
 Not really. General assistants such as ChatGPT, Claude or Copilot come closest, covering writing, questions, files and images. For specialist jobs like video, music or realistic voice, a dedicated tool does better.
 
 ### Which AI for everything website is free?
-Most assistants on this list have a free plan with limits, and many specialists offer a free tier or trial. Free plans change, so check each tool's pricing page; our [free AI tools page](/free.html) tracks verified free plans.
+Most assistants on this list have a free plan with limits, and many specialists offer a free tier or trial. Free plans change, so check each tool's pricing page; our [free AI tools page](/free.html) tracks verified free plans, and our guide to [AI for everything free](/blog/free-ai-that-can-do-anything.html) compares the free plans of all-in-one assistants.
 
 ### What is the best website to find AI tools for any task?
 A directory organised by task. [AIUseFlow](/directory/) groups hundreds of tools by department with verified official links. Larger directories such as There's An AI For That list more tools with less curation; see our [TAAFT guide](/blog/theresanaiforthat-guide.html).

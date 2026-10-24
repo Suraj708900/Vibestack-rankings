@@ -37,6 +37,9 @@ Two things are not free:
 - **The tools themselves.** TAAFT is a directory; each listed tool has its own pricing, shown on its card (for example "Freemium, paid options from $X/month"). "There's an AI for that free AI" searches are best answered by turning on Free mode and choosing **100% free**.
 - **Listing a tool as a maker.** Submitting a product is paid. TAAFT's listing form offers a free option only for tools that are completely free or open source, and a paid listing for paid or freemium tools. Check its launch page for current prices.
 
+### There's an AI for that free AI: how to find only free tools
+On TAAFT, turn on **Free mode** and pick **100% free** to hide freemium and trial tools. Then open a tool's card to confirm, because pricing can change. For free all-in-one assistants, see [AI for everything free](/blog/free-ai-that-can-do-anything.html).
+
 ## TAAFT login: how it works
 
 The official login page is **theresanaiforthat.com/login/**. When we checked it offered:
@@ -87,6 +90,9 @@ Searches for a free TAAFT APK surface pages that copy the Play Store layout and 
 
 ### Is There's An AI For That free to use?
 Yes. Searching and browsing TAAFT is free, and creating an account is free. The individual AI tools it lists have their own prices; use Free mode to show only free ones.
+
+### How do I find a There's an AI for that free AI tool?
+Use the Free mode filter on There's An AI For That and choose 100% free, then check the tool's card and official site for current pricing. You can also browse [free AI tools on AIUseFlow](/free.html).
 
 ### How do I log in to Theresanaiforthat?
 Go to theresanaiforthat.com/login/ and choose Sign in with Google, or enter your email and password, or request a login link by email.
