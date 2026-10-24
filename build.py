@@ -67,6 +67,11 @@ def foot(lang='en'):
      f'</div><p class="ft-disc">{T(lang,"foot.disc")}</p>'
      f'<div class="ft-bot"><span>© 2026 {E(T(lang,"foot.owner"))}</span></div></div></footer>')
 NAV=nav('en'); FOOT=foot('en')
+# Monetag Onclick tag (added 2026-10-24 at Suraj's request): right after <head>, once per page; not on Hindi or admin pages
+MONETAG_ONCLICK="<script>(function(s){s.dataset.zone='12110504',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>"
+def monetag_onclick(s,name=''):
+    if '12110504' in s or re.search(r'<html[^>]*lang="hi',s) or os.path.basename(name).startswith('admin'): return s
+    return re.sub(r'(<head(?:\s[^>]*)?>)',lambda m:m.group(1)+MONETAG_ONCLICK,s,count=1,flags=re.I)
 THEME_JS='<script>(function(){try{var t=localStorage.getItem("vs-theme");var m=matchMedia("(prefers-color-scheme: light)").matches;document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:(m?"light":"dark");document.documentElement.dataset.themePref=(t==="light"||t==="dark")?t:"auto"}catch(e){}})()</script>'
 OG_DEFAULT='/img/og-default.png'
 FAVICONS='<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
@@ -75,7 +80,7 @@ def alt_links(alts):
     return ''.join(f'<link rel="alternate" hreflang="{l}" href="{BASE}{u}">' for l,u in alts.items())+f'<link rel="alternate" hreflang="x-default" href="{BASE}{alts.get("en","/")}">'
 def head(title,desc,path,typ='website',extra='',image=None,lang='en',alts=None):
     url=BASE+path; img=BASE+(image or OG_DEFAULT)
-    return (f'<!doctype html><html lang="{lang}" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    return (f'<!doctype html><html lang="{lang}" dir="ltr"><head>{MONETAG_ONCLICK if lang!='hi' else ''}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
      f'{THEME_JS}<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{url}">{alt_links(alts)}{FAVICONS}'
      f'<meta property="og:type" content="{typ}"><meta property="og:site_name" content="{SITE}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">'
      f'<meta property="og:image" content="{img}"><meta property="og:image:alt" content="{E(title)}"><meta property="og:locale" content="{I18N.get(lang,I18N["en"])["_meta"]["locale"]}">'
@@ -388,6 +393,7 @@ for f,(path,title,desc) in TOP.items():
     s=s.replace('<head>','<head>'+THEME_JS,1) if '<head>' in s else re.sub(r'(<head[^>]*>)',lambda m:m.group(1)+THEME_JS,s,count=1)
     if 'preconnect' not in s: s=s.replace('<link rel="stylesheet"','<link rel="preconnect" href="https://www.google.com"><link rel="stylesheet"',1)
     if GSCM and 'google-site-verification' not in s: s=s.replace('</head>',GSCM+'</head>',1)
+    s=monetag_onclick(s,f)
     open(f,'w').write(s)
 exec(open(os.path.join(ROOT,'build_features.py')).read())  # compare, embed, features.js
 exec(open(os.path.join(ROOT,'products_sync.py')).read())  # catalog -> data/products-config.json (local only)
