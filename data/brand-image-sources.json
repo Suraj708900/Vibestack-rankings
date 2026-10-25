@@ -3022,5 +3022,25 @@
 "corgi": {
 "kind": "hero",
 "src": "screenshot of https://corgi.computer/ (2026-10-24)"
+},
+"zcad-ai": {
+"kind": "og",
+"src": "https://zcad.ai/opengraph-image.png"
+},
+"movo-ai": {
+"kind": "og",
+"src": "https://movoai.pro/assets/brand/movo-ai-social-preview.png"
+},
+"lexmount": {
+"kind": "og",
+"src": "https://browser.lexmount.com/brand/lexmount-og.png"
+},
+"llama-app": {
+"kind": "og",
+"src": "https://llama.app/og-image.png"
+},
+"context-engine": {
+"kind": "og",
+"src": "https://contextengine.com/og/home.png"
 }
 }

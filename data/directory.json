@@ -25492,6 +25492,359 @@
     "list_id": "Y8JGG",
     "checked": "2026-10-24"
    }
+  },
+  {
+   "name": "zCAD AI",
+   "slug": "zcad-ai",
+   "url": "https://zcad.ai/products/ai",
+   "department": "design",
+   "description": "Turn engineering intent into structured CAD with zCAD AI. Describe requirements, generate the model, inspect the result, and continue through revision.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/zcad-ai.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-25",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://zcad.ai/pricing",
+    "checked": "2026-10-25",
+    "starting_price": "$49.99 /mo",
+    "amount": 49.99,
+    "currency": "USD",
+    "period": "month"
+   },
+   "key_features": [
+    "Generates parametric parts and assemblies from a plain-language description",
+    "Exports in all formats, including STEP, so models open in other CAD tools",
+    "Shares one account and AI credits with zCAD Online, a browser-based CAD editor",
+    "Free AI plan with 200 credits a month (public models, non-commercial use)",
+    "Paid plans make models private and exclude them from training"
+   ],
+   "key_features_source": "https://zcad.ai/pricing",
+   "overview": [
+    "zCAD AI generates editable, dimension-driven 3D CAD models from a written description, rather than a fixed mesh. You describe a part or an assembly, inspect the result and keep revising it, then export it (including as STEP) or continue editing it in zCAD Online, the company's browser-based parametric CAD editor. Both products share one account and one pool of AI credits.",
+    "Pricing, as listed on the official pricing page on 25 Oct 2026: the AI Free plan is $0 with 200 credits a month plus a one-time 600-credit beta gift, but models are public, generation data is used for training and use is non-commercial. Plus is $49.99 per month (1,650 credits, private models, commercial use for AI-generated versions) and Pro is $89.99 per month (3,000 credits, includes Online Standard permissions). Business is sold through sales. zCAD Online Standard is listed at a $58.90 per user per month beta price. The page says beta end dates and some price changes will be announced later.",
+    "Best for: makers, product designers and engineers who want a quick first draft of a real CAD part. Check the free-plan privacy terms before uploading anything confidential. The product launched on Product Hunt on 24 Oct 2026."
+   ],
+   "see_also": [
+    [
+     "Best AI UI design tools",
+     "/blog/best-ai-ui-design-tools.html"
+    ],
+    [
+     "Spline: 3D design in the browser",
+     "/t/spline.html"
+    ],
+    [
+     "Figma",
+     "/t/figma.html"
+    ],
+    [
+     "All design tools",
+     "/directory/design.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "zcad.ai",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-25"
+   }
+  },
+  {
+   "name": "MOVO AI",
+   "slug": "movo-ai",
+   "url": "https://movoai.pro/",
+   "department": "video",
+   "description": "Create complete videos from ideas, references, and assets. MOVO AI is an autonomous video agent that handles scripts, storyboards, scenes, and final video creation.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/movo-ai.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-25",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://movoai.pro/pricing",
+    "checked": "2026-10-25",
+    "starting_price": "$19 /mo",
+    "amount": 19.0,
+    "currency": "USD",
+    "period": "month"
+   },
+   "key_features": [
+    "Create a video by chatting with an agent, from first idea to final cut",
+    "Long-form videos in one chat session, including narratives of 120 seconds or more",
+    "Keeps characters, scenes, products and visual style consistent within a project",
+    "Uses your references to guide style and structure",
+    "Works on the web and on mobile; uses models such as Seedance, GPT Image, Nano Banana Pro and ElevenLabs"
+   ],
+   "key_features_source": "https://movoai.pro/",
+   "overview": [
+    "MOVO AI is a video agent: instead of generating single clips that you stitch together, you describe the video you want in a chat and the agent plans the script and storyboard, generates the scenes and assembles the final video. It is built on third-party models (the site lists Seedance, GPT Image, Nano Banana Pro and ElevenLabs) and runs on the web and on mobile.",
+    "Pricing, as listed on the official pricing page on 25 Oct 2026: a Free plan with limited use; Starter at $19 per month (500 credits), Pro at $49 per month (2,000 credits) and Max at $119 per month, with about 10% off when billed annually. Credit costs vary by model and resolution, and the page was running a limited-time discount on some models.",
+    "Best for: creators and small brands who want a complete short film, ad or narrative video without editing clips by hand. Test the free plan on a short project first, because credits are used per second of generated video."
+   ],
+   "see_also": [
+    [
+     "Best AI video generators",
+     "/blog/best-ai-video-generators.html"
+    ],
+    [
+     "Best AI avatar video generators",
+     "/blog/best-ai-avatar-video-generators.html"
+    ],
+    [
+     "Runway",
+     "/t/runway.html"
+    ],
+    [
+     "Pika",
+     "/t/pika.html"
+    ],
+    [
+     "All video tools",
+     "/directory/video.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "movoai.pro",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-25"
+   }
+  },
+  {
+   "name": "Lexmount Browser",
+   "slug": "lexmount",
+   "url": "https://browser.lexmount.com/",
+   "department": "automation-agents",
+   "description": "Connect AI agents and Playwright to remote browsers with Lexmount. Use Cloud Browser API for web automation and Web Fetch API for structured web content extraction.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/lexmount.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-25",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "github_url": "https://github.com/lexmount/moli",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://browser.lexmount.com/pricing",
+    "checked": "2026-10-25",
+    "starting_price": "$12 /mo",
+    "amount": 12.0,
+    "currency": "USD",
+    "period": "month"
+   },
+   "key_features": [
+    "Cloud browser sessions for AI agents, controlled from your code or Playwright",
+    "Moli, an open-source browser engine written in Rust for agents (Chromium also available)",
+    "Web Search and Web Fetch APIs that return ranked links or structured page content",
+    "An Agent product that carries out browser tasks for you",
+    "Proxy support, live session view and logs for debugging"
+   ],
+   "key_features_source": "https://browser.lexmount.com/",
+   "github": {
+    "repo": "https://github.com/lexmount/moli",
+    "stars": 20585,
+    "last_push": "2026-10-25",
+    "license": "Apache-2.0",
+    "archived": false,
+    "checked": "2026-10-25"
+   },
+   "badges": [
+    "Open source",
+    "Actively maintained"
+   ],
+   "overview": [
+    "Lexmount Browser is a cloud browser platform for AI agents. Your agent or Playwright script connects to remote, isolated browser sessions that Lexmount runs for you, with proxies, live view and logs. It also offers simple APIs for web search and for turning a URL into structured content, plus an agent that completes browser tasks on its own. Sessions can run on Moli, Lexmount's open-source headless engine built for agents (the GitHub repo is Apache-2.0), or on Chromium when you need extensions, persistent contexts or full visual fidelity.",
+    "Pricing, as listed on the official pricing page on 25 Oct 2026: Free is $0 with 10 browser hours and 1,000 Web Fetch requests a month and 3 concurrent sessions. Pro is $12 for one month (100 browser hours, 25 concurrent sessions), Pro+ is $60 for one month and Enterprise is $180 for one month; the page lists these as one-time purchases covering a month. Extra Web Fetch requests and proxy traffic are charged on top.",
+    "Best for: developers building browsing agents or scrapers who want hosted browsers without running their own fleet. Compare engine support on the site before moving an existing Playwright script to Moli."
+   ],
+   "see_also": [
+    [
+     "How to build an AI agent (step by step)",
+     "/blog/how-to-build-an-ai-agent.html"
+    ],
+    [
+     "Browserbase: browsers for AI agents",
+     "/t/browserbase.html"
+    ],
+    [
+     "Hyperbrowser",
+     "/t/hyperbrowser.html"
+    ],
+    [
+     "Steel Browser",
+     "/t/steel-browser.html"
+    ],
+    [
+     "All automation & agent tools",
+     "/directory/automation-agents.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "lexmount.com",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-25"
+   }
+  },
+  {
+   "name": "Llama (llama.app)",
+   "slug": "llama-app",
+   "url": "https://llama.app/",
+   "department": "ai-apis-models",
+   "description": "Run the latest open models on your computer. Chat with them, or connect them to your coding agents, editors, and apps. Free, private, and nothing to configure.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/llama-app.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-25",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "github_url": "https://github.com/ggml-org/Llama-macOS",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://llama.app/",
+    "checked": "2026-10-25"
+   },
+   "key_features": [
+    "Menu bar (Mac) and system tray (Windows) app for running open models locally",
+    "Chat with any installed model in your browser",
+    "Local OpenAI- and Anthropic-compatible API at localhost for agents, editors and scripts",
+    "Picks quantization and context settings that fit your machine",
+    "Models stored once in the Hugging Face cache and unloaded after 5 minutes idle; command-line version for Linux"
+   ],
+   "key_features_source": "https://llama.app/",
+   "github": {
+    "repo": "https://github.com/ggml-org/Llama-macOS",
+    "stars": 1674,
+    "last_push": "2026-10-20",
+    "license": "MIT",
+    "archived": false,
+    "checked": "2026-10-25"
+   },
+   "badges": [
+    "Open source",
+    "Actively maintained"
+   ],
+   "overview": [
+    "Llama is a small desktop app from the llama.cpp team and Hugging Face that runs open models on your own computer. On a Mac it lives in the menu bar and on Windows in the system tray. You pick a model, it chooses settings that fit your hardware, and you can chat with it in the browser or point any OpenAI-compatible app, coding agent or editor at the local API. Models live in the shared Hugging Face cache, so other llama.cpp tools can reuse them.",
+    "Pricing, as stated on the official site on 25 Oct 2026: free and open source, with no API keys or usage bills. The Mac and Windows apps are on GitHub under the MIT license (ggml-org/Llama-macOS and ggml-org/Llama-Windows). Your only cost is your own hardware.",
+    "Best for: people who want private, offline AI or a local endpoint for coding agents without setting up llama.cpp by hand. Larger models need plenty of memory, so start with the model the app recommends. Not to be confused with Meta's Llama models."
+   ],
+   "see_also": [
+    [
+     "Best tools to run LLMs locally",
+     "/blog/best-tools-to-run-llms-locally.html"
+    ],
+    [
+     "llama.cpp",
+     "/t/llama-cpp.html"
+    ],
+    [
+     "Ollama",
+     "/t/ollama.html"
+    ],
+    [
+     "LM Studio",
+     "/t/lm-studio.html"
+    ],
+    [
+     "All AI APIs & models",
+     "/directory/ai-apis-models.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "llama.app",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-25"
+   }
+  },
+  {
+   "name": "Context Engine",
+   "slug": "context-engine",
+   "url": "https://contextengine.com/",
+   "department": "productivity",
+   "description": "Context Engine is one memory for your AI agents and your team. Claude, ChatGPT, Cursor and Claude Code save to it as they work, and the people on your team read it, ask it questions and add files. Free to start.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/context-engine.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-25",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://contextengine.com/pricing",
+    "checked": "2026-10-25",
+    "starting_price": "$12 /mo",
+    "amount": 12.0,
+    "currency": "USD",
+    "period": "month"
+   },
+   "key_features": [
+    "Shared memory that Claude, ChatGPT, Cursor and Claude Code read and save to through MCP",
+    "Team members browse memories, ask questions with cited answers and upload files",
+    "Separate engines per client or project, each with its own database",
+    "Daily, weekly and monthly summaries, linked memories and duplicate detection",
+    "Export everything as Markdown and JSON; content is not used for training"
+   ],
+   "key_features_source": "https://contextengine.com/",
+   "overview": [
+    "Context Engine is a hosted memory layer that your AI tools and your team share. You connect tools such as Claude, ChatGPT, Cursor and Claude Code once (over MCP), and as they work they save decisions, notes, people, customers and files. The next session starts with a short brief of what changed, and people can read the same memory in the web app, ask it questions and get answers that name their sources. It is built and run by Relote.",
+    "Pricing, as listed on the official pricing page on 25 Oct 2026: Free is $0 forever with no card. Pro is $12 per month or $99 per year per engine (10 agents and 25 GB per engine), Unlimited is $39 per month or $299 per year per engine, and Enterprise, on your own server, starts at $6,000 a year per install. Users are free on every plan; you pay per engine, not per person.",
+    "Best for: developers and small teams who use several AI tools and are tired of re-explaining the same project. Keep one engine per client if you need strict separation."
+   ],
+   "see_also": [
+    [
+     "MCP explained in plain English",
+     "/blog/mcp-explained.html"
+    ],
+    [
+     "Best MCP servers for Cursor",
+     "/blog/best-mcp-servers-for-cursor.html"
+    ],
+    [
+     "Mem",
+     "/t/mem.html"
+    ],
+    [
+     "Recall",
+     "/t/recall.html"
+    ],
+    [
+     "All productivity tools",
+     "/directory/productivity.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "contextengine.com",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-25"
+   }
   }
  ],
  "aliases": {
