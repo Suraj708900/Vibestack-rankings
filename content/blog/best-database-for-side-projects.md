@@ -6,8 +6,10 @@ category: databases
 cover: p-37730211
 cover_credit: Photo via Pexels
 cover_alt: Blue-lit server cabinet with a perforated front panel
-seo_title: Best Database for Side Projects: Supabase vs Neon
+seo_title: Best Database for Side Projects: Supabase, Neon, Firebase
 published_at: 2026-10-16T01:16:54+05:30
+updated: 2026-10-25
+updated_at: 2026-10-25T15:00:00+05:30
 ---
 Choosing a database for a side project should take an hour, not a week. The four options in our [Databases & backends rankings](/category/databases.html) cover almost every case, all have free tiers, and all work well with AI coding tools. This guide gives you a quick decision path, then explains the reasoning.
 
@@ -54,6 +56,8 @@ For a side project, the best database is the one that lets you ship this week. E
 ## Example: the same app on each option
 
 Imagine a simple project tracker with users, projects and tasks. On Supabase you would create three tables with foreign keys, turn on row-level security so users only see their own projects, and call it from the frontend. On Neon you would create the same tables, but write your own API routes and use a separate auth solution. On Firebase you would design collections, perhaps nesting tasks under projects, and write Security Rules. On Convex you would define a schema and TypeScript query and mutation functions, with the UI updating live. All four work; the difference is how much you build yourself and how you think about data.
+
+**Related reading:** [how to build a SaaS with AI](/blog/how-to-build-a-saas-with-ai.html).
 
 ## FAQ
 

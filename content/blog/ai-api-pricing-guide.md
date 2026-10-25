@@ -7,6 +7,8 @@ cover: p-5466250
 cover_credit: Photo via Pexels
 cover_alt: Laptop showing a bar chart dashboard next to printed reports
 published_at: 2026-10-16T01:09:26+05:30
+updated: 2026-10-25
+updated_at: 2026-10-25T15:00:00+05:30
 ---
 Almost every AI API, from [OpenAI](/tools/openai-api.html) to [Anthropic](/tools/anthropic-api.html) and [Google Gemini](/tools/google-gemini-api.html), charges per token. Understanding what that means is the difference between a side project that costs pocket change and one that sends you a surprise bill. This guide explains the pricing model, how to estimate your costs, and how to keep them down. We intentionally do not quote per-token prices: they change frequently and differ by model, so always use each provider's official pricing page for the numbers.
 
@@ -76,6 +78,8 @@ Cost per request = (input tokens × input price) + (output tokens × output pric
 - **Retrieval context.** RAG apps often stuff many document chunks into each prompt. Retrieving fewer, better chunks is usually cheaper and more accurate.
 - **Images, audio and video.** Multimodal inputs are priced differently from text; check the provider's page for how they are counted.
 - **Embeddings.** Usually cheap per call, but re-embedding a whole corpus after every change adds up. Only embed what changed.
+
+**Related reading:** [Claude vs GPT for coding](/blog/claude-vs-gpt-for-coding.html), [best free AI tools for developers](/blog/best-free-ai-tools-for-developers.html) and [best tools to run LLMs locally](/blog/best-tools-to-run-llms-locally.html).
 
 ## FAQ
 
