@@ -24,6 +24,17 @@ with sync_playwright() as p:
             chk(c,'labels',pg.evaluate("[...document.querySelectorAll('.svc input:not([type=hidden]):not([tabindex=\"-1\"]),.svc select,.svc textarea')].every(e=>e.closest('label')||document.querySelector('label[for='+e.id+']'))"))
             pg.screenshot(path=f'{S}/{slug}-{dev}.png',full_page=True)
             if slug=='ai-website-audit':
+                body=pg.evaluate('document.body.textContent')
+                BAN=['500+','Trusted by','Expert reviewed','SEO specialists','24-48','24–48','Save 29','100+ checks','14+ page','1000+','40-120','40–120','Monetag','we guarantee','guaranteed results']
+                c['banned_found']=[b for b in BAN if b.lower() in body.lower()]; chk(c,'no_banned_phrases',not c['banned_found'])
+                chk(c,'example_labels',pg.locator('text=Example data — not a real site').count()>=1 and body.count('example-bakery.in')>=3 and 'few working days' in body)
+                chk(c,'sticky_nav',pg.evaluate("getComputedStyle(document.querySelector('.aud-nav')).position")=='sticky' and pg.locator('.aud-nav a[href="#enquire"]').is_visible())
+                chk(c,'assistant_label','Guided help (not a live chatbot)' in body)
+                pg.locator('.aud-chip',has_text='competitors').click(); chk(c,'assistant_answer','ask in the enquiry' in pg.inner_text('#aud-ans') and pg.locator('.aud-chip[aria-expanded=true]').count()==1)
+                pick(pg,'#sc input[name=c2][value="0"]'); chk(c,'live_insights','1 of 10' in pg.inner_text('#sc-count') and 'Speed' in pg.inner_text('#sc-ins'))
+                pg.evaluate("document.documentElement.setAttribute('data-theme','light')"); pg.wait_for_timeout(150)
+                pg.screenshot(path=f'{S}/{slug}-{dev}-light.png',full_page=True); chk(c,'no_hscroll_light',not pg.evaluate(hs))
+                pg.evaluate("document.documentElement.removeAttribute('data-theme')")
                 pg.click('#sc button[type=submit]'); chk(c,'selfcheck_url_required','website address' in pg.inner_text('#err-sc-url'))
                 pg.fill('#sc-url','not a url'); pg.click('#sc button[type=submit]'); chk(c,'selfcheck_bad_url',pg.get_attribute('#sc-url','aria-invalid')=='true')
                 pg.fill('#sc-url','example-bakery.in'); pg.click('#sc button[type=submit]'); chk(c,'selfcheck_needs_answers','left' in pg.inner_text('#err-sc-url'))
