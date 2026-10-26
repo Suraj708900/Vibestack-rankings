@@ -25875,6 +25875,361 @@
     "list_id": "Y8JGG",
     "checked": "2026-10-25"
    }
+  },
+  {
+   "name": "Monid",
+   "slug": "monid",
+   "url": "https://monid.ai/",
+   "department": "automation-agents",
+   "description": "One skill unlocks 1,800+ tools & APIs for your agent. No per-tool sign-ups, no subscriptions — your agent discovers, pays per call, and delivers.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/monid.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-26",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "github_url": "https://github.com/monid-ai/monid",
+   "pricing": {
+    "free_plan": "no ($1 free starter credit)",
+    "url": "https://monid.ai/",
+    "checked": "2026-10-26",
+    "price_note_label": "Pricing model",
+    "price_note": "Pay per call from one prepaid balance; no subscriptions or minimums; the FAQ says most endpoints are billed at the provider's standard rate with no platform markup"
+   },
+   "key_features": [
+    "One registry of 1,700+ tools and APIs from 55+ providers (search, scraping, SEO data, media generation, email, voice and more)",
+    "Your agent discovers and compares tools at runtime, ranked by fit and price, then runs them",
+    "One prepaid balance for every provider, so no separate sign-ups or API keys per tool",
+    "Connect as a skill (one line in your agent's chat), a remote MCP server or a CLI",
+    "Open-source registry on GitHub; you are not charged when a provider call fails"
+   ],
+   "key_features_source": "https://monid.ai/",
+   "github": {
+    "repo": "https://github.com/monid-ai/monid",
+    "stars": 6721,
+    "last_push": "2026-10-22",
+    "license": "MIT",
+    "archived": false,
+    "checked": "2026-10-26"
+   },
+   "badges": [
+    "Open source",
+    "Actively maintained"
+   ],
+   "overview": [
+    "Monid describes itself as an OpenRouter for agent tools. Instead of signing up for a separate scraping API, search API, SEO data API and so on, you give your AI agent one Monid skill, MCP server or CLI. The agent then searches Monid's registry for a tool that fits the task, compares the candidates by fit and price, runs the one it picks and pays for the call from a single balance. The registry covers more than 1,700 tools from over 55 providers, including names such as Exa, Firecrawl, Browserbase, ElevenLabs and Ahrefs.",
+    "Pricing, as stated on the official site on 26 Oct 2026: there are no subscriptions or minimums. You top up one balance and pay per call, and the FAQ says most endpoints carry no markup, so you pay the provider's standard rate with no platform fee on top. New accounts start with $1 in free credit, and you are not charged when a provider fails to return results. Per-tool prices are shown in the tool listings.",
+    "Best for: developers building agents that need many different data sources or actions, who would rather not manage a dozen API keys and billing accounts. Set a small balance first and watch what your agent spends, because it chooses and pays for tools on its own."
+   ],
+   "see_also": [
+    [
+     "How to build an AI agent (step by step)",
+     "/blog/how-to-build-an-ai-agent.html"
+    ],
+    [
+     "MCP explained in plain English",
+     "/blog/mcp-explained.html"
+    ],
+    [
+     "OpenRouter guide",
+     "/blog/openrouter-guide.html"
+    ],
+    [
+     "Firecrawl",
+     "/t/firecrawl.html"
+    ],
+    [
+     "Exa",
+     "/t/exa.html"
+    ],
+    [
+     "All automation & agent tools",
+     "/directory/automation-agents.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "monid.ai",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-26"
+   }
+  },
+  {
+   "name": "RainbowSay",
+   "slug": "rainbowsay",
+   "url": "https://rainbowsay.ai/",
+   "department": "education",
+   "description": "RainbowSay is a Mac app for learning or teaching a language from the shows, movies, videos and podcasts you already love — sentence by sentence, with AI translation, vocabulary, grammar and speaking practice.",
+   "description_source": "official meta description (shortened)",
+   "logo": "/assets/logos/rainbowsay.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-26",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://rainbowsay.ai/pricing/",
+    "checked": "2026-10-26",
+    "starting_price": "$29 /mo",
+    "amount": 29.0,
+    "currency": "USD",
+    "period": "month"
+   },
+   "key_features": [
+    "Listens along with the show, video or podcast you are watching and pauses at the end of each sentence",
+    "Shows a translation, vocabulary with readings and a grammar note for the sentence just spoken",
+    "Ask follow-up questions about a sentence in a chat panel",
+    "Speaking practice and live subtitles in up to 3 languages at once on paid plans",
+    "Listens to audio only and never records your screen; study history is saved on your Mac"
+   ],
+   "key_features_source": "https://rainbowsay.ai/",
+   "overview": [
+    "RainbowSay is a macOS app that turns the shows, films, videos and podcasts you already watch into language lessons. It listens to the audio as it plays, and when a sentence ends it pauses the player and shows what was just said: a translation, the key words with readings, and a short grammar note. You can ask questions about the sentence in a chat, then press Continue to resume. It also offers speaking practice and live subtitles, and the site lists more than a dozen interface languages. It runs on Macs with Apple Silicon and macOS 14.2 or later.",
+    "Pricing, as listed on the official pricing page on 26 Oct 2026: Free is $0 with a one-time starter credit and no card (about 45 translated sentences, or about 14 minutes of speaking practice, or about 19 minutes of live subtitles). Pro is $29 per month, or $290 per year (about $24.17 per month), and Max is $100 per month, or $1,000 per year. Each paid plan is one monthly allowance shared between listening, speaking and subtitles, with add-on credit from $15. The page says students, teachers and creators can ask for extra free credit.",
+    "Best for: learners who already watch content in the language they are studying and want to understand it sentence by sentence, and teachers who build lessons from real media. There is no Windows or mobile version on the site yet."
+   ],
+   "see_also": [
+    [
+     "Duolingo",
+     "/t/duolingo.html"
+    ],
+    [
+     "Speak",
+     "/t/speak.html"
+    ],
+    [
+     "Best AI research tools",
+     "/blog/best-ai-research-tools.html"
+    ],
+    [
+     "All education tools",
+     "/directory/education.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "rainbowsay.ai",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-26"
+   }
+  },
+  {
+   "name": "Inference Cooperative",
+   "slug": "inference-cooperative",
+   "url": "https://inference.coop/",
+   "department": "ai-apis-models",
+   "description": "A member-governed cooperative for AI inference. Members get a chat app, an OpenAI-compatible API and a vote on the models, values and direction of the co-op.",
+   "description_source": "official meta description, plus membership details from the official site",
+   "logo": "/assets/logos/inference-cooperative.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-26",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "no",
+    "url": "https://inference.coop/",
+    "checked": "2026-10-26",
+    "starting_price": "$5 /mo",
+    "amount": 5.0,
+    "currency": "USD",
+    "period": "month"
+   },
+   "key_features": [
+    "Member-owned and member-governed: every member gets a seat in governance",
+    "Chat app with web search, file uploads and a choice of model and provider for each conversation",
+    "OpenAI-compatible developer API with your own API keys, sharing the same monthly allowance",
+    "Choose models by value: private (encrypted enclaves), renewable-powered or publicly developed open models",
+    "Pay-what's-fair dues from $5 a month; every member gets the same $15 monthly credit"
+   ],
+   "key_features_source": "https://inference.coop/",
+   "overview": [
+    "Inference Cooperative is an AI service run as a cooperative rather than a company. Members share one membership that opens a chat app, a developer API and a vote on how the co-op is run, including which models and providers it offers and how pricing changes. Instead of locking you to one provider, it lets you pick models by the values you care about: models in encrypted enclaves for privacy, models on 100% renewable power, or open models developed as public goods. The site credits Metagov, and the co-op uses Open Collective, a public forum and open docs.",
+    "Pricing, as stated on the official site on 26 Oct 2026: dues are a sliding scale starting at $5 a month, and you choose the amount (the site says many members pay $15). Every member gets the same $15 monthly credit for chat and API, whatever they pay. If you need more, credit packs can be bought; they never expire and are used only after the monthly allowance. There is no free plan, and you can cancel at any time. The site notes that pricing is itself a co-op decision and is likely to change as usage grows.",
+    "Best for: people and developers who want an OpenAI-compatible endpoint and a chat app with a say in how the service is run, and who care about privacy or energy sources. Check which models are currently offered in the docs before you commit an app to it."
+   ],
+   "see_also": [
+    [
+     "OpenRouter guide",
+     "/blog/openrouter-guide.html"
+    ],
+    [
+     "OpenRouter",
+     "/t/openrouter.html"
+    ],
+    [
+     "Together AI",
+     "/t/together-ai.html"
+    ],
+    [
+     "LibreChat",
+     "/t/librechat.html"
+    ],
+    [
+     "All AI APIs & models",
+     "/directory/ai-apis-models.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "inference.coop",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-26"
+   }
+  },
+  {
+   "name": "Instant (file search for Mac)",
+   "slug": "instant-search",
+   "url": "https://useinstantsearch.com/",
+   "department": "productivity",
+   "description": "Describe a file in your own words and Instant finds it on your Mac. Free for macOS 15 and later on Apple silicon.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/instant-search.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-26",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://useinstantsearch.com/",
+    "checked": "2026-10-26"
+   },
+   "key_features": [
+    "Find files by describing what is in them, not by remembering the file name",
+    "Reads text documents, looks at photos and reads scans that have no text layer",
+    "Supports PDF, scanned PDF, DOCX, RTF, ODT, Markdown, text and source code, plus HEIC, JPEG, PNG, WebP, GIF and TIFF",
+    "Opens over any app with Option+Space (or your own shortcut), with results updating as you type",
+    "Fully offline: no account and no cloud, with a local search model of about 1 GB"
+   ],
+   "key_features_source": "https://useinstantsearch.com/",
+   "overview": [
+    "Instant is a semantic file search app for the Mac from Perilla Labs. Spotlight mostly matches file names and keywords; Instant indexes the folders you choose and lets you search by meaning, so a query like \"what the vet said about the cat's diet\" can find a scanned clinic PDF. It reads documents, looks at photos without needing tags and reads scans that have no text layer. The first index takes minutes for an average document collection and can take hours for a large photo library; after that only changed files are reindexed.",
+    "Pricing, as stated on the official site on 26 Oct 2026: free. It needs macOS 15 or later and is optimised for Apple Silicon. The FAQ says the local search model is about 1 GB and is downloaded once. Your files and searches stay on your Mac; the only network use listed is update checks and anonymous usage counts, which can be turned off in Settings. An Enterprise version for private company search is available on request.",
+    "Best for: Mac users with years of notes, PDFs, scans and photos who remember what a file was about but not what it was called. It is not available for Windows, Linux or Intel Macs according to the site."
+   ],
+   "see_also": [
+    [
+     "Raycast",
+     "/t/raycast.html"
+    ],
+    [
+     "Screenpipe",
+     "/t/screenpipe.html"
+    ],
+    [
+     "Recall",
+     "/t/recall.html"
+    ],
+    [
+     "Best tools to run LLMs locally",
+     "/blog/best-tools-to-run-llms-locally.html"
+    ],
+    [
+     "All productivity tools",
+     "/directory/productivity.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "useinstantsearch.com",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-26"
+   }
+  },
+  {
+   "name": "radian",
+   "slug": "radian",
+   "url": "https://getrad.dev/",
+   "department": "coding-agents",
+   "description": "radian is a fast, efficient coding agent in one Rust binary. Every step is journalled, and the headless command prints each step as a JSON line and exits with a code that says how it ended.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/radian.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-26",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "github_url": "https://github.com/hisea/radian",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://github.com/hisea/radian",
+    "checked": "2026-10-26"
+   },
+   "key_features": [
+    "A coding agent in a single Rust binary, with a full-screen terminal UI and a headless exec mode",
+    "Headless runs print each step as one JSON line and exit with a code that says how the task ended",
+    "Every session is a JSONL journal you can resume, fork at a turn or watch read-only",
+    "Works with OpenAI-compatible and Anthropic APIs; supports MCP servers, skills, memory, AGENTS.md and CLAUDE.md",
+    "Built-in arc orchestrator splits a plan into tasks, runs a worker for each and merges only what passes a gate; optional OS sandbox"
+   ],
+   "key_features_source": "https://github.com/hisea/radian",
+   "github": {
+    "repo": "https://github.com/hisea/radian",
+    "stars": 5,
+    "last_push": "2026-10-26",
+    "license": "MIT / Apache-2.0",
+    "archived": false,
+    "checked": "2026-10-26"
+   },
+   "badges": [
+    "Open source",
+    "Actively maintained"
+   ],
+   "overview": [
+    "radian is a new open-source coding agent for the terminal, written in Rust and shipped as one binary for macOS and Linux. You can use it interactively in a full-screen terminal UI, or run it headless with radian exec, which prints every step as a JSON line and returns an exit code, so it fits into scripts and CI pipelines. It reads files you may already have for other agents, such as AGENTS.md, CLAUDE.md, skills and MCP server configs. The same binary includes arc, an orchestrator that keeps a plan and its tasks as files in your repo, runs a separate radian worker for each task and merges only what passes a fixed gate.",
+    "Pricing, as stated on the official site and GitHub on 26 Oct 2026: free and open source under MIT or Apache-2.0. You bring your own model provider key (any OpenAI-compatible API or Anthropic), so your cost is whatever that provider charges. It installs with Homebrew (brew install hisea/tap/radian).",
+    "Best for: developers who want a lightweight, scriptable coding agent for pipelines. Note that the default permission tier runs without a sandbox; the README recommends the workspace profile, a container or a separate user when working on unfamiliar repositories. It is a very young project with a small community so far."
+   ],
+   "see_also": [
+    [
+     "Best AI coding agents",
+     "/blog/best-ai-coding-agents.html"
+    ],
+    [
+     "Claude Code vs Codex",
+     "/blog/claude-code-vs-codex.html"
+    ],
+    [
+     "OpenCode",
+     "/t/opencode.html"
+    ],
+    [
+     "Gemini CLI",
+     "/t/gemini-cli.html"
+    ],
+    [
+     "Cline",
+     "/t/cline.html"
+    ],
+    [
+     "All coding agents",
+     "/directory/coding-agents.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "getrad.dev",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-26"
+   }
   }
  ],
  "aliases": {

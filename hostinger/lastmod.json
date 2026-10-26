@@ -1,7 +1,7 @@
 {
 "https://aiuseflow.com/": [
-"19483ff5f9533da7",
-"2026-10-25"
+"c2b63ee678f5b81f",
+"2026-10-26"
 ],
 "https://aiuseflow.com/about.html": [
 "fa966a138601f275",
@@ -160,16 +160,20 @@
 "2026-10-17"
 ],
 "https://aiuseflow.com/blog/": [
-"0bdbcde3429a56a2",
-"2026-10-25"
+"d5312b685b9ecade",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/1password-for-agents.html": [
 "9adf7487c47ab41b",
 "2026-10-25"
 ],
+"https://aiuseflow.com/blog/agent-skills-agentic-ai-foundation.html": [
+"bbc3b67c31fd99d4",
+"2026-10-26"
+],
 "https://aiuseflow.com/blog/ai-agent-hosting-options.html": [
-"33b436528f0ac314",
-"2026-10-24"
+"4d1bfb6425476b3f",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/ai-api-pricing-guide.html": [
 "648cb6ec5f30e2fa",
@@ -199,117 +203,125 @@
 "5fde01bb84d40de2",
 "2026-10-25"
 ],
+"https://aiuseflow.com/blog/ai-news-2026-10-26.html": [
+"851ba5da096d8e36",
+"2026-10-26"
+],
 "https://aiuseflow.com/blog/ai-productivity-paradox-apollo.html": [
 "734b4b3ca6e49990",
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/ai-se-app-kaise-banaye.html": [
-"03ee24c76e17a29f",
-"2026-10-24"
+"8af2f45dbf540f1c",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/ai-tools-for-solo-founders.html": [
-"38fa313f65bebbaf",
-"2026-10-24"
+"3520a443c530b9b6",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/anthropic-aegis-act-draft-ai-safety-bill.html": [
 "9a1edd234cfff0a6",
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/anthropic-claude-formal-verification-123-libraries.html": [
-"ad431035cbe00278",
+"1894da460a304f28",
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/anthropic-employment-report-agent-hours.html": [
-"fa33c2255ba567c5",
-"2026-10-24"
+"b56152dabf98d562",
+"2026-10-26"
+],
+"https://aiuseflow.com/blog/aws-infinity-ai-agent-runtime.html": [
+"2af77eb7ecd59ff3",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/best-ai-agent-builders-2026.html": [
-"eabc610348852e73",
-"2026-10-25"
+"1fdc715999716dd1",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/best-ai-app-builders.html": [
-"22c28493156b4870",
-"2026-10-24"
+"f6f2967fa75610a4",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/best-ai-avatar-video-generators.html": [
-"a93a0648b1a5716f",
-"2026-10-24"
+"0313098b2b910349",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/best-ai-chatbots-2026.html": [
 "859694a9b92428a6",
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/best-ai-code-editor-2026.html": [
-"7e88d1e5f764413e",
-"2026-10-24"
+"b15e206aac7c28c8",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/best-ai-coding-agents.html": [
-"7624c441b9f25922",
-"2026-10-25"
+"db298c182a540e52",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/best-ai-customer-support-agents.html": [
-"e9642c071bb3fa0b",
-"2026-10-24"
+"b3ac762397a085c5",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/best-ai-image-generators-2026.html": [
-"85d58f7bd9785f9b",
-"2026-10-24"
+"9ec40f5421f221df",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/best-ai-music-generators.html": [
-"de98b1d9a7199066",
-"2026-10-25"
+"38be8827c2a87644",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/best-ai-research-tools.html": [
 "fab7be0873ca2f73",
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/best-ai-tools-for-beginners-to-build-apps.html": [
-"28cfc2de977b8a33",
-"2026-10-24"
+"1e7abd9aedee1e51",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/best-ai-tools-for-game-developers.html": [
-"42c5149285b06c33",
-"2026-10-24"
+"a7b449b2354e079d",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/best-ai-tools-for-streamers-and-gamers.html": [
-"757600def9811e8d",
-"2026-10-24"
+"cbac24429c759d17",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/best-ai-ui-design-tools.html": [
-"ad9268c027c4d1d9",
-"2026-10-24"
+"eaaa77aaa7b5177e",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/best-ai-video-generators.html": [
-"5a74fe57e87ce455",
-"2026-10-24"
+"3985d6873324a173",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/best-ai-voice-tools.html": [
-"56c81fbc654bb13b",
-"2026-10-25"
+"be4d178142f17a07",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/best-database-for-side-projects.html": [
-"a9e839a4899dd8e9",
+"4261388e39e900f0",
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/best-free-ai-tools-for-developers.html": [
-"7169e1001f1a5df8",
-"2026-10-24"
+"37e03463d4e58d6f",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/best-mcp-servers-for-claude-code.html": [
-"89f1984510b34d6d",
-"2026-10-24"
+"bd16da0ce0270e3b",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/best-mcp-servers-for-cursor.html": [
-"cf48f67ac8ece7d9",
-"2026-10-24"
+"4a1eed6c2b1af486",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/best-tools-to-run-llms-locally.html": [
 "dbdbfa72f24a4d0c",
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/blacksmith-flapping-airplanes-ai-funding.html": [
-"170f0d0a21c6d157",
-"2026-10-24"
+"7865fb3cf1f3f150",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/block-dessa-speech-to-speech-model.html": [
 "3123d4ed73c4096c",
@@ -320,44 +332,56 @@
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/cert-in-ai-agents-advisory-india.html": [
-"ded55bde0b01bfb6",
-"2026-10-24"
+"9a67b9922e4d5e9d",
+"2026-10-25"
+],
+"https://aiuseflow.com/blog/chatgpt-for-stock-research.html": [
+"f334800564d14aee",
+"2026-10-25"
+],
+"https://aiuseflow.com/blog/china-ai-employment-policy.html": [
+"d81e96f4873fc194",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/china-ai-export-controls-draft.html": [
 "d259e7f8602170da",
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/claude-code-alternatives.html": [
-"383998797b46a8cf",
-"2026-10-24"
+"7dfc156ed82623d9",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/claude-code-tutorial-for-beginners.html": [
-"0aa6dfd376794536",
-"2026-10-24"
+"fcb569ac4f50d385",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/claude-code-vs-antigravity.html": [
-"51d72651209fc7d1",
-"2026-10-24"
+"20ac41d205eca356",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/claude-code-vs-codex.html": [
-"7da10c795db5e223",
-"2026-10-24"
+"cf25f719bea10e69",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/claude-duet-proactive-agent-preview.html": [
-"7f316dd4e14b18bc",
-"2026-10-24"
+"09d3b1556fef065a",
+"2026-10-25"
+],
+"https://aiuseflow.com/blog/claude-georgia-voter-data.html": [
+"a4a5cdc9c036cc67",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/claude-vs-gpt-for-coding.html": [
 "d408f3beeca38c13",
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/cursor-rules-examples.html": [
-"9cb6e7dfcff8d8e4",
-"2026-10-24"
+"e8679a534867ff0c",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/cursor-vs-claude-code.html": [
-"a8a0e10a7380649a",
-"2026-10-25"
+"915bbb563a95056c",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/deepseek-15-billion-funding-round.html": [
 "b7c0f6080510d820",
@@ -384,24 +408,28 @@
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/free-ai-image-generators-for-indie-games.html": [
-"de78e779e2fe1f9c",
-"2026-10-24"
+"324bcf59db745721",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/free-ai-that-can-do-anything.html": [
 "c6eb59f25e28c111",
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/free-hosting-for-side-projects.html": [
-"08ba8984b8d4c59b",
-"2026-10-24"
+"79bfe02f18358526",
+"2026-10-25"
 ],
 "https://aiuseflow.com/blog/github-copilot-vs-cursor.html": [
-"0c1d93ba4fb903bd",
-"2026-10-24"
+"e2a4f362f0a7ba2d",
+"2026-10-26"
+],
+"https://aiuseflow.com/blog/goa-ai-policy-2026.html": [
+"2e73ec1f8839e173",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/google-agent-compute-engine-gemini-api-cli.html": [
-"b3900b83494f508f",
-"2026-10-24"
+"f4b02bf4ee28e63f",
+"2026-10-25"
 ],
 "https://aiuseflow.com/blog/google-deepmind-resignation-pentagon-ai-contract.html": [
 "9f7b77106666f3fa",
@@ -412,40 +440,60 @@
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/how-to-build-a-saas-with-ai.html": [
-"70c65876780a0fcb",
-"2026-10-24"
+"a0ac36f92731775e",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/how-to-build-an-ai-agent.html": [
-"6b61dfaafc1208fb",
-"2026-10-24"
+"adfe8802342414d0",
+"2026-10-25"
 ],
 "https://aiuseflow.com/blog/how-to-deploy-a-vibe-coded-app.html": [
-"0a8ea1e569c982e2",
-"2026-10-24"
+"87b4e0372b413c2b",
+"2026-10-25"
+],
+"https://aiuseflow.com/blog/how-to-read-candlestick-charts.html": [
+"d0aa262ba609fbbd",
+"2026-10-25"
+],
+"https://aiuseflow.com/blog/how-to-trade-stock-market-with-ai.html": [
+"733e8043726b512c",
+"2026-10-25"
 ],
 "https://aiuseflow.com/blog/how-to-vibe-code-an-app.html": [
-"6b25fc2d8d8acc95",
-"2026-10-24"
+"7e3785f08f7d3cf8",
+"2026-10-26"
+],
+"https://aiuseflow.com/blog/iit-madras-ai-jobs-study.html": [
+"4114401304ec4262",
+"2026-10-26"
+],
+"https://aiuseflow.com/blog/japan-ai-principle-code.html": [
+"078574a755e1c7aa",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/kimi-k3-1-pro-open-weights.html": [
 "6ea2bdfa0f44bb53",
 "2026-10-25"
 ],
+"https://aiuseflow.com/blog/lovable-alternatives.html": [
+"d94fcaf92d3f7ca3",
+"2026-10-26"
+],
 "https://aiuseflow.com/blog/mcp-explained.html": [
-"4ae5709e91e7eaeb",
-"2026-10-24"
+"b1f5dda136d25475",
+"2026-10-25"
 ],
 "https://aiuseflow.com/blog/meta-muse-spark-open-weights.html": [
 "622305856aa548bf",
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/metr-redwood-openai-monitoring-red-team.html": [
-"3883426b0174f5ca",
-"2026-10-24"
+"cf40ae99ff880f6b",
+"2026-10-25"
 ],
 "https://aiuseflow.com/blog/microsoft-mai-dxo-science-diagnosis-study.html": [
-"f33eb625261ba58f",
-"2026-10-24"
+"fa77aa2a8cd9a5d2",
+"2026-10-25"
 ],
 "https://aiuseflow.com/blog/minimax-m3-1-flash-open-weights.html": [
 "b89c5fc55f7c7d77",
@@ -456,15 +504,15 @@
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/ncert-ai-module-class-9-to-12.html": [
-"ec1748fc6cf46f3d",
+"b4f07d44a0cb7dab",
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/neon-vs-supabase.html": [
-"20ad25065eb67cae",
-"2026-10-24"
+"5f0c5340c9142c1f",
+"2026-10-25"
 ],
 "https://aiuseflow.com/blog/new-ai-law-in-india-consultation-paper.html": [
-"cfc866e36f8ec7ca",
+"b86e387c52805672",
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/nvidia-nemotron-3-5-bolt-e4b.html": [
@@ -472,24 +520,24 @@
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/nvidia-openshell-reference-architecture-agents.html": [
-"589fff6cf664a1ad",
-"2026-10-24"
+"2d4e39c9ebcc3fb0",
+"2026-10-25"
 ],
 "https://aiuseflow.com/blog/openai-30-billion-funding-1-25-trillion.html": [
 "280885298903a2f9",
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/openai-agents-disabled-safety-monitoring.html": [
-"79a8332a4a87d7dc",
-"2026-10-24"
+"afc65e9251cd6f56",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/openai-decisions-api.html": [
 "e1c3ada60000f568",
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/openai-misalignment-reports-rogue-agents.html": [
-"5da0648e377960f4",
-"2026-10-24"
+"e6ef1125f807b5b7",
+"2026-10-25"
 ],
 "https://aiuseflow.com/blog/openai-models-google-cloud.html": [
 "b18733ae15d7298b",
@@ -500,7 +548,7 @@
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/openai-training-pause-no-internet.html": [
-"7b2e07ef324dcaf2",
+"9f3b67dc6af57129",
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/openai-usage-policy-update-model-routers.html": [
@@ -508,15 +556,19 @@
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/opencode-vs-claude-code.html": [
-"1656abd4608c1563",
-"2026-10-24"
+"b97de18a0911083e",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/openrouter-guide.html": [
-"1d994145497ab230",
-"2026-10-25"
+"8e52f7f2bbe8b7de",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/panasonic-data-breach-generative-ai.html": [
 "1be8c32704900b97",
+"2026-10-25"
+],
+"https://aiuseflow.com/blog/paper-trading-india.html": [
+"e4e971cb37e6e86b",
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/pennsylvania-ai-advertising-law.html": [
@@ -524,28 +576,48 @@
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/php2shell-critical-php-vulnerabilities.html": [
-"afba715e39a6011b",
-"2026-10-24"
-],
-"https://aiuseflow.com/blog/php2shell-exploited-before-patch-amazon.html": [
-"abaf4c946e0f300c",
+"6f206b0ad1610227",
 "2026-10-25"
 ],
+"https://aiuseflow.com/blog/php2shell-exploited-before-patch-amazon.html": [
+"2ff9a16b18a1c420",
+"2026-10-25"
+],
+"https://aiuseflow.com/blog/pr-agent-guide.html": [
+"effb47f5c473554b",
+"2026-10-26"
+],
 "https://aiuseflow.com/blog/prompt-tips-for-coding-agents.html": [
-"b04b97771e56e692",
-"2026-10-24"
+"fc1d936ea73ec0f4",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/recursive-flint-local-coding-model.html": [
-"f965c035adf3c92f",
-"2026-10-24"
+"874ede193952f7f7",
+"2026-10-26"
+],
+"https://aiuseflow.com/blog/replit-alternatives.html": [
+"d814a888c2945c05",
+"2026-10-26"
+],
+"https://aiuseflow.com/blog/spacex-40-billion-gpu-debt.html": [
+"78e417db1d17281f",
+"2026-10-26"
+],
+"https://aiuseflow.com/blog/stock-trading-mistakes-beginners.html": [
+"95cdced7504183e8",
+"2026-10-25"
+],
+"https://aiuseflow.com/blog/stop-loss-position-sizing.html": [
+"4359189f59ef6e50",
+"2026-10-25"
 ],
 "https://aiuseflow.com/blog/storm-0940-artex-agentic-ai-connectwise-attack.html": [
-"d141627d73c9f90f",
-"2026-10-24"
+"2af088bb8de05529",
+"2026-10-25"
 ],
 "https://aiuseflow.com/blog/supabase-vs-firebase.html": [
-"29caed63245c6e4e",
-"2026-10-24"
+"f52112bf39135179",
+"2026-10-25"
 ],
 "https://aiuseflow.com/blog/sweden-government-blocks-chatgpt-claude.html": [
 "7c441954fc27edc1",
@@ -560,16 +632,20 @@
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/tokio-marine-ai-robot-insurance.html": [
-"582868d0c97f2ebb",
+"db70578f762a254d",
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/treasury-outbound-investment-rule-ai-china.html": [
 "bd15182382ea7a06",
 "2026-10-25"
 ],
+"https://aiuseflow.com/blog/ubersuggest-pricing.html": [
+"8f53c32af8d1e115",
+"2026-10-26"
+],
 "https://aiuseflow.com/blog/uk-aisi-incident-claude-mythos-5.html": [
-"4cb385ae99169c9a",
-"2026-10-24"
+"4cb6b1166b054677",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/vibe-coding-kya-hai.html": [
 "dccb9a3de4573c4b",
@@ -588,32 +664,32 @@
 "2026-10-25"
 ],
 "https://aiuseflow.com/blog/what-to-build-with-ai.html": [
-"6924ad09cebd89cd",
-"2026-10-24"
+"dfd9ab3dc5cea1b6",
+"2026-10-26"
 ],
 "https://aiuseflow.com/blog/windsurf-vs-cursor.html": [
-"d9ed6a985eabea86",
-"2026-10-24"
+"f9b8230929305183",
+"2026-10-26"
 ],
 "https://aiuseflow.com/categories/": [
-"13bc9aa1154d645c",
-"2026-10-25"
+"f854f29168996eb4",
+"2026-10-26"
 ],
 "https://aiuseflow.com/category/agent-frameworks.html": [
-"2d8909de94d63812",
-"2026-10-25"
+"18c2f586c5ff6085",
+"2026-10-26"
 ],
 "https://aiuseflow.com/category/ai-apis.html": [
-"baaee79cac41aecf",
-"2026-10-25"
+"571c3b96ff38c3a6",
+"2026-10-26"
 ],
 "https://aiuseflow.com/category/app-builders.html": [
-"adf386ce132ef96d",
-"2026-10-24"
+"22c5af2b6965cca6",
+"2026-10-26"
 ],
 "https://aiuseflow.com/category/coding-agents.html": [
-"01defff28759fb4a",
-"2026-10-24"
+"58005958a5dc39cc",
+"2026-10-26"
 ],
 "https://aiuseflow.com/category/databases.html": [
 "921d165275edd582",
@@ -624,16 +700,16 @@
 "2026-10-24"
 ],
 "https://aiuseflow.com/category/vibe-coding.html": [
-"b27ad7fcbb3a662b",
-"2026-10-24"
+"98db9699517e7a5b",
+"2026-10-26"
 ],
 "https://aiuseflow.com/category/video.html": [
-"2bf85205da318184",
-"2026-10-24"
+"b216f4acc6339cdd",
+"2026-10-26"
 ],
 "https://aiuseflow.com/category/voice.html": [
-"576540cd56aa6100",
-"2026-10-24"
+"316fb03401c9bfb7",
+"2026-10-26"
 ],
 "https://aiuseflow.com/compare.html": [
 "0e44cf7a46947bbc",
@@ -656,8 +732,8 @@
 "2026-10-24"
 ],
 "https://aiuseflow.com/credits.html": [
-"10cca6e19a8bb0b8",
-"2026-10-25"
+"a2b617e03f76196f",
+"2026-10-26"
 ],
 "https://aiuseflow.com/deals/": [
 "87fcb29422115f2a",
@@ -804,84 +880,84 @@
 "2026-10-17"
 ],
 "https://aiuseflow.com/directory/": [
-"08d001fe0756dd1e",
-"2026-10-25"
+"f70fd94ad2b4ec27",
+"2026-10-26"
 ],
 "https://aiuseflow.com/directory/ai-apis-models.html": [
-"defd14e87377cd06",
-"2026-10-25"
+"1bd2edf3c4eab90a",
+"2026-10-26"
 ],
 "https://aiuseflow.com/directory/app-builders.html": [
-"7150d45ba5ffa55a",
-"2026-10-25"
+"79eed2d3b2760a69",
+"2026-10-26"
 ],
 "https://aiuseflow.com/directory/audio-voice.html": [
-"c6be1c1a9048f952",
-"2026-10-25"
+"4bee03463b63c413",
+"2026-10-26"
 ],
 "https://aiuseflow.com/directory/automation-agents.html": [
-"9a870c8dfb73268d",
-"2026-10-25"
+"211c1fb489915589",
+"2026-10-26"
 ],
 "https://aiuseflow.com/directory/chatbots.html": [
-"f51bfd7b87cacbc1",
-"2026-10-25"
+"ae4414f910b44cbe",
+"2026-10-26"
 ],
 "https://aiuseflow.com/directory/coding-agents.html": [
-"474e017e7f1b9dd8",
-"2026-10-25"
+"240c1c20c8a25366",
+"2026-10-26"
 ],
 "https://aiuseflow.com/directory/data-analytics.html": [
-"8f47a3817bc8da25",
-"2026-10-25"
+"8bd174b852d3690f",
+"2026-10-26"
 ],
 "https://aiuseflow.com/directory/databases-backend.html": [
-"f7674cc55b0c5763",
-"2026-10-25"
+"cc0339104a3837b6",
+"2026-10-26"
 ],
 "https://aiuseflow.com/directory/design.html": [
-"9a8968e71b6e8efe",
-"2026-10-25"
+"94a58c6e21afd87e",
+"2026-10-26"
 ],
 "https://aiuseflow.com/directory/developer-tools.html": [
-"25213ded66302a70",
-"2026-10-25"
+"be94bc39ccf7fa3a",
+"2026-10-26"
 ],
 "https://aiuseflow.com/directory/education.html": [
-"8b1a9b0e1107264b",
-"2026-10-25"
+"b017b407194d3e24",
+"2026-10-26"
 ],
 "https://aiuseflow.com/directory/hosting.html": [
-"6aa61ec32980fab0",
-"2026-10-25"
+"955076ce3d7a70fe",
+"2026-10-26"
 ],
 "https://aiuseflow.com/directory/ides.html": [
-"aaff8ab15ea046b4",
-"2026-10-25"
+"f2862188852ef67c",
+"2026-10-26"
 ],
 "https://aiuseflow.com/directory/image.html": [
-"da75029a5fb66425",
-"2026-10-25"
+"d908592892dd8b40",
+"2026-10-26"
 ],
 "https://aiuseflow.com/directory/marketing-seo.html": [
-"47bdf4a9c4785b35",
-"2026-10-25"
+"daadfab4e612e976",
+"2026-10-26"
 ],
 "https://aiuseflow.com/directory/productivity.html": [
-"c745b7c60f0c51fd",
-"2026-10-25"
+"8b00c24ede962c7a",
+"2026-10-26"
 ],
 "https://aiuseflow.com/directory/research.html": [
-"d6750111b5b502d9",
-"2026-10-25"
+"34266a051d705c9b",
+"2026-10-26"
 ],
 "https://aiuseflow.com/directory/video.html": [
-"b128d0ad43208191",
-"2026-10-25"
+"92499dd292e1527b",
+"2026-10-26"
 ],
 "https://aiuseflow.com/directory/writing.html": [
-"2f75558e701a1046",
-"2026-10-25"
+"f3b14d668aff239c",
+"2026-10-26"
 ],
 "https://aiuseflow.com/disclaimer": [
 "9dc20f10cf99b72a",
@@ -940,8 +1016,8 @@
 "2026-10-17"
 ],
 "https://aiuseflow.com/free.html": [
-"b6110f02a7aa06de",
-"2026-10-25"
+"6b87ddef8df4d453",
+"2026-10-26"
 ],
 "https://aiuseflow.com/hi/": [
 "11649f0cbb5c557d",
@@ -952,8 +1028,8 @@
 "2026-10-24"
 ],
 "https://aiuseflow.com/hi/categories/": [
-"cb8c3043e6907be2",
-"2026-10-25"
+"8c67fd8a04216c8d",
+"2026-10-26"
 ],
 "https://aiuseflow.com/hi/category/agent-frameworks.html": [
 "ec6c8bb08257605d",
@@ -1172,12 +1248,12 @@
 "2026-10-24"
 ],
 "https://aiuseflow.com/products.html": [
-"ef46619995838315",
-"2026-10-25"
+"ef779ba850b1cb8b",
+"2026-10-26"
 ],
 "https://aiuseflow.com/recently-added.html": [
-"82cf95161bcec8ae",
-"2026-10-25"
+"21646b096d25f0de",
+"2026-10-26"
 ],
 "https://aiuseflow.com/recommend.html": [
 "87f1a0c2075bf700",
@@ -1188,8 +1264,8 @@
 "2026-10-17"
 ],
 "https://aiuseflow.com/submit.html": [
-"50d933d245405fd6",
-"2026-10-25"
+"6d209c6819d88329",
+"2026-10-26"
 ],
 "https://aiuseflow.com/t/10web.html": [
 "551972d2d0ac3fb8",
@@ -2507,6 +2583,10 @@
 "e2c589d90da1451a",
 "2026-10-17"
 ],
+"https://aiuseflow.com/t/inference-cooperative.html": [
+"2427c4327f585293",
+"2026-10-26"
+],
 "https://aiuseflow.com/t/inline-help.html": [
 "bed69eabb45fc091",
 "2026-10-17"
@@ -2514,6 +2594,10 @@
 "https://aiuseflow.com/t/inngest.html": [
 "207119806e08c642",
 "2026-10-17"
+],
+"https://aiuseflow.com/t/instant-search.html": [
+"c8a8388b6f1ce639",
+"2026-10-26"
 ],
 "https://aiuseflow.com/t/instrukt.html": [
 "5e5f023f960a54bf",
@@ -2991,6 +3075,10 @@
 "5dd4c444d86705f2",
 "2026-10-17"
 ],
+"https://aiuseflow.com/t/monid.html": [
+"250a76ca0b74a633",
+"2026-10-26"
+],
 "https://aiuseflow.com/t/moonbeam.html": [
 "0062502a59855a5b",
 "2026-10-17"
@@ -3348,8 +3436,8 @@
 "2026-10-17"
 ],
 "https://aiuseflow.com/t/pr-agent.html": [
-"e3dfb44ab116e6df",
-"2026-10-17"
+"0363b0f6a7605f08",
+"2026-10-26"
 ],
 "https://aiuseflow.com/t/praisonai.html": [
 "47f37461158b0675",
@@ -3435,9 +3523,17 @@
 "aa16fac16e16446e",
 "2026-10-17"
 ],
+"https://aiuseflow.com/t/radian.html": [
+"7e16e7fcb8c01881",
+"2026-10-26"
+],
 "https://aiuseflow.com/t/railway.html": [
 "12cde069b48278f7",
 "2026-10-17"
+],
+"https://aiuseflow.com/t/rainbowsay.html": [
+"8674101b263e9341",
+"2026-10-26"
 ],
 "https://aiuseflow.com/t/rapid-mlx.html": [
 "2ff350521fab9b5b",
@@ -3976,8 +4072,8 @@
 "2026-10-17"
 ],
 "https://aiuseflow.com/t/ubersuggest.html": [
-"487c2afbdef491dc",
-"2026-10-17"
+"1086eda9a934224c",
+"2026-10-26"
 ],
 "https://aiuseflow.com/t/udemy.html": [
 "b47d30668eda316b",
@@ -4220,12 +4316,12 @@
 "2026-10-25"
 ],
 "https://aiuseflow.com/tools/bolt.html": [
-"725dfc7f21a0f111",
-"2026-10-24"
+"319e02662f736540",
+"2026-10-26"
 ],
 "https://aiuseflow.com/tools/claude-code.html": [
-"cd71762890b72ca9",
-"2026-10-17"
+"2d5ecd33606aa122",
+"2026-10-26"
 ],
 "https://aiuseflow.com/tools/cloudflare-pages.html": [
 "5b0fb23ded72aa3a",
@@ -4236,60 +4332,60 @@
 "2026-10-17"
 ],
 "https://aiuseflow.com/tools/crewai.html": [
-"b6821db8fb7c718d",
-"2026-10-24"
+"66a736841d325641",
+"2026-10-25"
 ],
 "https://aiuseflow.com/tools/cursor.html": [
-"11b35c4a2e56aa12",
-"2026-10-17"
+"0141fba9001e962f",
+"2026-10-26"
 ],
 "https://aiuseflow.com/tools/deepgram.html": [
-"e0be4a8e736d2a6b",
-"2026-10-17"
+"08c7dc274eb98099",
+"2026-10-26"
 ],
 "https://aiuseflow.com/tools/elevenlabs.html": [
-"d660a37a82d6b2e6",
-"2026-10-17"
+"4223f397e1bb55bb",
+"2026-10-26"
 ],
 "https://aiuseflow.com/tools/firebase.html": [
 "e01c8d72cd1ce7d5",
 "2026-10-17"
 ],
 "https://aiuseflow.com/tools/github-copilot.html": [
-"ceaa1fc8355db1a4",
-"2026-10-17"
+"188d769338c241f3",
+"2026-10-26"
 ],
 "https://aiuseflow.com/tools/google-gemini-api.html": [
 "9a729a0840933562",
 "2026-10-25"
 ],
 "https://aiuseflow.com/tools/google-veo-flow.html": [
-"044006f8c37b04f8",
-"2026-10-17"
+"27c946142a62349a",
+"2026-10-26"
 ],
 "https://aiuseflow.com/tools/groq.html": [
 "efb1e49162c3b6ad",
 "2026-10-25"
 ],
 "https://aiuseflow.com/tools/heygen.html": [
-"ad0ef1e4fb1643f2",
-"2026-10-17"
+"b4fc0829f795bc11",
+"2026-10-26"
 ],
 "https://aiuseflow.com/tools/kling-ai.html": [
-"94bce16150eff547",
-"2026-10-17"
+"d8bbfff570b68a5a",
+"2026-10-26"
 ],
 "https://aiuseflow.com/tools/langgraph.html": [
-"8c9588a8cc09cdc1",
-"2026-10-24"
+"e00e9281921a6ff3",
+"2026-10-25"
 ],
 "https://aiuseflow.com/tools/lovable.html": [
-"b06338f2e4ccc478",
-"2026-10-24"
+"2d360bfc70527175",
+"2026-10-26"
 ],
 "https://aiuseflow.com/tools/n8n.html": [
-"c976a4afa821453f",
-"2026-10-24"
+"62ed8a9786fb03b8",
+"2026-10-25"
 ],
 "https://aiuseflow.com/tools/neon.html": [
 "89a1169b7bc77567",
@@ -4300,20 +4396,20 @@
 "2026-10-24"
 ],
 "https://aiuseflow.com/tools/openai-agents-sdk.html": [
-"56b3cc8f28595e20",
-"2026-10-24"
+"1553bc4e0aba699a",
+"2026-10-25"
 ],
 "https://aiuseflow.com/tools/openai-api.html": [
 "c3dd030e05831448",
 "2026-10-25"
 ],
 "https://aiuseflow.com/tools/openai-codex.html": [
-"64aef738fbd81822",
-"2026-10-17"
+"935fddde902e1544",
+"2026-10-26"
 ],
 "https://aiuseflow.com/tools/openai-realtime-api.html": [
-"84329c8be727be06",
-"2026-10-17"
+"af75bba0ac8cb606",
+"2026-10-26"
 ],
 "https://aiuseflow.com/tools/openrouter.html": [
 "b3fdc1538aaf047d",
@@ -4324,43 +4420,43 @@
 "2026-10-24"
 ],
 "https://aiuseflow.com/tools/replit.html": [
-"1badc184d2fc0425",
-"2026-10-24"
+"308c35955532bcfd",
+"2026-10-26"
 ],
 "https://aiuseflow.com/tools/runway.html": [
-"a4eb4437385c40a8",
-"2026-10-17"
+"ad86a1cb0955561d",
+"2026-10-26"
 ],
 "https://aiuseflow.com/tools/supabase.html": [
 "994f51a1adae619a",
 "2026-10-17"
 ],
 "https://aiuseflow.com/tools/v0.html": [
-"ba6dcb880531f8be",
-"2026-10-24"
+"b232096ab9e383b7",
+"2026-10-26"
 ],
 "https://aiuseflow.com/tools/vapi.html": [
-"546fc2188eb2a013",
-"2026-10-17"
+"95dcccdf0bec7c60",
+"2026-10-26"
 ],
 "https://aiuseflow.com/tools/vercel-ai-sdk.html": [
-"5d8275c13cbc76be",
-"2026-10-24"
+"b33e7e0b9d338af3",
+"2026-10-25"
 ],
 "https://aiuseflow.com/tools/vercel.html": [
 "ae5c7da05eac1e06",
 "2026-10-24"
 ],
 "https://aiuseflow.com/tools/windsurf.html": [
-"8e15ddfe43485d22",
-"2026-10-17"
+"541153c9c01a8f51",
+"2026-10-26"
 ],
 "https://aiuseflow.com/trending.html": [
 "2e9a6f0e8876b7cc",
 "2026-10-24"
 ],
 "https://aiuseflow.com/tutorials/": [
-"a1db87750181d945",
-"2026-10-25"
+"04e3b54d467cecdc",
+"2026-10-26"
 ]
 }
