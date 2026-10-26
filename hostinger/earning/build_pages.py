@@ -7,7 +7,8 @@ All interactive features are inline vanilla JS: no external services, nothing st
 form posts to the existing /api/contact endpoint."""
 import re, sys, html, json
 tpl = open(sys.argv[1], encoding='utf-8').read(); out = sys.argv[2]
-LIVE = '--live' in sys.argv  # live build: TEMPLATE must be a LIVE page (curl https://aiuseflow.com/refund)
+LIVE = '--live' in sys.argv
+CHAT = (not LIVE) or '--chat' in sys.argv  # free AI audit assistant widget: on in preview builds; live build only with --chat  # live build: TEMPLATE must be a LIVE page (curl https://aiuseflow.com/refund)
 
 CSS = """<style>
 .svc{--bg:#101525;--sf:#1B2235;--sf2:#232B42;--pr:#6D5EF8;--sc:#06B6D4;--tx:#F8FAFC;--mu:#94A3B8;--bd:rgba(255,255,255,.09);max-width:1040px;margin:0 auto;padding:24px 16px 56px;color:var(--tx)}
@@ -521,6 +522,15 @@ PAGES = {
  'ai-website-audit': ('AI Website Audit (draft) · AIUseFlow', 'A plain-language website audit: SEO basics, speed, mobile, security headers, AI-search readiness and a simple action list. Free self-check and price estimator.', AUDIT),
  'hire-me': ('Hire me: AI automation setup (draft) · AIUseFlow', 'n8n workflow and simple FAQ chatbot setup for small businesses, with an honest scope. Take the quick quiz and enquire for a quote.', HIRE),
 }
+CHAT_TAGS = ''
+if CHAT:
+    import hashlib, os, shutil
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'chat'); dst = os.path.join(out, 'assets', 'audit-chat'); os.makedirs(dst, exist_ok=True)
+    ver = {}
+    for fn in ('audit-chat.js', 'audit-chat.css'):
+        shutil.copyfile(os.path.join(src, fn), os.path.join(dst, fn)); ver[fn] = hashlib.sha256(open(os.path.join(src, fn), 'rb').read()).hexdigest()[:10]
+    CHAT_TAGS = (f'<link rel="stylesheet" href="/assets/audit-chat/audit-chat.css?v={ver["audit-chat.css"]}">'
+                 f'<script src="/assets/audit-chat/audit-chat.js?v={ver["audit-chat.js"]}" defer></script>')
 i, j = tpl.index('<main'), tpl.index('</main>')
 for slug, (title, desc, body) in PAGES.items():
     h = tpl[:i] + '<main id="main">' + CSS + (AUD_CSS if slug == 'ai-website-audit' else '') + body + tpl[j:]
@@ -542,5 +552,7 @@ for slug, (title, desc, body) in PAGES.items():
         assert 'noindex' not in h and 'draft)' not in h.lower() and 'staging-ribbon' not in h and 'DRAFT' not in h and 'preview.aiuseflow' not in h, slug
     else:
         assert 'name="robots" content="noindex' in h
+    if CHAT:
+        h = h.replace('</body>', CHAT_TAGS + '</body>', 1)
     open(f'{out}/{slug}.html', 'w', encoding='utf-8').write(h)
     print('wrote', slug)
