@@ -167,6 +167,9 @@ try:
     # --- scan module ---
     S = '/api/scan.php'
     cfg(); c, j, t, _ = req(S); check('scan disabled by default (GET enabled=false)', c == 200 and j.get('enabled') is False, t)
+    cfg(); req('/api/audit-chat.php', 'POST', q()); check('no reasoning_effort by default', 'reasoning_effort' not in LAST['body'] and 'include_reasoning' not in LAST['body'], LAST['body'].keys())
+    cfg(reasoning_effort='low'); c, j, t, _ = req('/api/audit-chat.php', 'POST', q()); check('reasoning_effort=low sent + reasoning hidden', c == 200 and LAST['body'].get('reasoning_effort') == 'low' and LAST['body'].get('include_reasoning') is False, LAST['body'])
+    cfg(reasoning_effort='evil'); req('/api/audit-chat.php', 'POST', q()); check('invalid reasoning_effort ignored', 'reasoning_effort' not in LAST['body'])
     c, j, t, _ = req(S, 'POST', {'url': 'https://example.com', 'strategy': 'mobile', 'hp': '', 't': 5000}); check('scan disabled -> 503', c == 503 and j.get('error') == 'scan_disabled', t)
     cfg(scan_enabled=True, psi_key=PSI_KEY, psi_base_url=f'http://127.0.0.1:{MP}/psi', scan_cooldown_seconds=0, scan_per_ip_per_day=50)
     c, j, t, _ = req(S); check('scan enabled with key (GET)', j.get('enabled') is True and PSI_KEY not in t, t)
