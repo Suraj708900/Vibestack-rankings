@@ -25,10 +25,10 @@ def detail_html(t,E):
     p=t.get('pricing'); o='<section class="card dsec"><h2>Pricing</h2>'
     if isinstance(p,dict):
         o+=f'<ul class="kv"><li><b>Free plan:</b> {E(p.get("free_plan","unknown"))}</li>'
-        o+=(f'<li><b>Lowest listed paid price:</b> {E(p["starting_price"])} ({E(p["currency"])}, per {E(p["period"])})</li>' if p.get('starting_price') else '<li><b>Starting price:</b> N/A</li>')
+        o+=(f'<li><b>{E(p["price_note_label"])}:</b> {E(p["price_note"])}</li>' if p.get('price_note') else (f'<li><b>Lowest listed paid price:</b> {E(p["starting_price"])} ({E(p["currency"])}, per {E(p["period"])})</li>' if p.get('starting_price') else '<li><b>Starting price:</b> N/A</li>'))
         o+=f'<li><b>Pricing page:</b> <a href="{E(p["url"])}" target="_blank" rel="nofollow noopener">{E(p["url"])}</a></li><li class="sub">Read from the pricing page on {E(p["checked"])}; prices change, confirm on the official site.</li></ul>'
     else: o+='<p>N/A</p>'
-    o+='</section><section class="card dsec"><h2>Key features</h2>'
+    o+='</section>'+('<p class="related-inline">Related: '+', '.join(f'<a href="{u}">{a}</a>' for u,a in t['related_links'])+'.</p>' if t.get('related_links') else '')+'<section class="card dsec"><h2>Key features</h2>'
     o+=('<ul>'+''.join(f'<li>{E(x)}</li>' for x in t['key_features'])+f'</ul><p class="sub">From the official site{SRC(t.get("key_features_source"),E)}</p>' if t.get('key_features') else '<p>N/A</p>')
     o+='</section><section class="card dsec"><h2>Stats & trust</h2><ul class="kv">'
     ps=t.get('published_stats')
@@ -115,7 +115,8 @@ fetch("/data/directory-index.json").then(function(r){return r.json()}).then(func
         fit,clip,bcld=g['fit'],g['clip'],g['bcld']
         dsc=f'{nm}: {t["description"].rstrip(".")}.'
         if len(dsc)<140: dsc+=f' Pricing, free plan, key features and {DN[t["department"]].lower()} alternatives.'
-        page(path,fit(f'{nm}: Pricing, Features & Alternatives · {SITE}',f'{nm}: Pricing, Features & Alternatives',f'{nm}: Pricing & Alternatives',f'{nm} Review'),clip(dsc),body+PH.sticky(s,t['name'],a)+VOTEJS+g['ld'](ld_)+g['ld'](bcld([('Home','/'),('Directory','/directory/'),(DN[t['department']],f'/directory/{t["department"]}.html'),(t['name'],None)])))
+        if t.get('seo_description'): dsc=t['seo_description']
+        page(path,(t['seo_title'] if t.get('seo_title') else fit(f'{nm}: Pricing, Features & Alternatives · {SITE}',f'{nm}: Pricing, Features & Alternatives',f'{nm}: Pricing & Alternatives',f'{nm} Review')),clip(dsc),body+PH.sticky(s,t['name'],a)+VOTEJS+g['ld'](ld_)+g['ld'](bcld([('Home','/'),('Directory','/directory/'),(DN[t['department']],f'/directory/{t["department"]}.html'),(t['name'],None)])))
     for a,b in AL.items():  # merged duplicates: keep old URLs working
         if b in U:
             os.makedirs('t',exist_ok=True)

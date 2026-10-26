@@ -17661,6 +17661,22 @@
    "badges": [
     "Open source",
     "Actively maintained"
+   ],
+   "seo_title": "PR-Agent: Open-Source AI Pull Request Reviewer",
+   "seo_description": "PR-Agent is an open-source (MIT) AI pull request reviewer for GitHub, GitLab and more. Features, how to run it, and alternatives like Qodo and CodeRabbit.",
+   "related_links": [
+    [
+     "/blog/pr-agent-guide.html",
+     "PR-Agent guide: setup and alternatives"
+    ],
+    [
+     "/t/coderabbit.html",
+     "CodeRabbit"
+    ],
+    [
+     "/t/qodo.html",
+     "Qodo"
+    ]
    ]
   },
   {
@@ -23107,12 +23123,14 @@
    "promo_code": "",
    "pricing": {
     "free_plan": "unknown",
-    "url": "https://app.neilpatel.com/en/pricing",
-    "checked": "2026-10-16",
-    "starting_price": "$5/month",
-    "amount": 5.0,
+    "url": "https://ubersuggest.com/en/pricing",
+    "checked": "2026-10-26",
+    "starting_price": "$29/month",
+    "amount": 29.0,
     "currency": "USD",
-    "period": "month"
+    "period": "month",
+    "price_note_label": "Paid plans (official pricing page, checked 26 Oct 2026)",
+    "price_note": "US$29 to US$99 per month; prices vary by country"
    },
    "key_features": [
     "Be the brand AI recommends",
@@ -23131,7 +23149,19 @@
     "domain": "neilpatel.com",
     "list_id": "Y8JGG",
     "checked": "2026-10-16"
-   }
+   },
+   "seo_title": "Ubersuggest: Pricing, Plans, Features and Alternatives",
+   "seo_description": "Ubersuggest SEO tool: what it does, official paid range (US$29 to US$99 a month), lifetime option, key features and alternatives for builders.",
+   "related_links": [
+    [
+     "/blog/ubersuggest-pricing.html",
+     "Ubersuggest pricing explained"
+    ],
+    [
+     "/directory/marketing-seo.html",
+     "more marketing and SEO tools"
+    ]
+   ]
   },
   {
    "name": "Udemy",
