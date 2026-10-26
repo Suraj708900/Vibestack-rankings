@@ -1,8 +1,8 @@
 """Playwright checks for the two draft preview pages. /api/contact is mocked: no real enquiry is created.
 Run: /workspace/shotvenv/bin/python3 test_pages.py  (screenshots go to ./shots or SHOTS env)"""
 from playwright.sync_api import sync_playwright
-import json, os
-B='https://preview.aiuseflow.com'; S=os.environ.get('SHOTS','shots'); os.makedirs(S,exist_ok=True); res=[]; fails=[]
+import json, os, re
+LIVE=os.environ.get('LIVE')=='1'; B='https://aiuseflow.com' if LIVE else 'https://preview.aiuseflow.com'; S=os.environ.get('SHOTS','shots'); os.makedirs(S,exist_ok=True); res=[]; fails=[]
 def pick(pg,sel):
     pg.locator(sel).locator('xpath=..').click()
     assert pg.locator(sel).is_checked(), sel
@@ -15,14 +15,22 @@ with sync_playwright() as p:
         ctx=br.new_context(viewport=vp, is_mobile=dev=='mobile', has_touch=dev=='mobile', color_scheme='dark')
         for slug in ['ai-website-audit','hire-me']:
             pg=ctx.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); sent=[]
+            if LIVE:  # never generate real analytics/ad traffic from tests on the live site
+                pg.route(re.compile(r'https?://([^/]*\.)?(googletagmanager|google-analytics|googlesyndication|doubleclick|googleadservices|adtrafficquality)\.[a-z.]+/.*'),lambda r:r.abort())
             pg.route('**/api/contact',lambda r:(sent.append(r.request.post_data),r.fulfill(status=200,content_type='application/json',body='{"ok":true}')))
             pg.goto(f'{B}/{slug}?t={os.getpid()}',wait_until='networkidle'); c={'page':slug,'dev':dev}
-            chk(c,'noindex','noindex' in (pg.locator('meta[name=robots]').get_attribute('content') or ''))
-            chk(c,'draft_label',pg.locator('.svc-draft').inner_text().startswith('DRAFT'))
+            rb=pg.locator('meta[name=robots]').get_attribute('content') or ''
+            if LIVE:
+                chk(c,'index_allowed','noindex' not in rb and pg.locator('meta[name=robots]').count()==1)
+                chk(c,'no_draft_label',pg.locator('.svc-draft').count()==0 and pg.locator('.staging-ribbon').count()==0)
+                chk(c,'canonical',pg.locator('link[rel=canonical]').get_attribute('href')==f'https://aiuseflow.com/{slug}')
+            else:
+                chk(c,'noindex','noindex' in rb)
+                chk(c,'draft_label',pg.locator('.svc-draft').inner_text().startswith('DRAFT'))
             hs='document.documentElement.scrollWidth>window.innerWidth+1'
             chk(c,'no_hscroll',not pg.evaluate(hs))
             chk(c,'labels',pg.evaluate("[...document.querySelectorAll('.svc input:not([type=hidden]):not([tabindex=\"-1\"]),.svc select,.svc textarea')].every(e=>e.closest('label')||document.querySelector('label[for='+e.id+']'))"))
-            pg.screenshot(path=f'{S}/{slug}-{dev}.png',full_page=True)
+            pg.screenshot(path=f'{S}/{"live-" if LIVE else ""}{slug}-{dev}.png',full_page=True)
             if slug=='ai-website-audit':
                 body=pg.evaluate('document.body.textContent')
                 BAN=['500+','Trusted by','Expert reviewed','SEO specialists','24-48','24–48','Save 29','100+ checks','14+ page','1000+','40-120','40–120','Monetag','we guarantee','guaranteed results']

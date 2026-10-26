@@ -5,8 +5,9 @@ TEMPLATE = any built preview page (e.g. curl https://preview.aiuseflow.com/refun
 are copied unchanged from it, only title/description/canonical/og are swapped and <main> replaced.
 All interactive features are inline vanilla JS: no external services, nothing stored; only the enquiry
 form posts to the existing /api/contact endpoint."""
-import re, sys, html
+import re, sys, html, json
 tpl = open(sys.argv[1], encoding='utf-8').read(); out = sys.argv[2]
+LIVE = '--live' in sys.argv  # live build: TEMPLATE must be a LIVE page (curl https://aiuseflow.com/refund)
 
 CSS = """<style>
 .svc{--bg:#101525;--sf:#1B2235;--sf2:#232B42;--pr:#6D5EF8;--sc:#06B6D4;--tx:#F8FAFC;--mu:#94A3B8;--bd:rgba(255,255,255,.09);max-width:1040px;margin:0 auto;padding:24px 16px 56px;color:var(--tx)}
@@ -528,6 +529,18 @@ for slug, (title, desc, body) in PAGES.items():
     h = re.sub(r'(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*', lambda m: m.group(1) + d, h)
     h = re.sub(r'(<meta (?:property|name)="(?:og:title|twitter:title|og:image:alt)" content=")[^"]*', lambda m: m.group(1) + t, h)
     h = h.replace('https://aiuseflow.com/refund"', f'https://aiuseflow.com/{slug}"')
-    assert 'name="robots" content="noindex' in h
+    if LIVE:
+        h = h.replace('<span class="svc-draft">DRAFT · preview only</span><br>', '').replace('<span class="svc-draft">DRAFT · preview only</span>', '')
+        h = h.replace(' (draft)', '').replace('· audit preview</p>', '· example audit</p>')
+        svc = {'@context': 'https://schema.org', '@type': 'Service', 'name': title.split(' · ')[0].replace(' (draft)', ''), 'description': desc,
+               'url': f'https://aiuseflow.com/{slug}', 'areaServed': 'IN',
+               'provider': {'@type': 'Person', 'name': 'Suraj Kumar', 'url': 'https://aiuseflow.com/'}}
+        if slug == 'ai-website-audit':
+            svc['offers'] = {'@type': 'Offer', 'priceCurrency': 'INR', 'priceSpecification': {'@type': 'PriceSpecification', 'minPrice': 4999, 'priceCurrency': 'INR'}}
+        meta = '<meta name="robots" content="index, follow"><script type="application/ld+json">' + json.dumps(svc, ensure_ascii=False) + '</script></head>'
+        h = re.sub(r'<meta name="robots"[^>]*>', '', h).replace('</head>', meta, 1)
+        assert 'noindex' not in h and 'draft)' not in h.lower() and 'staging-ribbon' not in h and 'DRAFT' not in h and 'preview.aiuseflow' not in h, slug
+    else:
+        assert 'name="robots" content="noindex' in h
     open(f'{out}/{slug}.html', 'w', encoding='utf-8').write(h)
     print('wrote', slug)
