@@ -1,26 +1,66 @@
+"""Playwright checks for the two draft preview pages. /api/contact is mocked: no real enquiry is created.
+Run: /workspace/shotvenv/bin/python3 test_pages.py  (screenshots go to ./shots or SHOTS env)"""
 from playwright.sync_api import sync_playwright
-import json
-B='https://preview.aiuseflow.com'; res=[]
+import json, os
+B='https://preview.aiuseflow.com'; S=os.environ.get('SHOTS','shots'); os.makedirs(S,exist_ok=True); res=[]; fails=[]
+def pick(pg,sel):
+    pg.locator(sel).locator('xpath=..').click()
+    assert pg.locator(sel).is_checked(), sel
+def chk(c,k,cond):
+    c.setdefault('checks',{})[k]=bool(cond)
+    if not cond: fails.append(f"{c['page']}/{c['dev']}: {k}")
 with sync_playwright() as p:
     br=p.chromium.launch()
     for dev,vp in [('desktop',{'width':1366,'height':900}),('mobile',{'width':390,'height':844})]:
-        ctx=br.new_context(viewport=vp, is_mobile=dev=='mobile', color_scheme='dark')
+        ctx=br.new_context(viewport=vp, is_mobile=dev=='mobile', has_touch=dev=='mobile', color_scheme='dark')
         for slug in ['ai-website-audit','hire-me']:
-            pg=ctx.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
-            sent=[]
+            pg=ctx.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); sent=[]
             pg.route('**/api/contact',lambda r:(sent.append(r.request.post_data),r.fulfill(status=200,content_type='application/json',body='{"ok":true}')))
-            pg.goto(f'{B}/{slug}',wait_until='networkidle')
-            c={'page':slug,'dev':dev}
-            c['noindex']=pg.locator('meta[name=robots]').get_attribute('content')
-            c['h1']=pg.locator('.svc h1').inner_text()
-            c['hscroll']=pg.evaluate('document.documentElement.scrollWidth>window.innerWidth+1')
-            c['ga_tags']=pg.evaluate("[...document.scripts].filter(s=>/googletagmanager|adsbygoogle|gtag/.test(s.src+s.textContent)).length")
-            pg.screenshot(path=f'shots/{slug}-{dev}.png',full_page=True)
-            pg.click('#svc-form button'); c['empty_msg']=pg.inner_text('#svc-msg'); c['sent_empty']=len(sent)
-            pg.fill('[name=name]','Test User'); pg.fill('[name=email]','test@example.com'); pg.fill('[name=message]','Testing the draft enquiry form only.')
-            pg.wait_for_timeout(3100); pg.click('#svc-form button'); pg.wait_for_selector('#svc-msg.ok',timeout=5000)
-            c['ok_msg']=pg.inner_text('#svc-msg'); b=json.loads(sent[0]); c['payload']={k:b[k] for k in ('subject','elapsed')}; c['msg_prefix']=b['message'].split('\n')[0]
-            pg.locator('#svc-form').screenshot(path=f'shots/{slug}-{dev}-form-sent.png')
-            c['js_errors']=errs; res.append(c); pg.close()
+            pg.goto(f'{B}/{slug}?t={os.getpid()}',wait_until='networkidle'); c={'page':slug,'dev':dev}
+            chk(c,'noindex','noindex' in (pg.locator('meta[name=robots]').get_attribute('content') or ''))
+            chk(c,'draft_label',pg.locator('.svc-draft').inner_text().startswith('DRAFT'))
+            hs='document.documentElement.scrollWidth>window.innerWidth+1'
+            chk(c,'no_hscroll',not pg.evaluate(hs))
+            chk(c,'labels',pg.evaluate("[...document.querySelectorAll('.svc input:not([type=hidden]):not([tabindex=\"-1\"]),.svc select,.svc textarea')].every(e=>e.closest('label')||document.querySelector('label[for='+e.id+']'))"))
+            pg.screenshot(path=f'{S}/{slug}-{dev}.png',full_page=True)
+            if slug=='ai-website-audit':
+                pg.click('#sc button[type=submit]'); chk(c,'selfcheck_url_required','website address' in pg.inner_text('#err-sc-url'))
+                pg.fill('#sc-url','not a url'); pg.click('#sc button[type=submit]'); chk(c,'selfcheck_bad_url',pg.get_attribute('#sc-url','aria-invalid')=='true')
+                pg.fill('#sc-url','example-bakery.in'); pg.click('#sc button[type=submit]'); chk(c,'selfcheck_needs_answers','left' in pg.inner_text('#err-sc-url'))
+                for i in range(10): pick(pg,f'#sc input[name=c{i}][value="{"2" if i%3 else "0"}"]')
+                pg.click('#sc button[type=submit]'); txt=pg.inner_text('#sc-out')
+                c['selfcheck_score']=pg.locator('#sc-out .svc-big').inner_text()
+                chk(c,'selfcheck_score',c['selfcheck_score']=='60/100' and 'did not scan' in txt and 'pagespeed.web.dev' in pg.inner_html('#sc-out'))
+                pg.wait_for_timeout(600); pg.locator('#sc-out').screenshot(path=f'{S}/{slug}-{dev}-selfcheck.png')
+                pg.click('#sc-use'); chk(c,'selfcheck_prefill',pg.input_value('#f-site')=='https://example-bakery.in/' and 'Self-check score: 60/100' in pg.input_value('#f-msg'))
+                chk(c,'est_default',pg.inner_text('#est-total')=='₹4,999' and 'Indicative' in pg.inner_text('#est-out'))
+                pick(pg,'#est input[value=m]'); pick(pg,'#est input[value=ai]'); pick(pg,'#est input[value=call]')
+                c['est_total']=pg.inner_text('#est-total'); chk(c,'est_calc',c['est_total']=='₹10,997')
+                pick(pg,'#est input[value=l]'); chk(c,'est_large',pg.inner_text('#est-total')=='Custom quote')
+                pick(pg,'#est input[value=m]'); pg.locator('#est-out').screenshot(path=f'{S}/{slug}-{dev}-estimator.png')
+                pg.click('#est-use'); chk(c,'est_prefill','Up to 20 pages' in pg.input_value('#f-msg') and 'Indicative: ₹10,997' in pg.locator('#svc-form [name=summary]').input_value())
+            else:
+                pg.click('#qz button[type=submit]'); chk(c,'quiz_needs_answers','4 left' in pg.inner_text('#err-qz'))
+                def quiz(g,n,t,s):
+                    for k,v in [('goal',g),('n',n),('tools',t),('site',s)]: pick(pg,f'#qz input[name={k}][value={v}]')
+                    pg.click('#qz button[type=submit]'); return pg.inner_text('#qz-out h3')
+                c['quiz']={'lead':quiz('lead','one','simple','yes'),'faq':quiz('faq','one','web','yes'),'many':quiz('lead','many','many','yes')}
+                chk(c,'quiz_logic',c['quiz']=={'lead':'Single n8n workflow setup','faq':'Website FAQ chatbot with lead routing','many':'Custom / bigger job'})
+                quiz('faq','one','web','yes'); pg.wait_for_timeout(400); pg.locator('#qz-out').screenshot(path=f'{S}/{slug}-{dev}-quiz.png')
+                pg.click('#qz-use'); chk(c,'quiz_prefill',pg.input_value('#f-need')=='Website chatbot' and '₹15,999' in pg.input_value('#f-msg'))
+                pg.locator('[data-uc="Enquiry → Google Sheet"]').click(); chk(c,'usecase_prefill',pg.input_value('#f-need')=='n8n workflow' and 'Enquiry → Google Sheet' in pg.input_value('#f-msg'))
+            n=len(pg.locator('.svc-faq details').all()); pg.locator('.svc-faq summary').first.focus(); pg.keyboard.press('Enter')
+            chk(c,'faq_keyboard',n>=6 and pg.locator('.svc-faq details').first.get_attribute('open') is not None)
+            chk(c,'no_hscroll_after',not pg.evaluate(hs))
+            # empty form warning (clear prefill)
+            pg.fill('#f-name',''); pg.fill('#f-email',''); pg.fill('#f-msg',''); pg.fill('#f-site','')
+            pg.click('#svc-form button[type=submit]'); c['empty_msg']=pg.inner_text('#svc-msg'); chk(c,'empty_warning','Please fix' in c['empty_msg'] and not sent)
+            pg.fill('#f-name','Test User'); pg.fill('#f-email','test@example.com'); pg.fill('#f-msg','Testing the draft enquiry form only (mocked).')
+            pg.fill('#f-site','bad url'); pg.locator('#f-site').blur(); pg.click('#svc-form button[type=submit]'); chk(c,'url_validation',not sent and pg.get_attribute('#f-site','aria-invalid')=='true')
+            pg.fill('#f-site','example-bakery.in')
+            pg.wait_for_timeout(3100); pg.click('#svc-form button[type=submit]'); pg.wait_for_selector('#svc-msg.ok',timeout=5000)
+            b=json.loads(sent[0]); c['msg_head']=b['message'].split('\n')[:3]; chk(c,'mock_sent',len(sent)==1 and b['subject']=='general' and 'https://example-bakery.in/' in b['message'])
+            pg.locator('#svc-form').screenshot(path=f'{S}/{slug}-{dev}-form-sent.png')
+            c['js_errors']=errs; chk(c,'no_js_errors',not errs); res.append(c); pg.close()
     br.close()
-print(json.dumps(res,indent=1))
+print(json.dumps(res,indent=1,ensure_ascii=False)); print('FAILS:',fails or 'none')
