@@ -14482,6 +14482,50 @@
      "color": "#73a6c0"
     }
    ]
+  },
+  "election voting ballot box": {
+   "at": "2026-10-26T12:08:00+0530",
+   "results": [
+    {
+     "id": "TdrLky1wwA4",
+     "raw": "https://images.unsplash.com/photo-1638501479049-de7a4100b4a4?ixid=M3wxMTA1MzU3fDB8MXxzZWFyY2h8MXx8ZWxlY3Rpb24lMjB2b3RpbmclMjBiYWxsb3QlMjBib3h8ZW58MXwwfHx8MTc5Mjk5NjY4MHww&ixlib=rb-4.1.0",
+     "w": 6829,
+     "h": 4555,
+     "alt": "a sign on a sidewalk in front of a building",
+     "name": "Oxana Melis",
+     "username": "oksdesign",
+     "html": "https://unsplash.com/photos/a-sign-on-a-sidewalk-in-front-of-a-building-TdrLky1wwA4",
+     "dl": "https://api.unsplash.com/photos/TdrLky1wwA4/download?ixid=M3wxMTA1MzU3fDB8MXxzZWFyY2h8MXx8ZWxlY3Rpb24lMjB2b3RpbmclMjBiYWxsb3QlMjBib3h8ZW58MXwwfHx8MTc5Mjk5NjY4MHww",
+     "sponsored": false,
+     "color": "#c0d9d9"
+    },
+    {
+     "id": "QpdNe6njPlw",
+     "raw": "https://images.unsplash.com/photo-1782998307726-f93ec14eda24?ixid=M3wxMTA1MzU3fDB8MXxzZWFyY2h8Mnx8ZWxlY3Rpb24lMjB2b3RpbmclMjBiYWxsb3QlMjBib3h8ZW58MXwwfHx8MTc5Mjk5NjY4MHww&ixlib=rb-4.1.0",
+     "w": 8385,
+     "h": 5590,
+     "alt": "Two voting booths with",
+     "name": "Jesse Paul",
+     "username": "jesseapaul",
+     "html": "https://unsplash.com/photos/two-voting-booths-with-QpdNe6njPlw",
+     "dl": "https://api.unsplash.com/photos/QpdNe6njPlw/download?ixid=M3wxMTA1MzU3fDB8MXxzZWFyY2h8Mnx8ZWxlY3Rpb24lMjB2b3RpbmclMjBiYWxsb3QlMjBib3h8ZW58MXwwfHx8MTc5Mjk5NjY4MHww",
+     "sponsored": false,
+     "color": "#d9d9d9"
+    },
+    {
+     "id": "Pl9mKIpWw6g",
+     "raw": "https://images.unsplash.com/photo-1667964267136-c0256d70b7a3?ixid=M3wxMTA1MzU3fDB8MXxzZWFyY2h8M3x8ZWxlY3Rpb24lMjB2b3RpbmclMjBiYWxsb3QlMjBib3h8ZW58MXwwfHx8MTc5Mjk5NjY4MHww&ixlib=rb-4.1.0",
+     "w": 4032,
+     "h": 3024,
+     "alt": "a group of people outside a building",
+     "name": "Ernie Journeys",
+     "username": "erniejourneys",
+     "html": "https://unsplash.com/photos/a-group-of-people-outside-a-building-Pl9mKIpWw6g",
+     "dl": "https://api.unsplash.com/photos/Pl9mKIpWw6g/download?ixid=M3wxMTA1MzU3fDB8MXxzZWFyY2h8M3x8ZWxlY3Rpb24lMjB2b3RpbmclMjBiYWxsb3QlMjBib3h8ZW58MXwwfHx8MTc5Mjk5NjY4MHww",
+     "sponsored": false,
+     "color": "#d9c0a6"
+    }
+   ]
   }
  },
  "targets": {
@@ -15458,6 +15502,19 @@
    "query": "goa india",
    "download_triggered": true,
    "credit": "Photo by alexey turenkov on Unsplash",
+   "fetched": "2026-10-26"
+  },
+  "blog:claude-georgia-voter-data": {
+   "id": "QpdNe6njPlw",
+   "alt": "Two voting booths with",
+   "name": "Jesse Paul",
+   "username": "jesseapaul",
+   "html": "https://unsplash.com/photos/two-voting-booths-with-QpdNe6njPlw",
+   "color": "#d9d9d9",
+   "key": "us-QpdNe6njPlw",
+   "query": "election voting ballot box",
+   "download_triggered": true,
+   "credit": "Photo by Jesse Paul on Unsplash",
    "fetched": "2026-10-26"
   }
  }
