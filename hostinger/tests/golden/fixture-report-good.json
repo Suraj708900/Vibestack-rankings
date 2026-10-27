@@ -1,0 +1,483 @@
+{
+ "ok": true,
+ "id": "-J9x_bdINqNgy8-YOY5DYg",
+ "cached": false,
+ "report": {
+  "schema": 1,
+  "id": "-J9x_bdINqNgy8-YOY5DYg",
+  "url": "http://good.fixsite.com/",
+  "final_url": "http://good.fixsite.com/",
+  "domain": "good.fixsite.com",
+  "created_at": "2026-10-27T00:25:23+00:00",
+  "expires_at": "2026-11-26T00:25:23+00:00",
+  "tool_version": "audit-1.0.0",
+  "score": 83,
+  "scoring_version": 1,
+  "categories": {
+   "seo": {
+    "label": "SEO basics",
+    "weight": 35,
+    "score": 100,
+    "pass": 11,
+    "warn": 0,
+    "fail": 0
+   },
+   "performance": {
+    "label": "Speed (server-side)",
+    "weight": 20,
+    "score": 82,
+    "pass": 6,
+    "warn": 0,
+    "fail": 1
+   },
+   "security": {
+    "label": "Security",
+    "weight": 20,
+    "score": 34,
+    "pass": 4,
+    "warn": 1,
+    "fail": 3
+   },
+   "mobile": {
+    "label": "Mobile & accessibility",
+    "weight": 15,
+    "score": 100,
+    "pass": 3,
+    "warn": 0,
+    "fail": 0
+   },
+   "social": {
+    "label": "Social & structured data",
+    "weight": 10,
+    "score": 100,
+    "pass": 3,
+    "warn": 0,
+    "fail": 0
+   }
+  },
+  "checks": [
+   {
+    "id": "http_status",
+    "category": "seo",
+    "weight": 3,
+    "label": "HTTP status",
+    "status": "pass",
+    "found": "The page answered HTTP 200.",
+    "why": "Search engines index pages that return 200. Errors (4xx/5xx) are usually dropped from results.",
+    "fix": "Nothing to do.",
+    "learn": "https://developers.google.com/search/docs/crawling-indexing/http-network-errors"
+   },
+   {
+    "id": "indexable",
+    "category": "seo",
+    "weight": 3,
+    "label": "Indexing allowed (robots meta / X-Robots-Tag)",
+    "status": "pass",
+    "found": "robots meta: none; X-Robots-Tag: none.",
+    "why": "A noindex rule tells Google not to show this page in search results.",
+    "fix": "Nothing to do.",
+    "learn": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+   },
+   {
+    "id": "robots_allowed",
+    "category": "seo",
+    "weight": 3,
+    "label": "Page allowed by robots.txt",
+    "status": "pass",
+    "found": "robots.txt does not block this path for Googlebot.",
+    "why": "Google does not crawl URLs disallowed in robots.txt, so it cannot read their content.",
+    "fix": "Nothing to do.",
+    "learn": "https://developers.google.com/search/docs/crawling-indexing/robots/intro"
+   },
+   {
+    "id": "robots_txt",
+    "category": "seo",
+    "weight": 1,
+    "label": "robots.txt",
+    "status": "pass",
+    "found": "Found /robots.txt (HTTP 200, 77 bytes).",
+    "why": "robots.txt controls crawling and can list your sitemap. It is optional.",
+    "fix": "Nothing to do.",
+    "learn": "https://developers.google.com/search/docs/crawling-indexing/robots/intro"
+   },
+   {
+    "id": "sitemap",
+    "category": "seo",
+    "weight": 1,
+    "label": "XML sitemap",
+    "status": "pass",
+    "found": "Found sitemap at http://good.fixsite.com/sitemap.xml (listed in robots.txt).",
+    "why": "A sitemap helps search engines discover your pages. Small, well-linked sites may not need one.",
+    "fix": "Nothing to do.",
+    "learn": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview"
+   },
+   {
+    "id": "title",
+    "category": "seo",
+    "weight": 3,
+    "label": "Title tag",
+    "status": "pass",
+    "found": "\"Good Fixture Site \u2013 Handmade Tea from Darjeeling\" (48 characters).",
+    "why": "Google often uses the title tag for the title link in results. Very long titles get truncated; Google has no fixed character limit, ~60 characters is a common display guide.",
+    "fix": "Nothing to do.",
+    "learn": "https://developers.google.com/search/docs/appearance/title-link"
+   },
+   {
+    "id": "meta_description",
+    "category": "seo",
+    "weight": 2,
+    "label": "Meta description",
+    "status": "pass",
+    "found": "\"Handmade Darjeeling tea shipped across India. Small-batch first flush and second flush teas, packed fresh every week with free delivery.\" (136 characters).",
+    "why": "Google may use it as the snippet under your title (it can also write its own). It is not a ranking factor, but a clear summary can earn clicks.",
+    "fix": "Nothing to do.",
+    "learn": "https://developers.google.com/search/docs/appearance/snippet"
+   },
+   {
+    "id": "canonical",
+    "category": "seo",
+    "weight": 2,
+    "label": "Canonical URL",
+    "status": "pass",
+    "found": "rel=\"canonical\" \u2192 http://good.fixsite.com/ (this page).",
+    "why": "A canonical tells Google which URL you prefer when the same content is reachable at several URLs. It is a hint, not a directive.",
+    "fix": "Nothing to do if this is the preferred URL.",
+    "learn": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+   },
+   {
+    "id": "h1",
+    "category": "seo",
+    "weight": 1,
+    "label": "Main heading (H1)",
+    "status": "pass",
+    "found": "1 H1: \"Handmade Darjeeling tea\".",
+    "why": "A clear main heading helps people and search engines understand the page topic.",
+    "fix": "Nothing to do.",
+    "learn": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+   },
+   {
+    "id": "heading_order",
+    "category": "seo",
+    "weight": 1,
+    "label": "Heading hierarchy",
+    "status": "pass",
+    "found": "2 headings; no skipped levels.",
+    "why": "A logical outline helps screen-reader users navigate and makes the structure clear.",
+    "fix": "Nothing to do.",
+    "learn": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+   },
+   {
+    "id": "favicon",
+    "category": "seo",
+    "weight": 0.5,
+    "label": "Favicon",
+    "status": "pass",
+    "found": "1 icon link(s) in <head>.",
+    "why": "Google can show your favicon next to your result.",
+    "fix": "Nothing to do.",
+    "learn": "https://developers.google.com/search/docs/appearance/favicon-in-search"
+   },
+   {
+    "id": "links",
+    "category": "seo",
+    "weight": 0,
+    "label": "Links on the page",
+    "status": "info",
+    "found": "2 internal, 1 external link(s).",
+    "why": "Google discovers pages through crawlable <a href> links.",
+    "fix": "Nothing to do.",
+    "learn": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+   },
+   {
+    "id": "ttfb",
+    "category": "performance",
+    "weight": 3,
+    "label": "Server response time (TTFB, measured from our server)",
+    "status": "pass",
+    "found": "1 ms to first byte (includes DNS, connection and TLS; one measurement from our server, not from your visitors' devices).",
+    "why": "web.dev suggests a TTFB of 0.8 s or less for most sites. A slow server delays everything else.",
+    "fix": "Nothing to do.",
+    "learn": "https://web.dev/articles/ttfb"
+   },
+   {
+    "id": "compression",
+    "category": "performance",
+    "weight": 2,
+    "label": "Text compression",
+    "status": "fail",
+    "found": "No Content-Encoding (HTML sent uncompressed).",
+    "why": "gzip or Brotli usually shrinks HTML by 60\u201380%, so pages arrive faster.",
+    "fix": "Turn on gzip/Brotli in your server or CDN settings.",
+    "learn": "https://web.dev/articles/reduce-network-payloads-using-text-compression"
+   },
+   {
+    "id": "html_size",
+    "category": "performance",
+    "weight": 2,
+    "label": "HTML size",
+    "status": "pass",
+    "found": "4.1 KB of HTML (uncompressed).",
+    "why": "Large HTML takes longer to download and parse, especially on mobile.",
+    "fix": "Nothing to do.",
+    "learn": "https://developers.google.com/search/docs/appearance/page-experience"
+   },
+   {
+    "id": "cache_headers",
+    "category": "performance",
+    "weight": 1,
+    "label": "Cache headers on the page",
+    "status": "pass",
+    "found": "Cache-Control: max-age=600; ETag: no; Last-Modified: no.",
+    "why": "Cache headers let browsers and CDNs reuse or revalidate the page instead of downloading it again.",
+    "fix": "Nothing to do.",
+    "learn": "https://web.dev/articles/http-cache"
+   },
+   {
+    "id": "resource_counts",
+    "category": "performance",
+    "weight": 0,
+    "label": "Resources referenced in the HTML",
+    "status": "info",
+    "found": "0 external scripts, 1 inline scripts, 0 stylesheets, 1 images (counted in the HTML only; files added later by JavaScript are not counted).",
+    "why": "Every extra file costs a request; fewer, smaller files load faster.",
+    "fix": "Remove unused scripts and styles.",
+    "learn": "https://web.dev/articles/render-blocking-resources"
+   },
+   {
+    "id": "blocking_scripts",
+    "category": "performance",
+    "weight": 1,
+    "label": "Render-blocking scripts in <head>",
+    "status": "pass",
+    "found": "0 external script(s) in <head> without async/defer.",
+    "why": "Such scripts stop the browser from showing the page until they download and run.",
+    "fix": "Nothing to do.",
+    "learn": "https://web.dev/articles/render-blocking-resources"
+   },
+   {
+    "id": "img_dimensions",
+    "category": "performance",
+    "weight": 1,
+    "label": "Image width/height set",
+    "status": "pass",
+    "found": "0 of 1 <img> without both width and height attributes; 1 use loading=\"lazy\".",
+    "why": "Without dimensions the layout jumps when images load (Cumulative Layout Shift).",
+    "fix": "Nothing to do.",
+    "learn": "https://web.dev/articles/optimize-cls"
+   },
+   {
+    "id": "redirects",
+    "category": "performance",
+    "weight": 1,
+    "label": "Redirect chain",
+    "status": "pass",
+    "found": "No redirects.",
+    "why": "Each redirect adds a round trip before the page can load.",
+    "fix": "Nothing to do.",
+    "learn": "https://developers.google.com/search/docs/crawling-indexing/301-redirects"
+   },
+   {
+    "id": "https",
+    "category": "security",
+    "weight": 4,
+    "label": "HTTPS",
+    "status": "fail",
+    "found": "The final page is served over plain HTTP.",
+    "why": "HTTPS protects visitors and is a lightweight page-experience signal; browsers mark HTTP pages \"Not secure\".",
+    "fix": "Install a free TLS certificate (e.g. Let\u2019s Encrypt) and redirect HTTP to HTTPS.",
+    "learn": "https://developers.google.com/search/docs/appearance/page-experience"
+   },
+   {
+    "id": "http_to_https",
+    "category": "security",
+    "weight": 2,
+    "label": "HTTP \u2192 HTTPS redirect",
+    "status": "fail",
+    "found": "http://good.fixsite.com/ \u2192 HTTP 200 with no redirect.",
+    "why": "Visitors and links that use http:// should land on the secure version.",
+    "fix": "Add a 301 redirect from http:// to https://.",
+    "learn": "https://developers.google.com/search/docs/crawling-indexing/301-redirects"
+   },
+   {
+    "id": "mixed_content",
+    "category": "security",
+    "weight": 2,
+    "label": "Mixed content",
+    "status": "info",
+    "found": "Page is not HTTPS.",
+    "why": "Browsers block or warn about insecure resources on secure pages.",
+    "fix": "Nothing to do.",
+    "learn": "https://developer.mozilla.org/en-US/docs/Web/Security/Mixed_content"
+   },
+   {
+    "id": "hsts",
+    "category": "security",
+    "weight": 2,
+    "label": "Strict-Transport-Security (HSTS)",
+    "status": "fail",
+    "found": "Header not sent.",
+    "why": "HSTS makes browsers always use HTTPS for your domain, blocking downgrade attacks.",
+    "fix": "Send \"Strict-Transport-Security: max-age=31536000\" (add includeSubDomains only if every subdomain supports HTTPS).",
+    "learn": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security"
+   },
+   {
+    "id": "csp",
+    "category": "security",
+    "weight": 1,
+    "label": "Content-Security-Policy",
+    "status": "pass",
+    "found": "Content-Security-Policy: default-src 'self'",
+    "why": "A CSP limits where scripts can load from and reduces the damage of XSS bugs.",
+    "fix": "Nothing to do.",
+    "learn": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP"
+   },
+   {
+    "id": "frame_protection",
+    "category": "security",
+    "weight": 1,
+    "label": "Clickjacking protection",
+    "status": "pass",
+    "found": "X-Frame-Options: SAMEORIGIN.",
+    "why": "Stops other sites from loading your page in a hidden frame to trick clicks.",
+    "fix": "Nothing to do.",
+    "learn": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options"
+   },
+   {
+    "id": "nosniff",
+    "category": "security",
+    "weight": 1,
+    "label": "X-Content-Type-Options",
+    "status": "pass",
+    "found": "X-Content-Type-Options: nosniff",
+    "why": "Stops browsers from guessing file types, which blocks some attacks.",
+    "fix": "Nothing to do.",
+    "learn": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options"
+   },
+   {
+    "id": "referrer_policy",
+    "category": "security",
+    "weight": 1,
+    "label": "Referrer-Policy",
+    "status": "pass",
+    "found": "Referrer-Policy: strict-origin-when-cross-origin",
+    "why": "Controls how much of your URLs is shared with other sites.",
+    "fix": "Nothing to do.",
+    "learn": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy"
+   },
+   {
+    "id": "permissions_policy",
+    "category": "security",
+    "weight": 0.5,
+    "label": "Permissions-Policy",
+    "status": "warn",
+    "found": "Header not sent.",
+    "why": "Lets you switch off browser features (camera, geolocation\u2026) you do not use.",
+    "fix": "Send e.g. \"Permissions-Policy: camera=(), microphone=(), geolocation=()\".",
+    "learn": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy"
+   },
+   {
+    "id": "viewport",
+    "category": "mobile",
+    "weight": 3,
+    "label": "Mobile viewport",
+    "status": "pass",
+    "found": "viewport: width=device-width, initial-scale=1",
+    "why": "Google indexes the mobile version of pages. Without a viewport tag, phones show a zoomed-out desktop layout.",
+    "fix": "Nothing to do.",
+    "learn": "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing"
+   },
+   {
+    "id": "lang",
+    "category": "mobile",
+    "weight": 1,
+    "label": "Page language (lang attribute)",
+    "status": "pass",
+    "found": "<html lang=\"en\">",
+    "why": "Screen readers use it to pronounce text correctly; browsers use it for translation.",
+    "fix": "Nothing to do.",
+    "learn": "https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/lang"
+   },
+   {
+    "id": "img_alt",
+    "category": "mobile",
+    "weight": 2,
+    "label": "Image alt text",
+    "status": "pass",
+    "found": "100% of 1 images have an alt attribute (0 missing).",
+    "why": "Alt text describes images to screen-reader users and helps Google understand images.",
+    "fix": "Nothing to do.",
+    "learn": "https://developers.google.com/search/docs/appearance/google-images"
+   },
+   {
+    "id": "open_graph",
+    "category": "social",
+    "weight": 2,
+    "label": "Open Graph tags (link previews)",
+    "status": "pass",
+    "found": "Found og:title, og:description, og:image, og:url, og:type.",
+    "why": "WhatsApp, Facebook, LinkedIn and others use these tags to build the preview card when your link is shared. They do not affect Google rankings.",
+    "fix": "Nothing to do.",
+    "learn": "https://ogp.me/"
+   },
+   {
+    "id": "twitter_card",
+    "category": "social",
+    "weight": 1,
+    "label": "X / Twitter card",
+    "status": "pass",
+    "found": "twitter:card = summary_large_image",
+    "why": "Controls how links look on X.",
+    "fix": "Nothing to do.",
+    "learn": "https://developer.x.com/en/docs/x-for-websites/cards/overview/markup"
+   },
+   {
+    "id": "structured_data",
+    "category": "social",
+    "weight": 2,
+    "label": "Structured data (JSON-LD)",
+    "status": "pass",
+    "found": "1 JSON-LD block(s), all valid JSON; types: Organization.",
+    "why": "Structured data can make pages eligible for rich results. It does not guarantee them. We check JSON syntax and types only; use Google\u2019s Rich Results Test for full validation.",
+    "fix": "Nothing to do; confirm eligibility in the Rich Results Test.",
+    "learn": "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data"
+   }
+  ],
+  "stats": {
+   "title": "Good Fixture Site \u2013 Handmade Tea from Darjeeling",
+   "description": "Handmade Darjeeling tea shipped across India. Small-batch first flush and second flush teas, packed fresh every week with free delivery.",
+   "h1": "Handmade Darjeeling tea",
+   "lang": "en",
+   "html_bytes": 4156,
+   "wire_bytes": 4156,
+   "scripts": 0,
+   "inline_scripts": 1,
+   "stylesheets": 0,
+   "images": 1,
+   "internal_links": 2,
+   "external_links": 1,
+   "headings": 2,
+   "jsonld_types": [
+    "Organization"
+   ],
+   "ttfb_ms": 1,
+   "total_ms": 1,
+   "content_encoding": "",
+   "word_count": 617
+  },
+  "fetch": {
+   "status": 200,
+   "hops": [],
+   "ttfb_ms": 1,
+   "total_ms": 1,
+   "content_type": "text/html; charset=utf-8",
+   "requests": 5
+  },
+  "psi": null,
+  "limitations": [
+   "One page only: we fetch the address you entered (plus robots.txt, the sitemap, the favicon and an http:// probe). We do not crawl your site.",
+   "Server-side view: we read the HTML your server sends. JavaScript is not executed, so content added by scripts is not seen.",
+   "Response time is one measurement from our server (Hostinger, India), not your visitors\u2019 real-world experience.",
+   "Scores come from the transparent formula on the audit page. They are not a Google score and do not predict rankings or traffic."
+  ]
+ }
+}

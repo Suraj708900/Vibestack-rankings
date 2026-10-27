@@ -30,6 +30,8 @@ P="$OUT/public_html"
     --exclude='./vercel.json' --exclude='./.vercelignore' --exclude='./.gitignore' --exclude='./content' --exclude='__pycache__' -cf - . ) | ( cd "$P" && tar -xf - )
 mkdir -p "$P/api"; cp "$HOST"/api/*.php "$P/api/"; cp "$HOST/htaccess" "$P/.htaccess"; cp "$HOST/ads.txt" "$P/ads.txt"
 [ "$PRODUCT_ENGAGE" = 1 ] || rm -f "$P/api/product.php" "$P/api/product_page.php" "$P/product-engage.js"
+# Growth platform phase 1 (free checker, /report share pages, card image): preview only until Suraj approves (GROWTH=1 to include).
+[ "${GROWTH:-0}" = 1 ] || [ "$VARIANT" = preview ] || rm -f "$P/api/audit.php" "$P/api/report.php" "$P/api/card.php" "$P/api/_audit.php" "$P/api/_psi.php"
 printf '<FilesMatch "^_">\n  Require all denied\n</FilesMatch>\n' > "$P/api/.htaccess"
 if [ "$GA_CONSENT" = 1 ]; then  # banner script, free geo endpoint, Hostinger GeoIP (fills $_SERVER[GEOIP_COUNTRY_CODE] for api/geo.php)
   cp "$HOST/consent/consent.js" "$P/consent.js"; cp "$HOST/consent/geo.php" "$P/api/geo.php"

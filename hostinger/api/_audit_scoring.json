@@ -1,0 +1,22 @@
+{
+ "version": 1,
+ "points": {"pass": 1, "warn": 0.5, "fail": 0},
+ "note": "Category score = 100 x sum(weight x points) / sum(weight) over the checks that apply (info checks are not scored). Overall = weighted average of category scores (categories with no applicable checks are skipped and the remaining weights re-normalised).",
+ "categories": {
+  "seo": {"label": "SEO basics", "weight": 35},
+  "performance": {"label": "Speed (server-side)", "weight": 20},
+  "security": {"label": "Security", "weight": 20},
+  "mobile": {"label": "Mobile & accessibility", "weight": 15},
+  "social": {"label": "Social & structured data", "weight": 10}
+ },
+ "checks": {
+  "http_status": ["seo", 3], "indexable": ["seo", 3], "robots_allowed": ["seo", 3], "title": ["seo", 3], "meta_description": ["seo", 2],
+  "canonical": ["seo", 2], "h1": ["seo", 1], "heading_order": ["seo", 1], "robots_txt": ["seo", 1], "sitemap": ["seo", 1], "favicon": ["seo", 0.5],
+  "ttfb": ["performance", 3], "compression": ["performance", 2], "html_size": ["performance", 2], "cache_headers": ["performance", 1],
+  "blocking_scripts": ["performance", 1], "img_dimensions": ["performance", 1], "redirects": ["performance", 1], "resource_counts": ["performance", 0],
+  "https": ["security", 4], "http_to_https": ["security", 2], "mixed_content": ["security", 2], "hsts": ["security", 2], "csp": ["security", 1],
+  "frame_protection": ["security", 1], "nosniff": ["security", 1], "referrer_policy": ["security", 1], "permissions_policy": ["security", 0.5],
+  "viewport": ["mobile", 3], "lang": ["mobile", 1], "img_alt": ["mobile", 2],
+  "open_graph": ["social", 2], "twitter_card": ["social", 1], "structured_data": ["social", 2], "links": ["seo", 0]
+ }
+}
