@@ -24,7 +24,7 @@ class Mock(BaseHTTPRequestHandler):
         if m == 'race': time.sleep(0.4)
         if m == 'empty': return self._send(200, json.dumps({'choices': [{'message': {'content': '   '}}]}))
         if m == 'badjson': return self._send(200, '{"choices": [ nope')
-        self._send(200, json.dumps({'choices': [{'message': {'role': 'assistant', 'content': 'Mock answer: compress images. नमस्ते'}}]}))
+        self._send(200, json.dumps({'choices': [{'message': {'role': 'assistant', 'content': 'Mock answer: compress images. नमस्ते'}}], 'usage': {'prompt_tokens': 321, 'completion_tokens': 45, 'total_tokens': 366}}))
     def do_GET(self):
         from urllib.parse import urlparse, parse_qs
         q = parse_qs(urlparse(self.path).query); u = q.get('url', [''])[0]; LAST['psi'] = q
@@ -55,7 +55,13 @@ def cfg(**kw):
     open(os.path.join(D, 'audit-chat.php'), 'w').write('<?php return [' + ', '.join(f"'{k}' => {v(x)}" for k, x in c.items()) + '];\n')
     shutil.rmtree(os.path.join(D, 'storage'), ignore_errors=True)
 
+NOCOOKIE = object()
 def req(path, method='GET', body=None, headers=None, raw=None, cookie=None):
+    # The endpoint requires the GET-minted session cookie on POST; by default emulate the widget (fresh session per call).
+    if cookie is NOCOOKIE: cookie = None
+    elif cookie is None and method == 'POST' and path.startswith('/api/audit-chat'):
+        g = urllib.request.urlopen(urllib.request.Request(BASE + '/api/audit-chat.php', headers={'User-Agent': 'Mozilla/5.0 test'}), timeout=10)
+        cookie = next((c.split(';')[0] for c in (g.headers.get_all('Set-Cookie') or []) if c.startswith('aiuf_ac=')), None)
     h = {'Origin': BASE, 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0 test'}
     h.update(headers or {}); h = {k: v for k, v in h.items() if v is not None}
     if cookie: h['Cookie'] = cookie
@@ -92,9 +98,9 @@ try:
     check('key sent only upstream (Authorization)', LAST.get('auth') == 'Bearer ' + FAKE_KEY)
     check('no key in response', FAKE_KEY not in t)
     check('security headers + no CORS', hd.get('X-Content-Type-Options') == 'nosniff' and hd.get('Access-Control-Allow-Origin') is None and 'no-store' in (hd.get('Cache-Control') or ''))
-    ck = cookie_of(hd); check('session cookie HttpOnly SameSite=Strict', ck and any('HttpOnly' in x and 'SameSite=Strict' in x for x in hd.get_all('Set-Cookie')))
+    _, _, _, ghd = req(CH); ck = cookie_of(ghd); check('session cookie HttpOnly SameSite=Strict (minted by GET)', ck and any('HttpOnly' in x and 'SameSite=Strict' in x for x in ghd.get_all('Set-Cookie')))
     sysmsg = LAST['body']['messages'][0]['content']
-    check('system prompt guardrails present', all(s in sysmsg for s in ['NOT visited', 'passwords, OTPs', 'Never guarantee rankings', 'legal, medical']))
+    check('system prompt guardrails present', all(s in sysmsg for s in ['not visited or scanned', 'passwords, OTPs', 'No guarantees of rankings', 'legal, medical', 'INP (good ≤200 ms', 'never present FID', 'judged separately at the 75th percentile', 'TTFB', '≤0.8 s', 'plain text only', 'Under 150 words']))
     c, j, t, _ = req(CH, cookie=ck); check('GET remaining reflects use (9)', j.get('remaining') == 9, t)
     # --- provider failures refund ---
     for model, code, err, name in [('e500', 502, 'provider_error', 'provider 500'), ('empty', 502, 'empty_reply', 'empty reply'), ('badjson', 502, 'provider_error', 'malformed JSON'), ('e429', 503, 'busy', 'provider 429')]:
@@ -144,7 +150,21 @@ try:
     check('burst limit (3 per window) -> 4th 429', codes == [200, 200, 200, 429], codes)
     # --- global cap + network cap ---
     cfg(global_per_day=3, per_ip_per_day=100, free_per_day=100); codes = [req(CH, 'POST', q())[0] for _ in range(4)]; j = req(CH, 'POST', q())[1]
-    check('global cap 3 -> 503 busy', codes == [200, 200, 200, 503] and j.get('error') == 'busy', codes)
+    check('global cap 3 -> 503 capacity (friendly try-tomorrow)', codes == [200, 200, 200, 503] and j.get('error') == 'capacity' and 'tomorrow' in j.get('message', ''), (codes, j))
+    # --- session required, per-session cooldown, spoofed forwarding headers ignored, history trimmed, usage logged as counts ---
+    cfg(); LAST.pop('body', None); c, j, t, hd = req(CH, 'POST', q(), cookie=NOCOOKIE)
+    check('POST without session cookie -> 400 session, no upstream call, cookie minted', c == 400 and j.get('error') == 'session' and 'body' not in LAST and cookie_of(hd), t)
+    cfg(cooldown_seconds=8); _, _, _, ghd = req(CH); sc = cookie_of(ghd)
+    r1 = req(CH, 'POST', q(), cookie=sc); r2 = req(CH, 'POST', q(), cookie=sc, headers={'X-Forwarded-For': '9.9.9.9', 'CF-Connecting-IP': '8.8.8.8', 'X-Real-IP': '7.7.7.7'})
+    check('second question within 8 s -> 429 friendly wait (same session, spoofed IP headers)', r1[0] == 200 and r2[0] == 429 and r2[1].get('error') == 'cooldown' and 'wait' in r2[1].get('message', ''), (r1[0], r2[2]))
+    cfg(per_ip_per_day=1, free_per_day=10)
+    a1 = req(CH, 'POST', q(), headers={'CF-Connecting-IP': '8.8.8.8'}); a2 = req(CH, 'POST', q(), headers={'CF-Connecting-IP': '8.8.4.4', 'X-Forwarded-For': '1.1.1.1'})
+    check('CF-Connecting-IP/XFF from non-Cloudflare peer ignored (per-IP cap holds)', a1[0] == 200 and a2[0] == 429 and a2[1].get('error') == 'quota', (a1[0], a2[0]))
+    cfg(); req(CH, 'POST', q('now', history=['h1', 'h2', 'h3', 'h4']))
+    um = LAST['body']['messages'][1]['content']; check('history trimmed to last 2 user turns', 'h3' in um and 'h4' in um and 'h2' not in um, um)
+    lg = ''.join(open(f).read() for f in __import__('glob').glob(os.path.join(D, 'storage', '**', 'events-*.log'), recursive=True))
+    check('usage logged as counts', '"pt":321' in lg and '"tt":366' in lg, lg[-200:])
+    check('log has no message text', 'h4' not in lg and 'now' not in lg.replace('"ts"', ''), lg[-200:])
     cfg(per_net_per_day=2, per_ip_per_day=100, free_per_day=100); codes = [req(CH, 'POST', q())[0] for _ in range(3)]
     check('per-network cap -> 503', codes == [200, 200, 503], codes)
     # --- parallel race ---

@@ -42,15 +42,46 @@ function ac_configured(): bool { $c = ac_cfg(); return ac_key_ok((string) $c['ap
 // Day boundary in IST (site audience is India): quotas reset at 00:00 Asia/Kolkata.
 function ac_day(): string { return (new DateTimeImmutable('now', new DateTimeZone('Asia/Kolkata')))->format('Y-m-d'); }
 
-// Client IP: on Hostinger (hcdn -> LiteSpeed) REMOTE_ADDR is already the real visitor IP; X-Forwarded-For is
-// client-spoofable (a forged value is kept as the left-most entry) and CF-Connecting-IP is not set, so only REMOTE_ADDR is used.
+// Client IP. Verified on preview (2026-10-27, harmless diagnostic, removed): Hostinger's edge (hcdn -> LiteSpeed) sets
+// REMOTE_ADDR to the real connecting client and appends it as the RIGHT-most X-Forwarded-For entry; a client-sent
+// X-Forwarded-For / X-Real-IP does NOT change REMOTE_ADDR, and CF-Connecting-IP is absent. So REMOTE_ADDR is used.
+// A forwarded header is trusted ONLY when REMOTE_ADDR itself is a Cloudflare proxy (official ranges:
+// https://www.cloudflare.com/ips-v4 and https://www.cloudflare.com/ips-v6, fetched 2026-10-27), i.e. if the site is
+// ever put behind Cloudflare. Clients behind rotating egress (VPN/WARP/CGNAT) can change IP per request; for them the
+// signed session cookie (required on POST), per-session cooldown/burst and the global cap are the primary defence.
+const AC_CF_RANGES = ['173.245.48.0/20', '103.21.244.0/22', '103.22.200.0/22', '103.31.4.0/22', '141.101.64.0/18', '108.162.192.0/18',
+  '190.93.240.0/20', '188.114.96.0/20', '197.234.240.0/22', '198.41.128.0/17', '162.158.0.0/15', '104.16.0.0/13', '104.24.0.0/14',
+  '172.64.0.0/13', '131.0.72.0/22', '2400:cb00::/32', '2606:4700::/32', '2803:f800::/32', '2405:b500::/32', '2405:8100::/32',
+  '2a06:98c0::/29', '2c0f:f248::/32'];
+function ac_in_cidr(string $bin, string $cidr): bool {
+  [$net, $len] = explode('/', $cidr); $nb = @inet_pton($net); $len = (int) $len;
+  if ($nb === false || strlen($nb) !== strlen($bin)) return false;
+  $bytes = intdiv($len, 8); $bits = $len % 8;
+  if (substr($bin, 0, $bytes) !== substr($nb, 0, $bytes)) return false;
+  if ($bits === 0) return true;
+  $mask = (0xFF << (8 - $bits)) & 0xFF;
+  return (ord($bin[$bytes]) & $mask) === (ord($nb[$bytes]) & $mask);
+}
+function ac_client_ip(): string {
+  $ra = (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0'); $rb = @inet_pton($ra);
+  if ($rb === false) return '0.0.0.0';
+  $cf = trim((string) ($_SERVER['HTTP_CF_CONNECTING_IP'] ?? ''));
+  if ($cf !== '' && @inet_pton($cf) !== false) foreach (AC_CF_RANGES as $r) if (ac_in_cidr($rb, $r)) return $cf;
+  return $ra;
+}
 function ac_ip_keys(): array {
-  $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0'); $bin = @inet_pton($ip);
+  $bin = @inet_pton(ac_client_ip());
   if ($bin === false) $bin = "\0\0\0\0";
   if (strlen($bin) === 16) { $one = substr($bin, 0, 8); $net = substr($bin, 0, 6); } // IPv6: /64 = one user, /48 = network
   else { $one = $bin; $net = substr($bin, 0, 3); }                                   // IPv4: /32, /24
   $s = vs_secret();
   return [substr(hash_hmac('sha256', 'ip|' . $one, $s), 0, 24), substr(hash_hmac('sha256', 'net|' . $net, $s), 0, 24)];
+}
+// Existing valid signed session id, or null (POST requires one: it is minted by the widget's GET).
+function ac_session_existing(): ?string {
+  $c = (string) ($_COOKIE['aiuf_ac'] ?? '');
+  if (preg_match('/^([a-f0-9]{32})\.([a-f0-9]{16})$/', $c, $m) && hash_equals(substr(hash_hmac('sha256', $m[1], vs_secret()), 0, 16), $m[2])) return $m[1];
+  return null;
 }
 // Signed anonymous session id cookie (HttpOnly, SameSite=Strict, /api/ only). Not personal data; just a counter key.
 function ac_session(): string {
@@ -119,6 +150,8 @@ function ac_prune(string $dir, string $glob, int $days): void { // our own count
   foreach (glob($dir . '/' . $glob) ?: [] as $f) if (filemtime($f) < time() - $days * 86400) @unlink($f);
 }
 // Metadata-only log: event, http code, latency. No IP, no message text, no key.
-function ac_log(string $sub, string $ev, int $http = 0, int $ms = 0): void {
-  @file_put_contents(ac_dir($sub) . '/events-' . gmdate('Y-m') . '.log', json_encode(['ts' => gmdate('c'), 'ev' => $ev, 'http' => $http, 'ms' => $ms]) . "\n", FILE_APPEND | LOCK_EX);
+function ac_log(string $sub, string $ev, int $http = 0, int $ms = 0, array $usage = []): void {
+  $row = ['ts' => gmdate('c'), 'ev' => $ev, 'http' => $http, 'ms' => $ms];
+  foreach (['prompt_tokens' => 'pt', 'completion_tokens' => 'ct', 'total_tokens' => 'tt'] as $k => $a) if (isset($usage[$k]) && is_int($usage[$k])) $row[$a] = $usage[$k]; // counts only
+  @file_put_contents(ac_dir($sub) . '/events-' . gmdate('Y-m') . '.log', json_encode($row) . "\n", FILE_APPEND | LOCK_EX);
 }

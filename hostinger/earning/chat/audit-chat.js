@@ -11,6 +11,7 @@
       warn: 'Do not share passwords, OTPs or card details.', thinking: 'Thinking…', you: 'You', ai: 'Assistant',
       notcfg: 'AI is not configured yet, so no answers are generated. The Quick checklists below work without AI.', paused: 'The free assistant is paused right now. The Quick checklists still work.',
       quota: "You've used today's {m} free questions. They reset at midnight IST. You were not charged and never will be for this assistant.",
+      capacity: "Today's free AI capacity has been reached. Please try again tomorrow (resets at midnight IST). The Quick checklists still work.", reload: 'Please reload the page and try again.',
       cooldown: 'Please wait a few seconds before the next question.', busy: "The free assistant is busy or has reached today's overall capacity. Please try again later.",
       neterr: 'Could not reach the assistant. Check your connection and try again. Your question was not counted.', proverr: 'The AI service had a problem. Your question was not counted. Please try again.',
       empty: 'Please type a question.', toolong: 'Please keep your question under 800 characters.', toofast: 'Please wait a moment, then send again.', generic: 'Something went wrong. Please try again.',
@@ -27,6 +28,7 @@
       warn: 'पासवर्ड, OTP या कार्ड की जानकारी साझा न करें।', thinking: 'सोच रहा है…', you: 'आप', ai: 'असिस्टेंट',
       notcfg: 'AI अभी सेट नहीं है, इसलिए कोई जवाब नहीं बनाया जाता। नीचे की त्वरित चेकलिस्ट बिना AI के काम करती है।', paused: 'मुफ़्त असिस्टेंट अभी रुका हुआ है। त्वरित चेकलिस्ट अब भी काम करती है।',
       quota: 'आज के {m} मुफ़्त सवाल पूरे हो गए। ये भारतीय समय रात 12 बजे फिर से मिलेंगे। आपसे कोई शुल्क नहीं लिया गया और इस असिस्टेंट के लिए कभी नहीं लिया जाएगा।',
+      capacity: 'आज की मुफ़्त AI क्षमता पूरी हो गई है। कृपया कल फिर कोशिश करें (रात 12 बजे IST रीसेट)। Quick checklists अभी भी काम करती हैं।', reload: 'कृपया पेज रीलोड करके फिर कोशिश करें।',
       cooldown: 'अगला सवाल भेजने से पहले कुछ सेकंड रुकें।', busy: 'मुफ़्त असिस्टेंट अभी व्यस्त है या आज की कुल सीमा पूरी हो गई है। बाद में फिर कोशिश करें।',
       neterr: 'असिस्टेंट से कनेक्ट नहीं हो सका। इंटरनेट जाँचें और फिर कोशिश करें। आपका सवाल गिना नहीं गया।', proverr: 'AI सेवा में दिक्कत आई। आपका सवाल गिना नहीं गया। फिर कोशिश करें।',
       empty: 'कृपया सवाल लिखें।', toolong: 'सवाल 800 अक्षरों से छोटा रखें।', toofast: 'एक पल रुकें, फिर भेजें।', generic: 'कुछ गड़बड़ हुई। फिर कोशिश करें।',
@@ -43,6 +45,7 @@
       warn: 'Password, OTP ya card details share na karein.', thinking: 'Soch raha hai…', you: 'Aap', ai: 'Assistant',
       notcfg: 'AI abhi configure nahi hua hai, isliye koi jawab generate nahi hota. Neeche ki Quick checklists bina AI ke kaam karti hain.', paused: 'Free assistant abhi paused hai. Quick checklists phir bhi kaam karti hain.',
       quota: 'Aaj ke {m} free sawaal poore ho gaye. Ye raat 12 baje (IST) reset honge. Aapse koi charge nahi liya gaya, aur is assistant ke liye kabhi nahi liya jayega.',
+      capacity: 'Aaj ki free AI capacity poori ho gayi. Kal phir try karein (raat 12 baje IST reset). Quick checklists abhi bhi kaam karti hain.', reload: 'Page reload karke phir try karein.',
       cooldown: 'Agla sawaal bhejne se pehle kuch second rukiye.', busy: 'Free assistant abhi busy hai ya aaj ki total limit poori ho gayi. Baad mein try karein.',
       neterr: 'Assistant se connect nahi ho paya. Internet check karke phir try karein. Aapka sawaal count nahi hua.', proverr: 'AI service mein problem aayi. Aapka sawaal count nahi hua. Phir try karein.',
       empty: 'Please apna sawaal likhiye.', toolong: 'Sawaal 800 characters se chhota rakhiye.', toofast: 'Ek pal rukiye, phir bhejiye.', generic: 'Kuch gadbad hui. Phir try karein.',
@@ -160,7 +163,18 @@
     ta.disabled = !canAsk() && !st.busy; sendB.disabled = !canAsk();
   }
   function addMsg(r, text, extra) { log.push({ r: r, t: text }); log = log.slice(-20); ss(SS, JSON.stringify(log)); var n = msgNode(r, text, extra); logEl.appendChild(n); scrollEnd(); return n; }
+  // Model replies are shown as plain text (textContent only). Strip leftover Markdown: **bold**, headings, code fences,
+  // inline code, links, tables (rows -> "a - b - c", separator rows dropped) and "* " / "• " bullets -> "- ".
+  function plain(x) {
+    return String(x).replace(/\r/g, '').split('\n').map(function (l) {
+      if (/^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/.test(l) || /^\s*```/.test(l)) return null;
+      if (/^\s*\|.*\|\s*$/.test(l)) l = l.trim().replace(/^\||\|$/g, '').split('|').map(function (c) { return c.trim(); }).filter(Boolean).join(' - ');
+      return l.replace(/^\s{0,3}#{1,6}\s+/, '').replace(/^(\s*)[*•]\s+/, '$1- ').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/__([^_]+)__/g, '$1')
+        .replace(/(^|[\s(])\*([^*\s][^*]*)\*(?=[\s).,!?:;]|$)/g, '$1$2').replace(/`([^`]+)`/g, '$1').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '$1 ($2)').replace(/\s+$/, '');
+    }).filter(function (l) { return l !== null; }).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
   function msgNode(r, text, small) {
+    if (r === 'a') text = plain(text);
     var t = L(), n = el('div', { cls: 'aac-m ' + r });
     n.appendChild(el('span', { cls: 'aac-sr', text: (r === 'u' ? t.you : t.ai) + ': ' })); n.appendChild(document.createTextNode(text));
     if (small) n.appendChild(el('small', { text: small }));
@@ -217,12 +231,12 @@
     if (e === 'not_configured') { st.configured = false; return t.notcfg; }
     if (e === 'paused') { st.enabled = false; return t.paused; }
     if (e === 'quota') { st.remaining = 0; return null; }
-    return ({ cooldown: t.cooldown, busy: t.busy, timeout: t.proverr, provider_error: t.proverr, empty_reply: t.proverr, empty: t.empty, too_long: t.toolong, too_fast: t.toofast })[e] || t.generic;
+    return ({ capacity: t.capacity, session: t.reload, cooldown: t.cooldown, busy: t.busy, timeout: t.proverr, provider_error: t.proverr, empty_reply: t.proverr, empty: t.empty, too_long: t.toolong, too_fast: t.toofast })[e] || t.generic;
   }
   function ask() {
     var t = L(), q = ta.value.trim();
     if (!q) { setSys(t.empty); return; } if (q.length > MAX) { setSys(t.toolong); return; } if (!canAsk()) return;
-    var hist = log.filter(function (m) { return m.r === 'u'; }).slice(-4).map(function (m) { return m.t; });
+    var hist = log.filter(function (m) { return m.r === 'u'; }).slice(-2).map(function (m) { return m.t; });
     setSys(null); addMsg('u', q); ta.value = ''; startEl.textContent = '';
     st.busy = true; renderQuota();
     var wait = el('div', { cls: 'aac-m a', 'aria-label': t.thinking }, [el('span', { cls: 'aac-dots', 'aria-hidden': 'true' }, [el('i'), el('i'), el('i')]), el('span', { cls: 'aac-sr', text: t.thinking })]);
