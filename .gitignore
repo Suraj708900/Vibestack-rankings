@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+config.php
+_data/
+storage/
+*.sqlite
+*.sqlite-*
+*.log
+node_modules/
+.vercel/

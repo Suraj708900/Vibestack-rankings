@@ -9,5 +9,6 @@ if (!in_array($kind, $OK_KIND, true) || !in_array($type, $OK_TYPE, true) || !pre
 if (($kind === 'tool' && $type !== 'click') || (($kind === 'code' || $kind === 'link') && $type !== 'copy') || ($kind === 'promo' && !in_array($type, ['impression', 'click'], true))
   || ($kind === 'vote' && !in_array($type, ['up', 'down'], true)) || ($kind !== 'vote' && in_array($type, ['up', 'down'], true))) vs_raw_json(400, ['ok' => false]);
 if (vs_is_bot()) { http_response_code(204); exit; }
+if (vs_rate_limited('track', 120, 600)) { http_response_code(204); exit; }
 try { vs_log_event($kind, $type, $id); http_response_code(204); exit; }
 catch (Throwable $e) { error_log('track failed ' . $e->getMessage()); vs_raw_json(202, ['ok' => true, 'stored' => false]); }

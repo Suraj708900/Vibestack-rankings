@@ -4,7 +4,7 @@ var me=fetch('/api/auth/me',{credentials:'same-origin',cache:'no-store'}).then(f
 window.VSAuth=me;var saved=new Set();
 function H(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function post(u,b,m){return fetch(u,{method:m||'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
-function next(){var n=new URLSearchParams(location.search).get('next')||'/account';return /^\/(?!\/)/.test(n)?n:'/account'}
+function next(){var n=new URLSearchParams(location.search).get('next')||'/account';return (/^\/(?![\/\\])/.test(n)&&!/[\\\x00-\x1f]/.test(n))?n:'/account'}
 // nav
 me.then(function(u){var nav=document.querySelector('header nav');if(!nav)return;var a=nav.querySelector('.nav-auth');if(!a){a=document.createElement('a');a.className='nav-auth';nav.insertBefore(a,nav.querySelector('.sx-btn'))}
  if(u){a.href='/account';a.textContent='Account';var o=document.createElement('a');o.href='#';o.className='nav-auth';o.textContent='Log out';o.onclick=function(e){e.preventDefault();post('/api/auth/logout').then(function(){location.href='/'})};a.after(o)}
