@@ -3062,5 +3062,21 @@
 "radian": {
 "kind": "hero",
 "src": "https://github.com/hisea/radian/blob/main/.github/readme/terminal-light.png (official README screenshot, 2026-10-26)"
+},
+"hob": {
+"kind": "og",
+"src": "https://hob.chat/marketing/assets/og-image.png"
+},
+"spec-first": {
+"kind": "og",
+"src": "https://spec-first.dev/og.png"
+},
+"sectr": {
+"kind": "logo",
+"src": "https://sectr.dev/og-logo.png (official logo, centred on a 16:9 canvas)"
+},
+"storerouter": {
+"kind": "og",
+"src": "https://storerouter.ai/opengraph-image"
 }
 }

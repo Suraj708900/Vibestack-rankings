@@ -26230,6 +26230,300 @@
     "list_id": "Y8JGG",
     "checked": "2026-10-26"
    }
+  },
+  {
+   "name": "Hob",
+   "slug": "hob",
+   "url": "https://hob.chat/",
+   "department": "productivity",
+   "description": "Free, private AI that runs on your computer. Hob finds the right model and handles setup for you. Open source and works offline.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/hob.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-30",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "github_url": "https://github.com/FrigadeHQ/hob",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://hob.chat/",
+    "checked": "2026-10-30"
+   },
+   "key_features": [
+    "Desktop AI assistant that runs open-weight models (such as Qwen, Gemma and gpt-oss) entirely on your computer",
+    "Picks the best model your hardware can run and sets it up for you",
+    "Reads and edits your files and folders, looks at images, runs code in a sandbox, draws charts and fills in PDFs",
+    "Connect email and calendar (built in on Mac) and add your own connectors for apps like Notion and Linear",
+    "No account, no subscription and no telemetry; web access can be switched off so it works offline"
+   ],
+   "key_features_source": "https://hob.chat/",
+   "github": {
+    "repo": "https://github.com/FrigadeHQ/hob",
+    "stars": 383,
+    "last_push": "2026-10-30",
+    "license": "MIT",
+    "archived": false,
+    "checked": "2026-10-30"
+   },
+   "badges": [
+    "Open source",
+    "Actively maintained"
+   ],
+   "overview": [
+    "Hob is a desktop app that aims to give you a ChatGPT- or Claude-style assistant that runs entirely on your own computer. Instead of a plain chat window, it works with the files and folders you share with it: it can read and edit documents, look at images, run code in a sandbox, draw charts and fill in PDFs, and it asks before changing files. Hob chooses an open-weight model that fits your machine (the site mentions Qwen, Gemma and GPT-OSS) and handles the setup. It runs on Apple Silicon Macs, Windows and Linux, and the site says it is backed by Y Combinator.",
+    "Pricing, as stated on the official site on 30 Oct 2026: free, with no account and no subscription; Hob and its models are free and the app is open source under the MIT licence. Optional outside services you connect may have their own fees. You need at least 8 GB of RAM (16 GB is suggested for everyday tasks and 32 GB or more for the best models) and 10 to 25 GB of free disk space, or about 75 GB for the largest model.",
+    "Best for: people who want an AI assistant for documents and spreadsheets without sending their files to a cloud service. On a computer with little memory it uses a lighter model, so results will not match the big hosted assistants; the site itself says it is close to them only on a powerful computer."
+   ],
+   "see_also": [
+    [
+     "Best tools to run LLMs locally",
+     "/blog/best-tools-to-run-llms-locally.html"
+    ],
+    [
+     "Ollama",
+     "/t/ollama.html"
+    ],
+    [
+     "LM Studio",
+     "/t/lm-studio.html"
+    ],
+    [
+     "Jan",
+     "/t/jan.html"
+    ],
+    [
+     "GPT4All",
+     "/t/gpt4all.html"
+    ],
+    [
+     "All productivity tools",
+     "/directory/productivity.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "hob.chat",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-30"
+   }
+  },
+  {
+   "name": "spec-first",
+   "slug": "spec-first",
+   "url": "https://spec-first.dev/",
+   "department": "coding-agents",
+   "description": "Spec-first agentic development is specification-driven development for AI coding agents: reviewed specs, isolated worktrees, gated commits.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/spec-first.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-30",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "github_url": "https://github.com/holgerleichsenring/specification-first-agentic-development",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://github.com/holgerleichsenring/specification-first-agentic-development",
+    "checked": "2026-10-30"
+   },
+   "key_features": [
+    "Four commands take a feature from your description to a pull request: create-spec, review-spec, apply-spec and deliver-spec",
+    "Each spec lists its goal, steps, done criteria and facts with file and line references from your code",
+    "A script checks every cited file and line, then a fresh agent with no chat history reviews the spec before anything is built",
+    "Every spec is built on its own branch and git worktree, so several can run side by side; deliver-series merges a whole series into one pull request",
+    "Commits go through a gate where your build and tests must pass; specs, decisions and memory are kept as plain YAML and Markdown in your repo"
+   ],
+   "key_features_source": "https://spec-first.dev/",
+   "github": {
+    "repo": "https://github.com/holgerleichsenring/specification-first-agentic-development",
+    "stars": 34,
+    "last_push": "2026-10-28",
+    "license": "MIT",
+    "archived": false,
+    "checked": "2026-10-30"
+   },
+   "badges": [
+    "Open source",
+    "Actively maintained"
+   ],
+   "overview": [
+    "spec-first is an open-source workflow for AI coding agents, shipped as a Claude Code plugin. You describe a feature in your own words; the agent writes a spec with the goal, the steps, what done means and facts tied to specific files and lines. Before any code is written, a script checks that every cited line exists and a new agent with no chat history reviews the spec against the code and can cut steps or refuse it. Then the spec is built in its own branch and worktree, the choices made are logged in a decisions folder, and the commit only goes through if your build and tests pass, after which a pull request is opened with the spec inside.",
+    "Pricing, as stated on the official site and GitHub on 30 Oct 2026: free and open source under the MIT licence. It installs with /plugin marketplace add holgerleichsenring/specification-first-agentic-development in Claude Code, and the site says it can also be used with other agents such as Codex, Cursor and Copilot. You still pay for whichever AI coding agent and model you run it with.",
+    "Best for: developers who already use Claude Code or a similar agent and want reviewed, testable changes and parallel work instead of open-ended chat sessions. It is a small, young project, so expect to read the docs and adapt it to your own repository."
+   ],
+   "see_also": [
+    [
+     "Best AI coding agents",
+     "/blog/best-ai-coding-agents.html"
+    ],
+    [
+     "Claude Code vs Codex",
+     "/blog/claude-code-vs-codex.html"
+    ],
+    [
+     "Claude Code",
+     "/t/claude-code.html"
+    ],
+    [
+     "Kiro",
+     "/t/kiro.html"
+    ],
+    [
+     "Cline",
+     "/t/cline.html"
+    ],
+    [
+     "All coding agents",
+     "/directory/coding-agents.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "spec-first.dev",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-30"
+   }
+  },
+  {
+   "name": "Sectr",
+   "slug": "sectr",
+   "url": "https://sectr.dev/",
+   "department": "automation-agents",
+   "description": "Serverless handles your agent's requests. Sectr handles everything in between: one source of truth for every message, tool call and approval, so your agent scales to zero while it waits and resumes exactly. Free in beta.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/sectr.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-30",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://sectr.dev/",
+    "checked": "2026-10-30"
+   },
+   "key_features": [
+    "Deploy an existing LangGraph, OpenAI Agents SDK or Pydantic AI agent by adding about two lines, with no checkpointer needed",
+    "Keeps one source of truth for every message, tool call and approval",
+    "Mark a tool as needing approval and the agent scales to zero while it waits, then resumes exactly where it stopped",
+    "Every deployed agent is an AG-UI endpoint that CopilotKit React components can stream from",
+    "sectr dev gives you a local chat UI for testing; sectr deploy builds the agent in the cloud and keeps model API keys as encrypted secrets"
+   ],
+   "key_features_source": "https://sectr.dev/",
+   "overview": [
+    "Sectr is a hosting platform for AI agents built with Python frameworks. You keep writing your agent in LangGraph, the OpenAI Agents SDK or Pydantic AI, wrap it in Sectr's AgentApp, and deploy it with the sectr command line tool. Sectr keeps a journal of the whole conversation, including tool calls and approvals, so the agent can stop and scale to zero while it waits for something like a human approval, even for days, and then resume with its full state. Each deployed agent also gets an AG-UI endpoint, so a chat interface built with CopilotKit can connect to it directly, and a page in the Sectr dashboard you can share with teammates.",
+    "Pricing, as stated on the official site on 30 Oct 2026: free during beta (\"Deploy for free during beta\"). The site does not list paid plans or prices for after the beta yet, so check again before you depend on it for production. You still pay your own model provider, whose API keys you add as secrets. Sign-up is with GitHub, Google, Vercel or email.",
+    "Best for: Python developers who have a working agent and need human-in-the-loop approvals, long waits and a streaming chat frontend without building their own state store, queue and resume logic. It is in beta, so plan for changes."
+   ],
+   "see_also": [
+    [
+     "How to build an AI agent (step by step)",
+     "/blog/how-to-build-an-ai-agent.html"
+    ],
+    [
+     "Mastra",
+     "/t/mastra.html"
+    ],
+    [
+     "Inngest",
+     "/t/inngest.html"
+    ],
+    [
+     "MCP explained in plain English",
+     "/blog/mcp-explained.html"
+    ],
+    [
+     "All automation & agent tools",
+     "/directory/automation-agents.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "sectr.dev",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-30"
+   }
+  },
+  {
+   "name": "StoreRouter",
+   "slug": "storerouter",
+   "url": "https://storerouter.ai/",
+   "department": "ai-apis-models",
+   "description": "Search across stores, parse any product page, and find alternatives — in one enriched schema agents can comprehend without scraping.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/storerouter.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-30",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://storerouter.ai/docs/guides/pricing-and-billing",
+    "checked": "2026-10-30",
+    "starting_price": "$0.002 /request",
+    "amount": 0.002,
+    "currency": "USD",
+    "period": "usage"
+   },
+   "key_features": [
+    "Search ecommerce products across thousands of stores and get structured product results instead of web pages",
+    "Parse any product page into a compact, token-efficient format",
+    "More Like This finds similar products across stores; brand search, brand profiles and similar brands",
+    "Use it through a REST API, an MCP server for AI agents, a CLI, or Python and TypeScript SDKs",
+    "Prepaid credit with no subscriptions; $5 of free credit every month"
+   ],
+   "key_features_source": "https://storerouter.ai/",
+   "overview": [
+    "StoreRouter is an ecommerce data API built for AI shopping agents. Instead of having an agent run a web search, open each result and scrape it, StoreRouter searches store catalogs directly and returns products in one schema that can be filtered, sorted and compared. It can also parse a single product page, find similar products across stores and look up brands. On 29 Oct 2026 its homepage listed 2,599 stores, about 7.16 million products and 21,888 brands. It is available as a REST API, an MCP server (with guides for Claude Code, Claude Desktop and Codex CLI), a CLI and SDKs for Python and TypeScript.",
+    "Pricing, as stated on the official pricing and billing page on 30 Oct 2026: prepaid credit in USD, charged only for successful requests. Product search is $0.014 per request ($14 per 1,000), product lookup and parse is $0.002 per request ($2 per 1,000), and retrieving a product by id is free. Every organisation gets $5 of free credit each month, which expires at renewal; purchased credit does not expire and is non-refundable. There are no subscriptions or automatic recharges, and when credit runs out requests return HTTP 402 and are not charged.",
+    "Best for: developers building shopping assistants or product-comparison agents who need clean product data across many stores. Retries and pagination are each charged, so cache results where you can."
+   ],
+   "see_also": [
+    [
+     "MCP explained in plain English",
+     "/blog/mcp-explained.html"
+    ],
+    [
+     "Firecrawl",
+     "/t/firecrawl.html"
+    ],
+    [
+     "Exa",
+     "/t/exa.html"
+    ],
+    [
+     "Tavily",
+     "/t/tavily.html"
+    ],
+    [
+     "Monid",
+     "/t/monid.html"
+    ],
+    [
+     "All AI APIs & models",
+     "/directory/ai-apis-models.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "storerouter.ai",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-30"
+   }
   }
  ],
  "aliases": {
