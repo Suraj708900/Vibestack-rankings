@@ -9,6 +9,8 @@ cover_alt: Hands typing on a backlit RGB keyboard in the dark
 seo_title: Prompt Tips for Coding Agents: Get Better AI Code
 seo_description: Prompting tips for AI coding agents like Cursor, Claude Code, Copilot and Codex: give context, plan first, work in small steps and review every diff.
 published_at: 2026-10-16T01:16:54+05:30
+updated: 2026-10-30
+updated_at: 2026-10-30T14:30:00+05:30
 ---
 Two developers can use the same AI coding agent and get very different results. The difference is rarely luck; it is how they brief the agent. These techniques work across [Cursor](/tools/cursor.html), [Claude Code](/tools/claude-code.html), [GitHub Copilot](/tools/github-copilot.html), [OpenAI Codex](/tools/openai-codex.html) and [Windsurf](/tools/windsurf.html), because they address how all language-model agents work: they only know what you give them and what they can find.
 
@@ -79,6 +81,8 @@ Good briefing narrows the gap between models considerably. If you are still deci
 **Strong:** "Goal: users with uppercase letters in their email can't log in. Context: auth logic is in `lib/auth.ts`, signup lowercases emails but login doesn't. Plan first, then fix. Done when: a new test logging in with `Test@Example.com` passes and existing auth tests still pass. Don't change the database schema."
 
 The second prompt is longer to write but saves several rounds of back-and-forth.
+
+**Related reading:** [How to Write a Project Brief for AI Coding Agents](/blog/project-brief-for-ai-coding-agents.html), [Cursor Rules Examples](/blog/cursor-rules-examples.html) and [How to Debug AI-Generated Code](/blog/debug-ai-generated-code.html).
 
 ## FAQ
 

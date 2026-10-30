@@ -17,6 +17,8 @@ schema_type: NewsArticle
 date: 2026-10-22
 published_at: 2026-10-22T08:06:00+05:30
 author: Suraj Kumar
+updated: 2026-10-30
+updated_at: 2026-10-30T14:30:00+05:30
 ---
 On **21 October 2026**, the PHP project released emergency updates for two critical flaws that can let an attacker run code on a web server without logging in. US agencies CISA and the NSA urged immediate patching, and several European governments took websites offline as a precaution.
 
@@ -55,6 +57,8 @@ According to the [PHP security advisory](https://www.php.net/), PHP 8.5.12, 8.4.
 - [NSA advisory on PHP2Shell](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4630238/nsa-advisory-critical-patches-recommended-for-php-vulnerabilities/)
 - [CNBC: Government websites go dark as software flaw sparks security scramble](https://www.cnbc.com/2026/10/21/government-websites-go-dark-as-software-flaw-sparks-security-scramble.html)
 - [The Guardian: Flaw in PHP leads to shutdown of websites around world](https://www.theguardian.com/technology/2026/oct/21/flaw-in-php-computer-language-leads-to-shutdown-of-websites-around-world)
+
+**Related reading:** [PHP2Shell Was Probed Four Days Before the Patch](/blog/php2shell-exploited-before-patch-amazon.html) and [How to Deploy a Vibe-Coded App](/blog/how-to-deploy-a-vibe-coded-app.html).
 
 ## FAQ
 

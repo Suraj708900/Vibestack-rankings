@@ -17,6 +17,8 @@ schema_type: NewsArticle
 date: 2026-10-22
 published_at: 2026-10-22T08:06:00+05:30
 author: Suraj Kumar
+updated: 2026-10-30
+updated_at: 2026-10-30T14:30:00+05:30
 ---
 On **21 October 2026**, AI startup Recursive released **Flint**, a free coding model designed to run on your own laptop. Recursive says its automated research system, the Eureka Machine, helped build nearly every part of it.
 
@@ -49,6 +51,8 @@ Recursive itself says Flint "may need more guidance" than large closed coding mo
 - [Hugging Face: RecursiveSI/flint](https://huggingface.co/RecursiveSI/flint)
 - [TechCrunch: Recursive launches Flint](https://techcrunch.com/2026/10/21/recursive-launches-flint-a-laptop-coding-model-it-says-was-largely-built-by-ai/)
 - [WIRED: Flint hands-on](https://www.wired.com/story/recursive-self-improvement-flint-latest-model-scary-good/)
+
+**Related reading:** [Best Tools to Run LLMs Locally](/blog/best-tools-to-run-llms-locally.html) and [Claude Code Alternatives: Free, Open-Source and Local Options](/blog/claude-code-alternatives.html).
 
 ## FAQ
 
