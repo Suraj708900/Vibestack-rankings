@@ -8,6 +8,8 @@ cover_credit: Photo by Ann H on Pexels
 cover_alt: Bold text reading Cyber Threats on a dark textured background
 seo_title: Vibe Coding Security Checklist: 12 Pre-Launch Checks
 published_at: 2026-10-16T01:09:26+05:30
+updated: 2026-10-26
+updated_at: 2026-10-26T15:00:00+05:30
 ---
 AI makes it possible to ship an app in a weekend. It also makes it possible to ship security holes in a weekend. The good news: most problems in vibe-coded apps are the same handful of mistakes, and you can catch them with a checklist. Run through this before you invite real users. It applies whether you built with [Lovable](/tools/lovable.html), [Replit](/tools/replit.html), [Bolt](/tools/bolt.html) or an editor like [Cursor](/tools/cursor.html).
 
@@ -74,6 +76,8 @@ For deployment-specific settings, read [how to deploy a vibe-coded app](/blog/ho
 ## Re-check after every major change
 
 Security is not a one-time task. New features add new endpoints and data.
+
+**Related reading:** [Cursor rules examples (including a security rule)](/blog/cursor-rules-examples.html).
 
 ## FAQ
 

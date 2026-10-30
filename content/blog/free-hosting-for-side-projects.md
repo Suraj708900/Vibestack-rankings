@@ -6,14 +6,16 @@ category: hosting
 cover: p-1148820
 cover_credit: Photo via Pexels
 cover_alt: Close-up of network switch ports glowing blue in a server rack
-seo_title: Free Hosting for Side Projects: Vercel vs Netlify
+seo_title: Free Hosting for Side Projects: Vercel, Netlify and More
 published_at: 2026-10-16T01:09:26+05:30
+updated: 2026-10-26
+updated_at: 2026-10-26T15:00:00+05:30
 ---
 Every side project eventually needs a URL. The good news is that several excellent platforms offer free tiers that are more than enough for a launch, a portfolio or an MVP. The less good news is that "free" always comes with limits, and the limits differ in ways that matter. Here is how the four hosts in our [Hosting & deploy rankings](/category/hosting.html) compare, without quoting quotas that change every few months. Always check each provider's official pricing page for current limits.
 
 ## Vercel: best for Next.js and frontend projects
 
-[Vercel](/tools/vercel.html) is built by the team behind Next.js, and it is the smoothest place to deploy a Next.js app. Connect a Git repository and every push gets a deployment; every pull request gets its own preview URL. Serverless functions sit alongside your frontend in the same project. (This site runs on Vercel.)
+[Vercel](/tools/vercel.html) is built by the team behind Next.js, and it is the smoothest place to deploy a Next.js app. Connect a Git repository and every push gets a deployment; every pull request gets its own preview URL. Serverless functions sit alongside your frontend in the same project.
 
 The free Hobby plan is intended for personal, non-commercial use, so read the terms if your side project starts making money. As traffic grows, keep an eye on usage-based costs such as function execution and bandwidth.
 
@@ -60,6 +62,8 @@ All four hosts give you free HTTPS and support custom domains. The usual flow: b
 Every host has a place to store environment variables. Put API keys there, never in your repository. Remember that variables exposed to the browser (for example ones with a public prefix in some frameworks) are visible to everyone; only server-side code should see secret keys. See our [vibe coding security checklist](/blog/vibe-coding-security-checklist.html).
 
 Finally, keep your deployment configuration in the repository where the host supports it, so your setup is documented and reproducible if you ever switch platforms.
+
+**Related reading:** [how to deploy a vibe-coded app](/blog/how-to-deploy-a-vibe-coded-app.html), [best database for side projects](/blog/best-database-for-side-projects.html) and [AI agent hosting options](/blog/ai-agent-hosting-options.html).
 
 ## FAQ
 

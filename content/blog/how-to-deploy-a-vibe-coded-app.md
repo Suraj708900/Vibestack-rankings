@@ -9,6 +9,8 @@ cover_alt: Rocket lifting off from a launch pad at night
 seo_title: How to Deploy a Vibe-Coded App to a Live URL
 seo_description: How to deploy a vibe-coded app: publish from an AI builder, deploy from GitHub to Vercel or Netlify, add env vars, a custom domain and a pre-launch check.
 published_at: 2026-10-16T01:16:54+05:30
+updated: 2026-10-26
+updated_at: 2026-10-26T15:00:00+05:30
 ---
 You have built something with AI and it works in the preview. Now you want a real URL that you can share, ideally on your own domain, without it breaking the moment real people use it. This guide covers both routes: publishing straight from an app builder, and deploying your own code from GitHub. It links to our [Hosting & deploy rankings](/category/hosting.html) for the platforms themselves.
 
@@ -60,6 +62,8 @@ Free tiers are usually enough for launch. As traffic grows, watch bandwidth, fun
 ## Moving from a builder to your own hosting
 
 If you outgrow your builder's hosting, export or sync the code to GitHub, open it in an editor and run it locally first. Then follow Route 2 above. Expect to recreate environment variables and reconnect the database.
+
+**Related reading:** [how to vibe code an app](/blog/how-to-vibe-code-an-app.html).
 
 ## FAQ
 
