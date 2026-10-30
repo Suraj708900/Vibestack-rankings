@@ -26524,6 +26524,371 @@
     "list_id": "Y8JGG",
     "checked": "2026-10-30"
    }
+  },
+  {
+   "name": "Arsaze",
+   "slug": "arsaze",
+   "url": "https://www.arsaze.com/",
+   "department": "video",
+   "description": "Arsaze is Cursor for video editing: the AI-native video editor for agents and humans. Your AI edits a real multi-track timeline over MCP while you watch, every edit is versioned, and clients review on the exact frame.",
+   "description_source": "official og:description",
+   "logo": "/assets/logos/arsaze.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-30",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://www.arsaze.com/pricing",
+    "checked": "2026-10-30",
+    "starting_price": "₹490 /month",
+    "amount": 490.0,
+    "currency": "INR",
+    "period": "month"
+   },
+   "key_features": [
+    "A real multi-track timeline that you edit by hand or that an AI agent edits while you watch; every AI turn says what changed and can be undone",
+    "Connect the AI you already use (Claude, ChatGPT, Gemini, Grok, Codex or Cursor) and ask for edits in plain words",
+    "Tab suggestions: make one cut and Arsaze proposes the next edit the same way; Tab accepts it, Esc skips it",
+    "Rewrite: edit the transcript like a document and deleted words are cut from the video as tracked changes",
+    "Client review links where clients draw on the exact frame and leave notes your AI can act on; desktop app for Windows, Mac and Linux plus a web version"
+   ],
+   "key_features_source": "https://www.arsaze.com/",
+   "overview": [
+    "Arsaze is an AI-native video editor from India that describes itself as Cursor for video editing. It is a full multi-track timeline that you can cut by hand, but you can also ask an AI agent for an edit in plain words and watch it make the change on the real timeline, with each change tracked so it can be undone. It suggests your next edit after you make one (press Tab to accept), lets you edit the transcript like a document so deleting a word cuts it from the video, and gives clients a review link where they can draw on a frame and leave notes. It can also be connected to Claude, ChatGPT, Gemini, Grok, Codex or Cursor over MCP so you edit from the chat you already use.",
+    "Pricing, as stated on the official site on 30 Oct 2026: a Free plan with the full editor, and in the desktop app on-device transcription (English for now), background removal, motion tracking and exports with no watermark, free forever. Paid plans are billed monthly in Indian rupees through Razorpay: Basic ₹490 a month (150 AI credits, 10 GB storage, 2.5 hours of cloud rendering), Pro ₹2,450 a month (800 AI credits, 50 GB, 12 hours) and Studio ₹9,800 a month (2,900 AI credits, 250 GB, 60 hours); Enterprise is priced with their team. One-time AI credit packs start at ₹196 for 100 credits and never expire. Cloud transcription, AI generation (video, image, voice, music) and the in-app AI assistant need a paid plan or a credit pack.",
+    "Best for: creators, editors and small teams who want to cut talking-head videos, podcasts and client work faster with an AI helper, while still having a normal timeline to fix things by hand. Heavy AI generation uses credits, so check the credit cost before large jobs."
+   ],
+   "see_also": [
+    [
+     "Best AI video generators",
+     "/blog/best-ai-video-generators.html"
+    ],
+    [
+     "Descript",
+     "/t/descript.html"
+    ],
+    [
+     "Runway",
+     "/t/runway.html"
+    ],
+    [
+     "Opus Clip",
+     "/t/opus-clip.html"
+    ],
+    [
+     "VEED",
+     "/t/veed.html"
+    ],
+    [
+     "All video tools",
+     "/directory/video.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "arsaze.com",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-30"
+   }
+  },
+  {
+   "name": "Pidgeon",
+   "slug": "pidgeon",
+   "url": "https://pidgeon.ai/",
+   "department": "automation-agents",
+   "description": "Email inboxes for AI agents, in the EU, and never trained on your mail’s content. Threads, webhooks, IMAP, MCP and the Firewall, with your own domain free.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/pidgeon.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-30",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://pidgeon.ai/pricing",
+    "checked": "2026-10-30",
+    "starting_price": "€20 /month",
+    "amount": 20.0,
+    "currency": "EUR",
+    "period": "month"
+   },
+   "key_features": [
+    "Give any AI agent its own email inbox with one API call; send, receive and read whole threads, attachments, drafts and scheduled sends",
+    "Firewall screens every inbound message and names hidden instructions, so your agent reads a clean copy",
+    "Webhooks, WebSockets and IMAP/SMTP to start workflows when mail arrives; extraction of verification codes and links",
+    "TypeScript and Python SDKs, a CLI, a REST API and an MCP server, with plugins for Claude Code, Codex, Cursor, Gemini CLI and others",
+    "Hosted in the EU on every plan, mail never used for training, scoped keys and a 90-day audit log; custom domains with SPF, DKIM and DMARC set up for you"
+   ],
+   "key_features_source": "https://pidgeon.ai/",
+   "overview": [
+    "Pidgeon is an email API made for AI agents. Each agent can get its own address with a single API call, then send mail, read replies in the same thread, pull details out of invoices and attachments, book meetings by email and hand a thread to a person when needed. Every incoming message passes through Pidgeon's Firewall, which flags hidden instructions (prompt injection) before your agent reads it. You can use it from your own code through TypeScript and Python SDKs, a CLI or the REST API, or from an agent through its MCP server and plugins for tools such as Claude Code, Codex and Cursor. Data is stored and processed in the EU and the company says it never trains on the content of your mail.",
+    "Pricing, as stated on the official pricing page on 30 Oct 2026: receiving mail is free on every plan. Free is €0 with 3 inboxes, 3,000 emails a month (100 a day), 3 GB of storage, 1 custom domain and IMAP/SMTP. Developer is €20 a month (10 inboxes, 10,000 emails, 10 custom domains, email support), Startup is €200 a month (150 inboxes, 450,000 emails, 25 team members) and Enterprise is custom. Extra inboxes or domains are €2 a month each and extra sending is €2 a month per 1,000 emails. The Free plan adds a Pidgeon footer to mail and does not include semantic search.",
+    "Best for: developers building agents that need to sign up for services, handle support or sales email, or talk to people over email without sharing a personal Gmail account. For plain transactional email from an app, a normal sending service may be simpler."
+   ],
+   "see_also": [
+    [
+     "How to build an AI agent (step by step)",
+     "/blog/how-to-build-an-ai-agent.html"
+    ],
+    [
+     "AgentMail",
+     "/t/agentmail.html"
+    ],
+    [
+     "Resend",
+     "/t/resend.html"
+    ],
+    [
+     "MCP explained in plain English",
+     "/blog/mcp-explained.html"
+    ],
+    [
+     "All automation & agent tools",
+     "/directory/automation-agents.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "pidgeon.ai",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-30"
+   }
+  },
+  {
+   "name": "Recto",
+   "slug": "recto",
+   "url": "https://recto.design/",
+   "department": "design",
+   "description": "Recto is a native AI design tool for Windows, Mac, and Linux. Design on a real canvas, work with Claude Code, Codex, Cursor or OpenCode, and bring your ideas into 3D and motion.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/recto.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-30",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://recto.design/",
+    "checked": "2026-10-30"
+   },
+   "key_features": [
+    "A visual canvas that sits on top of the coding agents already installed on your computer (Claude Code, Codex, Cursor and OpenCode are detected automatically)",
+    "Select any element to move or restyle it yourself, or ask the agent to change it; the result stays real, editable HTML",
+    "Build UI, SVG graphics, 3D elements and motion with a visual animation timeline in one project",
+    "Bring a design in from a website; one design system per project keeps colours, type, spacing and components consistent",
+    "Runs locally on Mac, Windows and Linux with no MCP or API setup; your designs are files in folders you choose"
+   ],
+   "key_features_source": "https://recto.design/",
+   "overview": [
+    "Recto is a desktop design app made for working with AI coding agents. Instead of switching between a terminal, a browser preview and screenshots, you open your project in Recto, run Claude Code, Codex, Cursor or OpenCode inside it, and see every change on a canvas. You can then drag, restyle or animate elements by hand, or select something and prompt the agent about just that part, and several agents can work on the same design. Recto is not an AI model itself: it uses the agents you already have, and everything it produces stays editable code. It also covers SVG, 3D and motion with a timeline, and can import designs from the web (Figma import is listed as coming soon).",
+    "Pricing, as stated on the official site on 30 Oct 2026: free (\"How much does Recto cost? Recto is free.\"), as a desktop download for Mac, Windows and Linux (version 0.1.6 at the time of checking). You still need your own coding agent and whatever plan or API usage that agent requires. Its privacy page says your work stays on your computer and lists the usage numbers it sends, which can be switched off.",
+    "Best for: developers and designers who already build front ends with Claude Code or Codex and want to point at things and tweak them visually instead of describing every change in words. It is an early 0.1 release, so expect rough edges."
+   ],
+   "see_also": [
+    [
+     "Best AI UI design tools",
+     "/blog/best-ai-ui-design-tools.html"
+    ],
+    [
+     "Figma",
+     "/t/figma.html"
+    ],
+    [
+     "Framer",
+     "/t/framer.html"
+    ],
+    [
+     "v0",
+     "/t/v0.html"
+    ],
+    [
+     "Claude Code",
+     "/t/claude-code.html"
+    ],
+    [
+     "All design tools",
+     "/directory/design.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "recto.design",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-30"
+   }
+  },
+  {
+   "name": "uji",
+   "slug": "uji",
+   "url": "https://uji.sh/",
+   "department": "coding-agents",
+   "description": "uji is a coding agent where everything is a module. Swap any of them at runtime, even the core, and extend it however you like. Extremely fast and light.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/uji.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-30",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "github_url": "https://github.com/uji-labs/uji",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://github.com/uji-labs/uji",
+    "checked": "2026-10-30"
+   },
+   "key_features": [
+    "Terminal coding agent where every part, including the screen and the core, is a Lua module you can replace at runtime",
+    "Configure it in ~/.config/uji/init.lua: add plugins, keymaps, custom commands, tool approval rules and your own agents as markdown files",
+    "Sign in to Anthropic or OpenAI with a subscription or an API key, or add any OpenAI-compatible endpoint such as a LiteLLM proxy",
+    "Starts small; optional plugins such as a status line and plan mode come from the uji-plugins pack",
+    "Installs with a script, Homebrew, Fedora COPR, Nix or Cargo on macOS (Apple silicon) and Linux"
+   ],
+   "key_features_source": "https://docs.uji.sh/",
+   "github": {
+    "repo": "https://github.com/uji-labs/uji",
+    "stars": 54,
+    "last_push": "2026-10-29",
+    "license": "GPL-3.0",
+    "archived": false,
+    "checked": "2026-10-30"
+   },
+   "badges": [
+    "Open source",
+    "Actively maintained"
+   ],
+   "overview": [
+    "uji is a small, open-source coding agent for the terminal, written in Rust and configured in Lua. Out of the box it reads and edits code, runs commands and shows diffs, but every piece of it is a module: you can add plugins, change the look, write your own commands and tool-approval rules, define sub-agents as markdown files, or even rewrite the core from your config. It works with Anthropic and OpenAI (by signing in with a subscription or with an API key) and with any server that speaks the OpenAI chat format, such as a local LiteLLM proxy.",
+    "Pricing, as stated on the official site and GitHub on 30 Oct 2026: free and open source under the GPL-3.0 licence. You pay for the model you connect, either through your existing Anthropic or OpenAI subscription, an API key, or your own hosted or local model server. It runs on macOS with Apple silicon and on 64-bit Linux; there is no Windows build listed.",
+    "Best for: developers who like to customise their tools and want a light, hackable alternative to bigger terminal agents. It is a young project (version 0.2 at the time of checking), so expect breaking changes and do your own review of what it runs."
+   ],
+   "see_also": [
+    [
+     "Best AI coding agents",
+     "/blog/best-ai-coding-agents.html"
+    ],
+    [
+     "OpenCode",
+     "/t/opencode.html"
+    ],
+    [
+     "Claude Code",
+     "/t/claude-code.html"
+    ],
+    [
+     "Gemini CLI",
+     "/t/gemini-cli.html"
+    ],
+    [
+     "OpenRouter guide",
+     "/blog/openrouter-guide.html"
+    ],
+    [
+     "All coding agents",
+     "/directory/coding-agents.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "uji.sh",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-30"
+   }
+  },
+  {
+   "name": "Overtone",
+   "slug": "overtone",
+   "url": "https://overtone.lont.ai/",
+   "department": "video",
+   "description": "Overtone keeps your captions in one file with a line cut for each screen shape, made by reading rules. Re-cut your SRT or WebVTT offline, or transcribe audio and video. An open format, a video.js plugin and a CLI, MIT licensed.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/overtone.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-30",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "github_url": "https://github.com/lonthq/overtone-captions",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://github.com/lonthq/overtone-captions",
+    "checked": "2026-10-30"
+   },
+   "key_features": [
+    "One caption file stores each word once with its time and speaker, and keeps a separate line cut for 16:9, 9:16 or any aspect you add",
+    "Line breaks follow reading rules: no lines ending on words like 'the' or 'of', names and numbers kept together, one caption per speaker, pauses shown as breaks",
+    "Re-cut existing SRT or WebVTT subtitles offline with no API key (npx overtone-captions recut)",
+    "Transcribe audio or video with a pipeline where a speech model writes the text, speech engines time each word and an LLM fixes names and terms but never sets timestamps; --local runs offline with whisper.cpp and Ollama",
+    "A video.js plugin shows the cut that best fits the player, with style packs and plain or styled captions"
+   ],
+   "key_features_source": "https://github.com/lonthq/overtone-captions",
+   "github": {
+    "repo": "https://github.com/lonthq/overtone-captions",
+    "stars": 42,
+    "last_push": "2026-10-29",
+    "license": "MIT",
+    "archived": false,
+    "checked": "2026-10-30"
+   },
+   "badges": [
+    "Open source",
+    "Actively maintained"
+   ],
+   "overview": [
+    "Overtone, from Lont, is an open-source caption toolkit for videos that are shown in more than one shape, such as a 16:9 YouTube video and a 9:16 vertical clip. Normal subtitles are cut once by filling each line to a length limit, which breaks badly when the video turns vertical. Overtone stores the words once and makes a separate set of line breaks for each screen shape using reading rules, then its video.js player plugin picks the cut closest to the picture. It comes as three packages: an open caption format, a command line tool and the player plugin. The CLI can re-cut subtitles you already have, or caption a video from its audio, using AI speech-to-text and an LLM editor to fix names and terms.",
+    "Pricing, as stated on the official site and GitHub on 30 Oct 2026: free and open source under the MIT licence. Re-cutting existing SRT or WebVTT files runs offline with no API key (Node.js 22.12 or newer). Transcribing from audio uses outside providers by default (OpenAI and Azure AI Speech), which charge their own usage fees; a --dry-run flag shows the estimated cost first, and --local runs offline with whisper.cpp and Ollama instead.",
+    "Best for: video teams and developers who publish the same talk, podcast or course in landscape and vertical formats and want readable captions for both from one file. It is a developer tool with a command line, not a click-and-go caption app."
+   ],
+   "see_also": [
+    [
+     "Captions",
+     "/t/captions.html"
+    ],
+    [
+     "Descript",
+     "/t/descript.html"
+    ],
+    [
+     "whisper.cpp",
+     "/t/whisper-cpp.html"
+    ],
+    [
+     "Whisper API",
+     "/t/whisper-api.html"
+    ],
+    [
+     "Ollama",
+     "/t/ollama.html"
+    ],
+    [
+     "All video tools",
+     "/directory/video.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "overtone.lont.ai",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-30"
+   }
   }
  ],
  "aliases": {

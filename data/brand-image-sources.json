@@ -3078,5 +3078,25 @@
 "storerouter": {
 "kind": "og",
 "src": "https://storerouter.ai/opengraph-image"
+},
+"arsaze": {
+"kind": "og",
+"src": "https://www.arsaze.com/og-image.png"
+},
+"pidgeon": {
+"kind": "og",
+"src": "https://pidgeon.ai/opengraph-image.png"
+},
+"recto": {
+"kind": "logo",
+"src": "https://recto.design/assets/recto-design/brand-icon.png (official app icon, centred on a 16:9 canvas)"
+},
+"uji": {
+"kind": "og",
+"src": "https://uji.sh/og.jpg"
+},
+"overtone": {
+"kind": "og",
+"src": "https://overtone.lont.ai/media/social.png"
 }
 }
