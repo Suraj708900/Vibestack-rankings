@@ -49,6 +49,8 @@ cp "$HOST/data_index.php" "$OUT/private/index.php"; cp "$HOST/data_index.php" "$
 [ -f "$TMP/config.keep" ] && cp -a "$TMP/config.keep" "$OUT/private/config.php"
 cp "$PRODUCTS"/*.zip "$OUT/private/products/" 2>/dev/null || echo "WARN: no product zips in $PRODUCTS"
 cp "$HOST/DEPLOY.md" "$OUT/DEPLOY.md"; mkdir -p "$OUT/dev"; cp "$HOST/router.php" "$OUT/dev/router.php"
+# prod: pin CSS/JS to the current LIVE files (hostinger/live-assets/) so pages uploaded by routines carry live ?v= strings
+[ "$VARIANT" = preview ] || python3 "$HOST/pin_live_assets.py" "$P" --copy-assets "$P"
 # sanity: no Vercel analytics on Hostinger, the 5 files missing on live 2026-10-17 must be present
 ! grep -rlq --include='*.html' "/_vercel/" "$P" || { echo "ERROR: /_vercel/ scripts left in dist"; exit 1; }
 for f in t/harbor.html t/harmonai.html t/have-i-been-trained.html assets/logos/cursor.png assets/logos/custompod-io.png favicon.ico favicon.svg apple-touch-icon.png; do [ -f "$P/$f" ] || { echo "ERROR: missing $f"; exit 1; }; done
