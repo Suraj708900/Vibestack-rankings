@@ -3098,5 +3098,25 @@
 "overtone": {
 "kind": "og",
 "src": "https://overtone.lont.ai/media/social.png"
+},
+"deckdrill": {
+"kind": "og",
+"src": "https://www.deckdrill.app/opengraph-image"
+},
+"cirkit": {
+"kind": "og",
+"src": "https://www.cirkit.us/og-image.png"
+},
+"fastbrowse": {
+"kind": "og",
+"src": "https://www.fastbrowse.ai/assets/social.png"
+},
+"roal": {
+"kind": "og",
+"src": "https://tryroal.com/opengraph-image"
+},
+"phpclaw": {
+"kind": "og",
+"src": "https://phpclaw.ai/og-image.png"
 }
 }

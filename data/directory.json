@@ -26889,6 +26889,374 @@
     "list_id": "Y8JGG",
     "checked": "2026-10-30"
    }
+  },
+  {
+   "name": "deckdrill",
+   "slug": "deckdrill",
+   "url": "https://www.deckdrill.app/",
+   "department": "education",
+   "description": "Write Anki cards with your own AI key, then turn them into long Pimsleur- and Glossika-style audio drills — with ElevenLabs, Azure, your device's voices, or a clone of your own voice.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/deckdrill.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-31",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://www.deckdrill.app/legal",
+    "checked": "2026-10-31"
+   },
+   "key_features": [
+    "Describe a topic and a grammar focus and your own Anthropic, OpenAI or Gemini key writes the flashcards, or import a deck you already have in Anki",
+    "Renders long Pimsleur-style drills (cue, sentence, backward build-up, spaced recall prompts) or Glossika-style drills (whole sentences at natural speed) as MP3s",
+    "Voices from ElevenLabs or Azure Speech with your own key, a clone of your own voice through ElevenLabs, or your device's built-in voices for free",
+    "Download an Anki .apkg with the same audio on every card, or send it straight to Anki on your computer",
+    "Keys stay in your browser and pass through a stateless relay; web studio plus a desktop app for Mac and Windows, and a read-only MCP server"
+   ],
+   "key_features_source": "https://www.deckdrill.app/",
+   "overview": [
+    "deckdrill is a bring-your-own-key studio for language learners. You describe a topic and a grammar point (or import an existing Anki deck), and an AI model you choose writes the flashcards. deckdrill then turns the deck into long audio drills you can speak along with on a walk or a commute: a Pimsleur-style mode that builds each sentence up from the end and brings it back later as a recall prompt, or a Glossika-style mode with more whole sentences at natural speed. The voices can be native neural voices from ElevenLabs or Azure, a clone of your own voice, or the free voices already on your device, and you can export the result back to Anki with audio on every card.",
+    "Pricing, as stated on the official site on 31 Oct 2026: deckdrill itself is free (its terms call it \"a free tool, offered as is\"). You bring your own API keys and pay those providers directly: Anthropic, OpenAI or Google Gemini for writing cards, and ElevenLabs (a Starter plan or higher is needed for voice cloning) or Azure Speech for voices. Without any voice key, drills still play with your device's own voices, and the Mac and Windows desktop app can save those as MP3s for free. The site says keys stay in your browser and nothing is stored on its servers.",
+    "Best for: self-learners of Spanish and other languages who already use Anki and want spoken practice, not just reading cards. You need to be comfortable getting an API key from an AI or voice provider, and costs depend on how much audio you render."
+   ],
+   "see_also": [
+    [
+     "AnkiDecks AI",
+     "/t/ankidecks-ai.html"
+    ],
+    [
+     "Quizlet",
+     "/t/quizlet.html"
+    ],
+    [
+     "Duolingo",
+     "/t/duolingo.html"
+    ],
+    [
+     "ElevenLabs",
+     "/t/elevenlabs.html"
+    ],
+    [
+     "Microsoft Azure Neural TTS",
+     "/t/microsoft-azure-neural-tts.html"
+    ],
+    [
+     "All education tools",
+     "/directory/education.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "deckdrill.app",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-31"
+   }
+  },
+  {
+   "name": "Cirkit",
+   "slug": "cirkit",
+   "url": "https://www.cirkit.us/",
+   "department": "productivity",
+   "description": "Turn schematic PDFs into a shared workspace for hardware teams: BOM-aware parts, searchable notes, live equations, proposed changes and an AI that reads the page.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/cirkit.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-31",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://www.cirkit.us/pricing",
+    "checked": "2026-10-31",
+    "starting_price": "$20 /month",
+    "amount": 20.0,
+    "currency": "USD",
+    "period": "month"
+   },
+   "key_features": [
+    "Upload the schematic PDFs your EDA tool already exports; nothing to install, multi-page and multi-board projects supported",
+    "Import a spreadsheet or PDF BOM and every designator knows its part number, value and package, with DigiKey/Mouser datasheet lookup",
+    "Claude-powered assistant that reads the page you are on, your BOM and your team's notes; box an area to ask about just that part of the circuit",
+    "Pin notes, photos and measurements to parts, write live equations that pull values from the BOM, and record trace maps across pages and boards",
+    "Sketch proposed changes over the PDF, export a marked-up review PDF, file issues from email threads, and share view-only links"
+   ],
+   "key_features_source": "https://www.cirkit.us/",
+   "overview": [
+    "Cirkit is a web workspace for electronics teams built around the schematic PDF. You upload the PDFs your design tool exports along with the bill of materials, and Cirkit layers everything on top: each part is linked to its BOM row and datasheet, team members can pin notes, photos and measurements to nets and parts, equations can use real part values (write R7 and it fills in the resistor value), and signal paths can be recorded across pages and boards and played back for new teammates. Its AI assistant (the site says it is Claude-powered) answers questions using the page, the BOM and your notes, and you can box an area of the drawing to ask about just that section. You can also sketch proposed changes on the drawing for a design review before anyone opens the CAD files.",
+    "Pricing, as stated on the official pricing page on 31 Oct 2026: Cirkit is in early access and everything is free while paid plans are set up. The Free plan ($0) will then allow 5 schematic PDFs, unlimited annotations, BOM import and part lookup, 3 traces, 3 equations and 30 AI questions a month. Pro is listed as coming soon at $20 a month or $192 a year (150 AI questions a month, unlimited schematics, issues and the email bot), with a founding price of $15 a month for the first 100 people who reserve. Team is listed as coming soon at $30 per editor a month ($25 billed yearly) with free viewers. Prices are in US dollars. The site says your files are not used to train AI.",
+    "Best for: hardware engineers doing bring-up, debugging and design reviews who pass schematic PDFs around and want the team's notes and calculations kept on the drawing. It works on PDFs, so it is not a replacement for your EDA/CAD tool."
+   ],
+   "see_also": [
+    [
+     "Claude",
+     "/t/claude.html"
+    ],
+    [
+     "NotebookLM",
+     "/t/notebooklm.html"
+    ],
+    [
+     "Perplexity",
+     "/t/perplexity.html"
+    ],
+    [
+     "Best AI research tools",
+     "/blog/best-ai-research-tools.html"
+    ],
+    [
+     "All productivity tools",
+     "/directory/productivity.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "cirkit.us",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-31"
+   }
+  },
+  {
+   "name": "fastbrowse",
+   "slug": "fastbrowse",
+   "url": "https://www.fastbrowse.ai/",
+   "department": "automation-agents",
+   "description": "Browser automation that returns cited answers or schema-validated data. Jev chooses from indexed page controls, and code controls credentials, spending and authorization.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/fastbrowse.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-31",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "github_url": "https://github.com/agent-labs-dev/fastbrowse",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://www.fastbrowse.ai/pricing/",
+    "checked": "2026-10-31",
+    "starting_price": "$29 /month",
+    "amount": 29.0,
+    "currency": "USD",
+    "period": "month"
+   },
+   "key_features": [
+    "Give an AI agent a browser: describe a task in plain words and get back an answer that quotes the page text it relied on, or JSON checked against your schema",
+    "Picks each click from an indexed list of the real controls on the page using a small fast model (Jev), while a larger LLM plans the task",
+    "Named secrets are typed only on their allowed website and never enter a prompt; Bitwarden logins built in; irreversible actions pause for approval unless you authorize them",
+    "Runs in local Chrome, a Browser Use Cloud browser, the fastbrowse hosted browser pool, or a browser you already have open over CDP",
+    "CLI (uvx fastbrowse), Python and TypeScript SDKs, an MCP server and an agent skill for Codex and Claude Code; each result reports steps, model calls and cost"
+   ],
+   "key_features_source": "https://www.fastbrowse.ai/",
+   "github": {
+    "repo": "https://github.com/agent-labs-dev/fastbrowse",
+    "stars": 161,
+    "last_push": "2026-10-31",
+    "license": "MIT",
+    "archived": false,
+    "checked": "2026-10-31"
+   },
+   "badges": [
+    "Open source",
+    "Actively maintained"
+   ],
+   "overview": [
+    "fastbrowse is an open-source browser agent built to return results you can check. You give it a task such as \"log in, add these two items to the cart and tell me the total\", and it drives a real Chrome browser. Instead of letting a model invent clicks, it indexes the controls a page actually offers and a small, fast model it calls Jev picks the next action from that list, while a larger model plans the task and reads longer passages. A finished answer must cite quotes copied from the page, and structured output is checked against your schema before your code sees it. Passwords are passed by name and typed only on the site they belong to, so they never appear in a prompt, and actions it classifies as irreversible pause for approval (the site notes the classifier can miss some).",
+    "Pricing, as stated on the official site and pricing page on 31 Oct 2026: the software is open source under the MIT licence and can be run yourself with your own model key (for example OpenRouter) and local Chrome. The hosted service charges per run (a per-run fee plus usage, never below $0.005) from a monthly allowance: Free $0 with $2 of runs a month (no card, 1 run at a time, 500 runs a month cap), Starter $29 a month with $35 of runs, Pro $199 a month with $250 of runs, Scale $999 a month with $1,400 of runs, and Enterprise by agreement.",
+    "Best for: developers who need an agent to complete website tasks (forms, checkouts, data lookups) and want proof of what it read and control over logins and spending. It is a developer tool driven from the command line or code, not a consumer browser extension."
+   ],
+   "see_also": [
+    [
+     "How to build an AI agent (step by step)",
+     "/blog/how-to-build-an-ai-agent.html"
+    ],
+    [
+     "Browserbase",
+     "/t/browserbase.html"
+    ],
+    [
+     "Hyperbrowser",
+     "/t/hyperbrowser.html"
+    ],
+    [
+     "Steel Browser",
+     "/t/steel-browser.html"
+    ],
+    [
+     "MCP explained in plain English",
+     "/blog/mcp-explained.html"
+    ],
+    [
+     "All automation & agent tools",
+     "/directory/automation-agents.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "fastbrowse.ai",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-31"
+   }
+  },
+  {
+   "name": "ROAL",
+   "slug": "roal",
+   "url": "https://tryroal.com/",
+   "department": "audio-voice",
+   "description": "AI phone host for restaurants: answers calls, takes pickup orders from your live menu and sends tickets to your kitchen. $0.90 per completed order, no monthly fee.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/roal.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-31",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "no",
+    "url": "https://tryroal.com/pricing",
+    "checked": "2026-10-31",
+    "starting_price": "$0.90 /order",
+    "amount": 0.9,
+    "currency": "USD",
+    "period": "order"
+   },
+   "key_features": [
+    "Paste your restaurant website, Google Maps link or name and city; ROAL reads your public pages and builds a phone host with your menu, prices and hours in about two minutes",
+    "Answers calls 24/7, takes pickup and delivery orders from the live menu, confirms items, name and phone, and quotes a ready time",
+    "Confirmed orders land as tickets on a kitchen screen; catering, complaints and manager requests are handed to staff with a summary",
+    "Callers can speak in their own language while the ticket prints in yours; unanswered questions land in an inbox so you can add the answer once",
+    "Dashboard with call transcripts, recordings, orders, menu and hours editing, and reports on peak times, popular items and upsells"
+   ],
+   "key_features_source": "https://tryroal.com/",
+   "overview": [
+    "ROAL is an AI voice agent that answers the phone for restaurants. You paste your website or Google Maps listing, it reads your menu, prices, hours and address from your public pages, and within a couple of minutes you can test-call your new phone host in the browser and pick its voice and name. When you are ready you get a dedicated line and forward your restaurant number to it. The host answers questions about hours, allergens or parking from your own menu and settings, takes pickup and delivery orders, sends a clean ticket to your kitchen screen, and passes catering requests, complaints and manager calls to your team with a summary.",
+    "Pricing, as stated on the official pricing page on 31 Oct 2026: $0.90 per completed phone order, with no monthly fee, no setup fee, no per-minute phone fees and no contract. Calls that do not end in a confirmed order (questions, hang-ups, wrong numbers, test calls) are free. Groups with several locations are asked to contact ROAL about a volume rate. Building and test-calling a host is free without signing up.",
+    "Best for: small restaurants that take orders by phone and miss calls during the rush. The service is aimed at US restaurants (its location pages and examples are in the US), so check whether phone forwarding works for your country before relying on it."
+   ],
+   "see_also": [
+    [
+     "Best AI receptionist tools for small businesses",
+     "/blog/best-ai-receptionist-tools-for-small-businesses.html"
+    ],
+    [
+     "Best AI voice tools",
+     "/blog/best-ai-voice-tools.html"
+    ],
+    [
+     "Vapi",
+     "/t/vapi.html"
+    ],
+    [
+     "Voiceflow",
+     "/t/voiceflow.html"
+    ],
+    [
+     "AI Voice Agents",
+     "/t/ai-voice-agents.html"
+    ],
+    [
+     "All audio & voice tools",
+     "/directory/audio-voice.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "tryroal.com",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-31"
+   }
+  },
+  {
+   "name": "phpClaw",
+   "slug": "phpclaw",
+   "url": "https://phpclaw.ai/",
+   "department": "developer-tools",
+   "description": "Open-source AI agent framework for PHP. Tools, memory, security guards and a ReAct loop built in. Works with Laravel, Symfony, WordPress, Drupal, Magento, Joomla, OpenCart, PrestaShop. Any LLM provider. MIT.",
+   "description_source": "official GitHub description",
+   "logo": "/assets/logos/phpclaw.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-10-31",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "github_url": "https://github.com/phpclaw-php/phpclaw-monorepo",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://phpclaw.ai/",
+    "checked": "2026-10-31"
+   },
+   "key_features": [
+    "Build AI agents in plain PHP 8.1+: one call returns the text, the model that answered and the tokens used, with fallback providers tried in order",
+    "Any PHP class becomes a tool the model can call; conversation memory, token streaming, structured output, pipelines and multi-agent graphs with human approval steps",
+    "Eight built-in security guards scan messages before the agent loop runs",
+    "Adapters for Laravel, Symfony, WordPress, Drupal, Joomla, Magento, PrestaShop and OpenCart (composer install or zip upload)",
+    "Eight LLM providers including Anthropic, OpenAI, Gemini and local Ollama models, plus an MCP server; self-hosted, prompts go only to the provider you choose"
+   ],
+   "key_features_source": "https://phpclaw.ai/",
+   "github": {
+    "repo": "https://github.com/phpclaw-php/phpclaw-monorepo",
+    "stars": 28,
+    "last_push": "2026-10-16",
+    "license": "MIT",
+    "archived": false,
+    "checked": "2026-10-31"
+   },
+   "badges": [
+    "Open source"
+   ],
+   "overview": [
+    "phpClaw is an open-source framework for adding AI agents to PHP applications. Its core gives you a simple builder to send prompts, keep conversation memory, stream replies, turn your own PHP classes into tools the model can call, chain steps into pipelines and build multi-agent graphs (for example a writer and a reviewer that loop until a draft is approved, with an optional pause for a human). Eight security guards check messages before the agent runs, and fallback providers are tried in order if one fails. On top of the core there are ready adapters for popular PHP platforms: Laravel, Symfony, WordPress, Drupal, Joomla, Magento, PrestaShop and OpenCart.",
+    "Pricing, as stated on the official site and GitHub on 31 Oct 2026: free and open source under the MIT licence, with no usage fees or per-token markup from phpClaw. It runs on your own server, and you pay your chosen LLM provider (such as Anthropic, OpenAI or Google) for the tokens you use, or run a local model through Ollama at no API cost. The site also has an Enterprise section where you can talk to the maintainers; no prices are published for it.",
+    "Best for: PHP developers and agencies who want a chatbot, support agent or content helper inside a Laravel app, WordPress site or online shop without moving to Python or JavaScript. It is a young project (about 28 GitHub stars when checked), so test it well before using it in production."
+   ],
+   "see_also": [
+    [
+     "How to build an AI agent (step by step)",
+     "/blog/how-to-build-an-ai-agent.html"
+    ],
+    [
+     "Best AI agent builders",
+     "/blog/best-ai-agent-builders-2026.html"
+    ],
+    [
+     "CrewAI",
+     "/t/crewai.html"
+    ],
+    [
+     "LlamaIndex",
+     "/t/llamaindex.html"
+    ],
+    [
+     "OpenRouter",
+     "/t/openrouter.html"
+    ],
+    [
+     "All developer tools",
+     "/directory/developer-tools.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "phpclaw.ai",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-10-31"
+   }
   }
  ],
  "aliases": {
