@@ -46,7 +46,7 @@ def nav(lang='en',alts=None):
     P=[('/','nav.rankings'),('/directory/','nav.directory'),('/categories/','nav.categories'),('/free.html','nav.free'),('/trending.html','nav.trending'),('/blog/','nav.blog'),('/compare.html','nav.compare')]
     M=[('/new.html','nav.new'),('/recommend.html','nav.recommend'),('/tutorials/','nav.tutorials'),('/open-source/','nav.oss'),('/ai-playground','nav.playground'),('/agent-tools.html','nav.agent_tools'),
        ('/products.html','nav.products'),('/free-apis/','nav.free_apis'),('/alternatives/','nav.alternatives'),('/recently-added.html','nav.recent'),('/deals/','nav.deals'),('/favorites.html','nav.favorites'),
-       ('/submit.html','nav.submit'),('/hosting/hostinger.html','nav.hosting'),('/featured.html','nav.featured'),('/about.html','nav.about'),('/contact.html','nav.contact'),('/faq.html','nav.faq')]
+       ('/submit.html','nav.submit'),('/hosting/hostinger.html','nav.hosting'),('/advertise.html','nav.featured'),('/about.html','nav.about'),('/contact.html','nav.contact'),('/faq.html','nav.faq')]
     return ('<header class="site-hdr"><nav class="nav" aria-label="Main">'+LOGO(lang)+
      '<div class="nav-menu" id="nav-menu">'+''.join(f'<a class="np" href="{_hl(lang,u)}">{E(T(lang,k))}</a>' for u,k in P)
      +f'<div class="nav-more"><button type="button" class="np nav-more-btn" aria-expanded="false" aria-controls="nav-more-list">{E(T(lang,"nav.more"))} <svg viewBox="0 0 24 24" aria-hidden="true" class="chev"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-more-list" id="nav-more-list">'
@@ -62,7 +62,7 @@ def foot(lang='en'):
      f'<div class="ft-brand">{LOGO(lang)}<p>{E(T(lang,"foot.tagline"))}</p></div>'
      f'<div class="ft-col"><h2>{E(T(lang,"foot.explore"))}</h2><ul>'+L('/directory/','foot.all_tools')+L('/categories/','foot.all_categories')+L('/free.html','foot.free')+L('/new.html','foot.new')+L('/','foot.top')+L('/trending.html','foot.trending')+L('/compare.html','foot.compare')+L('/recommend.html','foot.recommend')+'</ul></div>'
      f'<div class="ft-col ft-cats"><h2>{E(T(lang,"foot.categories"))}</h2><ul>'+''.join(f'<li><a href="{_hl(lang,u)}">{E(T(lang,"cat."+k))}</a></li>' for k,u in CAT16)+'</ul></div>'
-     f'<div class="ft-col"><h2>{E(T(lang,"foot.resources"))}</h2><ul>'+L('/blog/','foot.blog')+L('/tutorials/','foot.tutorials')+L('/faq.html','foot.faq')+L('/submit.html','foot.submit')+L('/favorites.html','foot.favorites')+L('/deals/','foot.deals')+L('/products.html','foot.products')+L('/featured.html','foot.advertise')+'</ul></div>'
+     f'<div class="ft-col"><h2>{E(T(lang,"foot.resources"))}</h2><ul>'+L('/blog/','foot.blog')+L('/tutorials/','foot.tutorials')+L('/faq.html','foot.faq')+L('/submit.html','foot.submit')+L('/favorites.html','foot.favorites')+L('/deals/','foot.deals')+L('/products.html','foot.products')+L('/advertise.html','foot.advertise')+'</ul></div>'
      f'<div class="ft-col"><h2>{E(T(lang,"foot.company"))}</h2><ul>'+L('/about.html','foot.about')+L('/contact.html','foot.contact')+L('/privacy','foot.privacy')+L('/terms','foot.terms')+L('/disclaimer','foot.disclaimer')+L('/refund','foot.refund')+'</ul></div>'
      f'</div><p class="ft-disc">{T(lang,"foot.disc")}</p>'
      f'<div class="ft-bot"><span>© 2026 {E(T(lang,"foot.owner"))}</span></div></div></footer>')
