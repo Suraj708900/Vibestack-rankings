@@ -1,5 +1,11 @@
 import re,sys
 TOOLS,POSTS=744,85
+import json as _j,os as _o,sys as _s
+_s.path.insert(0,_o.path.dirname(_o.path.abspath(__file__)))
+import adv_widgets as _aw
+_W=_j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),"adv_widgets_data.json")))
+TOOLS,POSTS=_W["tools"],_W["posts"]
+WIDGETS_HTML=_aw.render(_W)
 CSS=r"""<style>
 .adv{max-width:1100px;margin:0 auto;padding:0 18px 20px}
 .adv section{margin-top:56px;scroll-margin-top:84px}
@@ -95,6 +101,7 @@ CSS=r"""<style>
 @media (prefers-reduced-motion:reduce){.adv *{transition:none!important;scroll-behavior:auto!important}.adv .pk.rec{transform:none}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>"""
+CSS=CSS.replace("<style>","<style>\n"+_aw.CSS+"\n",1)
 def main(B):
     mail="contact@aiuseflow.com"
     subj="Advertise%20on%20"+B.replace(" ","%20")
@@ -106,10 +113,7 @@ def main(B):
 <p class="promise"><span aria-hidden="true">🛡️</span><span><b>Rankings are never sold; sponsored listings are always labeled.</b> Paying buys visibility, never a better score or review.</span></p></div>
 <nav class="subnav" aria-label="On this page"><a href="#facts">Facts</a><a href="#where">Where you appear</a><a href="#packages">Plans</a><a href="#compare">Compare</a><a href="#seo">Search &amp; AI</a><a href="#addons">Single placements</a><a href="#how">How it works</a><a href="#fit">Which fits?</a><a href="#inquiry">Inquiry</a><a href="#faq">FAQ</a></nav>
 
-<section id="facts" aria-labelledby="facts-h"><h2 id="facts-h">What we can tell you today</h2>
-<p class="lead">Counted from the pages on this site on 31 October 2026. Nothing estimated.</p>
-<div class="stats"><div class="box stat"><b>{TOOLS}</b><span>AI tool pages in the directory</span></div><div class="box stat"><b>{POSTS}</b><span>blog guides and news posts</span></div><div class="box stat"><b>On request</b><span>traffic and audience numbers for the pages you care about</span></div></div>
-<p class="hint">We share traffic figures privately on request and will not quote numbers we cannot show you.</p></section>
+{WIDGETS_HTML}
 
 <section id="where" aria-labelledby="where-h"><h2 id="where-h">Where your tool can appear</h2>
 <p class="lead">Placements sit on pages people open when they already have a job to do and are shortlisting tools for it.</p>
