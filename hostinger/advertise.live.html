@@ -184,10 +184,17 @@
 <ul class="rules nojs-fit"><li><b>Just get listed</b>: Free listing.</li><li><b>A lasting boost at launch</b>: Starter.</li><li><b>The most visibility and a written review</b>: Advanced.</li></ul>
 <div class="pick" hidden><button type="button" class="abtn" data-goal="free" aria-pressed="false">Just get listed</button><button type="button" class="abtn" data-goal="starter" aria-pressed="false">A lasting boost at launch</button><button type="button" class="abtn" data-goal="advanced" aria-pressed="false">Most visibility + a review</button></div>
 <p class="pickout" aria-live="polite"></p>
-</section>
+<div class="box advisor" id="advisor" hidden><h3>Tell us about your tool, get a recommended plan</h3>
+<p class="hint" style="margin-top:0">An AI assistant suggests one option from the prices on this page and explains why. English, Hindi or Hinglish. It cannot visit your website and never promises rankings.</p>
+<form id="advise-form" class="inq" novalidate>
+<div class="full"><label for="a-desc">What does your tool do?</label><textarea id="a-desc" maxlength="600" placeholder="e.g. An AI tool that writes product descriptions for small online shops"></textarea></div>
+<div><label for="a-goal">Main goal</label><select id="a-goal"><option value="">Not sure</option><option value="listed">Just get listed</option><option value="boost">A simple paid boost</option><option value="search">Show up in search and AI answers</option><option value="category">Top of my category for a week</option><option value="compare">Reach people comparing competitors</option><option value="review">Only a review article</option><option value="homepage">Homepage visibility</option><option value="several">Several tools</option></select></div>
+<div><label for="a-bud">Budget (USD, optional)</label><input id="a-bud" maxlength="40" placeholder="e.g. $150"></div>
+<div class="full"><button class="abtn pri" type="submit">Recommend a plan</button></div></form>
+<div class="advout" aria-live="polite"></div></div></section>
 
 <section id="inquiry" aria-labelledby="inq-h"><h2 id="inq-h">Send an inquiry</h2>
-<p class="lead">Fill in your details and the form opens your email app with everything filled in. We reply by email, usually within 2–3 working days. Prefer email? Write to <a href="mailto:contact@aiuseflow.com">contact@aiuseflow.com</a>.</p>
+<p class="lead">Send your details here and we reply by email, usually within 2–3 working days. Prefer email? Write to <a href="mailto:contact@aiuseflow.com">contact@aiuseflow.com</a>.</p>
 <form class="inq box" id="advform" action="mailto:contact@aiuseflow.com" method="get" enctype="text/plain" novalidate>
 <div><label for="f-tool">Tool name</label><input id="f-tool" name="tool" autocomplete="organization" maxlength="100" required></div>
 <div><label for="f-site">Website</label><input id="f-site" name="website" type="url" inputmode="url" placeholder="https://" maxlength="300" required></div>
@@ -198,7 +205,7 @@
 <div class="full"><label for="f-note">Anything else (optional)</label><textarea id="f-note" name="notes" maxlength="3000"></textarea></div>
 <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="f-fax">Leave this empty</label><input id="f-fax" name="company_fax" tabindex="-1" autocomplete="off"></div>
 <p class="full hint" style="margin:0">We use your details only to reply about your advertising request. See our <a href="/privacy">privacy policy</a>.</p>
-<div class="full"><button class="abtn pri" type="submit">Open email with details</button> <a class="abtn" id="advmail" href="mailto:contact@aiuseflow.com?subject=Advertise%20on%20AIUseFlow">Or email us instead</a><p class="hint" id="advmsg" aria-live="polite"></p></div>
+<div class="full"><button class="abtn pri" type="submit">Send inquiry</button> <a class="abtn" id="advmail" href="mailto:contact@aiuseflow.com?subject=Advertise%20on%20AIUseFlow">Or email us instead</a><p class="hint" id="advmsg" aria-live="polite"></p></div>
 </form>
 <div class="box advsum" id="advsum" hidden tabindex="-1"></div></section>
 
@@ -234,14 +241,14 @@ function build(f){var v=function(n){return (f.elements[n].value||'').trim()};
 var body='Tool name: '+v('tool')+'\nWebsite: '+v('website')+'\nPlacement: '+v('placement')+'\nEmail: '+v('email')+'\nBudget: '+v('budget')+'\nPreferred dates: '+v('dates')+(v('notes')?'\n\n'+v('notes'):'');
 return 'mailto:'+M+'?subject='+encodeURIComponent(S+(v('tool')?' — '+v('tool'):''))+'&body='+encodeURIComponent(body.replace(/\n/g,'\r\n'));}
 window.advBuildMailto=build;
-var t0=Date.now(),API=null;
+var t0=Date.now(),API='/api/advertise.php';
 function post(d){return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
 function el(t,txt,c){var e=document.createElement(t);if(txt)e.textContent=txt;if(c)e.className=c;return e}
 var f=document.getElementById('advform');if(f){f.addEventListener('submit',function(e){e.preventDefault();var m=document.getElementById('advmsg');
 f.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid')});
 var need=[['tool','Please add your tool name.'],['website','Please add your website.'],['email','Please add your email so we can reply.']];
 for(var i=0;i<need.length;i++){if(!f.elements[need[i][0]].value.trim()){m.textContent=need[i][1];f.elements[need[i][0]].setAttribute('aria-invalid','true');f.elements[need[i][0]].focus();return}}
-var u=build(f);document.getElementById('advmail').href=u;if(!API){m.textContent='Opening your email app…';location.href=u;return}var btn=f.querySelector('button[type=submit]');btn.disabled=true;m.textContent='Sending…';
+var u=build(f);document.getElementById('advmail').href=u;var btn=f.querySelector('button[type=submit]');btn.disabled=true;m.textContent='Sending…';
 var d={action:'inquiry',elapsed:Date.now()-t0};['tool','website','placement','email','budget','dates','notes','company_fax'].forEach(function(n){d[n]=f.elements[n].value});
 post(d).then(function(j){btn.disabled=false;
 if(j.ok){m.textContent='';var s=document.getElementById('advsum');s.innerHTML='';s.appendChild(el('h3','Thanks, your request was received'));

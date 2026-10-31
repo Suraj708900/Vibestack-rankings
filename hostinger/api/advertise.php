@@ -1,6 +1,7 @@
 <?php
 // POST /api/advertise.php  {action:"advise"|"inquiry", ...}   GET ?admin=1 (Bearer ADMIN_TOKEN) -> recent inquiries.
-// Preview only: returns 404 unless the private config has STAGING=true or ADVERTISE_API=true.
+// Off (404) unless the private config has STAGING=true or ADVERTISE_API=true. Origins: only the SITE_URL host and its www. variant
+// (or ADVERTISE_ORIGINS, comma list). Mail: global MAIL_VIA_RESEND, or ADVERTISE_MAIL=true for this endpoint only (owner alert only).
 // AI advisor: Groq free model via api/_ai.php (key server-side only). Answers only from the PLANS list below; never sees secrets.
 // Inquiries: stored FIRST in storage/vs.sqlite table adv_inquiries (private _data dir), then one alert email to ADVERTISE_NOTIFY_TO
 // (default contact@aiuseflow.com) via _mail.php. No email is ever sent to the submitter.
@@ -35,12 +36,37 @@ function adv_reason(string $k, string $lang): string {
   if ($lang === 'hinglish') return "{$p['label']} ({$p['price']}) aapke goal ke liye fit hai: {$p['what']}. Rankings ya AI citations ki guarantee nahi hoti.";
   return "{$p['label']} ({$p['price']}) fits this goal: {$p['what']}. Rankings and AI citations are never guaranteed.";
 }
+function adv_origins(): array {
+  $l = array_filter(array_map(fn($x) => strtolower(trim($x)), explode(',', (string) vs_cfg('ADVERTISE_ORIGINS', ''))));
+  if ($l) return $l;
+  $h = strtolower((string) parse_url((string) vs_cfg('SITE_URL', ''), PHP_URL_HOST)); if ($h === '') return [];
+  $h = preg_replace('/^www\./', '', $h); return [$h, 'www.' . $h];
+}
+function adv_mail_ok(): bool { return vs_mail_enabled() || ((bool) vs_cfg('ADVERTISE_MAIL', false) && (string) vs_cfg('RESEND_API_KEY') !== '' && vs_mail_addr((string) vs_cfg('MAIL_FROM')) !== ''); }
+// Owner alert only. Uses _mail.php when mail is globally on; otherwise a scoped Resend call so other forms keep their current behaviour.
+function adv_send_owner(array $m): array {
+  if (vs_mail_enabled()) return vs_send_mail($m);
+  $to = vs_mail_addr((string) $m['to']);
+  $log = function (array $r) use ($to) { vs_mail_log(['kind' => 'advertise-owner', 'to' => $to] + $r); return $r + ['ok' => false]; };
+  if ($to === '' || $to !== vs_mail_addr((string) vs_cfg('ADVERTISE_NOTIFY_TO', 'contact@aiuseflow.com'))) return $log(['skipped' => 'recipient not allowed']);
+  $p = ['from' => trim((string) vs_cfg('MAIL_FROM')), 'to' => [$to], 'subject' => mb_substr(trim(str_replace(["\r", "\n"], ' ', (string) $m['subject'])), 0, 200), 'text' => (string) $m['text'],
+    'tags' => [['name' => 'kind', 'value' => 'advertise-owner']]];
+  $rt = vs_mail_addr((string) ($m['reply_to'] ?? '')); if ($rt !== '') $p['reply_to'] = [$rt];
+  $hdr = ['Authorization: Bearer ' . (string) vs_cfg('RESEND_API_KEY'), 'Content-Type: application/json', 'User-Agent: aiuseflow-php/1', 'Idempotency-Key: ' . substr(preg_replace('/[^A-Za-z0-9:_-]/', '', (string) ($m['idem'] ?? '')), 0, 200)];
+  $ch = curl_init('https://api.resend.com/emails');
+  curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 15, CURLOPT_CONNECTTIMEOUT => 8, CURLOPT_HTTPHEADER => $hdr,
+    CURLOPT_POSTFIELDS => json_encode($p, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)]);
+  $r = curl_exec($ch); $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+  $j = is_string($r) ? json_decode($r, true) : null; $ok = $code >= 200 && $code < 300 && !empty($j['id']);
+  return $log(['ok' => $ok, 'id' => $ok ? (string) $j['id'] : null, 'code' => $code] + ($ok ? [] : ['error' => mb_substr((string) ($j['message'] ?? $r), 0, 300)]));
+}
 function adv_post_guard(): array {
   if (vs_method() !== 'POST') vs_send_json(405, ['error' => 'Method not allowed.']);
   // CSRF: JSON only (forces a CORS preflight cross-site) + Origin/Referer must be this host
   if (stripos((string) ($_SERVER['CONTENT_TYPE'] ?? ''), 'application/json') !== 0) vs_send_json(415, ['error' => 'JSON only.']);
   $src = (string) ($_SERVER['HTTP_ORIGIN'] ?? '') ?: (string) ($_SERVER['HTTP_REFERER'] ?? '');
-  $h = parse_url($src, PHP_URL_HOST); if (!$h || strcasecmp($h, (string) ($_SERVER['HTTP_HOST'] ?? '')) !== 0 || !vs_same_origin()) vs_send_json(403, ['error' => 'Forbidden.']);
+  $h = strtolower((string) parse_url($src, PHP_URL_HOST));
+  if (!$h || strcasecmp($h, (string) ($_SERVER['HTTP_HOST'] ?? '')) !== 0 || !in_array($h, adv_origins(), true) || !vs_same_origin()) vs_send_json(403, ['error' => 'Forbidden.']);
   return vs_body();
 }
 
@@ -121,8 +147,8 @@ if ($action === 'inquiry') {
     ->execute([$id, time(), $tool, $site, $pl, $budget, $dates, $email, $notes, $rec['label'], $iph]);
   $test = (bool) preg_match('/^\s*\[?TEST\]?/i', $tool);
   $mailed = 0; $to = vs_mail_addr((string) vs_cfg('ADVERTISE_NOTIFY_TO', 'contact@aiuseflow.com'));
-  if (vs_mail_enabled() && $to !== '') {
-    $r = vs_send_mail(['kind' => 'advertise-owner', 'to' => $to, 'reply_to' => $email, 'idem' => 'adv-owner:' . $id,
+  if (adv_mail_ok() && $to !== '') {
+    $r = adv_send_owner(['kind' => 'advertise-owner', 'to' => $to, 'reply_to' => $email, 'idem' => 'adv-owner:' . $id,
       'subject' => ($test ? '[TEST] ' : '') . '[AIUseFlow] Advertising inquiry — ' . $tool . ' (' . $pl . ')',
       'text' => "New advertising inquiry from the AIUseFlow Advertise page" . ($test ? " (TEST ENTRY)" : '') . "\n\nID: $id\nTool: $tool\nWebsite: $site\nPlan / placement: $pl\nList price: {$rec['price']}\nBudget: $budget\nPreferred dates: $dates\nEmail: $email\nTime (UTC): " . gmdate('Y-m-d H:i') . "\n\n" . ($notes !== '' ? $notes . "\n\n" : '') . "Reply to this email to answer directly. Nothing was sent to the submitter.\n"]);
     $mailed = !empty($r['ok']) ? 1 : 0;

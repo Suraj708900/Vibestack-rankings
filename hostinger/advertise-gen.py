@@ -284,7 +284,9 @@ s=s[:i]+main(B)+s[j:]
 s=re.sub(r'<script type="application/ld\+json">\{"@context":"https://schema.org","@graph":\[\{"@type":"WebPage","@id":"https://aiuseflow.com/advertise.html#webpage".*?</script>','',s,flags=re.S)
 s=s.replace('</head>',LD.replace('BRAND',B)+'</head>',1)
 open(dst,'w').write(s)
-# LIVE mode (5th arg "live"): no AI advisor, no server endpoint; the form opens the visitor's email app (mailto).
+# LIVE with AI advisor + server form (enabled 31 Oct 2026): run WITHOUT the 5th arg on the live page as input, e.g.
+#   python3 advertise-gen.py live-advertise.html out.html AIUseFlow   (needs live api/advertise.php + ADVERTISE_API/ADVERTISE_MAIL in private config)
+# LIVE fallback mode (5th arg "live"): no AI advisor, no server endpoint; the form opens the visitor's email app (mailto).
 if len(sys.argv)>4 and sys.argv[4]=='live':
     s=open(dst).read()
     a=s.index('<div class="box advisor" id="advisor" hidden>'); b=s.index('<div class="advout" aria-live="polite"></div></div>',a)+len('<div class="advout" aria-live="polite"></div></div>')
