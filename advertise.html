@@ -48,6 +48,17 @@
 .adv .pk.best .recb{right:auto;left:14px;top:14px;display:none}
 .adv .pk.best.rec .recb{display:none}
 @media (max-width:899px){.adv .plans .pk.best{margin-top:10px}}
+.adv .seo{display:grid;gap:18px;grid-template-columns:1fr}
+@media (min-width:900px){.adv .seo{grid-template-columns:2fr 1fr;align-items:start}}
+.adv .seo .fc{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:640px){.adv .seo .fc{grid-template-columns:1fr 1fr}}
+.adv .seo .pk.best{margin-top:12px}
+.adv .one .req{font-weight:700;text-decoration:none;color:var(--ac)}
+.adv .one .box{display:flex;flex-direction:column}.adv .one .box .sp2{flex:1}
+.adv ul.goals{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
+.adv ul.goals a{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--card);text-decoration:none;color:var(--tx)}
+.adv ul.goals a:hover{border-color:var(--ac)}
+.adv ul.goals span{color:var(--tx2)}.adv ul.goals b{color:var(--ac)}
 .adv .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
 .adv table{width:100%;min-width:560px;border-collapse:collapse;font-size:.95rem}
 .adv th,.adv td{padding:11px 12px;border-bottom:1px solid var(--bd);text-align:center;vertical-align:middle}
@@ -85,7 +96,7 @@
 <p class="lead">VibeStack Rankings is a directory and set of hands-on guides for builders, creators and small teams comparing AI tools. Put your product on the pages where that comparison happens, with a clear <b>Sponsored</b> label.</p>
 <div class="btns"><a class="abtn pri" href="#inquiry">Plan a placement</a><a class="abtn" href="#packages">See plans</a></div>
 <p class="promise"><span aria-hidden="true">🛡️</span><span><b>Rankings are never sold; sponsored listings are always labeled.</b> Paying buys visibility, never a better score or review.</span></p></div>
-<nav class="subnav" aria-label="On this page"><a href="#facts">Facts</a><a href="#where">Where you appear</a><a href="#packages">Plans</a><a href="#compare">Compare</a><a href="#addons">Single placements</a><a href="#how">How it works</a><a href="#fit">Which fits?</a><a href="#inquiry">Inquiry</a><a href="#faq">FAQ</a></nav>
+<nav class="subnav" aria-label="On this page"><a href="#facts">Facts</a><a href="#where">Where you appear</a><a href="#packages">Plans</a><a href="#compare">Compare</a><a href="#seo">Search &amp; AI</a><a href="#addons">Single placements</a><a href="#how">How it works</a><a href="#fit">Which fits?</a><a href="#inquiry">Inquiry</a><a href="#faq">FAQ</a></nav>
 
 <section id="facts" aria-labelledby="facts-h"><h2 id="facts-h">What we can tell you today</h2>
 <p class="lead">Counted from the pages on this site on 31 October 2026. Nothing estimated.</p>
@@ -101,13 +112,25 @@
 </div></section>
 
 <section id="packages" aria-labelledby="packages-h"><h2 id="packages-h">Choose how your tool gets seen</h2>
-<p class="lead">Three simple plans. Paid plans are a one-time payment, not a subscription, and every paid placement carries a <b>Sponsored</b> or <b>Featured</b> label. Single placements can be added on top.</p>
+<p class="lead">Three simple plans. Paid plans are a one-time payment, not a subscription, and every paid placement carries a <b>Sponsored</b> or <b>Featured</b> label. Single placements are available on top.</p>
 <div class="grid g3 plans">
 <div class="box pk" id="pk-free" data-pk="free"><span class="recb">Recommended for you</span><span class="tag">Free</span><h3>Free listing</h3><p class="price">₹0</p><p class="once">Forever</p><p class="tl">A fair spot in the directory</p><ul><li>Editorial review by a person</li><li>Your own tool page plus a category listing</li><li>1 link to your website</li><li>Ranked on the same rules as every tool</li><li>One free listing per product</li></ul><p class="bf"><b>Best for:</b> new tools that can wait for a manual review, which can take a few weeks.</p><a class="abtn" href="/submit.html">Submit for free</a></div>
 <div class="box pk" id="pk-starter" data-pk="starter"><span class="recb">Recommended for you</span><span class="tag sp">Featured</span><h3>Starter</h3><p class="price">₹799</p><p class="once">One-time</p><p class="tl">Get reviewed sooner and stand out</p><ul><li>Everything in Free listing</li><li>Priority review, ahead of the free queue</li><li>Up to 2 links to your website</li><li>“Featured” label on your listing</li><li>Sponsored slot on category and tool pages while the listing stays approved</li></ul><p class="bf"><b>Best for:</b> a simple, lasting boost when you launch.</p><a class="abtn pri" href="#inquiry" data-choose="Starter (one-time)">Choose Starter</a></div>
 <div class="box pk best" id="pk-advanced" data-pk="advanced"><span class="ribbon">Best visibility</span><span class="recb">Recommended for you</span><span class="tag sp">Featured + Sponsored review</span><h3>Advanced</h3><p class="price">₹3,999</p><p class="once">One-time</p><p class="tl">The fullest presence we offer</p><ul><li>Everything in Starter</li><li>A written review article about your tool, clearly labeled Sponsored</li><li>Up to 4 links to your website</li><li>Top priority in Featured sections</li><li>FAQ and structured data on your tool page, written to be easy for search and AI assistants to read</li><li>Tool page added to the sitemap</li><li>Priority support by email</li></ul><p class="bf"><b>Best for:</b> teams that want a detailed write-up and the most visible spot.</p><a class="abtn pri" href="#inquiry" data-choose="Advanced (one-time)">Choose Advanced</a></div>
 </div>
 <p class="hint">Paid plans buy visibility and speed, never a better rank or review score. We may still decline tools that do not fit the directory.</p></section>
+
+<section id="seo" aria-labelledby="seo-h"><h2 id="seo-h">Built to be found on Google and by AI assistants</h2>
+<p class="lead">With Advanced, your sponsored review page is written to be easy for search engines and AI assistants to read.</p>
+<div class="seo"><div class="fc">
+<div class="box"><span class="tag">SEO</span><h3>Search-ready page</h3><p>Keyword-researched title, meta description and headings, internal links from related pages, and an entry in the sitemap.</p></div>
+<div class="box"><span class="tag">AEO</span><h3>Clear answers</h3><p>A question-and-answer structure with FAQ markup, so answer engines can pick out a direct answer.</p></div>
+<div class="box"><span class="tag">GEO</span><h3>Readable by AI assistants</h3><p>Factual, sourced and quotable writing, backed by structured data.</p></div>
+<div class="box"><span class="tag">Schema</span><h3>Structured data</h3><p>FAQ plus SoftwareApplication and Article JSON-LD on the review page.</p></div>
+</div>
+<div class="box pk best"><span class="ribbon">Best visibility</span><span class="tag sp">Advanced</span><h3>Advanced</h3><p class="price">₹3,999</p><p class="once">One-time</p><p class="tl">Review article plus the full setup</p><ul><li>Everything in Starter</li><li>Sponsored review article</li><li>SEO, FAQ and structured data</li></ul><a class="abtn pri" href="#inquiry" data-choose="Advanced (one-time)">Choose Advanced</a><p class="hint">Only want the article? The <a href="#addons">Sponsored review</a> is also available on its own.</p></div>
+</div>
+<p class="hint">We deliver the article and the technical setup. Rankings and AI citations depend on your product and market, so they are never promised.</p></section>
 
 <section id="compare" aria-labelledby="compare-h"><h2 id="compare-h">Compare the plans</h2>
 <div class="tw" role="region" aria-label="Plan comparison table" tabindex="0"><table><thead><tr><th scope="col">Included</th><th scope="col">Free listing</th><th scope="col">Starter</th><th scope="col">Advanced</th></tr></thead><tbody>
@@ -125,14 +148,14 @@
 <tr><th scope="row">Price</th><td>₹0</td><td>₹799 one-time</td><td>₹3,999 one-time</td></tr>
 </tbody></table></div><p class="hint">On small screens, swipe the table sideways.</p></section>
 
-<section id="addons" aria-labelledby="addons-h"><h2 id="addons-h">Single placements on top</h2>
-<p class="lead">Book these on their own or next to any plan. Each runs for fixed dates with a Sponsored label.</p>
-<div class="grid g4">
-<div class="box"><span class="ic" aria-hidden="true">📌</span><h3>Featured weekly placement</h3><p>Pinned at the top of one relevant category for 7 days.</p><p><b>From ₹2,499 / week</b></p></div>
-<div class="box"><span class="ic" aria-hidden="true">✨</span><h3>New-this-week highlight</h3><p>A labeled highlight on the New this week page.</p><p><b>On request</b></p></div>
-<div class="box"><span class="ic" aria-hidden="true">📝</span><h3>Sponsor block in a guide</h3><p>A marked sponsored block in a relevant guide. Our own text stays independent.</p><p><b>On request</b></p></div>
-<div class="box"><span class="ic" aria-hidden="true">✉️</span><h3>Newsletter mention</h3><p>One labeled sponsor slot in the weekly email, offered when the newsletter has subscribers.</p><p><b>On request</b></p></div>
-<div class="box"><span class="ic" aria-hidden="true">🗓️</span><h3>Custom campaign</h3><p>Combine placements across several weeks, including a homepage spot when one is free.</p><p><b>On request</b></p></div>
+<section id="addons" aria-labelledby="addons-h"><h2 id="addons-h">Only need one placement?</h2>
+<p class="lead">Book these on their own or next to any plan. Every one carries a Sponsored label.</p>
+<div class="grid g3 one">
+<div class="box"><span class="ic" aria-hidden="true">📌</span><h3>Featured weekly placement</h3><p class="sp2">Pinned at the top of one relevant category for 7 days.</p><p><b>From ₹2,499 / week</b></p><a class="req" href="#inquiry" data-choose="Featured weekly placement">Request →</a></div>
+<div class="box"><span class="ic" aria-hidden="true">⚖️</span><h3>Sponsored alternative</h3><p class="sp2">A labeled placement on relevant alternatives and comparison pages, where people weigh you against a competitor.</p><p><b>₹799 for 1 year</b></p><a class="req" href="#inquiry" data-choose="Sponsored alternative">Request →</a></div>
+<div class="box"><span class="ic" aria-hidden="true">📝</span><h3>Sponsored review</h3><p class="sp2">The written review article on its own, clearly labeled Sponsored. Included in Advanced.</p><p><b>₹2,499 one-time</b></p><a class="req" href="#inquiry" data-choose="Sponsored review">Request →</a></div>
+<div class="box"><span class="ic" aria-hidden="true">🏠</span><h3>Homepage banner</h3><p class="sp2">A banner on the AIUseFlow homepage for a set period.</p><p><b>₹3,999 for 3 months</b></p><a class="req" href="#inquiry" data-choose="Homepage banner">Request →</a></div>
+<div class="box"><span class="ic" aria-hidden="true">🏢</span><h3>Enterprise</h3><p class="sp2">Several tools, reserved inventory or custom content, quoted per request.</p><p><b>Custom quote</b></p><a class="req" href="#inquiry" data-choose="Enterprise">Request →</a></div>
 </div></section>
 
 <section id="how" aria-labelledby="how-h"><h2 id="how-h">How it works</h2>
@@ -143,8 +166,18 @@
 <li><b>Goes live, labeled</b><span>Runs for the agreed dates with a Sponsored label, then ends.</span></li>
 </ol></section>
 
-<section id="fit" aria-labelledby="fit-h"><h2 id="fit-h">Which plan fits?</h2>
-<p class="lead">Pick your main goal.</p>
+<section id="fit" aria-labelledby="fit-h"><h2 id="fit-h">Not sure which option fits?</h2>
+<p class="lead">Pick your goal to see the matching option.</p>
+<ul class="goals">
+<li><a href="#pk-free"><span>Get listed for free</span><b>Free listing · ₹0</b></a></li>
+<li><a href="#pk-starter"><span>A simple paid boost</span><b>Starter · ₹799</b></a></li>
+<li><a href="#seo"><span>Show up in search and AI answers</span><b>Advanced · ₹3,999</b></a></li>
+<li><a href="#addons"><span>Reach people comparing you with a competitor</span><b>Sponsored alternative · ₹799 / year</b></a></li>
+<li><a href="#addons"><span>Only a detailed review article</span><b>Sponsored review · ₹2,499</b></a></li>
+<li><a href="#addons"><span>A banner on the homepage</span><b>Homepage banner · ₹3,999 / 3 months</b></a></li>
+</ul>
+<p>Promoting several tools, or still unsure? <a href="#inquiry" data-choose="Not sure yet">Ask for advice</a> or <a href="mailto:contact@aiuseflow.com?subject=Advertise%20on%20VibeStack%20Rankings">email us</a>.</p>
+<p class="lead">Or answer one question:</p>
 <ul class="rules nojs-fit"><li><b>Just get listed</b>: Free listing.</li><li><b>A lasting boost at launch</b>: Starter.</li><li><b>The most visibility and a written review</b>: Advanced.</li></ul>
 <div class="pick" hidden><button type="button" class="abtn" data-goal="free" aria-pressed="false">Just get listed</button><button type="button" class="abtn" data-goal="starter" aria-pressed="false">A lasting boost at launch</button><button type="button" class="abtn" data-goal="advanced" aria-pressed="false">Most visibility + a review</button></div>
 <p class="pickout" aria-live="polite"></p></section>
@@ -154,7 +187,7 @@
 <form class="inq box" id="advform" action="mailto:contact@aiuseflow.com" method="get" enctype="text/plain" novalidate>
 <div><label for="f-tool">Tool name</label><input id="f-tool" name="tool" autocomplete="organization" required></div>
 <div><label for="f-site">Website</label><input id="f-site" name="website" type="url" inputmode="url" placeholder="https://" required></div>
-<div><label for="f-pl">Placement</label><select id="f-pl" name="placement"><option>Free listing</option><option selected>Starter (one-time)</option><option>Advanced (one-time)</option><option>Featured weekly placement</option><option>New-this-week highlight</option><option>Sponsor block in a guide</option><option>Newsletter mention</option><option>Custom campaign</option><option>Not sure yet</option></select></div>
+<div><label for="f-pl">Placement</label><select id="f-pl" name="placement"><option>Free listing</option><option selected>Starter (one-time)</option><option>Advanced (one-time)</option><option>Featured weekly placement</option><option>Sponsored alternative</option><option>Sponsored review</option><option>Homepage banner</option><option>Enterprise</option><option>Not sure yet</option></select></div>
 <div><label for="f-bud">Budget</label><input id="f-bud" name="budget" placeholder="e.g. ₹5,000"></div>
 <div class="full"><label for="f-dt">Preferred dates</label><input id="f-dt" name="dates" placeholder="e.g. 10–17 Nov 2026"></div>
 <div class="full"><label for="f-note">Anything else (optional)</label><textarea id="f-note" name="notes"></textarea></div>
@@ -171,7 +204,8 @@
 <details><summary>Can I pay to rank higher?</summary><p>No. Rankings are never sold. A sponsored slot is shown separately from the rankings and is labeled.</p></details>
 <details><summary>Is a free listing really free?</summary><p>Yes. <a href="/submit.html">Submit your tool</a>; it is reviewed and listed at no cost if it fits the directory.</p></details>
 <details><summary>Can you share traffic numbers?</summary><p>Yes, on request. Tell us which pages or categories you are interested in and we will share what we have.</p></details>
-<details><summary>Is Starter or Advanced a subscription?</summary><p>No. Both are a single payment. Your Featured label and sponsored slot stay while the listing stays approved. Weekly placements are booked separately for fixed dates.</p></details>
+<details><summary>Is Starter or Advanced a subscription?</summary><p>No. Both are a single payment. Your Featured label and sponsored slot stay while the listing stays approved. Single placements run for their stated period: one week, one year or three months.</p></details>
+<details><summary>Do you guarantee Google rankings or AI assistant mentions?</summary><p>No. We deliver the article and the technical setup. Rankings and AI citations depend on your product and market, so they are never promised.</p></details>
 <details><summary>How long does it take to go live?</summary><p>Once dates and payment are confirmed, the placement starts on the agreed date.</p></details>
 <details><summary>Does Advanced buy a positive review?</summary><p>No. Advanced includes a written article about your tool, clearly labeled Sponsored. We describe what the tool does honestly, and it never changes the tool's rank or score.</p></details>
 </section>
