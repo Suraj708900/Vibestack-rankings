@@ -58,7 +58,9 @@
 .adv ul.goals{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
 .adv ul.goals a{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--card);text-decoration:none;color:var(--tx)}
 .adv ul.goals a:hover{border-color:var(--ac)}
-.adv ul.goals span{color:var(--tx2)}.adv ul.goals b{color:var(--ac)}
+.adv ul.goals span{color:var(--tx2)}
+.adv .advisor{margin-top:16px}.adv .advout{margin-top:12px}.adv .advsum{margin-top:14px;border-color:var(--ac2)}
+.adv [aria-invalid=true]{border-color:#dc2626;outline:1px solid #dc2626}.adv ul.goals b{color:var(--ac)}
 .adv .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
 .adv table{width:100%;min-width:560px;border-collapse:collapse;font-size:.95rem}
 .adv th,.adv td{padding:11px 12px;border-bottom:1px solid var(--bd);text-align:center;vertical-align:middle}
@@ -116,8 +118,8 @@
 <p class="hint">All prices are in US dollars (USD).</p>
 <div class="grid g3 plans">
 <div class="box pk" id="pk-free" data-pk="free"><span class="recb">Recommended for you</span><span class="tag">Free</span><h3>Free listing</h3><p class="price">$0</p><p class="once">Forever</p><p class="tl">A fair spot in the directory</p><ul><li>Editorial review by a person</li><li>Your own tool page plus a category listing</li><li>1 link to your website</li><li>Ranked on the same rules as every tool</li><li>One free listing per product</li></ul><p class="bf"><b>Best for:</b> new tools that can wait for a manual review, which can take a few weeks.</p><a class="abtn" href="/submit.html">Submit for free</a></div>
-<div class="box pk" id="pk-starter" data-pk="starter"><span class="recb">Recommended for you</span><span class="tag sp">Featured</span><h3>Starter</h3><p class="price">$9</p><p class="once">One-time</p><p class="tl">Get reviewed sooner and stand out</p><ul><li>Everything in Free listing</li><li>Priority review, ahead of the free queue</li><li>Up to 2 links to your website</li><li>“Featured” label on your listing</li><li>Sponsored slot on category and tool pages while the listing stays approved</li></ul><p class="bf"><b>Best for:</b> a simple, lasting boost when you launch.</p><a class="abtn pri" href="#inquiry" data-choose="Starter (one-time)">Choose Starter</a></div>
-<div class="box pk best" id="pk-advanced" data-pk="advanced"><span class="ribbon">Best visibility</span><span class="recb">Recommended for you</span><span class="tag sp">Featured + Sponsored review</span><h3>Advanced</h3><p class="price">$45</p><p class="once">One-time</p><p class="tl">The fullest presence we offer</p><ul><li>Everything in Starter</li><li>A written review article about your tool, clearly labeled Sponsored</li><li>Up to 4 links to your website</li><li>Top priority in Featured sections</li><li>FAQ and structured data on your tool page, written to be easy for search and AI assistants to read</li><li>Tool page added to the sitemap</li><li>Priority support by email</li></ul><p class="bf"><b>Best for:</b> teams that want a detailed write-up and the most visible spot.</p><a class="abtn pri" href="#inquiry" data-choose="Advanced (one-time)">Choose Advanced</a></div>
+<div class="box pk" id="pk-starter" data-pk="starter"><span class="recb">Recommended for you</span><span class="tag sp">Featured</span><h3>Starter</h3><p class="price">$30</p><p class="once">One-time</p><p class="tl">Get reviewed sooner and stand out</p><ul><li>Everything in Free listing</li><li>Priority review, ahead of the free queue</li><li>Up to 2 links to your website</li><li>“Featured” label on your listing</li><li>Sponsored slot on category and tool pages while the listing stays approved</li></ul><p class="bf"><b>Best for:</b> a simple, lasting boost when you launch.</p><a class="abtn pri" href="#inquiry" data-choose="Starter (one-time)">Choose Starter</a></div>
+<div class="box pk best" id="pk-advanced" data-pk="advanced"><span class="ribbon">Best visibility</span><span class="recb">Recommended for you</span><span class="tag sp">Featured + Sponsored review</span><h3>Advanced</h3><p class="price">$300</p><p class="once">One-time</p><p class="tl">The fullest presence we offer</p><ul><li>Everything in Starter</li><li>A written review article about your tool, clearly labeled Sponsored</li><li>Up to 4 links to your website</li><li>Top priority in Featured sections</li><li>FAQ and structured data on your tool page, written to be easy for search and AI assistants to read</li><li>Tool page added to the sitemap</li><li>Priority support by email</li></ul><p class="bf"><b>Best for:</b> teams that want a detailed write-up and the most visible spot.</p><a class="abtn pri" href="#inquiry" data-choose="Advanced (one-time)">Choose Advanced</a></div>
 </div>
 <p class="hint">Paid plans buy visibility and speed, never a better rank or review score. We may still decline tools that do not fit the directory.</p></section>
 
@@ -129,7 +131,7 @@
 <div class="box"><span class="tag">GEO</span><h3>Readable by AI assistants</h3><p>Factual, sourced and quotable writing, backed by structured data.</p></div>
 <div class="box"><span class="tag">Schema</span><h3>Structured data</h3><p>FAQ plus SoftwareApplication and Article JSON-LD on the review page.</p></div>
 </div>
-<div class="box pk best"><span class="ribbon">Best visibility</span><span class="tag sp">Advanced</span><h3>Advanced</h3><p class="price">$45</p><p class="once">One-time</p><p class="tl">Review article plus the full setup</p><ul><li>Everything in Starter</li><li>Sponsored review article</li><li>SEO, FAQ and structured data</li></ul><a class="abtn pri" href="#inquiry" data-choose="Advanced (one-time)">Choose Advanced</a><p class="hint">Only want the article? The <a href="#addons">Sponsored review</a> is also available on its own.</p></div>
+<div class="box pk best"><span class="ribbon">Best visibility</span><span class="tag sp">Advanced</span><h3>Advanced</h3><p class="price">$300</p><p class="once">One-time</p><p class="tl">Review article plus the full setup</p><ul><li>Everything in Starter</li><li>Sponsored review article</li><li>SEO, FAQ and structured data</li></ul><a class="abtn pri" href="#inquiry" data-choose="Advanced (one-time)">Choose Advanced</a><p class="hint">Only want the article? The <a href="#addons">Sponsored review</a> is also available on its own.</p></div>
 </div>
 <p class="hint">We deliver the article and the technical setup. Rankings and AI citations depend on your product and market, so they are never promised.</p></section>
 
@@ -146,17 +148,17 @@
 <tr><th scope="row">Priority support</th><td class="n" aria-label="No">–</td><td class="n" aria-label="No">–</td><td class="y" aria-label="Yes">✓</td></tr>
 <tr><th scope="row">Same ranking rules as every tool</th><td class="y" aria-label="Yes">✓</td><td class="y" aria-label="Yes">✓</td><td class="y" aria-label="Yes">✓</td></tr>
 <tr><th scope="row">Duration</th><td>Ongoing</td><td>While approved</td><td>While approved</td></tr>
-<tr><th scope="row">Price</th><td>$0</td><td>$9 one-time</td><td>$45 one-time</td></tr>
+<tr><th scope="row">Price</th><td>$0</td><td>$30 one-time</td><td>$300 one-time</td></tr>
 </tbody></table></div><p class="hint">On small screens, swipe the table sideways.</p></section>
 
 <section id="addons" aria-labelledby="addons-h"><h2 id="addons-h">Only need one placement?</h2>
 <p class="lead">Book these on their own or next to any plan. Every one carries a Sponsored label.</p>
 <div class="grid g3 one">
-<div class="box"><span class="ic" aria-hidden="true">📌</span><h3>Featured weekly placement</h3><p class="sp2">Pinned at the top of one relevant category for 7 days.</p><p><b>From $29 / week</b></p><a class="req" href="#inquiry" data-choose="Featured weekly placement">Request →</a></div>
-<div class="box"><span class="ic" aria-hidden="true">⚖️</span><h3>Sponsored alternative</h3><p class="sp2">A labeled placement on relevant alternatives and comparison pages, where people weigh you against a competitor.</p><p><b>$9 for 1 year</b></p><a class="req" href="#inquiry" data-choose="Sponsored alternative">Request →</a></div>
-<div class="box"><span class="ic" aria-hidden="true">📝</span><h3>Sponsored review</h3><p class="sp2">The written review article on its own, clearly labeled Sponsored. Included in Advanced.</p><p><b>$29 one-time</b></p><a class="req" href="#inquiry" data-choose="Sponsored review">Request →</a></div>
-<div class="box"><span class="ic" aria-hidden="true">🏠</span><h3>Homepage banner</h3><p class="sp2">A banner on the AIUseFlow homepage for a set period.</p><p><b>$45 for 3 months</b></p><a class="req" href="#inquiry" data-choose="Homepage banner">Request →</a></div>
-<div class="box"><span class="ic" aria-hidden="true">🏢</span><h3>Enterprise</h3><p class="sp2">Several tools, reserved inventory or custom content, quoted per request.</p><p><b>Custom quote</b></p><a class="req" href="#inquiry" data-choose="Enterprise">Request →</a></div>
+<div class="box"><span class="ic" aria-hidden="true">📌</span><h3>Featured weekly placement</h3><p class="sp2">Pinned at the top of one relevant category for 7 days.</p><p><b>$90 per week</b></p><a class="req" href="#inquiry" data-choose="Featured weekly placement">Request →</a></div>
+<div class="box"><span class="ic" aria-hidden="true">⚖️</span><h3>Sponsored alternative</h3><p class="sp2">A labeled placement on relevant alternatives and comparison pages, where people weigh you against a competitor.</p><p><b>$75 for 1 year</b></p><a class="req" href="#inquiry" data-choose="Sponsored alternative">Request →</a></div>
+<div class="box"><span class="ic" aria-hidden="true">📝</span><h3>Sponsored review</h3><p class="sp2">The written review article on its own, clearly labeled Sponsored. Included in Advanced.</p><p><b>$150 one-time</b></p><a class="req" href="#inquiry" data-choose="Sponsored review">Request →</a></div>
+<div class="box"><span class="ic" aria-hidden="true">🏠</span><h3>Homepage banner</h3><p class="sp2">A banner on the AIUseFlow homepage for a set period.</p><p><b>$500 for 3 months</b></p><a class="req" href="#inquiry" data-choose="Homepage banner">Request →</a></div>
+<div class="box"><span class="ic" aria-hidden="true">🏢</span><h3>Enterprise</h3><p class="sp2">Several tools, reserved inventory or custom content, quoted per request.</p><p><b>From $999, custom quote</b></p><a class="req" href="#inquiry" data-choose="Enterprise">Request →</a></div>
 </div></section>
 
 <section id="how" aria-labelledby="how-h"><h2 id="how-h">How it works</h2>
@@ -171,29 +173,41 @@
 <p class="lead">Pick your goal to see the matching option.</p>
 <ul class="goals">
 <li><a href="#pk-free"><span>Get listed for free</span><b>Free listing · $0</b></a></li>
-<li><a href="#pk-starter"><span>A simple paid boost</span><b>Starter · $9</b></a></li>
-<li><a href="#seo"><span>Show up in search and AI answers</span><b>Advanced · $45</b></a></li>
-<li><a href="#addons"><span>Reach people comparing you with a competitor</span><b>Sponsored alternative · $9 / year</b></a></li>
-<li><a href="#addons"><span>Only a detailed review article</span><b>Sponsored review · $29</b></a></li>
-<li><a href="#addons"><span>A banner on the homepage</span><b>Homepage banner · $45 / 3 months</b></a></li>
+<li><a href="#pk-starter"><span>A simple paid boost</span><b>Starter · $30</b></a></li>
+<li><a href="#seo"><span>Show up in search and AI answers</span><b>Advanced · $300</b></a></li>
+<li><a href="#addons"><span>Reach people comparing you with a competitor</span><b>Sponsored alternative · $75 / year</b></a></li>
+<li><a href="#addons"><span>Only a detailed review article</span><b>Sponsored review · $150</b></a></li>
+<li><a href="#addons"><span>A banner on the homepage</span><b>Homepage banner · $500 / 3 months</b></a></li>
 </ul>
 <p>Promoting several tools, or still unsure? <a href="#inquiry" data-choose="Not sure yet">Ask for advice</a> or <a href="mailto:contact@aiuseflow.com?subject=Advertise%20on%20VibeStack%20Rankings">email us</a>.</p>
 <p class="lead">Or answer one question:</p>
 <ul class="rules nojs-fit"><li><b>Just get listed</b>: Free listing.</li><li><b>A lasting boost at launch</b>: Starter.</li><li><b>The most visibility and a written review</b>: Advanced.</li></ul>
 <div class="pick" hidden><button type="button" class="abtn" data-goal="free" aria-pressed="false">Just get listed</button><button type="button" class="abtn" data-goal="starter" aria-pressed="false">A lasting boost at launch</button><button type="button" class="abtn" data-goal="advanced" aria-pressed="false">Most visibility + a review</button></div>
-<p class="pickout" aria-live="polite"></p></section>
+<p class="pickout" aria-live="polite"></p>
+<div class="box advisor" id="advisor" hidden><h3>Tell us about your tool, get a recommended plan</h3>
+<p class="hint" style="margin-top:0">An AI assistant suggests one option from the prices on this page and explains why. English, Hindi or Hinglish. It cannot visit your website and never promises rankings.</p>
+<form id="advise-form" class="inq" novalidate>
+<div class="full"><label for="a-desc">What does your tool do?</label><textarea id="a-desc" maxlength="600" placeholder="e.g. An AI tool that writes product descriptions for small online shops"></textarea></div>
+<div><label for="a-goal">Main goal</label><select id="a-goal"><option value="">Not sure</option><option value="listed">Just get listed</option><option value="boost">A simple paid boost</option><option value="search">Show up in search and AI answers</option><option value="category">Top of my category for a week</option><option value="compare">Reach people comparing competitors</option><option value="review">Only a review article</option><option value="homepage">Homepage visibility</option><option value="several">Several tools</option></select></div>
+<div><label for="a-bud">Budget (USD, optional)</label><input id="a-bud" maxlength="40" placeholder="e.g. $150"></div>
+<div class="full"><button class="abtn pri" type="submit">Recommend a plan</button></div></form>
+<div class="advout" aria-live="polite"></div></div></section>
 
 <section id="inquiry" aria-labelledby="inq-h"><h2 id="inq-h">Send an inquiry</h2>
-<p class="lead">This form only opens your email app with a prefilled message to <a href="mailto:contact@aiuseflow.com">contact@aiuseflow.com</a>. Nothing is sent or stored by this page.</p>
+<p class="lead">Send your details here and we reply by email, usually within 2–3 working days. Prefer email? Write to <a href="mailto:contact@aiuseflow.com">contact@aiuseflow.com</a>.</p>
 <form class="inq box" id="advform" action="mailto:contact@aiuseflow.com" method="get" enctype="text/plain" novalidate>
-<div><label for="f-tool">Tool name</label><input id="f-tool" name="tool" autocomplete="organization" required></div>
-<div><label for="f-site">Website</label><input id="f-site" name="website" type="url" inputmode="url" placeholder="https://" required></div>
-<div><label for="f-pl">Placement</label><select id="f-pl" name="placement"><option>Free listing</option><option selected>Starter (one-time)</option><option>Advanced (one-time)</option><option>Featured weekly placement</option><option>Sponsored alternative</option><option>Sponsored review</option><option>Homepage banner</option><option>Enterprise</option><option>Not sure yet</option></select></div>
-<div><label for="f-bud">Budget</label><input id="f-bud" name="budget" placeholder="e.g. $60"></div>
-<div class="full"><label for="f-dt">Preferred dates</label><input id="f-dt" name="dates" placeholder="e.g. 10–17 Nov 2026"></div>
-<div class="full"><label for="f-note">Anything else (optional)</label><textarea id="f-note" name="notes"></textarea></div>
-<div class="full"><button class="abtn pri" type="submit">Open email with these details</button> <a class="abtn" id="advmail" href="mailto:contact@aiuseflow.com?subject=Advertise%20on%20VibeStack%20Rankings">Or email us directly</a><p class="hint" id="advmsg" aria-live="polite"></p></div>
-</form></section>
+<div><label for="f-tool">Tool name</label><input id="f-tool" name="tool" autocomplete="organization" maxlength="100" required></div>
+<div><label for="f-site">Website</label><input id="f-site" name="website" type="url" inputmode="url" placeholder="https://" maxlength="300" required></div>
+<div><label for="f-pl">Plan or placement</label><select id="f-pl" name="placement"><option>Free listing</option><option selected>Starter (one-time)</option><option>Advanced (one-time)</option><option>Featured weekly placement</option><option>Sponsored alternative</option><option>Sponsored review</option><option>Homepage banner</option><option>Enterprise</option><option>Not sure yet</option></select></div>
+<div><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+<div><label for="f-bud">Budget</label><input id="f-bud" name="budget" maxlength="60" placeholder="e.g. $150"></div>
+<div><label for="f-dt">Preferred dates</label><input id="f-dt" name="dates" maxlength="100" placeholder="e.g. 10–17 Nov 2026"></div>
+<div class="full"><label for="f-note">Anything else (optional)</label><textarea id="f-note" name="notes" maxlength="3000"></textarea></div>
+<div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="f-fax">Leave this empty</label><input id="f-fax" name="company_fax" tabindex="-1" autocomplete="off"></div>
+<p class="full hint" style="margin:0">We use your details only to reply about your advertising request. See our <a href="/privacy">privacy policy</a>.</p>
+<div class="full"><button class="abtn pri" type="submit">Send inquiry</button> <a class="abtn" id="advmail" href="mailto:contact@aiuseflow.com?subject=Advertise%20on%20VibeStack%20Rankings">Or email us instead</a><p class="hint" id="advmsg" aria-live="polite"></p></div>
+</form>
+<div class="box advsum" id="advsum" hidden tabindex="-1"></div></section>
 
 <section id="rules" aria-labelledby="rules-h"><h2 id="rules-h">Our rules</h2><ul class="rules">
 <li>Rankings and review scores are never sold. Paying does not change a tool's rank or review.</li>
@@ -224,12 +238,35 @@ out.innerHTML='';out.appendChild(document.createTextNode('Recommended: '+labels[
 var sel=document.getElementById('f-pl');if(sel)sel.value=names[g];});}
 document.querySelectorAll('[data-choose]').forEach(function(a){a.addEventListener('click',function(){var s=document.getElementById('f-pl');if(s)s.value=a.getAttribute('data-choose')})});
 function build(f){var v=function(n){return (f.elements[n].value||'').trim()};
-var body='Tool name: '+v('tool')+'\nWebsite: '+v('website')+'\nPlacement: '+v('placement')+'\nBudget: '+v('budget')+'\nPreferred dates: '+v('dates')+(v('notes')?'\n\n'+v('notes'):'');
+var body='Tool name: '+v('tool')+'\nWebsite: '+v('website')+'\nPlacement: '+v('placement')+'\nEmail: '+v('email')+'\nBudget: '+v('budget')+'\nPreferred dates: '+v('dates')+(v('notes')?'\n\n'+v('notes'):'');
 return 'mailto:'+M+'?subject='+encodeURIComponent(S+(v('tool')?' — '+v('tool'):''))+'&body='+encodeURIComponent(body.replace(/\n/g,'\r\n'));}
 window.advBuildMailto=build;
+var t0=Date.now(),API='/api/advertise.php';
+function post(d){return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
+function el(t,txt,c){var e=document.createElement(t);if(txt)e.textContent=txt;if(c)e.className=c;return e}
 var f=document.getElementById('advform');if(f){f.addEventListener('submit',function(e){e.preventDefault();var m=document.getElementById('advmsg');
-if(!f.elements.tool.value.trim()){m.textContent='Please add your tool name.';f.elements.tool.focus();return}
-var u=build(f);document.getElementById('advmail').href=u;m.textContent='Opening your email app… If nothing happens, use “Or email us directly”.';location.href=u;});}
+f.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid')});
+var need=[['tool','Please add your tool name.'],['website','Please add your website.'],['email','Please add your email so we can reply.']];
+for(var i=0;i<need.length;i++){if(!f.elements[need[i][0]].value.trim()){m.textContent=need[i][1];f.elements[need[i][0]].setAttribute('aria-invalid','true');f.elements[need[i][0]].focus();return}}
+var u=build(f);document.getElementById('advmail').href=u;var btn=f.querySelector('button[type=submit]');btn.disabled=true;m.textContent='Sending…';
+var d={action:'inquiry',elapsed:Date.now()-t0};['tool','website','placement','email','budget','dates','notes','company_fax'].forEach(function(n){d[n]=f.elements[n].value});
+post(d).then(function(j){btn.disabled=false;
+if(j.ok){m.textContent='';var s=document.getElementById('advsum');s.innerHTML='';s.appendChild(el('h3','Thanks, your request was received'));
+s.appendChild(el('p','Reference: '+(j.id||'')+'. We reply by email, usually within 2–3 working days. No automatic emails are sent.'));
+if(j.summary){s.appendChild(el('p','Your plan summary: '+j.summary.label+' · '+j.summary.price+'. Includes: '+j.summary.what+'.','tl'));s.appendChild(el('p','Final price and dates are confirmed in writing before anything runs. Rankings are never sold.','hint'))}
+s.hidden=false;f.reset();s.focus();return}
+if(j.fields){Object.keys(j.fields).forEach(function(k){if(f.elements[k])f.elements[k].setAttribute('aria-invalid','true')});m.textContent=Object.values(j.fields).join(' ');return}
+m.textContent=(j.error||'Could not send.')+' You can use “Or email us instead”.'}).catch(function(){btn.disabled=false;m.textContent='Could not reach the server. Opening your email app instead…';location.href=u});});}
+var adv=document.getElementById('advisor'),af=document.getElementById('advise-form');
+if(adv&&af&&window.fetch){adv.hidden=false;var ao=adv.querySelector('.advout');
+af.addEventListener('submit',function(e){e.preventDefault();var desc=document.getElementById('a-desc').value.trim();
+if(desc.length<5){ao.textContent='Please describe your tool in a few words.';return}var bt=af.querySelector('button');bt.disabled=true;ao.textContent='Thinking…';
+post({action:'advise',desc:desc,goal:document.getElementById('a-goal').value,budget:document.getElementById('a-bud').value}).then(function(j){bt.disabled=false;ao.innerHTML='';
+if(!j.plan){ao.textContent=j.error||'Could not get a recommendation. Use the goal list above.';return}
+ao.appendChild(el('p',(j.source==='ai'?'Suggested: ':'Suggested (AI unavailable, rule-based): ')+j.label+' · '+j.price,'tl'));ao.appendChild(el('p',j.reason));
+if(j.error)ao.appendChild(el('p',j.error,'hint'));
+var c=el('a','Use this in the inquiry form','abtn');c.href='#inquiry';c.addEventListener('click',function(){var s=document.getElementById('f-pl');if(s)s.value=j.label});ao.appendChild(c);
+ao.appendChild(el('p','AI suggestions can be wrong. Prices and terms on this page apply. Rankings and AI citations are never promised.','hint'))}).catch(function(){bt.disabled=false;ao.textContent='The advisor is not available right now. Use the goal list above or send an inquiry.'})});}
 })();
 </script>
 </main>
