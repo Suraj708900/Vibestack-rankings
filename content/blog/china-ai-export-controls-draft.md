@@ -17,6 +17,8 @@ schema_type: NewsArticle
 date: 2026-10-18
 published_at: 2026-10-18T00:00:00+05:30
 author: Suraj Kumar
+updated: 2026-10-31
+updated_at: 2026-10-31T14:30:00+05:30
 ---
 On **16 October 2026**, China's Ministry of Commerce (MOFCOM) and Ministry of Science and Technology published **Announcement No. 48 of 2026**, a draft that would add **40 technologies** to China's catalogue of technologies prohibited or restricted from export. **23 of them are in AI**, covering large models, AI agents, computing clusters and related information processing; the rest are 5 biomedicine and 12 solar (photovoltaic) technologies. It is a draft: public comments are open until **15 November 2026**. But one part applies right away: exporters of the listed technologies must **register before exporting** them, starting from the date of the notice.
 
@@ -70,6 +72,8 @@ Several points remain unclear in the draft, such as whether a top-10 place in a 
 - [AP News: China moves to curb tech exports including for AI and solar](https://apnews.com/article/china-export-restrictions-ai-chips-solar-us-5ac381c0c6d6628bbea2e0da7d855a5b)
 - [WSJ: China Proposes Export Controls on AI Technologies](https://www.wsj.com/economy/trade/china-proposes-export-controls-on-ai-technologies-75ac2030)
 - [SouthwardTech: what counts as an export (with annex translation)](https://southwardtech.com/china-draft-ai-export-controls-guide/)
+
+**Related reading:** [DeepSeek, MiniMax Clear China's AI Export Registration](/blog/deepseek-minimax-export-registration-china.html), [Taiwan to Criminalise AI Chip Exports to China](/blog/taiwan-ai-chip-export-controls-china.html) and [Treasury Outbound Investment Rule: AI and China](/blog/treasury-outbound-investment-rule-ai-china.html).
 
 ## FAQ
 

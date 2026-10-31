@@ -17,6 +17,8 @@ schema_type: NewsArticle
 date: 2026-10-23
 author: Suraj Kumar
 published_at: 2026-10-23T16:18:00+05:30
+updated: 2026-10-31
+updated_at: 2026-10-31T14:30:00+05:30
 ---
 NVIDIA wants to be the place where enterprise AI agents are not just run but also kept on a leash. At its **GTC Berlin** event on **21 October 2026**, the company [announced the OpenShell Reference Architecture](https://nvidianews.nvidia.com/news/openshell-reference-architecture), a blueprint that combines its open-source **OpenShell** agent runtime with NVIDIA hardware for running, watching and stopping agents.
 
@@ -62,6 +64,8 @@ NVIDIA's partner list is long, but "working with" is not the same as shipping. W
 - [The Register: Nvidia picks OpenShell to tame AI gents](https://www.theregister.com/ai-and-ml/2026/10/21/nvidia-picks-openshell-to-tame-ai-gents/5304319)
 - [NVIDIA Blog: GTC Berlin 2026 keynote live updates](https://blogs.nvidia.com/blog/gtc-berlin-2026-keynote/)
 - [GitHub: NVIDIA/OpenShell](https://github.com/NVIDIA/OpenShell)
+
+**Related reading:** [Google Agent Compute Engine and Gemini API CLI](/blog/google-agent-compute-engine-gemini-api-cli.html) and [AWS Infinity: Open-Source AI Agent Runtime](/blog/aws-infinity-ai-agent-runtime.html).
 
 ## FAQ
 

@@ -17,6 +17,8 @@ schema_type: NewsArticle
 date: 2026-10-23
 author: Suraj Kumar
 published_at: 2026-10-23T12:15:00+05:30
+updated: 2026-10-31
+updated_at: 2026-10-31T14:30:00+05:30
 ---
 On **22 October 2026**, Canva released **Canva Craft**, the first image generation model built and trained from scratch by its in-house lab, Canva Research. It is available to all Canva users and to developers through Canva's public API.
 
@@ -47,6 +49,8 @@ According to [Canva's announcement](https://www.canva.com/newsroom/news/canva-cr
 - [Canva Developers Community: Craft in the Connect API](https://community.canva.dev/t/connect-api-canva-craft-is-now-available-for-image-generation/8999)
 - [TechCrunch: Canva releases its first image generation model](https://techcrunch.com/2026/10/22/canva-releases-its-first-image-generation-model/)
 - [The Verge: Canva's first AI image model plans designs before generating them](https://www.theverge.com/ai-artificial-intelligence/1017151/canva-craft-in-house-ai-model)
+
+**Related reading:** [Canva Brush AI: Canva's Design Editing Model](/blog/canva-brush.html) and [Free AI Image Generators for Indie Games](/blog/free-ai-image-generators-for-indie-games.html).
 
 ## FAQ
 

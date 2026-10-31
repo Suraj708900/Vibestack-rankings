@@ -16,6 +16,8 @@ seo_description: Anthropic and Theorem used Claude to write about 180 million li
 schema_type: NewsArticle
 date: 2026-10-23
 author: Suraj Kumar
+updated: 2026-10-31
+updated_at: 2026-10-31T14:30:00+05:30
 ---
 AI is usually in the news for finding bugs. This time it is about proving their absence. On **22 October 2026**, Anthropic published research, done with the startup **Theorem**, saying **Claude** wrote formal, machine-checked proofs that **239 entry points across 123 open-source libraries** will not crash on any input up to 64 MB, under a defined set of conditions.
 
@@ -46,6 +48,8 @@ Anthropic is explicit that the proofs assume a single-threaded static binary wit
 - [Anthropic: LLMs are making formal software verification feasible at a much larger scale](https://www.anthropic.com/research/formal-verification)
 - [Kingy AI: Anthropic formal verification, Claude's proofs and their limits](https://kingy.ai/blog/anthropic-formal-verification-claude-proofs/)
 - [Crypto Briefing: Anthropic uses Claude to prove security properties in 123 open-source libraries](https://cryptobriefing.com/anthropic-claude-formal-verification-123-libraries/)
+
+**Related reading:** [Formal Verification AI: &Truth Raises $70M Seed Round](/blog/andtruth-formal-verification-ai-funding.html) and [PHP2Shell Probed 4 Days Before Patch, Amazon Says](/blog/php2shell-exploited-before-patch-amazon.html).
 
 ## FAQ
 

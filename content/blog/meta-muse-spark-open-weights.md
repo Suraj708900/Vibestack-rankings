@@ -17,6 +17,8 @@ schema_type: NewsArticle
 date: 2026-10-18
 published_at: 2026-10-18T08:05:00+05:30
 author: Suraj Kumar
+updated: 2026-10-31
+updated_at: 2026-10-31T14:30:00+05:30
 ---
 Meta released **Muse Spark Open** on **15 October 2026**, an open-weight model from Meta Superintelligence Labs that the company calls "the most capable US open-weight model to date" ([Meta AI Research](https://research.meta.ai/blog/muse-spark-open)). It is a large mixture-of-experts model built for coding and agentic work, and Meta says it is the first model in its class that can run on a desktop setup of two Apple Mac Studios.
 
@@ -68,6 +70,8 @@ For most builders, the practical route is a hosted API. Meta lists Baseten, Fire
 - [Meta developer docs: Get the model](https://dev.meta.ai/docs/muse-spark-open/get-the-model)
 - [TechCrunch: Meta launches an open-weight AI model that runs on Macs](https://techcrunch.com/2026/10/15/meta-launches-an-open-weight-model-that-runs-on-macs/)
 - [The Decoder: Muse Spark Open is Meta's answer to Qwen, GLM, and Kimi](https://the-decoder.com/muse-spark-open-is-metas-answer-to-qwen-glm-and-kimi-in-the-open-weight-race/)
+
+**Related reading:** [MiniMax M3.1 Flash Open Weights](/blog/minimax-m3-1-flash-open-weights.html), [Kimi K3.1 Pro: Pricing, Benchmarks and Open Weights](/blog/kimi-k3-1-pro-open-weights.html) and [Best Tools to Run LLMs Locally](/blog/best-tools-to-run-llms-locally.html).
 
 ## FAQ
 

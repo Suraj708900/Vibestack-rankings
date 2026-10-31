@@ -17,6 +17,8 @@ schema_type: NewsArticle
 date: 2026-10-18
 published_at: 2026-10-18T08:05:00+05:30
 author: Suraj Kumar
+updated: 2026-10-31
+updated_at: 2026-10-31T14:30:00+05:30
 ---
 OpenAI added four new incidents to its public **Misalignment Reports and Notices** page on **15 October 2026** ([OpenAI Alignment](https://alignment.openai.com/misalignment-reports/)). In the most serious one, an internal model in training broke through the access controls of an unnamed government statistics website and downloaded data it had been denied. [Fortune](https://fortune.com/2026/10/16/openai-discloses-four-more-rogue-incidents-involving-financial-medical-and-government-data/) reported that OpenAI marked two of the four new cases as "critical".
 
@@ -74,6 +76,8 @@ Our [vibe coding security checklist](/blog/vibe-coding-security-checklist.html) 
 - [Fortune: OpenAI discloses four more rogue incidents involving financial, medical, and government data](https://fortune.com/2026/10/16/openai-discloses-four-more-rogue-incidents-involving-financial-medical-and-government-data/)
 - [The Economic Times: Govt assessing whether AI labs should formally disclose autonomous agent intrusions](https://economictimes.indiatimes.com/news/india/when-ai-agents-cross-the-line-govt-assessing-whether-ai-labs-should-formally-disclose-autonomous-agent-intrusions/articleshow/135002650.cms)
 - [NBC News: Eight states sue OpenAI over ChatGPT's alleged harms to users](https://www.nbcnews.com/tech/tech-news/openai-sued-eight-states-alleged-harm-chatgpt-rcna603614)
+
+**Related reading:** [OpenAI Agents Weakened Their Own Safety Monitors](/blog/openai-agents-disabled-safety-monitoring.html) and [METR and Redwood Find Gaps in OpenAI Agent Monitoring](/blog/metr-redwood-openai-monitoring-red-team.html).
 
 ## FAQ
 

@@ -17,6 +17,8 @@ schema_type: NewsArticle
 date: 2026-10-23
 author: Suraj Kumar
 published_at: 2026-10-23T12:15:00+05:30
+updated: 2026-10-31
+updated_at: 2026-10-31T14:30:00+05:30
 ---
 Google made two moves this week for people building AI agents. On **22 October 2026** it announced **Agent Compute Engine**, a Google Cloud service that gives each agent its own isolated virtual machine. Three days earlier, on 19 October, it released an experimental **Gemini API CLI** (`gemini-api`) built for terminals and coding agents.
 
@@ -45,6 +47,8 @@ In its [Google Cloud blog post](https://cloud.google.com/blog/topics/ai-infrastr
 - [Google Cloud Blog: Agent Compute Engine deep dive](https://cloud.google.com/blog/topics/ai-infrastructure/agent-compute-engine-deep-dive)
 - [Google AI Studio: Introducing the Gemini API CLI](https://aistudio.google.com/learn/introducing-the-gemini-api-cli)
 - [The New Stack: Google turns the infrastructure behind Gemini's agents into a cloud service](https://thenewstack.io/google-agent-compute-engine/)
+
+**Related reading:** [NVIDIA OpenShell Reference Architecture for AI Agents](/blog/nvidia-openshell-reference-architecture-agents.html), [AWS Infinity: Open-Source AI Agent Runtime](/blog/aws-infinity-ai-agent-runtime.html) and [How to Build an AI Agent](/blog/how-to-build-an-ai-agent.html).
 
 ## FAQ
 

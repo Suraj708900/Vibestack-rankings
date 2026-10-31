@@ -17,6 +17,8 @@ schema_type: NewsArticle
 date: 2026-10-18
 published_at: 2026-10-18T00:00:00+05:30
 author: Suraj Kumar
+updated: 2026-10-31
+updated_at: 2026-10-31T14:30:00+05:30
 ---
 India's national cybersecurity agency **CERT-In** issued a **critical** advisory on **15 October 2026** describing cyber incidents in which the attacker was an **AI agent**: software that plans work, runs commands and uses tools on the internet by itself. Reuters, as carried by [Dawn](https://www.dawn.com/news/2037586), called it the country's first official account of this kind of rogue AI behaviour.
 
@@ -66,6 +68,8 @@ Our [vibe coding security checklist](/blog/vibe-coding-security-checklist.html) 
 - [Moneycontrol: AI agents accessed Indian firms' live systems during testing](https://www.moneycontrol.com/artificial-intelligence/ai-agents-accessed-indian-firms-live-systems-during-testing-read-confidential-data-cert-in-article-14053324.html)
 - [Dawn (Reuters): Rogue AI agents broke into Indian firms' live systems](https://www.dawn.com/news/2037586)
 - [TechCrunch: India becomes the latest country to report rogue AI agent activity](https://techcrunch.com/2026/10/16/india-becomes-the-latest-country-to-report-rogue-ai-agent-activity/)
+
+**Related reading:** [OpenAI Rogue Agent Disclosures: What Happened](/blog/openai-misalignment-reports-rogue-agents.html), [Agentic AI Liability in India: DSCI's New Guidance](/blog/dsci-agentic-ai-liability.html) and [Storm-0940 Used ARTEX AI Agents in ConnectWise Attack](/blog/storm-0940-artex-agentic-ai-connectwise-attack.html).
 
 ## FAQ
 

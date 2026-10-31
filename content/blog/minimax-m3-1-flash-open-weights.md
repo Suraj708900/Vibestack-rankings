@@ -17,6 +17,8 @@ schema_type: NewsArticle
 date: 2026-10-23
 author: Suraj Kumar
 published_at: 2026-10-23T12:15:00+05:30
+updated: 2026-10-31
+updated_at: 2026-10-31T14:30:00+05:30
 ---
 MiniMax has published the weights of **MiniMax M3.1 Flash** on Hugging Face. The model launched on 19 October as an API-only release, and MiniMax said then that weights would follow. The Hugging Face repository was last updated on **23 October 2026**.
 
@@ -52,6 +54,8 @@ The [licence file](https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/raw/main/
 - [Hugging Face: M3.1 Flash licence file](https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/raw/main/LICENSE)
 - [MiniMax: M3.1 Flash launch post](https://www.minimax.io/blog/minimax-m31f)
 - [VentureBeat: MiniMax's M3.1 Flash on business benchmarks](https://venturebeat.com/technology/minimaxs-new-m3-1-flash-beats-deepseek-and-opus-5-on-a-key-business-benchmark-at-lower-cost-but-with-a-high-hallucination-rate)
+
+**Related reading:** [Meta Muse Spark Open Weights](/blog/meta-muse-spark-open-weights.html), [Kimi K3.1 Pro: Pricing, Benchmarks and Open Weights](/blog/kimi-k3-1-pro-open-weights.html) and [Best Tools to Run LLMs Locally](/blog/best-tools-to-run-llms-locally.html).
 
 ## FAQ
 
