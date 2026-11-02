@@ -3118,5 +3118,9 @@
 "phpclaw": {
 "kind": "og",
 "src": "https://phpclaw.ai/og-image.png"
+},
+"klap": {
+"kind": "og",
+"src": "https://klap.app/images/og.jpg"
 }
 }

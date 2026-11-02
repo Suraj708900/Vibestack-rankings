@@ -27257,6 +27257,76 @@
     "list_id": "Y8JGG",
     "checked": "2026-10-31"
    }
+  },
+  {
+   "name": "Klap",
+   "slug": "klap",
+   "url": "https://klap.app/",
+   "department": "video",
+   "description": "Klap turns long videos, podcasts and webinars into ready-to-post TikToks, Reels and YouTube Shorts in one click — with AI captions, smart reframing and viral-score insights.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/klap.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-11-01",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://klap.app/pricing",
+    "checked": "2026-11-01",
+    "starting_price": "$14 /month (billed yearly)",
+    "amount": 14.0,
+    "currency": "USD",
+    "period": "month"
+   },
+   "key_features": [
+    "Paste a YouTube link or upload a video file; the AI picks the strongest topics and cuts them into several vertical clips",
+    "Auto reframing keeps the speaker or main subject in frame (AI Reframe 2 adds layouts such as split screen, screencast and gaming)",
+    "Animated captions plus suggested post captions, in 52 supported languages including Hindi, Tamil, Marathi, Kannada and Urdu",
+    "A virality score on each clip, and brand customisation for fonts, colours, logos and framing",
+    "Publish or schedule to TikTok, YouTube, Instagram and LinkedIn; REST API (docs.klap.app) and Zapier, Make and n8n integrations"
+   ],
+   "key_features_source": "https://klap.app/",
+   "overview": [
+    "Klap is an AI clipping tool for people who already make long videos. You paste a YouTube link or upload a file, and Klap finds the most interesting topics in it, cuts them into short vertical clips, reframes each one around the person speaking, and adds animated subtitles. You can then adjust the clips, export them and post or schedule them to TikTok, YouTube, Instagram and LinkedIn. Klap says it works best on talking videos such as podcasts, interviews, lessons, product reviews and trainings, because it relies on speech detection, and that a one-minute video gives roughly five clips.",
+    "Pricing, as stated on the official site on 1 Nov 2026: you can try Klap free on one video with no credit card, and preview and edit the clips it makes; downloading and posting clips needs a paid plan. Basic is $14 a month billed yearly ($29 month to month) for 100 clips a month, Pro is $39 a month billed yearly ($79 monthly) for 300 clips, and Pro+ is $94 a month billed yearly ($189 monthly) for 1,000 clips. Paid exports carry no Klap branding. Prices are in US dollars. There is also a REST API for developers.",
+    "Best for: podcasters, YouTubers, coaches and teams who record long talking videos and want a steady flow of Shorts, Reels and TikToks without editing each one by hand. It is less suited to music videos or footage without speech, and the free trial does not let you download clips."
+   ],
+   "see_also": [
+    [
+     "Klap AI guide: turn long videos into Shorts, Reels and TikToks",
+     "/blog/klap-ai-video-shorts-guide.html"
+    ],
+    [
+     "Opus Clip",
+     "/t/opus-clip.html"
+    ],
+    [
+     "Descript",
+     "/t/descript.html"
+    ],
+    [
+     "Recast Studio",
+     "/t/recast-studio.html"
+    ],
+    [
+     "Best AI video generators for content creators",
+     "/blog/best-ai-video-generators-for-content-creators.html"
+    ],
+    [
+     "All video tools",
+     "/directory/video.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": 241581,
+    "domain": "klap.app",
+    "list_id": "Y8JGG",
+    "checked": "2026-11-01"
+   }
   }
  ],
  "aliases": {
