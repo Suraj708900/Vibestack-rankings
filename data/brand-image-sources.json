@@ -3122,5 +3122,25 @@
 "klap": {
 "kind": "og",
 "src": "https://klap.app/images/og.jpg"
+},
+"winch": {
+"kind": "og",
+"src": "https://getwinch.app/og.png?v=3"
+},
+"codeconnect": {
+"kind": "og",
+"src": "https://codeconnect.sh/og.jpg"
+},
+"citellm": {
+"kind": "logo",
+"src": "https://citellm.com/favicon/web-app-manifest-512x512.png (official app icon, centred on a 16:9 canvas)"
+},
+"kilasec": {
+"kind": "logo",
+"src": "https://kilasec.com/favicon.svg (official icon, centred on a 16:9 canvas)"
+},
+"corollary": {
+"kind": "logo",
+"src": "https://calvinyz.github.io/corollary/assets/favicon.svg (official icon, centred on a 16:9 canvas)"
 }
 }

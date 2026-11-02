@@ -27327,6 +27327,370 @@
     "list_id": "Y8JGG",
     "checked": "2026-11-01"
    }
+  },
+  {
+   "name": "Winch",
+   "slug": "winch",
+   "url": "https://getwinch.app/",
+   "department": "marketing-seo",
+   "description": "ASO for the App Store and Google Play, run by your agent. Ranks in 175 countries, listings in every language, store art and reviews. Pay once, on your Mac.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/winch.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-11-02",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "no",
+    "url": "https://getwinch.app/",
+    "checked": "2026-11-02",
+    "starting_price": "$69 one-time",
+    "amount": 69.0,
+    "currency": "USD",
+    "period": "one-time"
+   },
+   "key_features": [
+    "Tracks your keywords every day in 175 countries on both the App Store and Google Play, with rank, reach and difficulty for each search",
+    "An in-app agent you ask in plain words: it checks ranks, opens what moved, drafts listings and plans new apps, and can drive the app on screen in Act mode",
+    "Optimize writes your name, subtitle and keywords several ways and scores each option on real searches, then localizes the chosen one into every language",
+    "Studio captions and translates your screenshots and draws every store size; daily review themes with GitHub and Slack alerts when a fixed bug comes back",
+    "Runs on the AI you already pay for (Claude Code, Codex, OpenCode, Ollama or OpenRouter); 84 tools as an MCP server; nothing is written to a store without your confirmation"
+   ],
+   "key_features_source": "https://getwinch.app/",
+   "overview": [
+    "Winch is a Mac app for App Store optimization (ASO) that an AI agent can run for you. It searches the App Store and Google Play every day in the countries you sell in, and shows where your app ranks for each keyword, how many people each search reaches, how hard the top 10 is to beat, and which competitor apps sit above you. You can ask its built-in agent things like \"what moved this week?\" and it will run the searches, open the keywords that changed and draft new store listings for you to choose from. It also captions and resizes screenshots for both stores and sorts new reviews into themes. Winch has no AI model of its own: it uses Claude Code, Codex, OpenCode, a local Ollama model or an OpenRouter key that you already have, and it can be driven from Claude Code or Cursor through its MCP server.",
+    "Pricing, as stated on the official site on 2 Nov 2026: a one-time licence costs $69 for the first 100 licences, then $89, and covers the whole app (both stores, the agent and all 84 MCP tools, localization, Studio and reviews). There is a free one-day trial with everything, once per Mac, with no key or card needed. You still pay your own AI provider (for example a Claude or ChatGPT plan) and Winch sells no AI credits. Prices are in US dollars. It needs macOS 13 or later and does not run on Windows yet. The site says your data stays on your Mac with no telemetry or account.",
+    "Best for: indie iOS and Android developers and small app studios who want to track keywords and rewrite store listings without a monthly ASO subscription, and who already use an AI coding agent. Connecting App Store Connect or Play Console is optional but needed for your own analytics, review replies and publishing drafts."
+   ],
+   "see_also": [
+    [
+     "Semrush",
+     "/t/semrush.html"
+    ],
+    [
+     "Ahrefs",
+     "/t/ahrefs.html"
+    ],
+    [
+     "Claude Code",
+     "/t/claude-code.html"
+    ],
+    [
+     "OpenRouter",
+     "/t/openrouter.html"
+    ],
+    [
+     "Ollama",
+     "/t/ollama.html"
+    ],
+    [
+     "All marketing & SEO tools",
+     "/directory/marketing-seo.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "getwinch.app",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-11-02"
+   }
+  },
+  {
+   "name": "CiteLLM",
+   "slug": "citellm",
+   "url": "https://citellm.com/",
+   "department": "research",
+   "description": "CiteLLM links every AI answer to the exact passage in your PDF, highlighted. Check answers in ChatGPT, Claude or the web app, ask across documents, or extract data by API.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/citellm.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-11-02",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://citellm.com/pricing",
+    "checked": "2026-11-02",
+    "starting_price": "$29 /month",
+    "amount": 29.0,
+    "currency": "USD",
+    "period": "month"
+   },
+   "key_features": [
+    "Check claims against a PDF inside ChatGPT or Claude: each one is marked supported, contradicted or missing, with the source passage highlighted on the page",
+    "Ask: search a whole document collection and get answers with passage-level citations and confidence scores",
+    "Extract: pull the fields you define into a table or by API, with a source link for every value",
+    "Approve or flag each result and export highlighted PDFs or an evidence report that records who signed off",
+    "Pro adds draft tie-outs, comparison tables, version comparisons, gap analysis, consistency checks and Excel source links"
+   ],
+   "key_features_source": "https://citellm.com/",
+   "overview": [
+    "CiteLLM is a verification layer for AI answers that come from documents. Instead of trusting what a chatbot says about a contract, filing or report, you check it: CiteLLM links every answer, claim or extracted value to the exact passage in the original PDF and highlights it on the page. It comes as three products. Check works as a plugin inside ChatGPT and Claude (or as a web app the company sets up for your team) and marks each statement as supported, contradicted or missing. Ask searches a collection of documents and answers with citations. Extract turns documents into structured data, with an API. A reviewer then approves or flags each result and can export an evidence report. The site is clear that a highlight shows where an answer came from, not that it is right, so a person still decides.",
+    "Pricing, as stated on the official pricing page on 2 Nov 2026: CiteLLM Check Free is $0 and works in ChatGPT and Claude (in ChatGPT you can try it without signing in), with 1,000 PDF pages a month, 50 uploads a month (10 a day), PDFs up to 10 MB and 100 pages, and 5 PDFs open at once. Check Pro is $29 a month, cancel anytime, with 20,000 pages, 1,000 uploads a month, 20 open PDFs and extra review tools. Teams get custom annual plans priced on documents, users and deployment (Check on your own server, Ask, Extract, dedicated or private cloud). Prices are in US dollars and exclude tax. The company says documents are never used to train AI models.",
+    "Best for: lawyers, analysts, auditors and finance or insurance teams who use ChatGPT or Claude on long PDFs (contracts, credit agreements, annual reports, claims) and need to show exactly where each answer came from before relying on it."
+   ],
+   "see_also": [
+    [
+     "Best AI research tools",
+     "/blog/best-ai-research-tools.html"
+    ],
+    [
+     "NotebookLM",
+     "/t/notebooklm.html"
+    ],
+    [
+     "ChatPDF",
+     "/t/chatpdf.html"
+    ],
+    [
+     "Elicit",
+     "/t/elicit.html"
+    ],
+    [
+     "Claude",
+     "/t/claude.html"
+    ],
+    [
+     "All research tools",
+     "/directory/research.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "citellm.com",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-11-02"
+   }
+  },
+  {
+   "name": "Kilasec",
+   "slug": "kilasec",
+   "url": "https://kilasec.com/",
+   "department": "developer-tools",
+   "description": "Kilasec puts guardrails on AI agents: see what every agent calls, cap runaway spend, and hold risky actions for a human. Masks secrets and PII on the way out — agentless by default, deploys as a single container.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/kilasec.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-11-02",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://kilasec.com/pricing",
+    "checked": "2026-11-02"
+   },
+   "key_features": [
+    "Sees every call to model APIs (OpenAI, Anthropic, Copilot, Gemini, Bedrock, Ollama and 30+ endpoints) at the network layer, with no SDK or code change in your agents",
+    "Masks secrets, credentials, customer PII and card numbers before they leave, and blocks or holds risky calls for a human",
+    "Spend caps that hold a runaway agent for approval, plus discovery of AI services nobody registered (shadow AI)",
+    "Scans model replies on the way back, flagging reverse shells, dangerous commands and suspicious package installs",
+    "One locked-down collector container on your own hardware plus the K app on each device (MDM on macOS); AD group identity, SSO and exportable audit history"
+   ],
+   "key_features_source": "https://kilasec.com/",
+   "overview": [
+    "Kilasec is a network-level guardrail for company use of AI. A small app on each computer sends only AI traffic (calls to model APIs and AI chat sites) to a collector container that you run on your own hardware; everything else goes direct. The collector inspects each call and applies your policy: allow it, mask secrets and personal data, block it, hold it for a human, or cap spending. It also checks the replies coming back for dangerous commands. The cloud console only receives the decision (verdict, rule, destination, user and cost) with redaction already applied, while prompts and replies stay on your network. Because it works at the network layer, it covers coding agents, browser chats and desktop apps without changing any code.",
+    "Pricing, as stated on the official pricing page on 2 Nov 2026: the Free plan is $0 for 90 days, for up to 5 devices and 1 collector, with every guardrail, spend cap and approval flow and 30 days of event history; no card is required. For more than 5 devices you contact the company (ops@kilasec.com) for a paid plan with as many devices and collectors as you need and event history of up to 7 years; no paid prices are published. After the 90 days the workspace keeps working for 14 more days unless you move to a paid plan. There is a product tour on demo data and a free in-browser shadow-AI audit of your own logs that need no account.",
+    "Best for: IT and security teams at small and mid-sized companies whose staff and agents use ChatGPT, Claude, Copilot or coding agents and who need to stop leaks of keys or customer data and control AI spend. It needs device enrollment and a container on your network, so it is not a tool for a single hobby project."
+   ],
+   "see_also": [
+    [
+     "Vibe coding security checklist",
+     "/blog/vibe-coding-security-checklist.html"
+    ],
+    [
+     "Portkey",
+     "/t/portkey.html"
+    ],
+    [
+     "Helicone",
+     "/t/helicone.html"
+    ],
+    [
+     "Langfuse",
+     "/t/langfuse.html"
+    ],
+    [
+     "Claude Code",
+     "/t/claude-code.html"
+    ],
+    [
+     "All developer tools",
+     "/directory/developer-tools.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "kilasec.com",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-11-02"
+   }
+  },
+  {
+   "name": "CodeConnect",
+   "slug": "codeconnect",
+   "url": "https://codeconnect.sh/",
+   "department": "coding-agents",
+   "description": "CodeConnect - control the coding agents on your Mac or Linux computer from your iPhone. Approvals with the whole command, diffs, questions, and a real terminal. Now on the App Store.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/codeconnect.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-11-02",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "github_url": "https://github.com/faisalmumtaz89/CodeConnect",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://codeconnect.sh/",
+    "checked": "2026-11-02"
+   },
+   "key_features": [
+    "One screen on your iPhone for every Claude Code and Codex session on your Macs and Linux machines, with the ones waiting on you ranked by risk",
+    "Approvals show the exact full command and how risky it is; a git push --force needs a deliberate hold plus Face ID or your passcode",
+    "Answer Claude's questions, send a typed or dictated message, review the diff and comment on any hunk, or take over the live terminal",
+    "Start agents as usual with one extra word (codeconnect claude, codeconnect codex); one-line installer for macOS 13+ and Linux",
+    "Connects over your own Tailscale tailnet (WireGuard) by default; sessions never pass through a CodeConnect server and there is no account"
+   ],
+   "key_features_source": "https://codeconnect.sh/",
+   "github": {
+    "repo": "https://github.com/faisalmumtaz89/CodeConnect",
+    "stars": 0,
+    "last_push": "2026-11-01",
+    "license": "MIT",
+    "archived": false,
+    "checked": "2026-11-02"
+   },
+   "badges": [
+    "Open source",
+    "Actively maintained"
+   ],
+   "overview": [
+    "CodeConnect lets you watch and steer the AI coding agents running on your computers from an iPhone. You start Claude Code or Codex as usual with one extra word in front (codeconnect claude), and the session also appears in the app. Its home screen lists every session from every paired Mac or Linux machine, with the agents that are stopped waiting for you first and each request ranked by risk. When an agent needs permission, the phone shows the whole command rather than a shortened version; a simple read is one tap, while something dangerous like a forced git push needs a deliberate hold and Face ID. You can also answer Claude's questions, review diffs, send messages or open the live terminal and take over completely.",
+    "Pricing, as stated on the official site on 2 Nov 2026: the iPhone app is free on the App Store (iOS 17 or later), and the computer side installs with one command on macOS 13 or later or on Linux (x86_64 or arm64). The site says the code is under the MIT licence, with the iPhone app source-available on GitHub. You need your own Claude Code or Codex subscription. By default it connects through Tailscale, which you install on both the phone and the computer; a local-network mode also works but without Tailscale's encryption or the live terminal. There is no CodeConnect account and sessions do not pass through its servers.",
+    "Best for: developers who leave Claude Code or Codex running long tasks and want to approve commands or answer questions from their phone instead of walking back to the desk. It is iPhone only, and it is a new project (no GitHub stars yet when checked), so try it on non-critical work first."
+   ],
+   "see_also": [
+    [
+     "What is a coding agent?",
+     "/blog/what-is-a-coding-agent.html"
+    ],
+    [
+     "Claude Code tutorial for beginners",
+     "/blog/claude-code-tutorial-for-beginners.html"
+    ],
+    [
+     "Claude Code",
+     "/t/claude-code.html"
+    ],
+    [
+     "OpenAI Codex",
+     "/t/openai-codex.html"
+    ],
+    [
+     "Warp",
+     "/t/warp.html"
+    ],
+    [
+     "All coding agents",
+     "/directory/coding-agents.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "codeconnect.sh",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-11-02"
+   }
+  },
+  {
+   "name": "Corollary",
+   "slug": "corollary",
+   "url": "https://calvinyz.github.io/corollary/",
+   "department": "writing",
+   "description": "A free, open-source LaTeX editor for Mac that works like Overleaf. The AI runs on your Mac, so there’s no account, it works offline, and your paper stays with you.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/corollary.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-11-02",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "github_url": "https://github.com/calvinyz/corollary",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://calvinyz.github.io/corollary/",
+    "checked": "2026-11-02"
+   },
+   "key_features": [
+    "Overleaf-style layout: files, LaTeX source and PDF side by side, TeX Live compiler, click the PDF to jump to the line and click an error to go to it",
+    "Select text and press Cmd-K to tighten, fix grammar, make it more formal, or draft a table, equation or paragraph at the cursor",
+    "Uses the language model built into macOS (Apple Intelligence), so there is no account or API key and it works offline; Ollama on older Macs",
+    "Blocks AI edits that would delete a citation or change an equation",
+    "Installs TeX and any missing packages for you, turns a photo or screenshot of an equation into LaTeX, and opens Overleaf or Prism project zips"
+   ],
+   "key_features_source": "https://calvinyz.github.io/corollary/",
+   "github": {
+    "repo": "https://github.com/calvinyz/corollary",
+    "stars": 4,
+    "last_push": "2026-11-01",
+    "license": "Apache-2.0",
+    "archived": false,
+    "checked": "2026-11-02"
+   },
+   "badges": [
+    "Open source"
+   ],
+   "overview": [
+    "Corollary is a desktop LaTeX editor for Mac that looks and works like Overleaf, but keeps your paper on your own computer. It shows your files, the LaTeX source and the compiled PDF side by side, sets up TeX Live and any packages your paper needs, and opens projects exported from Overleaf or from OpenAI's Prism (which the site notes shuts down on 1 January 2027). Its AI help uses the small language model that ships with macOS, so you can select a paragraph and press Cmd-K to tighten it or fix the grammar, describe a table or equation and have it drafted, or paste a photo of a whiteboard equation and get the LaTeX, all without an account or internet connection. A safety check blocks any AI edit that would delete a citation or change an equation.",
+    "Pricing, as stated on the official site and GitHub on 2 Nov 2026: free and open source under the Apache-2.0 licence, installed from a download or with Homebrew (brew install --cask calvinyz/tap/corollary). It runs on Apple silicon Macs. The on-device AI needs a Mac with Apple Intelligence on macOS 26 or later; on older Macs the Cmd-K feature can use a local Ollama model instead. Nothing you write leaves your Mac unless you choose to connect an outside AI model.",
+    "Best for: students and researchers on a Mac who write papers in LaTeX and want an offline, private alternative to Overleaf with light AI editing. It does not yet support real-time collaboration with co-authors (projects are ordinary folders, so Git, Dropbox or iCloud work), and it is a very new project (first release on 1 Nov 2026), so keep backups."
+   ],
+   "see_also": [
+    [
+     "Jenni AI",
+     "/t/jenni.html"
+    ],
+    [
+     "Hemingway Editor",
+     "/t/hemingway-editor.html"
+    ],
+    [
+     "Ollama",
+     "/t/ollama.html"
+    ],
+    [
+     "Best AI research tools",
+     "/blog/best-ai-research-tools.html"
+    ],
+    [
+     "All writing tools",
+     "/directory/writing.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "calvinyz.github.io",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-11-02"
+   }
   }
  ],
  "aliases": {
