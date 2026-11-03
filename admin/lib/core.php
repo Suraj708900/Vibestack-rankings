@@ -28,7 +28,7 @@ function a_site_root(): string { return dirname(a_admin_root()); }   // preview 
 function a_data_dir(): string {
   static $d = null; if ($d !== null) return $d;
   $c = getenv('AIUF_ADMIN_DATA') ?: '';
-  if ($c === '' && ($p = strpos(a_admin_root(), '/domains/')) !== false) $c = substr(a_admin_root(), 0, $p) . '/admin-data'; // Hostinger: ~/domains/<site>/public_html/... -> ~/admin-data
+  if ($c === '' && ($p = strpos(a_admin_root(), '/domains/')) !== false) $c = substr(a_admin_root(), 0, $p) . (str_contains(a_admin_root(), '/public_html/preview/') ? '/admin-data' : '/admin-data-live'); // Hostinger: staging -> ~/admin-data, live -> ~/admin-data-live
   if ($c === '') { $home = getenv('HOME') ?: ($_SERVER['HOME'] ?? ''); if ($home === '' && function_exists('posix_getpwuid')) $home = (posix_getpwuid(posix_geteuid())['dir'] ?? ''); $c = rtrim($home, '/') . '/admin-data'; }
   $c = rtrim($c, '/');
   if (!is_dir($c) && !@mkdir($c, 0700, true)) a_fail('data dir missing');
@@ -114,6 +114,8 @@ function a_origin_ok(): bool {
   $o = (string) ($_SERVER['HTTP_ORIGIN'] ?? ''); if ($o === '') return false;
   $p = parse_url($o); if (!$p || empty($p['host'])) return false;
   $host = strtolower($p['host'] . (isset($p['port']) ? ':' . $p['port'] : ''));
+  $allow = (array) a_cfg('ALLOWED_ORIGINS', []);
+  if ($allow) return in_array(strtolower(rtrim($o, '/')), array_map(fn($x) => strtolower(rtrim((string) $x, '/')), $allow), true);
   return $host === strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
 }
 function a_cookie(string $val, int $age): void {
