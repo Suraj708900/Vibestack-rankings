@@ -1,4 +1,5 @@
 'use strict';
+const ENVN = location.hostname.startsWith('preview.') ? 'Staging' : 'Live', ENVL = ENVN.toLowerCase();
 (() => {
 const $ = (s, r = document) => r.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -33,7 +34,7 @@ const NAV = [['dashboard', 'Dashboard', 'dash'], ['builder', 'Website Builder', 
 const theme = () => localStorage.getItem('aiuf-adm-theme') || 'dark'; document.documentElement.dataset.theme = theme();
 
 // ---------- auth screens ----------
-function authCard(inner) { app.innerHTML = '<div class="auth"><div class="card glow"><div class="brand"><div class="logo">A</div>AIUseFlow Admin <span class="pill" style="margin-left:auto">Staging</span></div>' + inner + '</div></div>'; }
+function authCard(inner) { app.innerHTML = '<div class="auth"><div class="card glow"><div class="brand"><div class="logo">A</div>AIUseFlow Admin <span class="pill" style="margin-left:auto">' + ENVN + '</span></div>' + inner + '</div></div>'; }
 function formErr(f, m) { const e = $('.err', f); if (e) e.textContent = m; }
 function bindForm(sel, fn) { const f = $(sel); f.addEventListener('submit', async ev => { ev.preventDefault(); const b = $('button[type=submit]', f); b.disabled = true; formErr(f, ''); try { await fn(new FormData(f), f); } catch (e) { formErr(f, e.message); } finally { b.disabled = false; } }); }
 function showLogin(st) {
@@ -82,7 +83,7 @@ function showTotp() {
 // ---------- shell ----------
 function shell() {
   const n = S.user.name || S.user.email;
-  app.innerHTML = '<div class="layout"><aside class="side" id="side"><div class="brand"><div class="logo">A</div><div>AIUseFlow<div class="small muted" style="font-weight:400">Admin · Staging</div></div></div><nav class="nav" aria-label="Admin">' +
+  app.innerHTML = '<div class="layout"><aside class="side" id="side"><div class="brand"><div class="logo">A</div><div>AIUseFlow<div class="small muted" style="font-weight:400">Admin · ' + ENVN + '</div></div></div><nav class="nav" aria-label="Admin">' +
     NAV.map(([id, l, ic, ph]) => '<a href="#/' + id + '" data-nav="' + id + '">' + I(ic) + '<span>' + l + '</span>' + (ph ? '<span class="tag">Phase ' + ph + '</span>' : '') + '</a>').join('') + '</nav></aside><div class="scrim" id="scrim"></div>' +
     '<div class="main"><header class="top"><button class="icon-btn burger" id="burger" aria-label="Open menu">' + I('menu') + '</button>' +
     '<div class="search"><span>' + I('seo') + '</span><input id="q" type="search" placeholder="Search blogs and tools…" autocomplete="off" aria-label="Search blogs and tools"><div class="card drop" id="qres" hidden></div></div><span class="spacer"></span>' +
@@ -111,9 +112,9 @@ const coming = (t, ph, what) => head(esc(t), '') + '<div class="card glow"><span
 // ---------- views ----------
 const V = {};
 V.dashboard = async el => {
-  el.innerHTML = head('Dashboard', 'Staging control center · numbers come from staging files and a read-only snapshot of live data') + '<div class="grid stats" id="stats"><div class="card">Loading…</div></div>' +
+  el.innerHTML = head('Dashboard', ENVN + ' control center · numbers come from this site\'s files and a read-only snapshot of live data') + '<div class="grid stats" id="stats"><div class="card">Loading…</div></div>' +
     '<div class="grid two" style="margin-top:16px"><div class="card glow" id="health"></div><div class="card" id="tasks"></div></div>' +
-    '<div class="grid two" style="margin-top:16px"><div class="card" id="orders"></div><div class="card"><div class="row"><h3>Website Builder</h3><span class="spacer"></span><a class="btn sm" href="../" target="_blank" rel="noopener">Open staging site</a></div><p class="sub">Live preview of the staging homepage. Visual editing arrives in phase 4.</p><iframe class="frame" src="../" title="Staging homepage preview" loading="lazy"></iframe></div></div>';
+    '<div class="grid two" style="margin-top:16px"><div class="card" id="orders"></div><div class="card"><div class="row"><h3>Website Builder</h3><span class="spacer"></span><a class="btn sm" href="../" target="_blank" rel="noopener">Open ' + ENVL + ' site</a></div><p class="sub">Live preview of the staging homepage. Visual editing arrives in phase 4.</p><iframe class="frame" src="../" title="' + ENVN + ' homepage preview" loading="lazy"></iframe></div></div>';
   let st; try { st = await api('stats'); } catch (e) { $('#stats').innerHTML = '<div class="card err">' + esc(e.message) + '</div>'; return; }
   const card = (ic, t, v, sub, src, upd) => '<div class="card stat"><div class="ico">' + I(ic) + '</div><div class="sub">' + t + '</div><div class="val">' + (v == null ? '<span class="muted" style="font-size:18px">No data</span>' : fmtN(v)) + '</div><div class="small muted">' + sub + '</div><div class="src">Source: ' + esc(src) + (upd ? ' · ' + fmtT(upd) : '') + '</div></div>';
   const o = st.orders, rv = Object.entries(o.verified_revenue || {}).map(([c, a]) => c + ' ' + fmtN(a)).join(' + '), cl = Object.entries(o.claimed || {}).map(([c, a]) => c + ' ' + fmtN(a)).join(' + ');
@@ -144,7 +145,7 @@ async function renderTasks(e, compact) {
 }
 V.orders = async el => { el.innerHTML = head('Orders', 'Manual UPI/PayPal claims · read-only snapshot of the live order store') + '<div class="card" id="orders"></div><p class="muted small">Verifying or fulfilling orders from here is not built yet. Use the existing live order page for that.</p>'; try { renderOrders((await api('stats')).orders); } catch (e) { $('#orders').innerHTML = '<div class="err">' + esc(e.message) + '</div>'; } };
 V.assistant = async el => { el.innerHTML = coming('AI Assistant', 5, 'Chat with an assistant that drafts posts and runs site tasks. Until then you can queue tasks below; they are stored but not executed.') + '<div class="card" id="tasks" style="margin-top:16px"></div>'; renderTasks($('#tasks'), false); };
-V.builder = el => { el.innerHTML = coming('Website Builder', 4, 'Visual page editing for the staging site.') + '<div class="card" style="margin-top:16px"><div class="row"><h3>Staging homepage</h3><span class="spacer"></span><a class="btn sm" href="../" target="_blank" rel="noopener">Open staging site</a></div><iframe class="frame" src="../" title="Staging homepage preview"></iframe></div>'; };
+V.builder = el => { el.innerHTML = coming('Website Builder', 4, 'Visual page editing for the ' + ENVL + ' site.') + '<div class="card" style="margin-top:16px"><div class="row"><h3>' + ENVN + ' homepage</h3><span class="spacer"></span><a class="btn sm" href="../" target="_blank" rel="noopener">Open ' + ENVL + ' site</a></div><iframe class="frame" src="../" title="' + ENVN + ' homepage preview"></iframe></div>'; };
 V.blogs = el => { el.innerHTML = coming('Blogs', 4, 'Create, edit and publish blog posts. The header search already finds existing staging posts.'); };
 V.tools = el => { el.innerHTML = coming('AI Tools', 4, 'Manage the tool directory. The header search already finds tools by name.'); };
 V.products = el => { el.innerHTML = coming('Products', 4, 'Edit digital products and prices.'); };
