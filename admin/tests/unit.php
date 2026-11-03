@@ -1,0 +1,31 @@
+<?php
+// CLI unit tests: RFC 6238 vector, base32, Google RS256 verification (positive + negatives), recovery code format.
+declare(strict_types=1);
+putenv('AIUF_ADMIN_DATA=' . sys_get_temp_dir() . '/aiuf-unit-' . getmypid());
+require __DIR__ . '/../lib/bootstrap.php';
+$fail = 0; $t = function (string $n, bool $ok) use (&$fail) { echo ($ok ? 'PASS ' : 'FAIL ') . $n . "\n"; if (!$ok) $fail++; };
+$key = '12345678901234567890'; $t('RFC6238 T=59 -> 287082', a_hotp($key, intdiv(59, 30), 8) === '94287082' && a_hotp($key, 1) === '287082');
+$t('RFC6238 T=1111111109 -> 07081804', a_hotp($key, intdiv(1111111109, 30), 8) === '07081804');
+$b = a_b32_enc($key); $t('base32 roundtrip', a_b32_dec($b) === $key && $b === 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ');
+$t('totp_check accepts current', a_totp_check($b, '287082', 0, 59) === 1);
+$t('totp_check rejects replay', a_totp_check($b, '287082', 1, 59) === null);
+$t('totp_check rejects wrong', a_totp_check($b, '000000', 0, 59) === null);
+$t('totp_check rejects far step', a_totp_check($b, '287082', 0, 59 + 120) === null);
+$gen = fn() => openssl_pkey_new(['private_key_bits' => 2048, 'private_key_type' => OPENSSL_KEYTYPE_RSA]) ?: openssl_pkey_get_private((string) shell_exec('openssl genrsa 2048 2>/dev/null'));
+$pk = $gen(); $d = openssl_pkey_get_details($pk);
+$jwk = ['kid' => 'k1', 'kty' => 'RSA', 'n' => a_b64u($d['rsa']['n']), 'e' => a_b64u($d['rsa']['e'])];
+$sign = function (array $c, $k = null) use ($pk) { $h = a_b64u(json_encode(['alg' => 'RS256', 'kid' => 'k1'])); $p = a_b64u(json_encode($c)); openssl_sign("$h.$p", $s, $k ?? $pk, OPENSSL_ALGO_SHA256); return "$h.$p." . a_b64u($s); };
+$now = time(); $good = ['iss' => 'https://accounts.google.com', 'aud' => 'cid', 'exp' => $now + 600, 'iat' => $now, 'email' => 'a@b.com', 'email_verified' => true, 'sub' => '1'];
+$t('google valid token', a_google_verify($sign($good), 'cid', [$jwk], $now)['email'] === 'a@b.com');
+$t('google wrong aud', a_google_verify($sign(['aud' => 'x'] + $good), 'cid', [$jwk], $now) === null);
+$t('google wrong iss', a_google_verify($sign(['iss' => 'evil'] + $good), 'cid', [$jwk], $now) === null);
+$t('google expired', a_google_verify($sign(['exp' => $now - 3600] + $good), 'cid', [$jwk], $now) === null);
+$t('google unverified email', a_google_verify($sign(['email_verified' => false] + $good), 'cid', [$jwk], $now) === null);
+$other = $gen();
+$t('google wrong signing key', a_google_verify($sign($good, $other), 'cid', [$jwk], $now) === null);
+$tok = $sign($good); $parts = explode('.', $tok); $parts[1] = a_b64u(json_encode(['email' => 'evil@x.com'] + $good));
+$t('google tampered payload', a_google_verify(implode('.', $parts), 'cid', [$jwk], $now) === null);
+$t('google alg none', a_google_verify(a_b64u('{"alg":"none","kid":"k1"}') . '.' . a_b64u(json_encode($good)) . '.', 'cid', [$jwk], $now) === null);
+[$pl, $hs] = a_recovery_new(); $t('10 recovery codes, hashed', count($pl) === 10 && preg_match('/^[0-9A-F]{5}-[0-9A-F]{5}$/', $pl[0]) && $hs[0] === hash('sha256', $pl[0]));
+$h = a_hash_pw('correct horse battery'); $t('password hash verifies (' . (str_starts_with($h, '$argon2id') ? 'argon2id' : 'bcrypt') . ')', password_verify('correct horse battery', $h) && !password_verify('wrong', $h));
+echo $fail ? "$fail FAILED\n" : "ALL UNIT TESTS PASSED\n"; exit($fail ? 1 : 0);

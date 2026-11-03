@@ -1,0 +1,21 @@
+# AIUseFlow Admin (staging). Subdir RewriteEngine does not inherit the parent's rules, so everything needed is here.
+Options -Indexes
+DirectoryIndex index.php
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+  Header always set Cache-Control "no-store, max-age=0"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "same-origin"
+</IfModule>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+  RewriteRule (^|/)\. - [F,L]
+  RewriteRule ^(lib|tests|cli)(/|$) - [F,L]
+  RewriteRule \.(md|sqlite|db|log|sh|ini|bak|tmp|txt|json|py|lock)$ - [F,L]
+</IfModule>
+<FilesMatch "^(lib|cli)">
+  Require all denied
+</FilesMatch>
