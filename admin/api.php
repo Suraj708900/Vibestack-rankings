@@ -18,7 +18,7 @@ if ($act === 'status' && $m === 'GET') {
     if ($s['mfa']) $o['perms'] = array_values(array_filter(array_keys(A_PERMS), fn($p) => a_can($s['user'], $p))); }
   a_json(200, $o);
 }
-if ($m !== 'POST' && !in_array($act, ['stats', 'search', 'tasks', 'health', 'team', 'sessions', 'history', 'audit', 'backups', 'notifications'], true)) a_json(405, ['error' => 'Method not allowed.']);
+if ($m !== 'POST' && !in_array($act, ['stats', 'search', 'tasks', 'health', 'team', 'sessions', 'history', 'audit', 'backups', 'notifications'], true) && !in_array($act, A_CONTENT_GET, true)) a_json(405, ['error' => 'Method not allowed.']);
 
 if ($act === 'setup') {
   if (!$setupOpen) a_json(410, ['error' => 'Setup is closed.']);
@@ -104,6 +104,7 @@ if ($act === 'totp-verify') {
 // ---------- full session required ----------
 if (!$s['mfa']) a_json(403, ['error' => 'Two-factor verification required.', 'need' => $u['totp_enabled'] ? 'totp' : 'enroll']);
 $need = function (string $p) use ($u) { if (!a_can($u, $p)) { a_audit($u, 'denied', $p); a_json(403, ['error' => 'Your role does not allow this.']); } };
+a_content_api($act, $m, $in, $u, $need);
 switch ($act) {
   case 'stats': $need('dashboard.view'); a_json(200, a_stats());
   case 'search': $need('dashboard.view'); a_json(200, ['results' => a_search((string) ($_GET['q'] ?? ''))]);
@@ -168,4 +169,4 @@ switch ($act) {
     $r = a_snapshot_create($u); a_audit($u, 'backup.snapshot_created', $r['name'] . ' ' . $r['files'] . ' files'); a_json(200, $r);
 }
 a_json(404, ['error' => 'Unknown action.']);
-} catch (Throwable $e) { error_log('aiuf-admin api ' . $act . ': ' . $e->getMessage()); a_json(500, ['error' => 'Server error.']); }
+} catch (InvalidArgumentException $e) { a_json(422, ['error' => $e->getMessage()]); } catch (Throwable $e) { error_log('aiuf-admin api ' . $act . ': ' . $e->getMessage()); a_json(500, ['error' => 'Server error.']); }

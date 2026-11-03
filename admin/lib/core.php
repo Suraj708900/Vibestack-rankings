@@ -20,6 +20,11 @@ const A_PERMS = [
   'backup.view'    => ['owner', 'admin'],
   'backup.create'  => ['owner'],
   'data.refresh'   => ['owner'],
+  'content.view'   => ['owner', 'admin', 'editor'],
+  'content.edit'   => ['owner', 'admin', 'editor'],
+  'content.publish'=> ['owner', 'admin'],   // staging publish only; production publish is a Phase 9 approval workflow
+  'media.upload'   => ['owner', 'admin', 'editor'],
+  'media.delete'   => ['owner', 'admin'],
 ];
 
 function a_admin_root(): string { return dirname(__DIR__); }
@@ -107,7 +112,7 @@ function a_json(int $code, $obj): void { if (!headers_sent()) { http_response_co
 function a_method(): string { return strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET')); }
 function a_body(): array {
   $ct = (string) ($_SERVER['CONTENT_TYPE'] ?? ''); if (stripos($ct, 'application/json') !== 0) return [];
-  $raw = file_get_contents('php://input', false, null, 0, 65536); $j = json_decode((string) $raw, true); return is_array($j) ? $j : [];
+  $raw = file_get_contents('php://input', false, null, 0, 4194304); $j = json_decode((string) $raw, true); return is_array($j) ? $j : [];
 }
 // Every POST must come from our own origin (Origin header required) and carry a JSON body.
 function a_origin_ok(): bool {
