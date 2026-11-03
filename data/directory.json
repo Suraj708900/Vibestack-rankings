@@ -27691,6 +27691,400 @@
     "list_id": "Y8JGG",
     "checked": "2026-11-02"
    }
+  },
+  {
+   "name": "Hyperresearch",
+   "slug": "hyperresearch",
+   "url": "https://hyperresearch.ai/",
+   "department": "research",
+   "description": "Durable, verified AI search: deep research reports with every source kept in your vault, data from 40+ APIs, and every citation checked against its source.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/hyperresearch.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-11-03",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "github_url": "https://github.com/jordan-gibbs/hyperresearch",
+   "pricing": {
+    "free_plan": "no",
+    "url": "https://hyperresearch.ai/pricing",
+    "checked": "2026-11-03",
+    "starting_price": "$9 /run",
+    "amount": 9.0,
+    "currency": "USD",
+    "period": "usage"
+   },
+   "key_features": [
+    "Deep research reports where you also get everything behind them: every source read, the passage each citation rests on, and a verdict on each citation",
+    "Every cited claim is checked against its source text, and retracted papers are flagged; a Deep report carries a verification receipt",
+    "Reads web pages in full and calls more than 40 data APIs directly for official records, such as Census, BLS and BEA tables, SEC EDGAR filings, OpenAlex and PubMed papers",
+    "Sources are kept in a searchable project vault that follow-up questions read first, and you can export the report as plain Markdown",
+    "Answers MCP and a search API let your own agent ask one question and get a short answer with word-for-word quotes, or a plain \"not found\""
+   ],
+   "key_features_source": "https://hyperresearch.ai/",
+   "github": {
+    "repo": "https://github.com/jordan-gibbs/hyperresearch",
+    "stars": 4355,
+    "last_push": "2026-11-01",
+    "license": "MIT",
+    "archived": false,
+    "checked": "2026-11-03"
+   },
+   "badges": [
+    "Open source",
+    "Actively maintained"
+   ],
+   "overview": [
+    "Hyperresearch is an AI deep-research service that is built around evidence. You ask a question, and a research run reads sources across the open web and calls more than 40 data APIs, such as Census, BLS and BEA tables, SEC EDGAR filings and OpenAlex and PubMed papers. It then writes a long, cited report and checks each cited claim against the source it cites. The report arrives with its evidence attached: the list of sources read, the quote behind each claim and a verdict on each citation. Every source is kept in your project's vault, so a follow-up question reads from what is already saved before it goes back to the web. A new Answers MCP lets your own AI agent ask one question and receive a short answer with the quotes it rests on. The company says that on its own tests (DRACO, BrowseComp and DeepSearchQA, October 2026) it scores ahead of other research tools; these are the company's own figures, so treat them as such.",
+    "Pricing, as stated on the official pricing page (updated 15 Oct 2026) and checked on 3 Nov 2026: a run is priced flat in US dollars. A Light run costs $9 (about 20 to 50 sources, roughly 30 to 40 minutes) and a Deep run costs $49 (about 150 to 200 sources, 3 to 5 hours). The default plan is pay as you go at $0 a month, with no minimum and no sales call; add a card and your first Deep run is free (one per new card). Runs that fail because of the service are refunded automatically. Answers MCP and search are billed per call, from 5 cents each, with $5 of free credit and no card needed, according to the home page. Enterprise terms (private vault, single sign-on, HIPAA agreement) are by conversation. The project's code is open source under the MIT licence on GitHub.",
+    "Best for: analysts, consultants, journalists, students and builders who need a long, sourced report where someone will later ask where a number came from, and who prefer paying per run instead of a monthly subscription. For a quick answer inside a product, the company itself points to its Answers MCP rather than a full run."
+   ],
+   "see_also": [
+    [
+     "Best AI research tools",
+     "/blog/best-ai-research-tools.html"
+    ],
+    [
+     "Perplexity",
+     "/t/perplexity.html"
+    ],
+    [
+     "Elicit",
+     "/t/elicit.html"
+    ],
+    [
+     "GPT Researcher",
+     "/t/gpt-researcher.html"
+    ],
+    [
+     "Exa",
+     "/t/exa.html"
+    ],
+    [
+     "All research tools",
+     "/directory/research.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "hyperresearch.ai",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-11-03"
+   }
+  },
+  {
+   "name": "Backenly",
+   "slug": "backenly",
+   "url": "https://backenly.com/",
+   "department": "databases-backend",
+   "description": "Claude Code, Cursor or Codex builds your Postgres backend over MCP. Backenly checks each change, can undo any one, holds risky ones for you and repairs itself.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/backenly.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-11-03",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "github_url": "https://github.com/backenly/backenly",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://backenly.com/pricing",
+    "checked": "2026-11-03",
+    "starting_price": "$25 /month",
+    "amount": 25.0,
+    "currency": "USD",
+    "period": "month"
+   },
+   "key_features": [
+    "Real Postgres, REST APIs, auth, storage, functions and realtime that your coding agent (Claude Code, Cursor, Codex) sets up over MCP",
+    "Each schema change is verified, snapshotted so it can be undone, and destructive or auth-related changes wait for your approval",
+    "A self-healing loop checks 26 guarantees every minute and applies only safe, additive fixes (for example a missing index), holding risky ones for review",
+    "Autonomy modes let you choose what it may change on its own; the safety floor does not move in any mode",
+    "Direct Postgres access, pg_dump export, daily backups and full deployment history; open source (Apache-2.0) with a self-host option"
+   ],
+   "key_features_source": "https://backenly.com/",
+   "github": {
+    "repo": "https://github.com/backenly/backenly",
+    "stars": 104,
+    "last_push": "2026-11-02",
+    "license": "Apache-2.0",
+    "archived": false,
+    "checked": "2026-11-03"
+   },
+   "badges": [
+    "Open source",
+    "Actively maintained"
+   ],
+   "overview": [
+    "Backenly is a backend platform designed for AI coding agents. Your agent (Claude Code, Cursor, Codex or another MCP client) creates the database, tables, auth, storage, functions and realtime channels through Backenly's MCP tools, on a real Postgres database. After that, Backenly keeps the backend running: every minute it checks a set of guarantees such as missing foreign keys or slow queries, proposes a fix, and applies it on its own only when the fix is additive and can be undone from a snapshot. Anything destructive or related to authentication is held for your approval, or can be handed back to your agent. The dashboard shows a log of what it changed, what it left alone and why.",
+    "Pricing, as stated on the official pricing page and checked on 3 Nov 2026: the Free plan is $0 a month with no card, with 1 live project, 50,000 monthly active users, a 512 MB Postgres database, 1 GB of file storage and 200 AI credits a month. Pro is $25 a month (or $240 a year) with unlimited projects, 100,000 monthly active users, 8 GB of database, 100 GB of storage, 3,000 AI credits, custom domains and webhooks, with usage beyond the quotas charged at published rates only if you set a spend limit. Enterprise is custom and invoiced annually. A Product Hunt launch offer of 50% off the first 3 months of Pro (code shown on the pricing page) was listed as ending on 7 Nov 2026. The code is open source under Apache-2.0 for self-hosting.",
+    "Best for: solo builders and small teams who build apps with a coding agent and want a Postgres backend that the agent can set up and that watches itself, with human approval kept for risky changes. It is a new, young product (launched on Product Hunt on 31 Oct 2026), so check the docs and your own needs before moving a production system."
+   ],
+   "see_also": [
+    [
+     "Supabase",
+     "/t/supabase.html"
+    ],
+    [
+     "Firebase",
+     "/t/firebase.html"
+    ],
+    [
+     "Neon",
+     "/t/neon.html"
+    ],
+    [
+     "Convex",
+     "/t/convex.html"
+    ],
+    [
+     "Supabase vs Firebase",
+     "/blog/supabase-vs-firebase.html"
+    ],
+    [
+     "All databases & backend tools",
+     "/directory/databases-backend.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "backenly.com",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-11-03"
+   }
+  },
+  {
+   "name": "agentmash",
+   "slug": "agentmash",
+   "url": "https://agentmash.dev/",
+   "department": "coding-agents",
+   "description": "A desktop app for your team's coding agents: Claude Code, Codex, Cursor and more on your own logins, each told which files a teammate's agent is changing.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/agentmash.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-11-03",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://agentmash.dev/pricing",
+    "checked": "2026-11-03",
+    "starting_price": "$20 /developer /month",
+    "amount": 20.0,
+    "currency": "USD",
+    "period": "month"
+   },
+   "key_features": [
+    "Before an agent edits a file, it is told if a teammate's agent has uncommitted changes in that file, who made them, when and what they touch",
+    "Agents can claim the paths they are taking, so the work is divided before it starts",
+    "Works with Claude Code, Codex, Cursor, GitHub Copilot, Devin and other coding agents, each on the developer's own login",
+    "Desktop app for Mac and Windows; agents are never counted or charged, only the developers",
+    "Optional self-hosting from a private Docker image on the Enterprise plan; adjustable history from 7 up to 90 days"
+   ],
+   "key_features_source": "https://agentmash.dev/",
+   "overview": [
+    "agentmash is a coordination layer for teams where several people run AI coding agents on the same repository. Each developer installs the desktop app (Mac or Windows) or a setup prompt, and keeps using their own Claude Code, Codex, Cursor, Copilot or other agent on their own login. agentmash then tells each agent, before it edits a file, when another teammate's agent already has work in progress there, which is the case a normal Git merge only reveals later. The agent can then keep its edit additive and mention the overlap in its reply. Agents can also claim paths, and a room keeps a short history so teammates can see what was changed. The company publishes test results on its own simulated tasks (for example, overlaps caught before the conflicting write rising from 55% to 98.6%); these are company-reported numbers from its own tests, not independent results.",
+    "Pricing, as stated on the official pricing page and checked on 3 Nov 2026, in US dollars: Free is $0 for up to 2 developers with 1 private repo, unlimited public repos and 7 days of history. Team is $20 per developer per month (first month free), or $16 per developer per month billed annually, with unlimited private repos and up to 90 days of history. Enterprise is annual, invoiced, from $15,000 a year, and adds self-hosting from a private Docker image. You pay only for developers, never for agents: a developer counts if their agent reported to agentmash at least once in the period. Sales tax or VAT is added at checkout by Polar, the reseller.",
+    "Best for: small engineering teams of two or more people who all use coding agents and keep running into overlapping edits, stale branches or one agent undoing another's work. A solo developer does not need it."
+   ],
+   "see_also": [
+    [
+     "Best AI coding agents",
+     "/blog/best-ai-coding-agents.html"
+    ],
+    [
+     "Claude Code",
+     "/t/claude-code.html"
+    ],
+    [
+     "Cursor",
+     "/t/cursor.html"
+    ],
+    [
+     "OpenAI Codex",
+     "/t/openai-codex.html"
+    ],
+    [
+     "GitHub Copilot",
+     "/t/github-copilot.html"
+    ],
+    [
+     "All coding agents",
+     "/directory/coding-agents.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "agentmash.dev",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-11-03"
+   }
+  },
+  {
+   "name": "Beacon",
+   "slug": "beacon",
+   "url": "https://beacon.sh/",
+   "department": "coding-agents",
+   "description": "Open-source, self-improving memory for coding agents: Beacon captures agent sessions across Claude Code, Cursor, Codex, OpenCode and 20+ other harnesses and turns them into findings and reusable skills.",
+   "description_source": "official site text",
+   "logo": "/assets/logos/beacon.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-11-03",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "github_url": "https://github.com/Asymptote-Labs/agent-beacon",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://beacon.sh/pricing",
+    "checked": "2026-11-03",
+    "starting_price": "$20 /month, billed annually",
+    "amount": 20.0,
+    "currency": "USD",
+    "period": "month"
+   },
+   "key_features": [
+    "Captures prompts, commands, diffs and token usage from 20+ coding agents, including Claude Code, Codex and Cursor, in one timeline across your machines",
+    "Findings in three kinds: security (such as a secret pasted into a prompt or a destructive command), skills (workflows worth reusing) and behaviour (retry loops, expensive models used for simple tasks)",
+    "Turns a finding into a reusable skill or a fix prompt in one click",
+    "Lets your agents search past sessions and save memories over MCP; share any session by link",
+    "Install with a CLI (Homebrew on macOS, also Windows and Linux); open source under the MIT licence; export to Elastic, S3 or OpenTelemetry"
+   ],
+   "key_features_source": "https://beacon.sh/",
+   "github": {
+    "repo": "https://github.com/Asymptote-Labs/agent-beacon",
+    "stars": 3184,
+    "last_push": "2026-11-03",
+    "license": "MIT",
+    "archived": false,
+    "checked": "2026-11-03"
+   },
+   "badges": [
+    "Open source",
+    "Actively maintained"
+   ],
+   "overview": [
+    "Beacon, from Asymptote Labs, is an open-source memory and observability layer for AI coding agents. A CLI installed on your computer records what your agents do across tools such as Claude Code, Cursor, Codex and OpenCode, and Beacon Cloud reviews those sessions and shows three kinds of findings. Security findings flag risky actions, such as a secret pasted into a prompt, a destructive command or a call to an unknown MCP server. Skill findings spot workflows you walk an agent through repeatedly and draft a reusable skill. Behaviour findings point out habits that cost time or money, such as retry loops or an expensive model used for a simple task. Through MCP your agents can also search your past sessions and, on paid plans, save and recall memories.",
+    "Pricing, as stated on the official pricing page and checked on 3 Nov 2026, in US dollars: Beacon Cloud is free ($0 forever), with 20+ agents, a single timeline, token-spend view, 50 findings, one-click skills and session search over MCP. Pro is $20 a month billed annually and adds unlimited findings, full MCP access, agent memories, real-time alerts and priority support. Team is per seat (the page shows a base fee plus a per-seat price; see the page for the current figures). Enterprise is custom, with approval flows for risky actions, SSO, audit logs and fleet rollout. The code is open source (MIT) on GitHub.",
+    "Best for: developers and teams who use several coding agents every day and want to see what those agents did, where tokens are going, and to turn repeated work into reusable skills. Note that the tool records agent sessions, so read its privacy settings and the Trust Center before installing it on a work machine."
+   ],
+   "see_also": [
+    [
+     "Best AI coding agents",
+     "/blog/best-ai-coding-agents.html"
+    ],
+    [
+     "Claude Code",
+     "/t/claude-code.html"
+    ],
+    [
+     "Langfuse",
+     "/t/langfuse.html"
+    ],
+    [
+     "Helicone",
+     "/t/helicone.html"
+    ],
+    [
+     "MCP explained",
+     "/blog/mcp-explained.html"
+    ],
+    [
+     "All coding agents",
+     "/directory/coding-agents.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "beacon.sh",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-11-03"
+   }
+  },
+  {
+   "name": "Testifly",
+   "slug": "testifly",
+   "url": "https://testifly.dev/",
+   "department": "developer-tools",
+   "description": "Autonomous AI QA for web apps: add your app's URL and Testifly discovers the flows, writes and runs the tests, heals them when the app changes and shows the root cause with session video.",
+   "description_source": "official site text",
+   "logo": "/assets/logos/testifly.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-11-03",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "no",
+    "url": "https://testifly.dev/pricing",
+    "checked": "2026-11-03",
+    "starting_price": "$29 /month",
+    "amount": 29.0,
+    "currency": "USD",
+    "period": "month"
+   },
+   "key_features": [
+    "Zero test authoring: you enter your web app URL and Testifly discovers its flows, pages and features and builds tests from them",
+    "Handles apps behind a login (password, social, magic link or custom) and can create or update tests from documents, sheets and PDFs, or from Jira, Linear and Notion",
+    "Self-healing: it detects when a feature's behaviour changes, not just its markup, and updates the related tests",
+    "Runs on every deploy through a CI/CD gate, on staging and production, with scheduled monitoring and a root-cause report with session video replay",
+    "Blast radius shows which flows a change affects (Growth plan and up); MCP server, Slack, Jira, Linear and Notion integrations; cloud, on-prem or self-hosted"
+   ],
+   "key_features_source": "https://testifly.dev/",
+   "overview": [
+    "Testifly is an AI quality-assurance platform for web applications. Instead of writing test scripts, you create an account, enter your app's URL, and Testifly checks access, bot protection and login, then discovers the flows in your product and generates tests for them. The tests run on every deploy, including in a CI/CD pipeline, and on a schedule against staging or production. When the app changes, the tests are updated to match, and when something fails it reports the root cause with a video replay of the session and can file the result to Jira, Linear, Notion or Slack. It also includes an assistant called Tessa and an MCP server. Like any autonomous tester, it tests what it discovers, so teams should still review which flows and rules matter for them.",
+    "Pricing, as stated on the official pricing page and checked on 3 Nov 2026, in US dollars per month: Starter $29 (50 automated tests, 5,000 test executions a month, unlimited users, email support), Growth $89 (225 tests, 50,000 executions, blast radius and integrations, priority support) and Business $249 (750 tests, 200,000 executions, 2 projects). Enterprise is custom with on-prem execution and dedicated support. Every paid plan starts with a free 30-day trial and no credit card is needed, and the site notes that annual billing saves 20%. There is no permanent free plan.",
+    "Best for: small and mid-sized product teams, startups and agencies without a dedicated QA engineer who ship web apps often and want regression tests to run and fix themselves. It is for web applications; it is not a tool for native mobile apps or unit tests."
+   ],
+   "see_also": [
+    [
+     "Vibe coding security checklist",
+     "/blog/vibe-coding-security-checklist.html"
+    ],
+    [
+     "Cursor",
+     "/t/cursor.html"
+    ],
+    [
+     "GitHub Copilot",
+     "/t/github-copilot.html"
+    ],
+    [
+     "LangSmith",
+     "/t/langsmith.html"
+    ],
+    [
+     "Claude Code",
+     "/t/claude-code.html"
+    ],
+    [
+     "All developer tools",
+     "/directory/developer-tools.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "testifly.dev",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-11-03"
+   }
   }
  ],
  "aliases": {

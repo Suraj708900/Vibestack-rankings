@@ -3142,5 +3142,25 @@
 "corollary": {
 "kind": "logo",
 "src": "https://calvinyz.github.io/corollary/assets/favicon.svg (official icon, centred on a 16:9 canvas)"
+},
+"hyperresearch": {
+"kind": "og",
+"src": "https://hyperresearch.ai/og/default.png"
+},
+"backenly": {
+"kind": "og",
+"src": "https://backenly.com/og.png?v=agent-era"
+},
+"agentmash": {
+"kind": "og",
+"src": "https://agentmash.dev/media/brand/og.png?v=4"
+},
+"beacon": {
+"kind": "og",
+"src": "https://beacon.sh/opengraph-image"
+},
+"testifly": {
+"kind": "og",
+"src": "https://testifly.dev/og-signup.png"
 }
 }
