@@ -43,6 +43,8 @@ function vs_send_mail(array $m): array {
   if (!vs_mail_enabled()) return $res(['skipped' => 'mail disabled']);
   if ($to === '') return $res(['skipped' => 'invalid recipient']);
   if (!vs_mail_allowed($to)) return $res(['skipped' => 'not in MAIL_ALLOW_ONLY']);
+  $kinds = array_filter(array_map('trim', explode(',', (string) vs_cfg('MAIL_KINDS', '')))); // optional: only these kinds may send (live: password reset only)
+  if ($kinds && !in_array($kind, $kinds, true)) return $res(['skipped' => 'kind not enabled']);
   $subject = mb_substr(trim(str_replace(["\r", "\n"], ' ', (string) ($m['subject'] ?? ''))), 0, 200);
   $p = ['from' => trim((string) vs_cfg('MAIL_FROM')), 'to' => [$to], 'subject' => $subject, 'text' => (string) ($m['text'] ?? '')];
   if (!empty($m['html'])) $p['html'] = (string) $m['html'];
