@@ -15,7 +15,6 @@ old_pop=re.search(r'<div class="auf-home-popular">.*?</div>',h).group(0)
 new_pop=('<nav class="auf-home-popular" aria-label="Start here"><span>START HERE</span>'
  '<a class="auf-qlink" href="/directory/">AI tools directory ↗</a>'
  '<a class="auf-qlink" href="/ai-playground">Free AI playground ↗</a>'
- '<a class="auf-qlink" href="/tools/image-compressor/">Image compressor ↗</a>'
  '<a class="auf-qlink" href="/products.html">Digital products ↗</a>'
  '<a class="auf-qlink" href="#trending">Editor&rsquo;s AI picks ↓</a>'
  '<a class="auf-qlink" href="/compare.html">Compare AI tools ↗</a>''</nav>'
