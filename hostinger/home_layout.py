@@ -16,8 +16,7 @@ new_pop=('<nav class="auf-home-popular" aria-label="Start here"><span>START HERE
  '<a class="auf-qlink" href="/tools/image-compressor/">Image compressor ↗</a>'
  '<a class="auf-qlink" href="/products.html">Digital products ↗</a>'
  '<a class="auf-qlink" href="#trending">Editor&rsquo;s AI picks ↓</a>'
- '<a class="auf-qlink" href="/compare.html">Compare AI tools ↗</a>'
- '<a class="auf-qlink" href="#free-tools">Free tools (50 utilities) ↓</a></nav>'
+ '<a class="auf-qlink" href="/compare.html">Compare AI tools ↗</a>''</nav>'
  '<div class="auf-home-cta"><a class="auf-cta-main" href="/advertise.html">Advertise / Get featured</a>'
  '<a class="auf-cta-alt" href="/products.html">Our AI products</a><a class="auf-cta-alt" href="/contact.html">Contact</a></div>')
 h=h.replace(old_pop,new_pop,1)
@@ -25,7 +24,7 @@ h=h.replace('<div class="auf-home-proof"><span>₹0 basic utilities</span><span>
  '<div class="auf-home-proof"><span>Independent picks</span><span>Pricing notes</span><span>Affiliate links disclosed</span></div>',1)
 for a,b in (('<span>PDF</span>','<span>AI</span>'),('<span>IMAGE</span>','<span>PICKS</span>'),('<span>INVOICE</span>','<span>COMPARE</span>')):
     h=h.replace(a,b,1)
-h=h.replace("placeholder=\"Try ‘make my photo 50KB’ or ‘create an invoice’\"","placeholder=\"Search the 50 free utility tools\"",1)
+h=h.replace("placeholder=\"Try ‘make my photo 50KB’ or ‘create an invoice’\"","placeholder=\"Search tools, e.g. ‘compress image’\"",1)
 # 2) move utility block (free-tools + workspace) down, just before the Agent Tools teaser
 i=h.index('<section id="free-tools"'); j=h.index('<section class="start-here"',i); util=h[i:j]; h=h[:i]+h[j:]
 util=('<h2 class="auf-util-kicker" id="utility-tools">Free utility tools: PDF, image, invoice, QR &amp; more</h2>'+util)
