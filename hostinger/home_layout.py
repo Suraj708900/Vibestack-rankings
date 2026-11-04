@@ -2,7 +2,9 @@
 Usage: python3 hostinger/home_layout.py live-index.html out.html [--preview]
 Works on the LIVE homepage HTML (source of truth); keeps head/SEO/schema/asset pins untouched."""
 import re,sys
-src,out=sys.argv[1],sys.argv[2]; h=open(src).read()
+src,out=sys.argv[1],sys.argv[2]; h=open(src).read(); FULL=h
+HSEARCH=re.search(r'<label class="auf-home-search">.*?</label>',h,re.S).group(0); HPOP=re.search(r'<div class="auf-home-popular">.*?</div>',h,re.S).group(0)
+RIB='<div class="staging-ribbon" role="note" style="position:relative;z-index:9999;padding:4px 10px;background:#b45309;color:#fff;font:600 12px/1.4 system-ui;text-align:center">PREVIEW (staging): not the live site · noindex</div>'
 def cut(start_pat,end_pat):
     global h
     i=h.index(start_pat); j=h.index(end_pat,i)+len(end_pat); blk=h[i:j]; h=h[:i]+h[j:]; return blk
@@ -27,8 +29,11 @@ for a,b in (('<span>PDF</span>','<span>AI</span>'),('<span>IMAGE</span>','<span>
 h=h.replace("placeholder=\"Try ‘make my photo 50KB’ or ‘create an invoice’\"","placeholder=\"Search tools, e.g. ‘compress image’\"",1)
 # 2) move utility block (free-tools + workspace) down, just before the Agent Tools teaser
 i=h.index('<section id="free-tools"'); j=h.index('<section class="start-here"',i); util=h[i:j]; h=h[:i]+h[j:]
-util=('<h2 class="auf-util-kicker" id="utility-tools">Free utility tools: PDF, image, invoice, QR &amp; more</h2>'+util)
-h=h.replace('<section class="at-teaser">',util+'<section class="at-teaser">',1)
+h=h.replace('<section class="at-teaser">','<p class="auf-free-link"><a href="/free-tools.html">Free tools</a> (PDF, image, invoice, QR and more) are on their own page.</p><section class="at-teaser">',1)
+# hero: drop utility search, utility proof row and PDF/IMAGE/INVOICE visual (Suraj 2026-11-04 screenshots)
+h=re.sub(r'<label class="auf-home-search">.*?</label>','',h,count=1,flags=re.S)
+h=re.sub(r'<div class="auf-home-proof">.*?</div>','',h,count=1,flags=re.S)
+vi=h.index('<div class="auf-home-visual">'); ve=h.index('</section>',vi); h=h[:vi]+h[ve:]
 # 3) own products teaser up: right after start-here; monetization strip after Klap
 pt=cut('<section class="showcase p-teaser">','</section>')
 h=h.replace('<!--home-playground-->','<!--home-playground-->'+pt,1)
@@ -44,10 +49,30 @@ css=('<style id="auf-home-layout">.auf-home-popular{display:flex;flex-wrap:wrap;
  '.auf-cta-main{background:#7c3aed;color:#fff!important}.auf-cta-alt{border:1px solid rgba(236,232,255,.6);color:#ece8ff!important}'
  '.auf-work{max-width:1100px;margin:24px auto;padding:0 18px}.auf-work-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}'
  '.auf-work-row a{display:block;padding:14px;border:1px solid rgba(127,127,127,.35);border-radius:12px;text-decoration:none}.auf-work-row span{display:block;font-size:.9rem;opacity:.8;margin-top:4px}'
- '.auf-util-kicker{max-width:1100px;margin:40px auto 0;padding:0 18px}</style>')
+ '.auf-free-link{max-width:1100px;margin:28px auto;padding:0 18px;font-size:.95rem}.auf-free-link a{font-weight:600}.auf-home-hero{grid-template-columns:1fr!important}</style>')
 h=h.replace('</head>',css+'</head>',1)
 if '--preview' in sys.argv:
     h=re.sub(r'<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js[^"]*"[^>]*></script>','',h)
     h=h.replace('</head>','<meta name="robots" content="noindex, nofollow"></head>',1)
     h=re.sub(r'(<body[^>]*>)',r'\1<div class="staging-ribbon" role="note" style="position:relative;z-index:9999;padding:4px 10px;background:#b45309;color:#fff;font:600 12px/1.4 system-ui;text-align:center">PREVIEW (staging): not the live site · noindex</div>',h,count=1)
+h=h.replace('href="/#free-tools"','href="/free-tools.html"')
+h=h.replace('</head>','<script>if(location.hash==="#free-tools")location.replace("/free-tools.html")</script></head>',1)
 open(out,'w').write(h)
+# dedicated free tools page (same head/scripts as the live homepage, main = the 50-tool panel only)
+f=FULL
+a=f.index('<main>')+len('<main>'); z=f.index('</main>')
+f=f[:a]+'<h1 class="auf-util-kicker" style="max-width:1100px;margin:28px auto 0;padding:0 18px">Free tools</h1><p style="max-width:1100px;margin:6px auto 0;padding:0 18px">50 free utilities for PDFs, photos, invoices, QR codes, writing and developers. Basics need no login.</p><div style="max-width:1100px;margin:12px auto 0;padding:0 18px">'+HSEARCH+HPOP+'</div>'+util+f[z:]
+f=re.sub(r'<script type="application/ld\+json">.*?</script>','',f,flags=re.S)
+f=re.sub(r'<title>.*?</title>','<title>Free Tools: PDF, Image, Invoice, QR and More | AIUseFlow</title>',f,count=1)
+f=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="50 free browser tools: merge PDF, photo to PDF, image compressor, invoice generator, QR code, photo size KB and more.">',f,count=1)
+f=f.replace('<link rel="canonical" href="https://aiuseflow.com/">','<link rel="canonical" href="https://aiuseflow.com/free-tools.html">',1)
+f=re.sub(r'<link rel="alternate" hreflang[^>]*>','',f)
+f=re.sub(r'<meta property="og:url" content="[^"]*">','<meta property="og:url" content="https://aiuseflow.com/free-tools.html">',f)
+if '--preview' in sys.argv:
+    f=re.sub(r'<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js[^"]*"[^>]*></script>','',f)
+    f=f.replace('</head>','<meta name="robots" content="noindex, nofollow"></head>',1)
+    f=re.sub(r'(<body[^>]*>)',r'\1'+RIB,f,count=1)
+f=f.replace('<body data-page="home"','<body data-page="free-tools"',1)
+f=re.sub(r'<script src="/app\.min\.js[^"]*"[^>]*></script>','',f)  # homepage-rankings script; needs #cat which this page has not
+f=f.replace('href="/#free-tools"','href="/free-tools.html"')
+open(out.replace('.html','')+'.free-tools.html','w').write(f)
