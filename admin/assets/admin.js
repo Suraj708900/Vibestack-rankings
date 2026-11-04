@@ -41,7 +41,7 @@ function showLogin(st) {
   const g = st.google_configured ? '<div id="gbtn" style="margin-top:14px;min-height:44px"></div>' : '<div class="notice" id="gnote">Google login not configured. Sign in with email and password.</div>';
   authCard('<h2 style="margin:18px 0 4px">Sign in</h2><p class="muted small">Owner and team access only. Two-factor authentication is required.</p>' +
     '<form id="f-login" autocomplete="on"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="username" required><label for="pw">Password</label><input id="pw" name="password" type="password" autocomplete="current-password" required>' +
-    '<div class="err" role="alert"></div><button class="btn primary" type="submit" style="width:100%;margin-top:6px">Continue</button></form>' + g +
+    '<p class="small" style="margin:2px 0 8px;text-align:right"><a href="#/forgot">Forgot password?</a></p><div class="err" role="alert"></div><button class="btn primary" type="submit" style="width:100%;margin-top:6px">Continue</button></form>' + g +
     (st.setup_open ? '<p class="small" style="margin-top:16px"><a href="#/setup">First-time setup</a></p>' : ''));
   bindForm('#f-login', async fd => { const r = await api('login', { email: fd.get('email'), password: fd.get('password') }); boot(r.need); });
   if (st.google_configured) loadGoogle(st.google_client_id);
@@ -62,6 +62,17 @@ function showSetup() {
 function showInvite(tok) {
   authCard('<h2 style="margin:18px 0 4px">Accept invite</h2><p class="muted small">Choose a password. Two-factor setup follows.</p><form id="f-inv"><label for="nm">Name</label><input id="nm" name="name"><label for="pw">Password (12+ characters)</label><input id="pw" name="password" type="password" autocomplete="new-password" required><div class="err"></div><button class="btn primary" type="submit" style="width:100%;margin-top:6px">Create account</button></form>');
   bindForm('#f-inv', async fd => { await api('accept-invite', { token: tok, name: fd.get('name'), password: fd.get('password') }); location.hash = '#/'; boot('enroll'); });
+}
+function showForgot() {
+  authCard('<h2 style="margin:18px 0 4px">Forgot password</h2><p class="muted small">Enter your admin email. If it belongs to an admin account, a one-time reset link (valid 30 minutes) is sent to that address. Two-factor is still required after the reset.</p>' +
+    '<form id="f-forgot"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="username" required><div class="err" role="alert"></div><p class="ok small" role="status" aria-live="polite" style="color:#4ade80"></p><button class="btn primary" type="submit" style="width:100%;margin-top:6px">Send reset link</button></form><p class="small"><a href="#/">Back to sign in</a></p>');
+  bindForm('#f-forgot', async (fd, f) => { const r = await api('forgot', { email: fd.get('email') }); $('.ok', f).textContent = r.message; });
+}
+function showReset(tok) {
+  try { history.replaceState(null, '', location.pathname + '#/reset'); } catch (e) {}
+  authCard('<h2 style="margin:18px 0 4px">Choose a new password</h2><p class="muted small">12+ characters. Your authenticator app stays the same; you will still need a 2FA code to sign in.</p>' +
+    '<form id="f-reset"><label for="pw">New password (12+ characters)</label><input id="pw" name="password" type="password" autocomplete="new-password" minlength="12" required><label for="pw2">Repeat password</label><input id="pw2" name="password2" type="password" autocomplete="new-password" required><div class="err" role="alert"></div><p class="ok small" role="status" aria-live="polite" style="color:#4ade80"></p><button class="btn primary" type="submit" style="width:100%;margin-top:6px">Set new password</button></form><p class="small"><a href="#/">Back to sign in</a></p>');
+  bindForm('#f-reset', async (fd, f) => { if (fd.get('password') !== fd.get('password2')) throw new Error('Passwords do not match.'); const r = await api('reset', { token: tok, password: fd.get('password') }); f.reset(); $('.ok', f).textContent = r.message; $('button[type=submit]', f).remove(); });
 }
 async function showEnroll() {
   let r; try { r = await api('totp-start', {}); } catch (e) { authCard('<p class="err">' + esc(e.message) + '</p><button class="btn" data-act="logout">Sign out</button>'); return; }
@@ -322,12 +333,13 @@ async function route() {
   try { await V[id](el); } catch (e) { el.innerHTML = '<div class="card err">' + esc(e.message) + '</div>'; }
 }
 document.addEventListener('click', async e => { const b = e.target.closest('[data-act=logout]'); if (!b) return; e.preventDefault(); try { await api('logout', {}); } catch (x) {} S = { csrf: '', user: null, perms: [] }; location.hash = '#/'; boot(); });
-window.addEventListener('hashchange', () => { const h = location.hash; if (S.user && S.perms.length) route(); else if (/^#\/(setup|invite)/.test(h) || h === '#/' || h === '') boot(); });
+window.addEventListener('hashchange', () => { const h = location.hash; if (S.user && S.perms.length) route(); else if (/^#\/(setup|invite|forgot|reset\/)/.test(h) || h === '#/' || h === '') boot(); });
 async function boot() {
   let st; try { st = await api('status'); } catch (e) { app.innerHTML = '<div class="boot err">' + esc(e.message) + '</div>'; return; }
   S.csrf = st.csrf || ''; S.user = st.user || null; S.perms = st.perms || [];
   const inv = location.hash.match(/^#\/invite\/([\w-]{20,})$/);
-  if (!S.user) { if (inv) return showInvite(inv[1]); if (location.hash === '#/setup' && st.setup_open) return showSetup(); return showLogin(st); }
+  const rst = location.hash.match(/^#\/reset\/([\w-]{40,60})$/);
+  if (!S.user) { if (inv) return showInvite(inv[1]); if (rst) return showReset(rst[1]); if (location.hash === '#/forgot') return showForgot(); if (location.hash === '#/setup' && st.setup_open) return showSetup(); return showLogin(st); }
   if (st.need === 'enroll') return showEnroll(); if (st.need === 'totp') return showTotp();
   shell(); route();
 }

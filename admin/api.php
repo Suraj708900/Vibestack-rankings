@@ -70,6 +70,51 @@ if ($act === 'accept-invite') {
   a_session_create($u, false, 'password'); a_json(200, ['ok' => true, 'need' => 'enroll']);
 }
 
+// ---------- forgot / reset password (added 2026-11-04). Never touches 2FA: after a reset the user must still pass TOTP (or enroll). ----------
+if ($act === 'forgot' || $act === 'reset') a_q('CREATE TABLE IF NOT EXISTS pw_resets (token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, created INTEGER NOT NULL, expires INTEGER NOT NULL, used INTEGER NOT NULL DEFAULT 0, ip TEXT NOT NULL DEFAULT \'\')');
+if ($act === 'forgot') {
+  $generic = ['ok' => true, 'message' => 'If that email belongs to an admin account, a reset link has been sent to it. The link expires in 30 minutes.'];
+  if (a_rate_limited('forgot:' . a_ip(), 5, 3600)) a_json(429, ['error' => 'Too many requests. Try again later.']);
+  $email = a_norm_email($in['email'] ?? ''); if (!a_valid_email($email)) a_json(422, ['error' => 'Enter a valid email.']);
+  if (a_rate_limited('forgot-e:' . hash('sha256', $email), 3, 3600)) { a_history($email, null, 'pw-forgot', 'rate_limited'); a_json(200, $generic); }
+  $u = a_user_by_email($email); $mail = null;
+  if ($u && !$u['disabled']) {
+    $now = a_now(); a_q('DELETE FROM pw_resets WHERE user_id=? OR expires<?', [$u['id'], $now - 86400]);
+    $tok = a_token(32); a_q('INSERT INTO pw_resets(token_hash,user_id,created,expires,ip) VALUES(?,?,?,?,?)', [hash('sha256', $tok), $u['id'], $now, $now + 1800, a_ip()]);
+    $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? '')); $base = in_array($host, ['aiuseflow.com', 'preview.aiuseflow.com'], true) ? 'https://' . $host : 'https://aiuseflow.com';
+    $link = $base . '/admin/#/reset/' . $tok;
+    $paras = ['Someone (hopefully you) asked to reset the password for the AIUseFlow Admin account ' . $u['email'] . '.', 'The link works once and expires in 30 minutes. Two-factor authentication is still required after the reset.', 'Request IP: ' . a_ip() . '. If this was not you, ignore this email and consider reviewing the audit log.'];
+    $mail = [$u, ['to' => $u['email'], 'subject' => 'AIUseFlow Admin: reset your password', 'kind' => 'admin-pw-reset', 'link' => $link, 'paras' => $paras]];
+    a_audit($u, 'password.reset_requested', 'ip ' . a_ip());
+  } else a_history($email, $u ? (int) $u['id'] : null, 'pw-forgot', $u ? 'disabled' : 'no_account');
+  ignore_user_abort(true); http_response_code(200); header('Content-Type: application/json; charset=utf-8'); echo json_encode($generic);
+  if (function_exists('litespeed_finish_request')) litespeed_finish_request(); elseif (function_exists('fastcgi_finish_request')) fastcgi_finish_request(); else flush();
+  if ($mail) { // reuse the site's Resend mailer (and its private config: MAIL_VIA_RESEND / MAIL_ALLOW_ONLY); fails safe when mail is off
+    $ok = false; $why = 'mailer missing';
+    try { $lib = a_site_root() . '/api/_lib.php'; $ml = a_site_root() . '/api/_mail.php';
+      if (is_file($lib) && is_file($ml)) { if (!defined('VS_API')) define('VS_API', 1); require_once $lib; require_once $ml;
+        $m = $mail[1]; $r = vs_send_mail(['to' => $m['to'], 'subject' => $m['subject'], 'kind' => $m['kind'], 'text' => vs_mail_text($m['paras'], ['Reset password', $m['link']]), 'html' => vs_mail_html('Reset your admin password', $m['paras'], ['Reset password', $m['link']])]);
+        $ok = !empty($r['ok']) && empty($r['skipped']); $why = $r['skipped'] ?? ($ok ? 'sent' : ('error ' . ($r['code'] ?? 0))); }
+    } catch (Throwable $e) { $why = 'exception'; error_log('aiuf-admin forgot mail: ' . $e->getMessage()); }
+    a_audit($mail[0], 'password.reset_email', $ok ? 'sent' : 'not sent: ' . $why);
+  }
+  exit;
+}
+if ($act === 'reset') {
+  if (a_rate_limited('reset:' . a_ip(), 10, 3600)) a_json(429, ['error' => 'Too many attempts. Try again later.']);
+  $tok = (string) ($in['token'] ?? ''); $pw = (string) ($in['password'] ?? ''); $bad = ['error' => 'This reset link is invalid or has expired. Request a new one.'];
+  if (!preg_match('/^[\w-]{40,60}$/', $tok)) a_json(410, $bad);
+  if ($e = a_pw_ok($pw)) a_json(422, ['error' => $e]);
+  $h = hash('sha256', $tok); $now = a_now();
+  if (a_q('UPDATE pw_resets SET used=1 WHERE token_hash=? AND used=0 AND expires>=?', [$h, $now])->rowCount() !== 1) { a_audit(null, 'password.reset_bad_token', 'ip ' . a_ip()); a_json(410, $bad); }
+  $u = a_user((int) a_q('SELECT user_id FROM pw_resets WHERE token_hash=?', [$h])->fetchColumn());
+  if (!$u || $u['disabled']) a_json(410, $bad);
+  a_q('UPDATE users SET pw_hash=?, failed=0, locked_until=0, updated=? WHERE id=?', [a_hash_pw($pw), $now, $u['id']]); // totp_* and recovery untouched
+  a_q('UPDATE sessions SET revoked=1 WHERE user_id=?', [$u['id']]); a_q('DELETE FROM pw_resets WHERE user_id=? AND token_hash<>?', [$u['id'], $h]);
+  a_audit($u, 'password.reset', 'via email link; all sessions revoked; 2FA unchanged'); a_history($u['email'], (int) $u['id'], 'pw-reset', 'ok');
+  a_cookie('', 0); a_json(200, ['ok' => true, 'message' => 'Password updated. Sign in with the new password; two-factor is still required.']);
+}
+
 // ---------- 2FA step (pending or full session) ----------
 $s = a_session(false); if (!$s) a_json(401, ['error' => 'Not signed in.']);
 if ($m === 'POST' && !a_csrf_ok($s)) { a_audit($s['user'], 'csrf.token_rejected', $act); a_json(403, ['error' => 'Security token missing or invalid. Reload the page.']); }
