@@ -18,7 +18,7 @@ date: 2026-11-05
 published_at: 2026-11-05T13:40:00+05:30
 author: Suraj Kumar
 ---
-**"AI chip stocks" covers very different businesses: Nvidia sells the AI computing platform, Qualcomm and Arm are trying to move from phones into data centres, Dell builds the servers, and Datadog sells software that monitors AI workloads.** This week's results show the split clearly: on 4 November 2026 Qualcomm missed on revenue as phone chips fell, Arm grew 27%, and Datadog beat but dropped because one AI customer cut usage.
+**"AI chip stocks" covers very different businesses: Nvidia sells the AI computing platform, Qualcomm and Arm are trying to move from phones into data centres, Dell builds the servers, and Datadog sells software that monitors AI workloads.** This week's results show the split clearly: on 4 November 2026 Qualcomm beat revenue estimates but its phone-chip sales missed and its guidance was weak, Arm grew 27%, and Datadog beat but dropped because one AI customer cut usage.
 
 > **Not financial advice.** This is an explainer of public company news. We do not recommend buying or selling any stock and give no price targets.
 
@@ -58,10 +58,12 @@ More picks in our [AI APIs category](/category/ai-apis.html) and the [Intel stoc
 Shares of companies that design, license or sell chips and systems for AI, such as Nvidia, Qualcomm, Arm and Dell. Software firms like Datadog are linked to AI demand but do not make chips.
 
 ### Why did Qualcomm stock fall?
-SiliconANGLE says revenue slightly missed estimates and guidance was soft as smartphone chip sales fell 26%.
+Its overall results beat estimates, but CNBC says handset chip sales fell 26% to $5.14 billion, below the $5.21 billion StreetAccount estimate, and its earnings forecast for the current quarter was weaker than expected.
 
 ### Why did Datadog fall after beating estimates?
 Its Q4 guidance assumes its largest AI customer cuts spending to its contractual minimum.
 
 ### Kya yeh investment advice hai?
 Nahin. Yeh sirf public news ka explainer hai. Invest karne se pehle khud research karein ya SEBI-registered advisor se baat karein.
+
+*Correction (5 Nov 2026): an earlier version said Qualcomm missed on revenue. Its Q4 FY26 revenue beat most estimates; what missed was handset chip revenue and the outlook.*
