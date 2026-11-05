@@ -7,7 +7,7 @@ async function email(o, link) {
   if (!key || !from) return { sent: false, reason: 'No verified Resend sending domain configured (RESEND_FROM).' };
   const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ from, to: [o.email], subject: `Your download: ${o.product_name} (order ${o.id})`,
-      text: `Hi ${o.name},\n\nThanks for your payment of ${o.currency} ${o.amount} for ${o.product_name}. Your download link (valid ${O.CFG.download_hours} hours):\n${link}\n\nOrder: ${o.id}\nQuestions? Reply to this email.\n\nVibeStack Rankings / Suraj Kamdev` }) });
+      text: `Hi ${o.name},\n\nThanks for your payment of ${o.currency} ${o.amount} for ${o.product_name}. Your download link (valid ${O.CFG.download_hours} hours):\n${link}\n\nOrder: ${o.id}\nQuestions? Reply to this email.\n\nVibeStack Rankings / Suraj Kumar` }) });
   return r.ok ? { sent: true } : { sent: false, reason: `Resend error ${r.status}` };
 }
 module.exports = async (req, res) => {
