@@ -3199,6 +3199,98 @@
     {
       "slug": "hi-gamma-export-powerpoint-google-slides-guide",
       "published": "2026-11-05T10:30:00+05:30"
+    },
+    {
+      "slug": "meta-acquires-conductor-ai-coding-agents",
+      "published": "2026-11-05T12:05:00+05:30"
+    },
+    {
+      "slug": "grok-api-watermark-november-7-claude-text-watermark",
+      "published": "2026-11-05T12:05:00+05:30"
+    },
+    {
+      "slug": "anthropic-ap-licensing-deal-claude-election",
+      "published": "2026-11-05T12:05:00+05:30"
+    },
+    {
+      "slug": "langfuse-ai-gateway-claude-code-codex-cost-tracking",
+      "published": "2026-11-05T12:30:00+05:30"
+    },
+    {
+      "slug": "hi-langfuse-ai-gateway-claude-code-codex-cost-tracking",
+      "published": "2026-11-05T12:30:00+05:30"
+    },
+    {
+      "slug": "iota-decide-4b-structured-decisions-guide",
+      "published": "2026-11-05T12:30:00+05:30"
+    },
+    {
+      "slug": "hi-iota-decide-4b-structured-decisions-guide",
+      "published": "2026-11-05T12:30:00+05:30"
+    },
+    {
+      "slug": "runway-dev-plugin-claude-code-codex-cursor-guide",
+      "published": "2026-11-05T12:30:00+05:30"
+    },
+    {
+      "slug": "hi-runway-dev-plugin-claude-code-codex-cursor-guide",
+      "published": "2026-11-05T12:30:00+05:30"
+    },
+    {
+      "slug": "github-copilot-jetbrains-air-cloud-tasks-guide",
+      "published": "2026-11-05T12:30:00+05:30"
+    },
+    {
+      "slug": "hi-github-copilot-jetbrains-air-cloud-tasks-guide",
+      "published": "2026-11-05T12:30:00+05:30"
+    },
+    {
+      "slug": "suno-midi-upload-create-guide",
+      "published": "2026-11-05T12:30:00+05:30"
+    },
+    {
+      "slug": "hi-suno-midi-upload-create-guide",
+      "published": "2026-11-05T12:30:00+05:30"
+    },
+    {
+      "slug": "figma-code-layers-agent-prototype-guide",
+      "published": "2026-11-05T12:30:00+05:30"
+    },
+    {
+      "slug": "hi-figma-code-layers-agent-prototype-guide",
+      "published": "2026-11-05T12:30:00+05:30"
+    },
+    {
+      "slug": "comfy-cloud-chatgpt-plugin-guide",
+      "published": "2026-11-05T12:30:00+05:30"
+    },
+    {
+      "slug": "hi-comfy-cloud-chatgpt-plugin-guide",
+      "published": "2026-11-05T12:30:00+05:30"
+    },
+    {
+      "slug": "oumi-faie-build-train-ai-agents-guide",
+      "published": "2026-11-05T12:30:00+05:30"
+    },
+    {
+      "slug": "hi-oumi-faie-build-train-ai-agents-guide",
+      "published": "2026-11-05T12:30:00+05:30"
+    },
+    {
+      "slug": "gemini-notebook-free-textbooks-study-guide-india",
+      "published": "2026-11-05T12:30:00+05:30"
+    },
+    {
+      "slug": "hi-gemini-notebook-free-textbooks-study-guide-india",
+      "published": "2026-11-05T12:30:00+05:30"
+    },
+    {
+      "slug": "lovable-agents-md-subfolders-project-memory-guide",
+      "published": "2026-11-05T12:30:00+05:30"
+    },
+    {
+      "slug": "hi-lovable-agents-md-subfolders-project-memory-guide",
+      "published": "2026-11-05T12:30:00+05:30"
     }
   ],
   "stories": [
@@ -5943,6 +6035,233 @@
         "gamma-export-powerpoint-google-slides-guide",
         "hi-gamma-export-powerpoint-google-slides-guide"
       ]
+    },
+    {
+      "key": "meta-conductor-acquisition-2026-11-04",
+      "country": "US",
+      "event_date": "2026-11-04",
+      "headline": "Meta acquires Conductor; Conductor Cloud shuts 20 Nov",
+      "sources": [
+        "https://www.conductor.build/announcement",
+        "https://techcrunch.com",
+        "https://www.axios.com",
+        "https://www.theverge.com"
+      ],
+      "posts": [
+        "meta-acquires-conductor-ai-coding-agents"
+      ]
+    },
+    {
+      "key": "grok-api-watermark-2026-11-07",
+      "country": "US",
+      "event_date": "2026-11-07",
+      "headline": "Grok API text watermark default from 7 Nov; Claude text watermarking rollout",
+      "sources": [
+        "https://docs.x.ai",
+        "https://support.claude.com",
+        "https://the-decoder.com"
+      ],
+      "posts": [
+        "grok-api-watermark-november-7-claude-text-watermark"
+      ]
+    },
+    {
+      "key": "anthropic-ap-licensing-2026-11-04",
+      "country": "US",
+      "event_date": "2026-11-04",
+      "headline": "Anthropic signs first content licensing deal with the AP",
+      "sources": [
+        "https://www.adweek.com",
+        "https://www.theverge.com"
+      ],
+      "posts": [
+        "anthropic-ap-licensing-deal-claude-election"
+      ]
+    },
+    {
+      "key": "langfuse-ai-gateway-claude-code-codex-cost-tracking-2026-11-05",
+      "country": "US",
+      "event_date": "2026-11-05",
+      "headline": "Langfuse AI Gateway: Track Claude Code and Codex Spend Per Developer",
+      "sources": [
+        "https://langfuse.com/changelog/2026-11-04-ai-gateway-public-beta",
+        "https://langfuse.com/integrations/developer-tools/claude-code-gateway",
+        "https://langfuse.com/integrations/developer-tools/codex-gateway",
+        "https://langfuse.com/docs/ai-gateway/concepts",
+        "https://langfuse.com/faq/all/ai-gateway-known-limitations",
+        "https://code.claude.com/docs/en/llm-gateway-connect"
+      ],
+      "posts": [
+        "langfuse-ai-gateway-claude-code-codex-cost-tracking",
+        "hi-langfuse-ai-gateway-claude-code-codex-cost-tracking"
+      ],
+      "cover": "us-VM_6EtTAfDQ",
+      "photo_credit": "Photo by Jakub Żerdzicki on Unsplash",
+      "photo_source": "https://unsplash.com/photos/stock-charts-are-displayed-on-multiple-screens-VM_6EtTAfDQ"
+    },
+    {
+      "key": "iota-decide-4b-structured-decisions-guide-2026-11-05",
+      "country": "US",
+      "event_date": "2026-11-05",
+      "headline": "IOTA Decide 4B: An Open-Weight Decision Model for Ticket Triage",
+      "sources": [
+        "https://huggingface.co/macrocosm-os/iota-decide-4b-v0.4",
+        "https://www.tao.media/macrocosmos-releases-iota-decide-4b-fine-tuned-across-16-distributed-gpus/",
+        "https://langfuse.com/faq/all/ai-gateway-known-limitations"
+      ],
+      "posts": [
+        "iota-decide-4b-structured-decisions-guide",
+        "hi-iota-decide-4b-structured-decisions-guide"
+      ],
+      "cover": "us-BeVGrXEktIk",
+      "photo_credit": "Photo by Petr Macháček on Unsplash",
+      "photo_source": "https://unsplash.com/photos/black-and-brown-headset-near-laptop-computer-BeVGrXEktIk"
+    },
+    {
+      "key": "runway-dev-plugin-claude-code-codex-cursor-guide-2026-11-05",
+      "country": "US",
+      "event_date": "2026-11-05",
+      "headline": "Runway Dev Plugin for Claude Code, Codex and Cursor: Install and First Tasks",
+      "sources": [
+        "https://docs.dev.runwayml.com/guides/plugin/",
+        "https://runway.com/news/developers/runway-dev-plugins-for-coding-agents"
+      ],
+      "posts": [
+        "runway-dev-plugin-claude-code-codex-cursor-guide",
+        "hi-runway-dev-plugin-claude-code-codex-cursor-guide"
+      ],
+      "cover": "us-pXNvEWIJNk4",
+      "photo_credit": "Photo by Billy Freeman on Unsplash",
+      "photo_source": "https://unsplash.com/photos/black-video-camera-on-tripod-pXNvEWIJNk4"
+    },
+    {
+      "key": "github-copilot-jetbrains-air-cloud-tasks-guide-2026-11-05",
+      "country": "US",
+      "event_date": "2026-11-05",
+      "headline": "GitHub Copilot in JetBrains Air: Local vs Cloud Tasks and What to Watch",
+      "sources": [
+        "https://github.blog/changelog/2026-11-03-github-copilot-is-now-available-in-jetbrains-air/",
+        "https://blog.jetbrains.com/air/2026/11/github-copilot-in-air/",
+        "https://www.jetbrains.com/help/air/run-tasks-in-cloud.html"
+      ],
+      "posts": [
+        "github-copilot-jetbrains-air-cloud-tasks-guide",
+        "hi-github-copilot-jetbrains-air-cloud-tasks-guide"
+      ],
+      "cover": "us-Im_cQ6hQo10",
+      "photo_credit": "Photo by Compagnons on Unsplash",
+      "photo_source": "https://unsplash.com/photos/people-coding-at-monitors-in-workspace-Im_cQ6hQo10"
+    },
+    {
+      "key": "suno-midi-upload-create-guide-2026-11-05",
+      "country": "US",
+      "event_date": "2026-11-05",
+      "headline": "Suno MIDI Upload: Turn a MIDI Melody into a Full Song (Step-by-Step)",
+      "sources": [
+        "https://help.suno.com/en/articles/14594177",
+        "https://suno.com/blog/MIDI-in-create",
+        "https://www.unite.ai/suno-adds-midi-file-uploads-for-ai-song-creation-in-create/"
+      ],
+      "posts": [
+        "suno-midi-upload-create-guide",
+        "hi-suno-midi-upload-create-guide"
+      ],
+      "cover": "us-k3heD_KwH0A",
+      "photo_credit": "Photo by James Stamler on Unsplash",
+      "photo_source": "https://unsplash.com/photos/flat-lay-photo-of-headphones-midi-keyboard-and-speaker-on-black-surface-k3heD_KwH0A"
+    },
+    {
+      "key": "figma-code-layers-agent-prototype-guide-2026-11-05",
+      "country": "US",
+      "event_date": "2026-11-05",
+      "headline": "Figma Code Layers After 4 November: Build Prototypes with the Agent and Budget Your AI Credits",
+      "sources": [
+        "https://help.figma.com/hc/en-us/articles/43663368947863-What-s-new-from-Config-India-2026",
+        "https://www.figma.com/blog/design-together-with-code-layers/",
+        "https://www.riseproductive.com/news/figma-code-layers-ai-credit-promotion-20261015"
+      ],
+      "posts": [
+        "figma-code-layers-agent-prototype-guide",
+        "hi-figma-code-layers-agent-prototype-guide"
+      ],
+      "cover": "us-hX10i1RGFHo",
+      "photo_credit": "Photo by laura adai on Unsplash",
+      "photo_source": "https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-laptop-and-papers-hX10i1RGFHo"
+    },
+    {
+      "key": "comfy-cloud-chatgpt-plugin-guide-2026-11-05",
+      "country": "US",
+      "event_date": "2026-11-05",
+      "headline": "Comfy Cloud in ChatGPT: Run ComfyUI Workflows from a Chat (Setup, Costs, Limits)",
+      "sources": [
+        "https://docs.comfy.org/agent-tools/mcp",
+        "https://docs.comfy.org/changelog",
+        "https://support.comfy.org/articles/4321955727-agent-tools-mcp-comfy-cloud-mcp",
+        "https://thereelstack.com/lab/comfy-cloud-chatgpt-plugin-comfyui-v0-44-prores-minimax-h3-nodes",
+        "https://pluginsradar.com/chatgpt/plugins/comfy-cloud-417a1c2b"
+      ],
+      "posts": [
+        "comfy-cloud-chatgpt-plugin-guide",
+        "hi-comfy-cloud-chatgpt-plugin-guide"
+      ],
+      "cover": "us-M2xI-GIy-gI",
+      "photo_credit": "Photo by Orlando García on Unsplash",
+      "photo_source": "https://unsplash.com/photos/creative-workspace-with-computer-speakers-microphone-and-framed-art-M2xI-GIy-gI"
+    },
+    {
+      "key": "oumi-faie-build-train-ai-agents-guide-2026-11-05",
+      "country": "US",
+      "event_date": "2026-11-05",
+      "headline": "Oumi FAiE: How to Build and Test a Tool-Using AI Agent Before It Reaches Production",
+      "sources": [
+        "https://docs.oumi.ai/guides/agents",
+        "https://docs.oumi.ai/guides/agents/build-an-agent.md",
+        "https://docs.oumi.ai/guides/harnesses.md",
+        "https://oumi.ai/product-launch/fall26",
+        "https://siliconangle.com/2026/11/04/oumis-frontier-ai-engineer-now-builds-ai-agents-and-retrains-the-models-behind-them/"
+      ],
+      "posts": [
+        "oumi-faie-build-train-ai-agents-guide",
+        "hi-oumi-faie-build-train-ai-agents-guide"
+      ],
+      "cover": "us-_0iV9LmPDn0",
+      "photo_credit": "Photo by Steve A Johnson on Unsplash",
+      "photo_source": "https://unsplash.com/photos/a-computer-circuit-board-with-a-brain-on-it-_0iV9LmPDn0"
+    },
+    {
+      "key": "gemini-notebook-free-textbooks-study-guide-india-2026-11-05",
+      "country": "US",
+      "event_date": "2026-11-05",
+      "headline": "Gemini Notebook Free Textbooks: How Students in India Can Study with Cited Answers",
+      "sources": [
+        "https://blog.google/innovation-and-ai/products/gemini-notebook/new-access-textbooks/",
+        "https://www.indiatoday.in/education-today/news/story/google-gemini-notebook-gets-free-textbooks-quizzes-and-study-guides-for-students-3028332-2026-10-30"
+      ],
+      "posts": [
+        "gemini-notebook-free-textbooks-study-guide-india",
+        "hi-gemini-notebook-free-textbooks-study-guide-india"
+      ],
+      "cover": "us-FHnnjk1Yj7Y",
+      "photo_credit": "Photo by Nick Morrison on Unsplash",
+      "photo_source": "https://unsplash.com/photos/macbook-pro-near-white-open-book-FHnnjk1Yj7Y"
+    },
+    {
+      "key": "lovable-agents-md-subfolders-project-memory-guide-2026-11-05",
+      "country": "US",
+      "event_date": "2026-11-05",
+      "headline": "Lovable AGENTS.md and Memory: How to Give Your App Builder Lasting Rules",
+      "sources": [
+        "https://docs.lovable.dev/changelog",
+        "https://docs.lovable.dev/features/memory",
+        "https://docs.lovable.dev/features/knowledge"
+      ],
+      "posts": [
+        "lovable-agents-md-subfolders-project-memory-guide",
+        "hi-lovable-agents-md-subfolders-project-memory-guide"
+      ],
+      "cover": "us-FCHlYvR5gJI",
+      "photo_credit": "Photo by Danial Igdery on Unsplash",
+      "photo_source": "https://unsplash.com/photos/man-programming-using-laptop-FCHlYvR5gJI"
     }
   ],
   "considered_not_used": [
@@ -7690,6 +8009,51 @@
       "date": "2026-11-05",
       "item": "Already covered 4 Nov: Tencent Hy4, FlashProve en/hi, CERT-In Mythos, Cathedral bug bounty, EKA-1/Dhir",
       "reason": "already live"
+    },
+    {
+      "date": "2026-11-05",
+      "item": "Applied Compute $350M round",
+      "reason": "single-source aggregator"
+    },
+    {
+      "date": "2026-11-05",
+      "item": "Phaze $8.75M, Kabilio EUR10M, Cowboy $5M seed rounds",
+      "reason": "too small"
+    },
+    {
+      "date": "2026-11-05",
+      "item": "Apple cutting employee AI budgets",
+      "reason": "single source (The Neuron)"
+    },
+    {
+      "date": "2026-11-05",
+      "item": "Xen / Claude VM-escape flaws",
+      "reason": "not enough independent sourcing"
+    },
+    {
+      "date": "2026-11-05",
+      "item": "Anthropic vault-particle research",
+      "reason": "science, not newsworthy for our audience"
+    },
+    {
+      "date": "2026-11-05",
+      "item": "CrowdStrike agentic emulation; OpenAI Daybreak Red on GovCloud",
+      "reason": "minor product items"
+    },
+    {
+      "date": "2026-11-05",
+      "item": "SpaceX 13GW, Qualcomm Cloud AI 100 Ultra, AMD/Taalas",
+      "reason": "hardware items, not uncovered-news priority"
+    },
+    {
+      "date": "2026-11-05",
+      "item": "Tencent Hy4, Pierre, TeraWulf, Nooks, FuriosaAI, Kimi K3.1, Traversal, Lazarus",
+      "reason": "already covered or logged earlier"
+    },
+    {
+      "date": "2026-11-05",
+      "item": "MeitY AI paper follow-up",
+      "reason": "still no post; follow-up pending"
     }
   ],
   "runs": [
@@ -8093,6 +8457,55 @@
       "status": "ok",
       "batch": "batch-2026-11-05b",
       "notes": "Publisher batch of 10 how-to posts (A news models, B coding agents, C creative tools). Meta trimmed on B EN. Fixed phone horizontal overflow by adding max-width:100% on SVG imgs. Feed/homepage Latest untouched. Credits via on-page only. Suraj: flush hCDN if stale without ?cb=."
+    },
+    {
+      "date": "2026-11-05",
+      "time": "12:05 IST",
+      "published": [
+        "meta-acquires-conductor-ai-coding-agents",
+        "grok-api-watermark-november-7-claude-text-watermark",
+        "anthropic-ap-licensing-deal-claude-election"
+      ],
+      "commit": "1df58eb",
+      "backup": "/workspace/aiuseflow-backups/blog-2026-11-05-1200/",
+      "deploy": "ssh tar (3 posts, 9 cover webps, patched blog/index.html + sitemap.xml)",
+      "sitemap_urls": 493,
+      "status": "ok, all 200",
+      "notes": "Keyword/competitor research: meta acquires conductor (Replicas/Superconductor alternatives pages are migration-only; gap=neutral explainer+timeline+checklist); grok api watermark (dev explainers MACCUS, NeoTeo, explainx, nextfor, TrueIQ, Presenc; gap=Grok vs Claude comparison+limits; did not target removal/detector intent); anthropic ap licensing deal (Adweek and Verge short; gap=known/unknown+builder implications). Hinglish autocomplete volume minimal. Covers Unsplash us-DtDlVpy-vvQ, us-eQ2Z9ay9Wws, us-Tzm3Oyu_6sk. Favicon links added manually. MeitY AI paper follow-up still pending."
+    },
+    {
+      "date": "2026-11-05",
+      "time": "12:30 IST",
+      "published": [
+        "langfuse-ai-gateway-claude-code-codex-cost-tracking",
+        "iota-decide-4b-structured-decisions-guide",
+        "runway-dev-plugin-claude-code-codex-cursor-guide",
+        "github-copilot-jetbrains-air-cloud-tasks-guide",
+        "suno-midi-upload-create-guide",
+        "figma-code-layers-agent-prototype-guide",
+        "comfy-cloud-chatgpt-plugin-guide",
+        "oumi-faie-build-train-ai-agents-guide",
+        "gemini-notebook-free-textbooks-study-guide-india",
+        "lovable-agents-md-subfolders-project-memory-guide"
+      ],
+      "hi_posts": [
+        "hi-langfuse-ai-gateway-claude-code-codex-cost-tracking",
+        "hi-iota-decide-4b-structured-decisions-guide",
+        "hi-runway-dev-plugin-claude-code-codex-cursor-guide",
+        "hi-github-copilot-jetbrains-air-cloud-tasks-guide",
+        "hi-suno-midi-upload-create-guide",
+        "hi-figma-code-layers-agent-prototype-guide",
+        "hi-comfy-cloud-chatgpt-plugin-guide",
+        "hi-oumi-faie-build-train-ai-agents-guide",
+        "hi-gemini-notebook-free-textbooks-study-guide-india",
+        "hi-lovable-agents-md-subfolders-project-memory-guide"
+      ],
+      "backup": "/workspace/aiuseflow-backups/blog-2026-11-05-batch10c-1227/",
+      "deploy": "SSH scp: 20 EN+HI posts, 20 SVGs, 21 photo webps (7 new Unsplash photos), blog/index.html, sitemap.xml; phone SVG max-width fix re-upload of 12 B/C post files",
+      "sitemap_urls": 513,
+      "status": "ok",
+      "batch": "batch-2026-11-05c",
+      "notes": "10 how-to posts. All 20 URLs 200; 390px mobile scrollWidth=390 on all 20 posts + blog index after fix (B and C SVG imgs lacked max-width:100%; fixed with inline style). 7 new Unsplash photos (VM_6EtTAfDQ, BeVGrXEktIk, Im_cQ6hQo10, pXNvEWIJNk4, M2xI-GIy-gI, hX10i1RGFHo, k3heD_KwH0A) need credits.html entries (needs Suraj OK); C posts reused already-credited live photos. Feed/homepage Latest untouched."
     }
   ]
 }
