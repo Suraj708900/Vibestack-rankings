@@ -17,6 +17,8 @@ schema_type: NewsArticle
 date: 2026-10-23
 author: Suraj Kumar
 published_at: 2026-10-23T16:18:00+05:30
+updated: 2026-11-03
+updated_at: 2026-11-03T14:30:00+05:30
 ---
 A new AI startup wants to take models out of the chat window and into the chemistry lab. **Warp Sciences**, co-founded by **Kevin Weil**, who until recently was OpenAI's Chief Product Officer and VP of Science, came out of stealth on **22 October 2026** with **$215 million** in funding, according to the company's [press release on Business Wire](https://www.businesswire.com/news/home/20261022200104/en/Warp-Sciences-Emerges-From-Stealth-With-%24215-Million-to-Build-U.S.-Chemistry-Services-for-Drug-Research).
 
@@ -56,6 +58,8 @@ What Warp has not shared yet is how much of its lab work is automated today, so 
 - [Business Wire: Warp Sciences Emerges From Stealth With $215 Million to Build U.S. Chemistry Services for Drug Research](https://www.businesswire.com/news/home/20261022200104/en/Warp-Sciences-Emerges-From-Stealth-With-%24215-Million-to-Build-U.S.-Chemistry-Services-for-Drug-Research)
 - [TechCrunch: Former OpenAI science lead launches Warp Science to automate wet labs with robots](https://techcrunch.com/2026/10/22/former-openai-science-lead-launches-warp-science-to-automate-wet-labs-with-robots/)
 - [Lightspeed: Why We're Backing Warp](https://lsvp.com/stories/why-were-backing-warp/)
+
+**Related reading:** [Hydrogen-1.0: Deep Principle's 753B Open-Weight Science Model](/blog/deep-principle-hydrogen-1-open-weight-science-model.html), [Microsoft MAI-DxO Science Diagnosis Study](/blog/microsoft-mai-dxo-science-diagnosis-study.html) and [&Truth Raises $70M for Formal Verification AI](/blog/andtruth-formal-verification-ai-funding.html).
 
 ## FAQ
 

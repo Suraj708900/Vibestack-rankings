@@ -9,6 +9,7 @@ cover_source: https://unsplash.com/photos/creative-workspace-with-computer-speak
 seo_title: Comfy Cloud in ChatGPT: Setup, Costs and Limits
 seo_description: Connect Comfy Cloud to ChatGPT or an MCP agent, see what is free and what needs a subscription, and when to use the cloud or local connection.
 schema_type: Article
+updated_at: 2026-11-05T14:30:00+05:30
 ---
 *Also available in Hindi: [यह लेख हिंदी में पढ़ें](/blog/hi-comfy-cloud-chatgpt-plugin-guide.html)*
 
@@ -64,6 +65,8 @@ Side note: Comfy's changelog lists ComfyUI v0.44.0 on 4 November 2026 with ProRe
 - [Agent tools & MCP (Comfy Cloud MCP), Comfy Org Knowledge Base](https://support.comfy.org/articles/4321955727-agent-tools-mcp-comfy-cloud-mcp)
 - [ComfyUI lands in ChatGPT, and v0.44 adds ProRes saving and MiniMax H3 edit nodes, The Reel Stack](https://thereelstack.com/lab/comfy-cloud-chatgpt-plugin-comfyui-v0-44-prores-minimax-h3-nodes)
 - [Comfy Cloud ChatGPT Plugin, PluginsRadar](https://pluginsradar.com/chatgpt/plugins/comfy-cloud-417a1c2b)
+
+**Related reading:** [Best AI Video Generators: Runway, Veo, Kling, HeyGen](/blog/best-ai-video-generators.html) and [Best MCP Servers for Claude Code (2026 Setup Guide)](/blog/best-mcp-servers-for-claude-code.html).
 
 ## FAQ
 

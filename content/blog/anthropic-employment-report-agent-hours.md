@@ -17,6 +17,8 @@ schema_type: NewsArticle
 date: 2026-10-18
 published_at: 2026-10-18T12:16:00+05:30
 author: Suraj Kumar
+updated: 2026-11-02
+updated_at: 2026-11-02T14:30:00+05:30
 ---
 On **16 October 2026**, Anthropic published [How employment is changing at Anthropic](https://www.anthropic.com/research/employment-at-anthropic), a report by its economics team that uses the company's own hiring records, agent telemetry, output data, surveys and 17 employee interviews. Anthropic argues that, because it has built its workflows around AI so heavily, it may be an early signal of how AI changes work elsewhere. [TechCrunch](https://techcrunch.com/2026/10/17/anthropic-says-its-workforce-has-become-less-junior-and-is-spending-more-time-in-meetings/) covered the report on 17 October.
 
@@ -64,6 +66,8 @@ TechCrunch also highlights that, based on calendar data, **meeting time per empl
 
 - [Anthropic: How employment is changing at Anthropic (16 October 2026)](https://www.anthropic.com/research/employment-at-anthropic)
 - [TechCrunch: Anthropic says its workforce has become less junior and is spending more time in meetings](https://techcrunch.com/2026/10/17/anthropic-says-its-workforce-has-become-less-junior-and-is-spending-more-time-in-meetings/)
+
+**Related reading:** [IIT Madras AI Jobs Study](/blog/iit-madras-ai-jobs-study.html), [China AI Employment Policy](/blog/china-ai-employment-policy.html) and [Anthropic IPO: What the S-1 Numbers Show](/blog/anthropic-ipo.html).
 
 ## FAQ
 

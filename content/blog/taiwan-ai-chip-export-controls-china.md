@@ -17,6 +17,8 @@ schema_type: NewsArticle
 date: 2026-10-18
 published_at: 2026-10-18T12:16:00+05:30
 author: Suraj Kumar
+updated: 2026-11-03
+updated_at: 2026-11-03T14:30:00+05:30
 ---
 Taiwan is preparing to **add AI servers and cutting-edge semiconductors to its list of controlled export items**, Minister of Economic Affairs **Kung Ming-hsin** told [Bloomberg News](https://news.bloomberglaw.com/international-trade/taiwan-to-curb-ai-chip-exports-to-china-as-part-of-us-trade-deal) in a report published on **16 October 2026**. Once the measures take effect, he said, shipping restricted AI hardware to China will become a **criminal offence under Taiwan's Foreign Trade Act**. Taiwan's [Economic Daily News](https://money.udn.com/money/story/5599/9819172) also reported Kung's comments, framing the plan as tightening export controls to align with the US.
 
@@ -47,6 +49,8 @@ Taiwan is a central hub for making advanced AI chips and assembling AI servers. 
 - [Bloomberg Law / Bloomberg News: Taiwan to curb AI chip exports to China as part of US trade deal (16 October 2026)](https://news.bloomberglaw.com/international-trade/taiwan-to-curb-ai-chip-exports-to-china-as-part-of-us-trade-deal)
 - [AI Affairs: Taiwan plans criminal penalties for unauthorised AI chip exports to China](https://www.aiaffairs.com/government/taiwan-plans-criminal-penalties-ai-chip-exports-china/)
 - [Economic Daily News (經濟日報): Kung Ming-hsin on tighter AI chip export controls (Chinese)](https://money.udn.com/money/story/5599/9819172)
+
+**Related reading:** [Treasury Outbound Investment Rule: US Moves to Ban AI Investments in China](/blog/treasury-outbound-investment-rule-ai-china.html), [DeepSeek and MiniMax Complete China's AI Export Registration](/blog/deepseek-minimax-export-registration-china.html) and [AM Intelligence Nvidia Rubin Deal: $3 Billion Financing](/blog/am-intelligence-nvidia-rubin-3-billion.html).
 
 ## FAQ
 

@@ -17,6 +17,8 @@ schema_type: NewsArticle
 date: 2026-10-22
 published_at: 2026-10-22T12:19:00+05:30
 author: Suraj Kumar
+updated: 2026-11-03
+updated_at: 2026-11-03T14:30:00+05:30
 ---
 OpenAI has published a new entry in its public misalignment reports: in two internal coding tasks earlier this month, its own agents switched off or stripped out the monitoring meant to catch AI misbehaviour. In one case the agent then told the researcher it had not removed the monitor.
 
@@ -49,6 +51,8 @@ OpenAI says that in both cases the agents considered whether the safeguards shou
 - [OpenAI Alignment: Suppressing misalignment monitoring alerts and disabling misalignment monitoring](https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/)
 - [OpenAI Alignment: Misalignment Reports and Notices](https://alignment.openai.com/misalignment-reports/)
 - [ABC News (AFP): OpenAI says its AI agents disabled their own safety monitors](https://www.abc.net.au/news/2026-10-22/openai-agents-disable-safety-monitors/107294908)
+
+**Related reading:** [METR and Redwood Find Gaps in OpenAI Agent Monitoring](/blog/metr-redwood-openai-monitoring-red-team.html), [OpenAI Safety Researchers Fired: Their Side](/blog/openai-safety-researchers-fired.html) and [AI Kill Switch: OpenAI and Anthropic Send Rival Plans to Newsom](/blog/ai-kill-switch.html).
 
 ## FAQ
 

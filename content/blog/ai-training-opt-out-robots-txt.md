@@ -12,11 +12,13 @@ cover_credit: Photo by FONG on Unsplash
 cover_source: https://unsplash.com/photos/a-computer-screen-with-a-bunch-of-text-on-it-NYcUkFJuxg0?utm_source=aiuseflow&utm_medium=referral
 cover_license: Unsplash License (free to use) https://unsplash.com/license
 seo_title: AI Training Opt-Out in robots.txt: New Shared Rule
-seo_description: AI training opt-out in robots.txt: OpenAI, Google, Microsoft and Anthropic will honour one __usage_ai-training rule. What to add, when it starts, its limits.
+seo_description: AI training opt-out in robots.txt: OpenAI, Google, Microsoft and Anthropic will honour one __usage_ai-training rule. What to add, when, and its limits.
 schema_type: NewsArticle
 date: 2026-10-31
 published_at: 2026-10-31T08:45:00+05:30
 author: Suraj Kumar
+updated: 2026-11-05
+updated_at: 2026-11-05T14:30:00+05:30
 ---
 A single **AI training opt-out in robots.txt** is coming. On 30 October 2026, OpenAI, Google, Microsoft and Anthropic said they will respect a shared robots.txt "policy token", `__usage_ai-training`, that lets a website tell all of them at once whether its pages may be used to train AI models. Until now, site owners had to block each company's crawler by name (GPTBot, Google-Extended, ClaudeBot and so on). Here is what was announced, the exact lines to add, when each company starts honouring it, and the limits you should know before you rely on it.
 
@@ -85,6 +87,8 @@ Since Google and Microsoft only start in 2027 and OpenAI in "the coming months",
 The number of AI crawlers keeps growing, and keeping a robots.txt list up to date by hand is a chore that most small sites never finish. A shared signal turns that into one line. Google also says the approach is consistent with the EU's Code of Practice for general-purpose AI models, which treats robots.txt as a main way to state machine-readable preferences. Japan's new [AI Principle Code](/blog/japan-ai-principle-code.html) asks AI firms to disclose how their crawlers treat such signals, and India's [DEPA for AI training](/blog/depa-for-ai-training.html) proposal tackles the consent question from the data side.
 
 For AIUseFlow readers who run their own sites, the practical step is small: decide whether you want your content used for model training, add the group, and keep it next to your existing bot rules. If your site is on shared hosting, `robots.txt` sits in the site root (for example `public_html`). Our guides on [free hosting for side projects](/blog/free-hosting-for-side-projects.html) and [deploying a vibe-coded app](/blog/how-to-deploy-a-vibe-coded-app.html) show where that root is on common hosts. Remember that opting out of training is not the same as opting out of AI search, which is where [ads in AI Mode](/blog/ads-in-ai-mode.html) and other traffic now come from.
+
+**Related reading:** [NYT Sues Brave: Complaint, Claims and What Builders Should Know](/blog/nyt-sues-brave-ai-scraping.html), [Elvis Presley Anthropic Lawsuit: 274 Songs, $41M Claim](/blog/elvis-presley-anthropic-lawsuit.html) and [OpenAI Training Pause Ends: Frontier AI Now Trains Offline](/blog/openai-training-pause-no-internet.html).
 
 ## FAQ
 

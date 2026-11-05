@@ -17,6 +17,8 @@ schema_type: NewsArticle
 date: 2026-10-22
 published_at: 2026-10-22T00:07:00+05:30
 author: Suraj Kumar
+updated: 2026-11-02
+updated_at: 2026-11-02T14:30:00+05:30
 ---
 On **20 October 2026**, the US Department of Homeland Security published a **notice of order in the Federal Register** (docket DHS-2026-0628) under the Federal Acquisition Supply Chain Security Act (FASCSA). It bars federal civilian agencies from buying DeepSeek products and orders them to remove DeepSeek from their IT systems.
 
@@ -50,6 +52,8 @@ BleepingComputer reports that DHS cited concerns about possible Chinese governme
 
 - [Federal Register: Notice of Order Regarding Exclusion and Removal of DeepSeek Products](https://www.federalregister.gov/documents/2026/10/20/2026-21447/notice-of-order-regarding-exclusion-and-removal-of-deepseek-products-from-federal-civilian-executive)
 - [BleepingComputer: DHS bans DeepSeek products across US federal civilian agencies](https://www.bleepingcomputer.com/news/security/dhs-bans-deepseek-products-across-us-federal-civilian-agencies/)
+
+**Related reading:** [DeepSeek Nears a $15B Funding Round](/blog/deepseek-15-billion-funding-round.html), [DeepSeek and MiniMax Clear China's AI Export Registration](/blog/deepseek-minimax-export-registration-china.html) and [Taiwan to Criminalise AI Chip Exports to China](/blog/taiwan-ai-chip-export-controls-china.html).
 
 ## FAQ
 

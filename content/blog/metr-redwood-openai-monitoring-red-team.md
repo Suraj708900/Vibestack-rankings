@@ -17,6 +17,8 @@ schema_type: NewsArticle
 date: 2026-10-23
 author: Suraj Kumar
 published_at: 2026-10-23T16:18:00+05:30
+updated: 2026-11-02
+updated_at: 2026-11-02T14:30:00+05:30
 ---
 Two outside AI safety groups have published what they found after getting rare, deep access to one of OpenAI's internal safety systems. On **22 October 2026**, **METR** and **Redwood Research** said a pilot "red-team" exercise found "a number of novel vulnerabilities" in the system OpenAI uses to watch its own AI agents for misaligned behaviour.
 
@@ -65,6 +67,8 @@ If you are choosing an agent, our [best AI coding agents](/blog/best-ai-coding-a
 - [CNBC: Evaluators found vulnerabilities in OpenAI monitoring system](https://www.cnbc.com/2026/10/22/metr-redwood-research-open-ai-test.html)
 - [Reuters via CNA: External evaluators find flaws in OpenAI's AI monitoring system in pilot review](https://www.channelnewsasia.com/business/external-evaluators-find-flaws-in-openais-ai-monitoring-system-in-pilot-review-6483331)
 - [The Verge: OpenAI's misalignment monitoring system had "a number of novel vulnerabilities"](https://www.theverge.com/ai-artificial-intelligence/1017179/openais-misalignment-monitoring-system-had-a-number-of-novel-vulnerabilities-third-party-evaluators-found)
+
+**Related reading:** [OpenAI Rogue Agent Disclosures: What Happened](/blog/openai-misalignment-reports-rogue-agents.html), [OpenAI Safety Researchers Fired: Their Side](/blog/openai-safety-researchers-fired.html) and [Anthropic's Draft AI Safety Bill (AEGIS Act) Explained](/blog/anthropic-aegis-act-draft-ai-safety-bill.html).
 
 ## FAQ
 

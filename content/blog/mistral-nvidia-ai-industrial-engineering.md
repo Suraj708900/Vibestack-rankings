@@ -17,6 +17,8 @@ schema_type: NewsArticle
 date: 2026-10-22
 published_at: 2026-10-22T12:19:00+05:30
 author: Suraj Kumar
+updated: 2026-11-03
+updated_at: 2026-11-03T14:30:00+05:30
 ---
 French AI company **Mistral** and **NVIDIA** announced on **21 October 2026** a collaboration to build AI-native workflows for industrial engineering, aimed at aerospace, automotive and semiconductor design. The headline promise is a set of public benchmarks and open datasets, but none has been released yet.
 
@@ -46,6 +48,8 @@ In [Mistral's announcement](https://mistral.ai/news/mistral-nvidia-ai-for-indust
 - [Mistral: Mistral Advances AI for Engineering with NVIDIA](https://mistral.ai/news/mistral-nvidia-ai-for-industrial-engineering/)
 - [NVIDIA Blog: Europe's Industrial Leaders Reinvent Engineering and Manufacturing With NVIDIA](https://blogs.nvidia.com/blog/europe-industrial-leaders-engineering-manufacturing/)
 - [The Decoder: Mistral and Nvidia want to speed up industrial design with physics AI](https://the-decoder.com/mistral-and-nvidia-want-to-speed-up-industrial-design-with-physics-ai/)
+
+**Related reading:** [Mistral Large 4 Open Weights: Specs, Price and License](/blog/mistral-large-4.html), [Nemotron 3.5 Bolt E4B: NVIDIA's 4GB Local Model](/blog/nvidia-nemotron-3-5-bolt-e4b.html) and [NVIDIA OpenShell Reference Architecture for AI Agents](/blog/nvidia-openshell-reference-architecture-agents.html).
 
 ## FAQ
 

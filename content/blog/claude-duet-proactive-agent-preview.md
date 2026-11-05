@@ -17,6 +17,8 @@ schema_type: NewsArticle
 date: 2026-10-22
 published_at: 2026-10-22T08:06:00+05:30
 author: Suraj Kumar
+updated: 2026-11-02
+updated_at: 2026-11-02T14:30:00+05:30
 ---
 On **21 October 2026**, Anthropic opened a research preview of **Claude Duet**, a separate app where Claude works as a proactive agent: it watches your connected apps, tells you what needs attention and keeps working in the background, but checks with you before acting on your behalf.
 
@@ -49,6 +51,8 @@ According to Anthropic's [help centre](https://support.claude.com/en/articles/17
 - [Claude Help Center: Get started with Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)
 - [CNBC: Anthropic announces preview of Claude Duet](https://www.cnbc.com/2026/10/21/anthropic-preview-of-claude-duet-personal-ai-agent-take-on-muse-dots.html)
 - [TestingCatalog: Claude Duet preview for US Pro and Max users](https://www.testingcatalog.com/claude-duet/)
+
+**Related reading:** [Claude Ultra Plan: Max 20x Renamed](/blog/claude-ultra-plan.html), [1Password for Agents](/blog/1password-for-agents.html) and [How to Automate Your Business with AI Agents](/blog/how-to-automate-your-business-with-ai-agents.html).
 
 ## FAQ
 

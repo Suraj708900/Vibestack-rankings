@@ -17,6 +17,8 @@ schema_type: NewsArticle
 date: 2026-10-22
 published_at: 2026-10-22T12:19:00+05:30
 author: Suraj Kumar
+updated: 2026-11-02
+updated_at: 2026-11-02T14:30:00+05:30
 ---
 Chinese AI lab **DeepSeek** has raised about **100 billion yuan (roughly US$15 billion)** in its latest round, one of the largest fundraisings in China's history, according to people familiar with the matter cited by Bloomberg and Reuters on **22 October 2026**. DeepSeek has not announced the round itself, and the terms are not final.
 
@@ -47,6 +49,8 @@ Chinese AI lab **DeepSeek** has raised about **100 billion yuan (roughly US$15 b
 - [The Straits Times (Bloomberg): DeepSeek raises US$15 billion in AI funding round](https://www.straitstimes.com/business/deepseek-raises-us15-billion-in-challenge-to-leading-us-labs)
 - [Boursorama (Reuters, French)](https://www.boursorama.com/bourse/actualites/deepseek-s-apprete-a-boucler-une-levee-de-fonds-de-15-milliards-de-dollars-pour-alimenter-la-course-a-l-ia-322cd32e82abd1431276083df709094d)
 - [Yonhap (Korean)](https://www.yna.co.kr/view/AKR20261022123100009)
+
+**Related reading:** [DeepSeek and MiniMax Clear China's AI Export Registration](/blog/deepseek-minimax-export-registration-china.html), [OpenAI Nears Up to $30B Raise at $1.25T Valuation](/blog/openai-30-billion-funding-1-25-trillion.html) and [Kling AI Funding Round Closes at About $3B](/blog/kling-ai-funding-round.html).
 
 ## FAQ
 

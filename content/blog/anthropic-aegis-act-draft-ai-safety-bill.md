@@ -17,6 +17,8 @@ schema_type: NewsArticle
 date: 2026-10-18
 published_at: 2026-10-18T12:16:00+05:30
 author: Suraj Kumar
+updated: 2026-11-02
+updated_at: 2026-11-02T14:30:00+05:30
 ---
 Anthropic has quietly given US lawmakers **its own draft federal AI safety bill**, [Politico](https://www.politico.com/news/2026/10/16/anthropic-ai-safety-01124654) first reported on **16 October 2026**. [Bloomberg News](https://news.bloomberglaw.com/artificial-intelligence/anthropic-pitches-ai-safety-bill-to-lawmakers-politico-says) followed, reporting that the proposal would let the government block a model only if it imminently risked killing or injuring more than 50 people or causing more than $1 billion in damage.
 
@@ -58,6 +60,8 @@ Based on AI Policy Landscape's summary of the text:
 - [Bloomberg Law / Bloomberg News: Anthropic pitches AI safety bill to lawmakers](https://news.bloomberglaw.com/artificial-intelligence/anthropic-pitches-ai-safety-bill-to-lawmakers-politico-says)
 - [AI Policy Landscape: Anthropic draft frontier AI bill summary](https://aipolicy.tech/proposals/anthropic-draft)
 - [Anthropic: Advanced AI Framework (June 2026, PDF)](https://www-cdn.anthropic.com/files/4zrzovbb/website/0a58d567024a8b448ff15158ebc3625328dfcc1f.pdf)
+
+**Related reading:** [AI Kill Switch: OpenAI and Anthropic Send Rival Plans to Newsom](/blog/ai-kill-switch.html), [METR and Redwood Find Gaps in OpenAI Agent Monitoring](/blog/metr-redwood-openai-monitoring-red-team.html) and [New AI Law in India: Consultation Paper Coming](/blog/new-ai-law-in-india-consultation-paper.html).
 
 ## FAQ
 

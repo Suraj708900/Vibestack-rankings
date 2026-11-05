@@ -9,6 +9,7 @@ cover_source: https://unsplash.com/photos/black-and-silver-microphone-on-black-t
 seo_title: Descript Filler Word Removal: Podcast Editing Guide
 seo_description: Remove ums and uhs in Descript without choppy cuts: which of the four removal options to pick, Edit for Clarity, Studio Sound, and how to undo safely.
 schema_type: Article
+updated_at: 2026-11-05T14:30:00+05:30
 ---
 *Also available in Hindi: [यह लेख हिंदी में पढ़ें](/blog/hi-descript-edit-podcast-by-text-remove-filler-words.html)*
 
@@ -66,6 +67,8 @@ Solo podcasters, interview shows and course creators who record in English get t
 - [Studio Sound, Descript Help Center](https://help.descript.com/effects-animations-transitions/studio-sound)
 - [Restore removed media, Descript Help Center](https://help.descript.com/script-editing/restore-removed-media)
 - [How to remove filler words from a video, slicecut](https://slicecut.io/guides/how-to-remove-filler-words-from-a-video/)
+
+**Related reading:** [ElevenLabs Dubbing: Dub a YouTube Video into Hindi](/blog/elevenlabs-dubbing-youtube-video-hindi.html) and [Nemotron 3.5 Transcribe: NVIDIA Open Speech-to-Text Model](/blog/nemotron-3-5-transcribe.html).
 
 ## FAQ
 

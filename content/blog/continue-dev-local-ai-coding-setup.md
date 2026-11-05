@@ -17,6 +17,7 @@ schema_type: Article
 date: 2026-11-05
 published_at: 2026-11-05T10:30:00+05:30
 author: Suraj Kumar
+updated_at: 2026-11-05T14:30:00+05:30
 ---
 *Also available in Hindi: [यह लेख हिंदी में पढ़ें](/blog/hi-continue-dev-local-ai-coding-setup.html)*
 
@@ -62,6 +63,8 @@ Use this path for Continue's UX with offline/private inference, or as an Apache-
 - [Continue docs: Running Continue without internet](https://docs.continue.dev/guides/running-continue-without-internet)
 - [Continue docs: Autocomplete with Ollama](https://docs.continue.dev/customize/deep-dives/autocomplete)
 - [VS Marketplace: Continue](https://marketplace.visualstudio.com/items?itemName=Continue.continue)
+
+**Related reading:** [Best Tools to Run LLMs Locally: Ollama, LM Studio](/blog/best-tools-to-run-llms-locally.html), [Best AI Code Editor 2026: Cursor, Windsurf, Copilot](/blog/best-ai-code-editor-2026.html), [Cline IDE Agent Guide: Install, Approve, Fix Bugs Safely](/blog/cline-vs-code-autonomous-agent-guide.html) and [9 Best Claude Code Alternatives (Free & Open Source)](/blog/claude-code-alternatives.html).
 
 ## FAQ
 

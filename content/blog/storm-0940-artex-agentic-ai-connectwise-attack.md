@@ -16,6 +16,8 @@ seo_description: Microsoft says China-aligned Storm-0940 used the ARTEX AI agent
 schema_type: NewsArticle
 date: 2026-10-23
 author: Suraj Kumar
+updated: 2026-11-03
+updated_at: 2026-11-03T14:30:00+05:30
 ---
 One of the clearest public examples so far of attackers using AI agents at scale has been laid out by Microsoft. In a [Microsoft Security blog post](https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/) published on **21 October 2026**, the company said a China-state aligned group it tracks as **Storm-0940** used **ARTEX**, an open-source "agentic AI penetration testing framework", to automate attacks on hundreds of organisations, and that the group was behind the recent compromise of **ConnectWise's Cloud Backup** service.
 
@@ -60,6 +62,8 @@ According to [The Record](https://therecord.media/china-cyber-connectwise-ai), A
 - [Microsoft Security Blog: AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise](https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/)
 - [The Record: Microsoft blames ConnectWise attacks on Chinese state hacker using ARTEX AI agents](https://therecord.media/china-cyber-connectwise-ai)
 - [CyberScoop: Microsoft pins ConnectWise supply-chain attack to China-state aligned threat group](https://cyberscoop.com/microsoft-attributes-connectwise-supply-chain-attack-china-storm-0940/)
+
+**Related reading:** [CERT-In Warns AI Agents Accessed Indian Firms' Live Systems](/blog/cert-in-ai-agents-advisory-india.html), [Anthropic Hacked? What Cathedral's AI Agents Reached](/blog/anthropic-hacked.html) and [1Password for Agents: Logins Without Seeing the Password](/blog/1password-for-agents.html).
 
 ## FAQ
 

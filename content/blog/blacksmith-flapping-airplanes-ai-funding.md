@@ -17,6 +17,8 @@ schema_type: NewsArticle
 date: 2026-10-22
 published_at: 2026-10-22T12:19:00+05:30
 author: Suraj Kumar
+updated: 2026-11-02
+updated_at: 2026-11-02T14:30:00+05:30
 ---
 Two big US funding rounds on **21 October 2026** point at the same pressure: AI is producing more code and burning more compute than today's infrastructure was built for.
 
@@ -48,6 +50,8 @@ In [its announcement](https://www.blacksmith.sh/blog/series-c), CI startup **Bla
 - [TechCrunch: Year-old AI lab Flapping Airplanes raises $1B at a $6B valuation](https://techcrunch.com/2026/10/21/year-old-ai-lab-flapping-airplanes-raises-1b-at-a-6b-valuation/)
 - [The Next Web: Flapping Airplanes is now worth $6B](https://thenextweb.com/news/flapping-airplanes-1b-6b-valuation)
 - [Quartz: Flapping Airplanes raised $1 billion](https://qz.com/flapping-airplanes-ai-startup-1-billion-funding-valuation-102126)
+
+**Related reading:** [DeepSeek Nears a $15B Funding Round](/blog/deepseek-15-billion-funding-round.html), [OpenAI Nears Up to $30B Raise at $1.25T Valuation](/blog/openai-30-billion-funding-1-25-trillion.html) and [Formal Verification AI: &Truth Raises $70M](/blog/andtruth-formal-verification-ai-funding.html).
 
 ## FAQ
 

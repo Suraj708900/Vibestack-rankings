@@ -16,6 +16,8 @@ seo_description: Microsoft's MAI-DxO scored 83% on hard NEJM cases vs 36% for ge
 schema_type: NewsArticle
 date: 2026-10-23
 author: Suraj Kumar
+updated: 2026-11-02
+updated_at: 2026-11-02T14:30:00+05:30
 ---
 Microsoft AI says its diagnostic system is now peer-reviewed. On **22 October 2026**, the company published a study in the journal *Science* reporting that **MAI-DxO**, its "Diagnostic Orchestrator", reached the right diagnosis far more often than generalist physicians on a set of difficult test cases. Microsoft AI chief Mustafa Suleyman called it a step toward "medical superintelligence", [TechCrunch reports](https://techcrunch.com/2026/10/22/microsofts-mustafa-suleyman-says-its-ai-outperforms-doctors-on-hard-cases-as-he-chases-medical-superintelligence/).
 
@@ -56,6 +58,8 @@ Microsoft also says one cost-focused configuration reached 81% on the hard cases
 - [TechCrunch: Mustafa Suleyman says its AI outperforms doctors on hard cases](https://techcrunch.com/2026/10/22/microsofts-mustafa-suleyman-says-its-ai-outperforms-doctors-on-hard-cases-as-he-chases-medical-superintelligence/)
 - [The Verge: Microsoft declares a step toward medical superintelligence](https://www.theverge.com/ai-artificial-intelligence/1016690/suleyman-microsoft-diagnostic-orchestrator-science-medical-superintelligence)
 - [Medical Economics: AI system outperforms physicians on diagnostic accuracy](https://www.medicaleconomics.com/view/ai-system-outperforms-physicians-on-diagnostic-accuracy-in-microsoft-study)
+
+**Related reading:** [AI Agent Performs Mouse Brain Surgery](/blog/ai-agent-mouse-brain-surgery.html), [Microsoft Copilot Harness: Foundry Pricing and Limits](/blog/microsoft-copilot-harness.html) and [Best AI Research Tools](/blog/best-ai-research-tools.html).
 
 ## FAQ
 

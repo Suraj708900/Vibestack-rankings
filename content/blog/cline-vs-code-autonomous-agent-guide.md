@@ -17,6 +17,7 @@ schema_type: Article
 date: 2026-11-05
 published_at: 2026-11-05T10:32:00+05:30
 author: Suraj Kumar
+updated_at: 2026-11-05T14:30:00+05:30
 ---
 *Also available in Hindi: [यह लेख हिंदी में पढ़ें](/blog/hi-cline-vs-code-autonomous-agent-guide.html)*
 
@@ -75,6 +76,8 @@ If you are comparing agents more broadly, see our guides on [Claude Code alterna
 - [Cline docs index (llms.txt)](https://docs.cline.bot/llms.txt)
 - [VS Marketplace: Cline (saoudrizwan.claude-dev)](https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev)
 - [cline.bot](https://cline.bot/)
+
+**Related reading:** [What Is a Coding Agent? How AI Coding Agents Work](/blog/what-is-a-coding-agent.html), [Prompt Tips for Coding Agents: Get Better AI Code](/blog/prompt-tips-for-coding-agents.html), [Continue.dev Local Ollama Setup After Cursor Acquisition](/blog/continue-dev-local-ai-coding-setup.html) and [Best Tools to Run LLMs Locally: Ollama, LM Studio](/blog/best-tools-to-run-llms-locally.html).
 
 ## FAQ
 

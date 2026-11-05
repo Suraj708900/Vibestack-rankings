@@ -17,6 +17,8 @@ schema_type: NewsArticle
 date: 2026-10-23
 author: Suraj Kumar
 published_at: 2026-10-23T16:18:00+05:30
+updated: 2026-11-03
+updated_at: 2026-11-03T14:30:00+05:30
 ---
 OpenAI is close to finalising another very large private funding round. On **22 October 2026**, [CNBC reported](https://www.cnbc.com/2026/10/22/openai-funding-round-uae-investors.html), citing people familiar with the deal, that the company is raising **up to $30 billion at a $1.25 trillion pre-money valuation**. OpenAI has not announced the round, and [TechCrunch](https://techcrunch.com/2026/10/22/openai-working-on-new-30b-raise-at-1-25t-valuation-ahead-of-ipo/) says the company declined to comment.
 
@@ -55,6 +57,8 @@ The money race is not just in the US: China's DeepSeek is reported by Bloomberg 
 - [CNBC: OpenAI nears funding round at $1.25T valuation led by UAE investors](https://www.cnbc.com/2026/10/22/openai-funding-round-uae-investors.html)
 - [TechCrunch: OpenAI working on new $30B raise at $1.25T valuation ahead of IPO](https://techcrunch.com/2026/10/22/openai-working-on-new-30b-raise-at-1-25t-valuation-ahead-of-ipo/)
 - [Bloomberg: OpenAI Shifts Value to $1.25 Trillion as Funding Talks Finalize](https://www.bloomberg.com/news/articles/2026-10-22/openai-shifts-value-to-1-25-trillion-as-funding-talks-finalize) (subscription)
+
+**Related reading:** [OpenAI Abu Dhabi Deals: Four Agreements](/blog/openai-abu-dhabi-deals.html), [Anthropic IPO: What the S-1 Numbers Show](/blog/anthropic-ipo.html) and [SpaceX $40 Billion GPU Debt and the Neocloud Shakeout](/blog/spacex-40-billion-gpu-debt.html).
 
 ## FAQ
 
