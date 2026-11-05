@@ -3291,6 +3291,98 @@
     {
       "slug": "hi-lovable-agents-md-subfolders-project-memory-guide",
       "published": "2026-11-05T12:30:00+05:30"
+    },
+    {
+      "run_at": "2026-11-05T13:40:00+05:30",
+      "type": "google-trends-seo",
+      "posts": [
+        "memory-chip-shortage-2027",
+        "tesla-autopilot-fsd-news",
+        "ai-chip-stocks-explained"
+      ],
+      "backup": "/workspace/aiuseflow-backups/blog-2026-11-05-1300-trends/",
+      "deploy": "SSH tar: 3 posts, blog/index.html, sitemap.xml (516 locs); covers already live",
+      "status": "ok"
+    },
+    {
+      "slug": "arcjet-himalia-1-prompt-injection-detection-guide",
+      "published": "2026-11-05T15:30:00+05:30"
+    },
+    {
+      "slug": "hi-arcjet-himalia-1-prompt-injection-detection-guide",
+      "published": "2026-11-05T15:30:00+05:30"
+    },
+    {
+      "slug": "github-copilot-xcode-public-preview-guide",
+      "published": "2026-11-05T15:30:00+05:30"
+    },
+    {
+      "slug": "hi-github-copilot-xcode-public-preview-guide",
+      "published": "2026-11-05T15:30:00+05:30"
+    },
+    {
+      "slug": "together-compiler-agent-driven-inference-guide",
+      "published": "2026-11-05T15:30:00+05:30"
+    },
+    {
+      "slug": "hi-together-compiler-agent-driven-inference-guide",
+      "published": "2026-11-05T15:30:00+05:30"
+    },
+    {
+      "slug": "open-webui-0-13-tabbed-workspace-upgrade-guide",
+      "published": "2026-11-05T15:30:00+05:30"
+    },
+    {
+      "slug": "hi-open-webui-0-13-tabbed-workspace-upgrade-guide",
+      "published": "2026-11-05T15:30:00+05:30"
+    },
+    {
+      "slug": "elevenlabs-sfx-v3-sound-effects-guide",
+      "published": "2026-11-05T15:30:00+05:30"
+    },
+    {
+      "slug": "hi-elevenlabs-sfx-v3-sound-effects-guide",
+      "published": "2026-11-05T15:30:00+05:30"
+    },
+    {
+      "slug": "kling-4-0-flash-open-to-everyone-guide",
+      "published": "2026-11-05T15:30:00+05:30"
+    },
+    {
+      "slug": "hi-kling-4-0-flash-open-to-everyone-guide",
+      "published": "2026-11-05T15:30:00+05:30"
+    },
+    {
+      "slug": "affinity-for-ipad-free-canva-guide",
+      "published": "2026-11-05T15:30:00+05:30"
+    },
+    {
+      "slug": "hi-affinity-for-ipad-free-canva-guide",
+      "published": "2026-11-05T15:30:00+05:30"
+    },
+    {
+      "slug": "framer-convert-agent-ab-test-country-triggers-guide",
+      "published": "2026-11-05T15:30:00+05:30"
+    },
+    {
+      "slug": "hi-framer-convert-agent-ab-test-country-triggers-guide",
+      "published": "2026-11-05T15:30:00+05:30"
+    },
+    {
+      "slug": "kiro-cli-3-v3-default-migration-guide",
+      "published": "2026-11-05T15:30:00+05:30"
+    },
+    {
+      "slug": "hi-kiro-cli-3-v3-default-migration-guide",
+      "published": "2026-11-05T15:30:00+05:30"
+    },
+    {
+      "slug": "google-ai-educator-series-india-teachers-free-training-guide",
+      "published": "2026-11-05T15:30:00+05:30"
+    },
+    {
+      "slug": "hi-google-ai-educator-series-india-teachers-free-training-guide",
+      "published": "2026-11-05T15:30:00+05:30"
     }
   ],
   "stories": [
@@ -6262,6 +6354,231 @@
       "cover": "us-FCHlYvR5gJI",
       "photo_credit": "Photo by Danial Igdery on Unsplash",
       "photo_source": "https://unsplash.com/photos/man-programming-using-laptop-FCHlYvR5gJI"
+    },
+    {
+      "key": "memory-shortage-2027-outlook-2026-11-03",
+      "country": "Global",
+      "sources": [
+        "https://www.investing.com/news/stock-market-news/citi-expects-continued-memory-undersupply-in-2027-4995860",
+        "https://www.trendforce.com/presscenter/news/20260929-13255.html",
+        "https://www.tomshardware.com/pc-components/dram/team-group-ceo-warns-memory-crisis-could-reach-point-where-even-money-cant-buy-goods-will-get-worse-next-year-with-no-downward-trend-in-price-whatsoever"
+      ],
+      "posts": [
+        "memory-chip-shortage-2027"
+      ]
+    },
+    {
+      "key": "tesla-fsd-rdw-rename-2026-11-03",
+      "country": "Netherlands/US/South Korea",
+      "sources": [
+        "https://www.rdw.nl/over-rdw/nieuws/2026/rdw-keurt-wijzigingen-aan-tesla-rijhulpsysteem-goed",
+        "https://electrek.co/2026/11/03/tesla-assisted-driving-rdw-speed-cap-10-percent-europe/",
+        "https://www.investing.com/news/stock-market-news/exclusivetesla-misled-south-korean-customers-about-automateddriving-tech-consumer-group-alleges-4996976"
+      ],
+      "posts": [
+        "tesla-autopilot-fsd-news"
+      ],
+      "follow_up": "EU TCMV vote, December 2026 earliest"
+    },
+    {
+      "key": "ai-chip-earnings-qcom-arm-ddog-2026-11-04",
+      "country": "US",
+      "sources": [
+        "https://s204.q4cdn.com/645488518/files/content_files/FY2026-4th-Quarter-Earnings-Presentation_Final.pdf",
+        "https://datadog.gcs-web.com/news-releases/news-release-details/datadog-announces-third-quarter-2026-financial-results",
+        "https://siliconangle.com/2026/11/04/qualcomms-stock-falls-on-revenue-miss-and-weak-guidance-arm-and-globalfoundries-do-little-better/"
+      ],
+      "posts": [
+        "ai-chip-stocks-explained"
+      ]
+    },
+    {
+      "key": "arcjet-himalia-1-2026-11-05",
+      "country": "US",
+      "event_date": "2026-11-05",
+      "headline": "Arcjet Himalia 1: What the New Prompt Injection Model Does and How to Test It",
+      "sources": [
+        "https://arcjet.com/blog/introducing-arcjets-custom-ai-security-models",
+        "https://docs.arcjet.com/prompt-injection/",
+        "https://docs.arcjet.com/ai-protection/prompt-injection/",
+        "https://daily.dev/posts/introducing-arcjet-s-custom-ai-security-models-5g7yp71wz"
+      ],
+      "posts": [
+        "arcjet-himalia-1-prompt-injection-detection-guide",
+        "hi-arcjet-himalia-1-prompt-injection-detection-guide"
+      ],
+      "cover": "us-0abEoDwUU-8",
+      "photo_credit": "Photo by Kedibone Isaac Makhumisane on Unsplash",
+      "photo_source": "https://unsplash.com/photos/a-closed-padlock-on-a-black-surface-0abEoDwUU-8"
+    },
+    {
+      "key": "github-copilot-xcode-coding-assistant-2026-11-04",
+      "country": "US",
+      "event_date": "2026-11-04",
+      "headline": "GitHub Copilot in Xcode's Coding Assistant: Public Preview Setup and Limits",
+      "sources": [
+        "https://github.blog/changelog/2026-11-04-github-copilot-is-now-available-in-xcodes-coding-assistant/",
+        "https://9to5mac.com/2026/11/03/xcode-27-3-adds-github-copilot-to-its-built-in-coding-assistant/",
+        "https://developer.apple.com/documentation/xcode/setting-up-coding-intelligence.md"
+      ],
+      "posts": [
+        "github-copilot-xcode-public-preview-guide",
+        "hi-github-copilot-xcode-public-preview-guide"
+      ],
+      "cover": "us-0l1QuxkBDUw",
+      "photo_credit": "Photo by Marcin Nowak on Unsplash",
+      "photo_source": "https://unsplash.com/photos/macbook-pro-0l1QuxkBDUw"
+    },
+    {
+      "key": "together-compiler-2026-11-05",
+      "country": "US",
+      "event_date": "2026-11-05",
+      "headline": "Together Compiler: How AI Agents Keep Inference Fast, and What the Numbers Mean",
+      "sources": [
+        "https://www.together.ai/blog/together-compiler-continuous-compilation-for-ai-inference",
+        "https://www.together.ai/blog/polymorphic-inference",
+        "https://www.marktechpost.com/2026/11/05/together-ai-together-compiler-continual-compilation-ai-inference/"
+      ],
+      "posts": [
+        "together-compiler-agent-driven-inference-guide",
+        "hi-together-compiler-agent-driven-inference-guide"
+      ],
+      "cover": "us-VHmBX7FnXw0",
+      "photo_credit": "Photo by Domaintechnik on Unsplash (credit link: https://www.domaintechnik.at/)",
+      "photo_source": "https://unsplash.com/photos/server-rack-with-blinking-green-lights-VHmBX7FnXw0"
+    },
+    {
+      "key": "open-webui-0-13-0-2026-11-03",
+      "country": "US",
+      "event_date": "2026-11-03",
+      "headline": "Open WebUI 0.13: Tabbed Workspace, Desktop and Browser Tabs, and a Safe Upgrade Checklist",
+      "sources": [
+        "https://github.com/open-webui/open-webui/releases/tag/v0.13.0",
+        "https://openwebui.com/blog/v0-13-0-your-model-gets-a-computer",
+        "https://onpremworld.com/en/news/2026-11-open-webui-0-13-tabbed-workspace"
+      ],
+      "posts": [
+        "open-webui-0-13-tabbed-workspace-upgrade-guide",
+        "hi-open-webui-0-13-tabbed-workspace-upgrade-guide"
+      ],
+      "cover": "us-0Z6gQ0p9hVI",
+      "photo_credit": "Photo by Liam Charmer on Unsplash",
+      "photo_source": "https://unsplash.com/photos/a-desk-with-two-monitors-and-a-laptop-0Z6gQ0p9hVI"
+    },
+    {
+      "key": "elevenlabs-sfx-v3-2026-10-29",
+      "country": "US",
+      "event_date": "2026-10-29",
+      "headline": "ElevenLabs SFX v3: How to Prompt Multi-Sound Effects and Move from v2",
+      "sources": [
+        "https://elevenlabs.io/blog/sound-effects-v3",
+        "https://elevenlabs.io/blog/sfx-v3-for-developers",
+        "https://elevenlabs.io/docs/overview/capabilities/sound-effects",
+        "https://opentools.ai/news/elevenlabs-sfx-v3-multi-sound-scene-brief-listening-access"
+      ],
+      "posts": [
+        "elevenlabs-sfx-v3-sound-effects-guide",
+        "hi-elevenlabs-sfx-v3-sound-effects-guide"
+      ],
+      "cover": "us-sdtnZ4LgbWk",
+      "photo_credit": "Photo by Adi Goldstein on Unsplash",
+      "photo_source": "https://unsplash.com/photos/close-up-photo-of-audio-mixer-sdtnZ4LgbWk"
+    },
+    {
+      "key": "kling-4-0-flash-ga-2026-11-04",
+      "country": "China",
+      "event_date": "2026-11-04",
+      "headline": "Kling 4.0 Flash vs Kling 4.0: Which to Use and What a Clip Really Costs",
+      "sources": [
+        "https://kling.ai/document-api/updates/api.md",
+        "https://kling.ai/document-api/pricing/base/video.md",
+        "https://thereelstack.com/lab/kling-4-0-flash-generally-available-api-mcp-plugins",
+        "https://m.jiemian.com/article/15295027.html",
+        "https://artrealmai.com/article/kling-4-0-flash-fully-available-web-api-plugins"
+      ],
+      "posts": [
+        "kling-4-0-flash-open-to-everyone-guide",
+        "hi-kling-4-0-flash-open-to-everyone-guide"
+      ],
+      "cover": "us-w3FkreIe4ho",
+      "photo_credit": "Photo by Jakob Owens on Unsplash",
+      "photo_source": "https://unsplash.com/photos/black-professional-video-camera-w3FkreIe4ho"
+    },
+    {
+      "key": "canva-affinity-for-ipad-2026-11-02",
+      "country": "US",
+      "event_date": "2026-11-02",
+      "headline": "Affinity for iPad (Free): One-File Workflow, What Is Paid and What Is Missing",
+      "sources": [
+        "https://www.canva.com/newsroom/news/affinity-for-ipad/",
+        "https://www.macrumors.com/2026/11/02/canva-free-affinity-app-ipad/",
+        "https://www.cgchannel.com/2026/11/free-tool-canva-launches-affinity-for-ipad/",
+        "https://www.redsharknews.com/affinity-ipad-free-design-app",
+        "https://www.thurrott.com/mobile/ipados/343432/affinity-comes-to-ipad"
+      ],
+      "posts": [
+        "affinity-for-ipad-free-canva-guide",
+        "hi-affinity-for-ipad-free-canva-guide"
+      ],
+      "cover": "us-JU5c0Hvu-wA",
+      "photo_credit": "Photo by Luiz Felipe on Unsplash",
+      "photo_source": "https://unsplash.com/photos/black-ipad-and-apple-pencil-JU5c0Hvu-wA"
+    },
+    {
+      "key": "framer-convert-agent-ab-test-2026-11-03",
+      "country": "Netherlands",
+      "event_date": "2026-11-03",
+      "headline": "Framer Convert + Agent: Run an A/B Test by Prompt and Add Country Triggers",
+      "sources": [
+        "https://www.framer.com/updates/convert-update",
+        "https://www.framer.com/updates/harness-2",
+        "https://www.framer.com/help/articles/how-to-run-an-a-b-test-on-your-framer-site/",
+        "https://theonly.bemosu.com/articles/framer-agent-convert-ab-tests-funnels/",
+        "https://artdirectiondaily.com/issues/2026-11-03-framer-split-test-which-half-won.html"
+      ],
+      "posts": [
+        "framer-convert-agent-ab-test-country-triggers-guide",
+        "hi-framer-convert-agent-ab-test-country-triggers-guide"
+      ],
+      "cover": "us-KNQUEQwTCY4",
+      "photo_credit": "Photo by Apex Virtual Education on Unsplash",
+      "photo_source": "https://unsplash.com/photos/woman-working-on-laptop-with-charts-and-graphs-KNQUEQwTCY4"
+    },
+    {
+      "key": "kiro-cli-3-0-v3-default-2026-11-03",
+      "country": "US",
+      "event_date": "2026-11-03",
+      "headline": "Kiro CLI 3.0 Migration Guide: V3 Is Now the Default, What Changes and How to Roll Back",
+      "sources": [
+        "https://kiro.dev/changelog/cli/",
+        "https://kiro.dev/docs/cli/v3/",
+        "https://acceptallhq.com/diff/2026-11-03-kiro-cli-3-0-v3-default-retires-classic/"
+      ],
+      "posts": [
+        "kiro-cli-3-v3-default-migration-guide",
+        "hi-kiro-cli-3-v3-default-migration-guide"
+      ],
+      "cover": "us-Gll-v69L8iA",
+      "photo_credit": "Photo by Artur Shamsutdinov on Unsplash",
+      "photo_source": "https://unsplash.com/photos/text-Gll-v69L8iA"
+    },
+    {
+      "key": "google-ai-educator-series-india-2026-11-03",
+      "country": "India",
+      "event_date": "2026-11-03",
+      "headline": "Google AI Educator Series for Indian Teachers: Free Self-Paced Gemini Training, Languages and Certificate",
+      "sources": [
+        "https://blog.google/products-and-platforms/products/education/google-ai-educator-series-global-expansion-november-2026/",
+        "https://edu.google.com/intl/ALL_in/learning-center/google-ai-educator-series/",
+        "https://education.economictimes.indiatimes.com/news/industry/google-expands-ai-teacher-training-to-bihar-mp-sikkim-80000-educators-trained-so-far/134982880"
+      ],
+      "posts": [
+        "google-ai-educator-series-india-teachers-free-training-guide",
+        "hi-google-ai-educator-series-india-teachers-free-training-guide"
+      ],
+      "cover": "us-erauug2J5fM",
+      "photo_credit": "Photo by jaikishan patel on Unsplash",
+      "photo_source": "https://unsplash.com/photos/boy-wearing-blue-dress-shirt-erauug2J5fM"
     }
   ],
   "considered_not_used": [
@@ -8054,6 +8371,66 @@
       "date": "2026-11-05",
       "item": "MeitY AI paper follow-up",
       "reason": "still no post; follow-up pending"
+    },
+    {
+      "date": "2026-11-05",
+      "item": "Vercel Security Review",
+      "reason": "official source returned 404; could not verify from a primary source"
+    },
+    {
+      "date": "2026-11-05",
+      "item": "CapCut 20.0",
+      "reason": "rumor only, no official release confirmation"
+    },
+    {
+      "date": "2026-11-05",
+      "item": "Pika H3 Flex",
+      "reason": "unverified (no official source found)"
+    },
+    {
+      "date": "2026-11-05",
+      "item": "Luma (new launch claim)",
+      "reason": "unverified (no official source found)"
+    },
+    {
+      "date": "2026-11-05",
+      "item": "Mistral Vibe /context command (v3.1.0)",
+      "reason": "drafted (mistral-vibe-context-command-token-budget-guide + hi-) but not published: thin sourcing (release notes plus docs only); 10-post cap reached"
+    },
+    {
+      "date": "2026-11-05",
+      "item": "Dropstone",
+      "reason": "unverified, no primary source"
+    },
+    {
+      "date": "2026-11-05",
+      "item": "Ideavo",
+      "reason": "unverified, no primary source"
+    },
+    {
+      "date": "2026-11-05",
+      "item": "Appy Pie",
+      "reason": "unverified, no primary source"
+    },
+    {
+      "date": "2026-11-05",
+      "item": "DamruVani",
+      "reason": "unverified, no primary source"
+    },
+    {
+      "date": "2026-11-05",
+      "item": "Vaani",
+      "reason": "unverified, no primary source"
+    },
+    {
+      "date": "2026-11-05",
+      "item": "3ai",
+      "reason": "unverified, no primary source"
+    },
+    {
+      "date": "2026-11-05",
+      "item": "Rokha",
+      "reason": "unverified, no primary source"
     }
   ],
   "runs": [
@@ -8506,6 +8883,40 @@
       "status": "ok",
       "batch": "batch-2026-11-05c",
       "notes": "10 how-to posts. All 20 URLs 200; 390px mobile scrollWidth=390 on all 20 posts + blog index after fix (B and C SVG imgs lacked max-width:100%; fixed with inline style). 7 new Unsplash photos (VM_6EtTAfDQ, BeVGrXEktIk, Im_cQ6hQo10, pXNvEWIJNk4, M2xI-GIy-gI, hX10i1RGFHo, k3heD_KwH0A) need credits.html entries (needs Suraj OK); C posts reused already-credited live photos. Feed/homepage Latest untouched."
+    },
+    {
+      "date": "2026-11-05",
+      "time": "15:30 IST",
+      "published": [
+        "arcjet-himalia-1-prompt-injection-detection-guide",
+        "github-copilot-xcode-public-preview-guide",
+        "together-compiler-agent-driven-inference-guide",
+        "open-webui-0-13-tabbed-workspace-upgrade-guide",
+        "elevenlabs-sfx-v3-sound-effects-guide",
+        "kling-4-0-flash-open-to-everyone-guide",
+        "affinity-for-ipad-free-canva-guide",
+        "framer-convert-agent-ab-test-country-triggers-guide",
+        "kiro-cli-3-v3-default-migration-guide",
+        "google-ai-educator-series-india-teachers-free-training-guide"
+      ],
+      "hi_posts": [
+        "hi-arcjet-himalia-1-prompt-injection-detection-guide",
+        "hi-github-copilot-xcode-public-preview-guide",
+        "hi-together-compiler-agent-driven-inference-guide",
+        "hi-open-webui-0-13-tabbed-workspace-upgrade-guide",
+        "hi-elevenlabs-sfx-v3-sound-effects-guide",
+        "hi-kling-4-0-flash-open-to-everyone-guide",
+        "hi-affinity-for-ipad-free-canva-guide",
+        "hi-framer-convert-agent-ab-test-country-triggers-guide",
+        "hi-kiro-cli-3-v3-default-migration-guide",
+        "hi-google-ai-educator-series-india-teachers-free-training-guide"
+      ],
+      "backup": "/workspace/aiuseflow-backups/blog-2026-11-05-batch10d-1530/",
+      "deploy": "SSH tar: 20 EN+HI posts, 20 SVGs, 30 photo webps (10 new Unsplash photos), blog/index.html, sitemap.xml; re-upload of 18 post files after 390px fix (SVG imgs max-width:100%, long inline code overflow-wrap)",
+      "sitemap_urls": 536,
+      "status": "ok",
+      "batch": "batch-2026-11-05d",
+      "notes": "10 posts (EN+HI). All 20 URLs, 50 images, /blog/, sitemap 200 with browser UA; 390px mobile scrollWidth=390 on all 20 posts + blog index after fix (first pass: SVG imgs lacked max-width and long inline code tokens overflowed; fixed inline). 10 new Unsplash photos need credits.html entries (needs Suraj OK). Mistral Vibe /context excluded (thin sourcing). Feed/homepage Latest untouched."
     }
   ]
 }
