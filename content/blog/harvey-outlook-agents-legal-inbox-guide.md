@@ -47,7 +47,7 @@ Full inbox search is optional and not on by default; your IT admin has to enable
 ![Checklist for rolling out Harvey agents in Outlook across a legal team](/img/blog/harvey-outlook-rollout-checklist.svg)
 *Suggested checklist by AIUseFlow. Illustration, not a screenshot.*
 
-The approval rule is a strong default, but firms still need to decide which Vaults agents may file into, who checks drafts for privileged content, and how ethical walls apply. Harvey says its upcoming two-way iManage sync, due in early access soon, will enforce the ethical-wall policies firms keep in iManage. Until then, check walls manually.
+The approval rule is a strong default, but firms still need to decide which Vaults agents may file into, who checks drafts for privileged content, and how ethical walls apply. Harvey already enforces ethical walls synced from iManage Security Policy Manager; that enforcement has been generally available since 29 Oct 2026. The upcoming two-way iManage sync will also send finished work back to iManage.
 
 ## Also announced, not yet generally available
 
@@ -60,6 +60,7 @@ For broader context, read [how to automate your business with AI agents](/blog/h
 - [Announcements From Harvey FORUM Chicago, Harvey (5 Nov 2026)](https://www.harvey.ai/blog/forum-chicago-product-announcements)
 - [The New Harvey for Outlook, Harvey](https://www.harvey.ai/blog/the-new-harvey-for-outlook)
 - [Harvey Previews Litigation Fact Graph and Launches Outlook Agents, LegalTech.ca (5 Nov 2026)](https://legaltech.ca/2026/11/05/harvey-litigation-fact-graph-outlook-agents/)
+- [Extend Your Firm's Ethical Walls Into Harvey With iManage, Harvey (29 Oct 2026)](https://www.harvey.ai/blog/ethical-walls-harvey-imanage)
 
 ## FAQ
 

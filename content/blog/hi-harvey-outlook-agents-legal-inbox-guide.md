@@ -47,7 +47,7 @@ LegalTech.ca के अनुसार Harvey के Agent Builder में ब
 ![लीगल टीम में Outlook के Harvey एजेंट लागू करने की चेकलिस्ट](/img/blog/harvey-outlook-rollout-checklist.svg)
 *AIUseFlow की सुझाई चेकलिस्ट। इलस्ट्रेशन, स्क्रीनशॉट नहीं।*
 
-मंज़ूरी का नियम अच्छा डिफ़ॉल्ट है, फिर भी फ़र्म को तय करना होगा कि एजेंट किन Vaults में फ़ाइल करें, privileged कंटेंट के लिए ड्राफ़्ट कौन जाँचे, और ethical walls कैसे लागू हों। Harvey के अनुसार जल्द early access में आने वाला दो-तरफ़ा iManage sync, iManage की ethical-wall नीतियाँ लागू करेगा। तब तक walls हाथ से जाँचें।
+मंज़ूरी का नियम अच्छा डिफ़ॉल्ट है, फिर भी फ़र्म को तय करना होगा कि एजेंट किन Vaults में फ़ाइल करें, privileged कंटेंट के लिए ड्राफ़्ट कौन जाँचे, और ethical walls कैसे लागू हों। Harvey पहले से iManage Security Policy Manager से सिंक की गई ethical walls लागू करता है; यह क्षमता 29 अक्टूबर 2026 से सबके लिए उपलब्ध है। आने वाला दो-तरफ़ा iManage sync पूरा हुआ काम iManage में वापस भी भेजेगा।
 
 ## और घोषणाएँ, जो अभी सबके लिए नहीं
 
@@ -60,6 +60,7 @@ Harvey ने litigation fact graph का preview दिखाया, जो �
 - [Announcements From Harvey FORUM Chicago, Harvey (5 Nov 2026)](https://www.harvey.ai/blog/forum-chicago-product-announcements)
 - [The New Harvey for Outlook, Harvey](https://www.harvey.ai/blog/the-new-harvey-for-outlook)
 - [Harvey Previews Litigation Fact Graph and Launches Outlook Agents, LegalTech.ca (5 Nov 2026)](https://legaltech.ca/2026/11/05/harvey-litigation-fact-graph-outlook-agents/)
+- [Extend Your Firm's Ethical Walls Into Harvey With iManage, Harvey (29 Oct 2026)](https://www.harvey.ai/blog/ethical-walls-harvey-imanage)
 
 ## FAQ
 
