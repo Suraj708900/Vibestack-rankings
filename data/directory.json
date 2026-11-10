@@ -28085,6 +28085,294 @@
     "list_id": "Y8JGG",
     "checked": "2026-11-03"
    }
+  },
+  {
+   "name": "Wren by Seldon",
+   "slug": "seldon-wren",
+   "url": "https://www.seldon.com/products/wren",
+   "department": "developer-tools",
+   "description": "Wren runs plain-English tests in parallel and uses Seldon's behavioral models to discover test cases your suite is missing, with recorded steps to reproduce each failure.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/seldon-wren.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-11-10",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "no",
+    "url": "https://www.seldon.com/pricing",
+    "checked": "2026-11-10",
+    "starting_price": "$3 /test run",
+    "amount": 3.0,
+    "currency": "USD",
+    "period": "usage"
+   },
+   "key_features": [
+    "Describe a test in a sentence or two of plain English, including where to start and what success looks like, instead of writing a browser script",
+    "AI agents run the tests in parallel and choose their next step from what they see, so a single workflow can reveal cases you never wrote, such as a double click that adds two items to a cart",
+    "Every run is recorded step by step, with evidence and the steps to reproduce each failure",
+    "Suites can run from the command line or in CI, whether the code was written by your team or by a coding agent",
+    "An MCP server is available, according to the company's Product Hunt listing"
+   ],
+   "key_features_source": "https://www.seldon.com/products/wren",
+   "overview": [
+    "Wren is a QA testing product from Seldon, a company that builds behavioral simulation models. Instead of writing an end-to-end test script step by step, you describe the task and the result you expect in plain English, the way you would explain it to a teammate. Wren's agents then run the test in a real browser, in parallel, and Seldon's behavioral models guide what each agent tries next. Because the agents act more like real customers, for example going back halfway through checkout or retrying a failed payment, one workflow can turn up test cases that a scripted suite never covered. Each run is recorded, so you can replay what the agent did and get the steps to reproduce a failure. Wren went public on Product Hunt on 9 Nov 2026. As with any AI tester, check whether a failure came from your product or from the agent before filing it.",
+    "Pricing, as stated on the official pricing page and checked on 10 Nov 2026: Wren costs $3 per completed test run, in US dollars, with model usage, browser execution, findings and recorded evidence included and no seat fees or separate token charges. One run is one test case executed once in one browser and environment, so a suite of 10 cases run once is 10 runs ($30). Your first 10 completed runs are free, with one allowance per workspace. Runs that fail because of an agent or platform problem are not charged. Volume and enterprise pricing is by conversation. Seldon's other products, Finch (product research) and Rook (government only), have custom pricing.",
+    "Best for: engineering and QA teams, and solo builders shipping code written with coding agents, who want end-to-end tests without maintaining long scripts and who prefer paying per run over a monthly plan."
+   ],
+   "see_also": [
+    [
+     "Testifly",
+     "/t/testifly.html"
+    ],
+    [
+     "Claude Code",
+     "/t/claude-code.html"
+    ],
+    [
+     "Cursor",
+     "/t/cursor.html"
+    ],
+    [
+     "Vibe coding security checklist",
+     "/blog/vibe-coding-security-checklist.html"
+    ],
+    [
+     "All developer tools",
+     "/directory/developer-tools.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "seldon.com",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-11-10"
+   }
+  },
+  {
+   "name": "OpenRing",
+   "slug": "openring",
+   "url": "https://github.com/elifalanrocha/openring",
+   "department": "audio-voice",
+   "description": "Open-source, self-hosted voice AI agents with a Vapi-compatible API. Bring your own keys or run fully local and free (Whisper, Ollama, Kokoro), with no per-minute platform fee.",
+   "description_source": "official GitHub description",
+   "logo": "/assets/logos/openring.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-11-10",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "github_url": "https://github.com/elifalanrocha/openring",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://github.com/elifalanrocha/openring",
+    "checked": "2026-11-10"
+   },
+   "key_features": [
+    "Runs on your own computer or server with one command (npx openring, Node.js 18 or later); the dashboard opens at localhost:8000",
+    "Speaks the same assistant JSON, provider names, tool calls and webhooks as Vapi, so a Vapi client can move by changing its base URL, and an Import button copies an account",
+    "No platform fee: you pay your speech, model, voice and phone providers directly, or use the free local stack of Whisper, Ollama and Kokoro",
+    "Phone calls on Twilio, with Telnyx, Plivo, Vonage, Genesys and SIP trunks marked beta, plus outbound campaigns, model fallback routes and cost per call",
+    "Keys, calls and transcripts stay on your machine, with no telemetry, according to the project"
+   ],
+   "key_features_source": "https://github.com/elifalanrocha/openring",
+   "github": {
+    "repo": "https://github.com/elifalanrocha/openring",
+    "stars": 16,
+    "last_push": "2026-11-09",
+    "license": "MIT",
+    "archived": false,
+    "checked": "2026-11-10"
+   },
+   "badges": [
+    "Open source",
+    "Actively maintained"
+   ],
+   "overview": [
+    "OpenRing is an open-source platform for building voice AI agents that answer and make phone calls, which you run yourself instead of paying a hosted service. Hosted voice platforms charge a fee for every minute of every call on top of the cost of speech-to-text, the language model, the voice and the phone line; OpenRing does the same job on your own machine with your own provider keys. You start it with npx openring, choose a password, connect providers (for example Deepgram for speech and a model such as Groq or one through OpenRouter), create an assistant with a greeting, instructions, a model and a voice, and test it with your microphone before giving it a phone number. It also speaks Vapi's API format, so existing Vapi assistants can be moved over. The project was shared on Hacker News in early November 2026.",
+    "Pricing, checked on the official GitHub repository on 10 Nov 2026: OpenRing is free and open source under the MIT licence, with no platform fee. Your costs are whatever your chosen providers charge (speech-to-text, model, voice and phone line), or nothing for a fully local setup with Whisper, Ollama and the built-in Kokoro voice. The project accepts voluntary donations. Be aware of its own stated limits: only Twilio had taken real calls at launch, other carriers are beta, and a fully local voice on a laptop CPU is slow.",
+    "Best for: developers and small businesses who want AI phone agents without per-minute platform fees, teams moving off Vapi, and anyone who needs call data and transcripts kept on their own server. You run the server yourself, including its uptime and any compliance work."
+   ],
+   "see_also": [
+    [
+     "Vapi",
+     "/t/vapi.html"
+    ],
+    [
+     "Deepgram",
+     "/t/deepgram.html"
+    ],
+    [
+     "ElevenLabs",
+     "/t/elevenlabs.html"
+    ],
+    [
+     "Ollama",
+     "/t/ollama.html"
+    ],
+    [
+     "Best AI voice tools",
+     "/blog/best-ai-voice-tools.html"
+    ],
+    [
+     "All audio & voice tools",
+     "/directory/audio-voice.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "github.com/elifalanrocha/openring",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-11-10"
+   }
+  },
+  {
+   "name": "Almanzor Ask",
+   "slug": "almanzor",
+   "url": "https://almanzor.cloud/",
+   "department": "chatbots",
+   "description": "Almanzor Ask turns your docs or your website into an assistant that answers from your content, cites the page and says when it doesn't know.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/almanzor.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-11-10",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "no",
+    "url": "https://almanzor.cloud/pricing",
+    "checked": "2026-11-10",
+    "starting_price": "€49 /month",
+    "amount": 49.0,
+    "currency": "EUR",
+    "period": "month"
+   },
+   "key_features": [
+    "Paste your docs or website URL and it reads up to 60 pages per import, plus Markdown, text or PDF files, and builds an assistant",
+    "Answers only from your content, links the page each answer came from, and says it doesn't know when the answer isn't there",
+    "Publish it as a website widget, a WordPress plugin, a link or QR code, or a REST API",
+    "Every public assistant on Starter and up gets a read-only docs MCP server, so users' coding agents in Cursor, Claude Code, Codex or VS Code can search your docs",
+    "A gap report collects the questions it couldn't answer, so you know which pages your docs are missing"
+   ],
+   "key_features_source": "https://almanzor.cloud/docs",
+   "overview": [
+    "Almanzor Ask builds an AI assistant from your own content. You paste the URL of your documentation or website, and it reads the pages, indexes them and publishes an assistant in about a minute, according to its docs. The assistant answers only from what you gave it, links the page it used for each answer, and replies that it doesn't know when your content has no answer, instead of guessing. You can add it to your site as an Ask AI widget, install it through a WordPress plugin, share it as a link or QR code, or call it through a REST API. For technical documentation it also publishes a read-only MCP server, so developers can plug your docs into their coding agents. It was featured on Product Hunt on 9 Nov 2026.",
+    "Pricing, as stated on the official pricing page and checked on 10 Nov 2026, in euros: a 14-day free trial includes everything in Starter with no card needed. Starter is €49 a month for 2,000 conversations, 1 active assistant, 15 knowledge sources (25 MB), the docs MCP, REST API, gap report, 30-day history and 2 team members. Pro is €149 a month for 8,000 conversations, 3 assistants, 100 sources (150 MB), full analytics and 90-day history. Without a plan after the trial, the assistant pauses and nothing is deleted. Automatic re-sync of changed docs isn't available yet; you re-import instead.",
+    "Best for: software companies that want an Ask AI box and an MCP server for their docs, and small businesses such as clinics, shops and agencies that want a website assistant that only answers from their own pages."
+   ],
+   "see_also": [
+    [
+     "Chatbase",
+     "/t/chatbase.html"
+    ],
+    [
+     "Mintlify",
+     "/t/mintlify.html"
+    ],
+    [
+     "MCP explained",
+     "/blog/mcp-explained.html"
+    ],
+    [
+     "AI chatbot cost for a website",
+     "/blog/ai-chatbot-cost-for-website.html"
+    ],
+    [
+     "Best AI customer support agents",
+     "/blog/best-ai-customer-support-agents.html"
+    ],
+    [
+     "All chatbots",
+     "/directory/chatbots.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "almanzor.cloud",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-11-10"
+   }
+  },
+  {
+   "name": "ProtoMap",
+   "slug": "protomap",
+   "url": "https://protomap.ai/",
+   "department": "developer-tools",
+   "description": "ProtoMap is a context engine and model harness for gRPC and Protobuf. AI agents query it over MCP instead of grepping, to see which services, APIs and fields depend on each other.",
+   "description_source": "official meta description",
+   "logo": "/assets/logos/protomap.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-11-10",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "github_url": "https://github.com/hounddogai/protomap",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://hounddog.ai/pricing/",
+    "checked": "2026-11-10",
+    "price_note_label": "Paid plan",
+    "price_note": "Enterprise (cloud or on-prem) is custom; contact HoundDog.ai for pricing"
+   },
+   "key_features": [
+    "Scans your source code and builds a deterministic map of every gRPC service, protobuf message and field, updated with every commit, with no AI tokens used for the scan",
+    "Coding agents such as Claude Code, Codex and Antigravity query the map through an MCP server instead of searching the code repository by repository",
+    "Shows the blast radius of a change: callers, callees and call sites across services, plus unused RPCs",
+    "Free local scanner and self-hosted web platform you install from GitHub with Docker",
+    "Enterprise plan keeps the graph fresh across every repository, with CI scans on pull requests and GitHub, Bitbucket and GitLab integrations"
+   ],
+   "key_features_source": "https://protomap.ai/",
+   "overview": [
+    "ProtoMap, from the code-analysis company HoundDog.ai, helps engineers and AI coding agents understand how services, APIs and data fields depend on each other in large codebases built on gRPC and Protobuf. It scans the source code and keeps an organization-wide map of every service, message and field, refreshed with each commit. Instead of having a coding agent search through many repositories to work out what a change will break, you connect ProtoMap's MCP server and the agent asks the map directly. The company says this uses 13 times fewer tokens and answers 7.7 times faster on its own benchmarks; these are company-reported results, not independent tests. GraphQL and REST support is listed as coming soon. It launched on 9 Nov 2026.",
+    "Pricing, as stated on the official HoundDog.ai pricing page and checked on 10 Nov 2026: the ProtoMap Local Scanner is free; you run it on your machine and plug it into any MCP-compatible agent, and it is installed from the company's GitHub repository (it needs Docker, about 4 GB of RAM and 20 GB of disk, per its setup guide). The Enterprise plan, in the cloud or on-premises, has custom pricing on request and adds centralized, continuously updated context across all repositories.",
+    "Best for: engineering teams that run many gRPC and Protobuf services across monorepos or microservices and use AI coding agents to plan or make changes. It is not useful for projects that don't use gRPC yet."
+   ],
+   "see_also": [
+    [
+     "Claude Code",
+     "/t/claude-code.html"
+    ],
+    [
+     "Greptile",
+     "/t/greptile.html"
+    ],
+    [
+     "CodeRabbit",
+     "/t/coderabbit.html"
+    ],
+    [
+     "MCP explained",
+     "/blog/mcp-explained.html"
+    ],
+    [
+     "Best MCP servers for Cursor",
+     "/blog/best-mcp-servers-for-cursor.html"
+    ],
+    [
+     "All developer tools",
+     "/directory/developer-tools.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "protomap.ai",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-11-10"
+   }
   }
  ],
  "aliases": {

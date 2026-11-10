@@ -3162,5 +3162,21 @@
 "testifly": {
 "kind": "og",
 "src": "https://testifly.dev/og-signup.png"
+},
+"seldon-wren": {
+"kind": "og",
+"src": "https://www.seldon.com/social/products-wren"
+},
+"openring": {
+"kind": "og",
+"src": "https://opengraph.githubassets.com/1/elifalanrocha/openring"
+},
+"almanzor": {
+"kind": "og",
+"src": "https://almanzor.cloud/og.png"
+},
+"protomap": {
+"kind": "og",
+"src": "https://protomap.ai/og.png"
 }
 }
