@@ -9,6 +9,8 @@ cover_source: https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-lapt
 seo_title: Figma Code Layers Guide: Prototype with the Agent
 seo_description: Start a Figma code layer, iterate with the agent, extract designs, push to GitHub, and plan for AI credits now that the free period ended on 4 Nov 2026.
 schema_type: Article
+updated: 2026-11-10
+updated_at: 2026-11-10T14:30:00+05:30
 ---
 *Also available in Hindi: [यह लेख हिंदी में पढ़ें](/blog/hi-figma-code-layers-agent-prototype-guide.html)*
 
@@ -56,6 +58,8 @@ If you are comparing design tools, read [best AI UI design tools](/blog/best-ai-
 - [What's new from Config India 2026, Figma Help Center](https://help.figma.com/hc/en-us/articles/43663368947863-What-s-new-from-Config-India-2026)
 - [Design together with code layers on the canvas, Figma blog, 15 Oct 2026](https://www.figma.com/blog/design-together-with-code-layers/)
 - [Figma waives code layers AI credits on paid plans until November 4, Rise Productive](https://www.riseproductive.com/news/figma-code-layers-ai-credit-promotion-20261015)
+
+**Related reading:** [Best AI App Builders 2026: Lovable vs Bolt vs Replit vs v0](/blog/best-ai-app-builders.html), [Framer Convert Agent: A/B Tests and Country Triggers Guide](/blog/framer-convert-agent-ab-test-country-triggers-guide.html) and [Git for Vibe Coders: A Beginner Safety Net](/blog/git-for-vibe-coders.html).
 
 ## FAQ
 

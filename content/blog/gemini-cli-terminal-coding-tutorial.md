@@ -12,11 +12,13 @@ cover_credit: Photo by Jake Walker on Unsplash
 cover_source: https://unsplash.com/photos/green-computer-code-on-screen-MPKQiDpMyqU?utm_source=aiuseflow&utm_medium=referral
 cover_license: Unsplash License (free to use) https://unsplash.com/license
 seo_title: Gemini CLI Tutorial 2026: Install, Auth and Antigravity
-seo_description: Gemini CLI tutorial for 2026: install @google/gemini-cli, understand Code Assist vs free-tier changes, run a first session, and know when Antigravity CLI is better.
+seo_description: Gemini CLI tutorial for 2026: install @google/gemini-cli, Code Assist vs free-tier changes, a first useful session, and when Antigravity CLI fits better.
 schema_type: Article
 date: 2026-11-05
 published_at: 2026-11-05T10:34:00+05:30
 author: Suraj Kumar
+updated: 2026-11-10
+updated_at: 2026-11-10T14:30:00+05:30
 ---
 *Also available in Hindi: [यह लेख हिंदी में पढ़ें](/blog/hi-gemini-cli-terminal-coding-tutorial.html)*
 
@@ -72,6 +74,8 @@ For broader agent comparisons, see [Claude Code vs Codex](/blog/claude-code-vs-c
 - [Gemini CLI cheatsheet](https://geminicli.com/docs/cli/cli-reference/)
 - [Google Cloud: Gemini CLI](https://docs.cloud.google.com/gemini/docs/codeassist/gemini-cli)
 - [Google for Developers: Gemini CLI](https://developers.google.com/gemini-code-assist/docs/gemini-cli)
+
+**Related reading:** [Claude Code Tutorial for Beginners (2026 Guide)](/blog/claude-code-tutorial-for-beginners.html), [Claude Code vs Antigravity: Which Should You Use?](/blog/claude-code-vs-antigravity.html), [Antigravity Knowledge Work Layout: Setup Guide for Teams](/blog/google-antigravity-knowledge-work-layout-guide.html) and [Gemini 2.5 Pro and Flash Deprecation: Migration Checklist](/blog/gemini-2-5-deprecation-migration-guide.html).
 
 ## FAQ
 

@@ -17,6 +17,8 @@ schema_type: BlogPosting
 date: 2026-11-05
 published_at: 2026-11-05T09:54:00+05:30
 author: Suraj Kumar
+updated: 2026-11-10
+updated_at: 2026-11-10T14:30:00+05:30
 ---
 *Also available in Hindi: [यह लेख हिंदी में पढ़ें](/blog/hi-devin-swe-2-flash-code-review-guide.html)*
 
@@ -57,6 +59,8 @@ If you already pay for Devin, the free window makes testing low-risk. Choosing f
 ## Sources
 - [Introducing SWE-2 Flash, Cognition (4 Nov 2026)](https://cognition.com/blog/swe-2-flash)
 - [Cognition launch thread on X (4 Nov 2026)](https://x.com/cognition/status/2118069629713305678)
+
+**Related reading:** [PR-Agent Explained: Open-Source AI Pull Request Reviewer](/blog/pr-agent-guide.html), [How to Debug AI-Generated Code (Step by Step)](/blog/debug-ai-generated-code.html) and [What Is a Coding Agent? How AI Coding Agents Work](/blog/what-is-a-coding-agent.html).
 
 ## FAQ
 ### Is SWE-2 Flash free?

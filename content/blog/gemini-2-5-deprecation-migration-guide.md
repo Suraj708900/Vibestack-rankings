@@ -8,6 +8,8 @@ date: 2026-11-05
 published_at: 2026-11-05T10:30:00+05:30
 author: Suraj Kumar
 cover: "us-XDVa7AHLSGA"
+updated: 2026-11-10
+updated_at: 2026-11-10T14:30:00+05:30
 ---
 
 # Gemini 2.5 Pro and Flash Are Being Retired: A Migration Checklist Before 1 December
@@ -33,6 +35,8 @@ At current list prices, gemini-3.8-flash is cheaper than gemini-2.5-pro per toke
 No. Google says it is no longer available to select in AI Studio.
 
 Suraj Kumar builds and edits AIUseFlow, a directory of AI tools for vibe coders, agent builders and creators. News summaries are written in our own words and link to the original reporting. How we rank tools.
+
+**Related reading:** [OpenRouter Guide: One API Key for Hundreds of AI Models](/blog/openrouter-guide.html), [Gemini CLI Tutorial 2026: Install, Auth and Antigravity](/blog/gemini-cli-terminal-coding-tutorial.html) and [Google Agent Compute Engine and Gemini API CLI](/blog/google-agent-compute-engine-gemini-api-cli.html).
 
 ## FAQ
 

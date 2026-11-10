@@ -17,6 +17,8 @@ schema_type: Article
 date: 2026-10-31
 published_at: 2026-10-31T10:30:00+05:30
 author: Suraj Kumar
+updated: 2026-11-10
+updated_at: 2026-11-10T14:30:00+05:30
 ---
 **The AI chatbot cost for a website in 2026 ranges from ₹0 on a free plan to several hundred dollars a month, plus a one-time setup fee if someone builds it for you.** The monthly number depends mostly on how many conversations or AI replies you need. The setup number depends on how much the bot has to do beyond answering questions, such as capturing leads, booking calls or pushing data into a CRM. Every plan price below was checked on the vendor's official pricing page on 31 October 2026.
 
@@ -119,6 +121,8 @@ A practical middle ground is a hybrid bot. Common questions such as opening hour
 5. **Plan the human hand-off.** A bot that cannot pass a chat to a person will frustrate customers.
 
 For tool-by-tool reviews, see our [best AI customer support agents](/blog/best-ai-customer-support-agents.html) and [best AI chatbots of 2026](/blog/best-ai-chatbots-2026.html). If you plan to call model APIs directly, read [how much an AI API costs](/blog/how-much-does-an-ai-api-cost.html).
+
+**Related reading:** [Best AI Receptionist Tools for Small Businesses (2026)](/blog/best-ai-receptionist-tools-for-small-businesses.html), [AI API Pricing Explained: How to Estimate Your Model Costs](/blog/ai-api-pricing-guide.html) and [How to Automate Your Business with AI Agents (Tutorial)](/blog/how-to-automate-your-business-with-ai-agents.html).
 
 ## FAQ
 

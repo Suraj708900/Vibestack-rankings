@@ -7,8 +7,10 @@ cover_alt: Person using a MacBook with a mouse and phone at a desk, illustrating
 cover_credit: Photo by Zan Lazarevic on Unsplash
 cover_source: https://unsplash.com/photos/man-holding-mouse-and-iphone-while-using-macbook-pro-AmEeEB1g3XQ?utm_source=aiuseflow&utm_medium=referral
 seo_title: Gamma Export to PowerPoint and Google Slides: Fix Guide
-seo_description: Export Gamma decks to PowerPoint, Google Slides, PDF or PNG: what changes, why fonts and backgrounds shift, how to drop the badge, and fixes for failed exports.
+seo_description: Export Gamma decks to PowerPoint, Google Slides, PDF or PNG: why fonts and backgrounds shift, how to drop the badge, and fixes for failed exports.
 schema_type: Article
+updated: 2026-11-10
+updated_at: 2026-11-10T14:30:00+05:30
 ---
 *Also available in Hindi: [यह लेख हिंदी में पढ़ें](/blog/hi-gamma-export-powerpoint-google-slides-guide.html)*
 
@@ -65,6 +67,8 @@ For more tools that help small teams ship work, see [AI tools for solo founders]
 - [Why doesn't my exported PDF or PowerPoint match what I see in Gamma?, Gamma Help Center](https://help.gamma.app/en/articles/15939201-why-doesn-t-my-exported-pdf-or-powerpoint-match-what-i-see-in-gamma)
 - [Gamma to PowerPoint guide, AI-Presentations.com](https://ai-presentations.com/guides/gamma-to-powerpoint/)
 - [Gamma review, Reviews.vc](https://reviews.vc/review/gamma/)
+
+**Related reading:** [Affinity for iPad: Free Workflow, Paid AI and Missing Features](/blog/affinity-for-ipad-free-canva-guide.html), [Merge PDF Files in the Right Order: A Practical Checklist](/blog/merge-pdf-files-correct-order-checklist.html) and [Add a PDF Watermark Without Covering Text](/blog/add-pdf-watermark-without-covering-text.html).
 
 ## FAQ
 
