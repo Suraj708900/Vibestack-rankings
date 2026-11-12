@@ -3419,6 +3419,63 @@
   {
    "slug": "meta-muse-price-in-india",
    "published": "2026-11-10T12:01:00+05:30"
+  },
+  {
+   "slug": "ai-news-2026-11-12",
+   "title": "AI News Today, 12 November 2026: India, US, UK, China, UAE, Poland",
+   "type": "roundup",
+   "countries": [
+    "India",
+    "US",
+    "UK",
+    "China",
+    "UAE",
+    "Poland"
+   ],
+   "keyword": "ai news today",
+   "url": "https://aiuseflow.com/blog/ai-news-2026-11-12.html",
+   "published_at": "2026-11-12T08:25:00+05:30",
+   "date": "2026-11-12",
+   "run": "morning news 08:00"
+  },
+  {
+   "slug": "railway-security-breach-ai-keys",
+   "title": "Railway Security Breach: Stolen AI Keys Ran Up About $740,000, What to Do Now",
+   "type": "standalone",
+   "countries": [
+    "US"
+   ],
+   "keyword": "railway security breach",
+   "url": "https://aiuseflow.com/blog/railway-security-breach-ai-keys.html",
+   "published_at": "2026-11-12T08:25:00+05:30",
+   "date": "2026-11-12",
+   "run": "morning news 08:00"
+  },
+  {
+   "slug": "fractile-ai-chip-funding",
+   "title": "Fractile AI Chip Funding: $720M Series C at a $7 Billion Valuation, Backed by the UK",
+   "type": "standalone",
+   "countries": [
+    "UK"
+   ],
+   "keyword": "fractile ai chip",
+   "url": "https://aiuseflow.com/blog/fractile-ai-chip-funding.html",
+   "published_at": "2026-11-12T08:25:00+05:30",
+   "date": "2026-11-12",
+   "run": "morning news 08:00"
+  },
+  {
+   "slug": "openai-q3-revenue-loss",
+   "title": "OpenAI Q3 Revenue Hits $10 Billion, but the Loss Grows to $10.9 Billion",
+   "type": "standalone",
+   "countries": [
+    "US"
+   ],
+   "keyword": "openai q3 revenue",
+   "url": "https://aiuseflow.com/blog/openai-q3-revenue-loss.html",
+   "published_at": "2026-11-12T08:25:00+05:30",
+   "date": "2026-11-12",
+   "run": "morning news 08:00"
   }
  ],
  "stories": [
@@ -6869,6 +6926,189 @@
     "MarketUpDown"
    ],
    "follow_up": "official Muse India launch date and confirmed pricing"
+  },
+  {
+   "key": "india-ai-funding-9m-2026-tracxn-2026-11-11",
+   "country": "India",
+   "story": "Indian AI startups raised $1.6B across 81 rounds Jan-Sep 2026 (vs $677M); 4 deals = 72%; infra 75%; apps $390M down 27% (Tracxn via ET)",
+   "sources": [
+    "https://economictimes.indiatimes.com/ai/ai-insights/bigger-cheques-fewer-winners-in-indias-ai-boom/articleshow/135728981.cms"
+   ],
+   "posts": [
+    "ai-news-2026-11-12"
+   ]
+  },
+  {
+   "key": "sarvam-sashikumar-sreedharan-president-2026-11-11",
+   "country": "India",
+   "story": "Sarvam names ex-Google Cloud India MD Sashikumar Sreedharan President and CBO, joins board",
+   "sources": [
+    "https://indianstartupnews.com/news/ai-unicorn-sarvam-hires-ex-google-cloud-india-md-sashikumar-sreedharan-as-president-and-cbo-12798480"
+   ],
+   "posts": [
+    "ai-news-2026-11-12"
+   ]
+  },
+  {
+   "key": "openai-q3-2026-revenue-10b-loss-2026-11-10",
+   "country": "US",
+   "story": "OpenAI Q3 2026 revenue ~$10B (+~50% QoQ), adjusted operating loss $10.9B (from $10.1B), margin -109%, ~$50B annualized; shared with investors 10 Nov (WSJ, Bloomberg)",
+   "sources": [
+    "https://qz.com/openai-revenue-operating-loss-10-billion-third-quarter-111126",
+    "https://www.computing.co.uk/news/2026/ai/openai-narrows-revenue-gap-anthropic-but-increased-losses",
+    "https://news.bloomberglaw.com/private-equity/openai-third-quarter-revenue-soars-nearly-50-to-10-billion",
+    "https://www.investing.com/news/stock-market-news/openai-posts-steep-losses-even-as-quarterly-revenue-rises-to-10-billion-wsj-reports-5017353"
+   ],
+   "posts": [
+    "openai-q3-revenue-loss",
+    "ai-news-2026-11-12"
+   ],
+   "keyword": "openai q3 revenue",
+   "secondary": [
+    "openai revenue",
+    "openai revenue 2026",
+    "openai losses 2026",
+    "openai revenue vs anthropic revenue",
+    "openai q3 loss",
+    "openai revenue kitna hai"
+   ],
+   "competitors_checked": [
+    "Computing",
+    "Quartz",
+    "Bloomberg Law",
+    "Hindustan Times",
+    "Reuters/Investing.com"
+   ],
+   "gap_filled": "single Q2/Q3/YoY numbers table, like-for-like caveats vs Anthropic (SBC, revenue accounting), funding/IPO next steps, builder lock-in advice, Hinglish FAQ",
+   "follow_up": "OpenAI $1.25T funding round close; OpenAI IPO timing (2027)"
+  },
+  {
+   "key": "railway-breach-ai-keys-740k-2026-11-10",
+   "country": "US",
+   "story": "Railway full incident report: October attacker decrypted variables in <=1.85% (~100k) workspaces hunting AI keys; ~$740k unauthorized AI spend; provider refund policies; Railway backstops Anthropic/OpenRouter",
+   "sources": [
+    "https://blog.railway.com/p/incident-report-october-security-incident",
+    "https://thehackernews.com/2026/11/railway-says-stolen-customer-ai-keys.html",
+    "https://www.itnews.com.au/news/app-hoster-railway-attackers-ran-up-us740000-on-stolen-ai-keys-630277",
+    "https://www.bleepingcomputer.com/news/apple/railway-breach-leads-to-740-000-in-fraudulent-ai-charges/"
+   ],
+   "posts": [
+    "railway-security-breach-ai-keys",
+    "ai-news-2026-11-12"
+   ],
+   "keyword": "railway security breach",
+   "secondary": [
+    "railway breach",
+    "railway hacked",
+    "railway api keys",
+    "railway security incident",
+    "railway breach kya hai"
+   ],
+   "competitors_checked": [
+    "BleepingComputer",
+    "The Hacker News",
+    "iTnews",
+    "Cybersecurity News"
+   ],
+   "gap_filled": "numbers table, refund-by-provider table, step-by-step customer checklist, timeline, builder key-hygiene tips, Hinglish FAQ",
+   "follow_up": "public IOCs after law enforcement sign-off; Anthropic refund decision; forensics findings"
+  },
+  {
+   "key": "google-spirit-airlines-data-union-deal-2026-11-10",
+   "country": "US",
+   "story": "Unions drop objections to Google's $10M Spirit Airlines data purchase after added protections (exclusions, independent de-identification, no re-identification); court approval pending",
+   "sources": [
+    "https://www.businessinsider.com/google-spirit-airlines-data-privacy-union-deal-2026-11",
+    "https://www.investing.com/news/stock-market-news/google-agrees-to-addition-privacy-protections-in-spirit-airlines-data-sale-5016321"
+   ],
+   "posts": [
+    "ai-news-2026-11-12"
+   ],
+   "follow_up": "bankruptcy court approval"
+  },
+  {
+   "key": "path-robotics-series-e-300m-2026-11-10",
+   "country": "US",
+   "story": "Path Robotics $300M Series E led by Georgian at $2.45B post-money (AI welding, physical AI for manufacturing)",
+   "sources": [
+    "https://www.path-robotics.com/news/path-robotics-announces-300-million-series-e-led-by-georgian",
+    "https://siliconangle.com/2026/11/10/industrial-automation-startup-path-robotics-raises-300m-in-funding/"
+   ],
+   "posts": [
+    "ai-news-2026-11-12"
+   ]
+  },
+  {
+   "key": "fractile-series-c-720m-2026-11-11",
+   "country": "UK",
+   "story": "Fractile $720M Series C at $7B post-money (gov: >GBP500M, >GBP5B), led by Thrive, Founders Fund, Lightspeed, Redpoint; UK Sovereign AI + British Business Bank; stacked DRAM inference chips, first chips 2027",
+   "sources": [
+    "https://www.gov.uk/government/news/sovereign-ai-and-british-business-bank-invest-in-british-firm-developing-the-next-generation-of-ai-hardware",
+    "https://techcrunch.com/2026/11/11/with-720m-round-britains-fractile-gets-a-leg-up-in-the-race-for-ai-chips/",
+    "https://georgian.io/posts/why-georgian-invested-in-fractile",
+    "https://sifted.eu/articles/exclusive-fractile-series-c"
+   ],
+   "posts": [
+    "fractile-ai-chip-funding",
+    "ai-news-2026-11-12"
+   ],
+   "keyword": "fractile ai chip",
+   "secondary": [
+    "fractile ai",
+    "fractile funding",
+    "fractile ai valuation",
+    "fractile chip architecture",
+    "fractile chips uk",
+    "fractile kya hai"
+   ],
+   "competitors_checked": [
+    "TechCrunch",
+    "Sifted",
+    "GOV.UK",
+    "AI Affairs",
+    "Georgian"
+   ],
+   "gap_filled": "facts table, HBM vs SRAM vs stacked DRAM comparison table, timeline, builder angle (no API yet, fast-inference alternatives), Hinglish FAQ",
+   "follow_up": "first Fractile chips/systems in 2027; platform ramp H2 2027"
+  },
+  {
+   "key": "ernie-5-5-flash-preview-2026-11-11",
+   "country": "China",
+   "story": "Baidu ERNIE 5.5 Flash Preview: 280B total/14B active, 1M context, API on Qianfan, Apache 2.0 weights 'soon'; intermediate checkpoint",
+   "sources": [
+    "https://ernie.baidu.com/release/ernie-5-5-flash-preview/",
+    "https://intl.cloud.baidu.com/en/doc/qianfan/s/7m95lyy43-intl-en"
+   ],
+   "posts": [
+    "ai-news-2026-11-12"
+   ],
+   "follow_up": "ERNIE 5.5 Flash Preview open weights release (reported by ~25 Nov); official release"
+  },
+  {
+   "key": "mbzuai-pan-2-world-model-2026-11-11",
+   "country": "UAE",
+   "story": "MBZUAI IFM releases PAN 2 open world model with weights + training/inference code under Apache 2.0 (Daily Blog guide already live)",
+   "sources": [
+    "https://mbzuai.ac.ae/news-events/news/the-institute-foundation-models-unveils-pan-2-open-world-model-physical",
+    "https://www.marktechpost.com/2026/11/10/ifm-pan-2-open-world-model/"
+   ],
+   "posts": [
+    "ai-news-2026-11-12",
+    "pan-2-open-world-model-guide"
+   ]
+  },
+  {
+   "key": "bielik-11b-v3-1-2026-11-10",
+   "country": "Poland",
+   "story": "SpeakLeash + ACK Cyfronet AGH release Bielik 11B v3.1 (56 languages, function calling, structured output, reasoning), DFlash draft 11 Nov, Bielik-One decision models 12 Nov",
+   "sources": [
+    "https://www.bielik.ai/en/blog/launching-bielik-11b-v31-dflash-and-the-bielik-one-family",
+    "https://www.telepolis.pl/tech/aplikacje/bielik-3-1-polski-llm-sztuczna-inteligencja-56-jezykow"
+   ],
+   "posts": [
+    "ai-news-2026-11-12"
+   ],
+   "follow_up": "Bielik-One decision models release 12 Nov"
   }
  ],
  "considered_not_used": [
@@ -8746,6 +8986,54 @@
    "date": "2026-11-10",
    "story": "Nvidia board probe into reported foreign intelligence targeting of Jensen Huang",
    "reason": "not AI product/industry news for builders; sensitive, thin detail"
+  },
+  {
+   "date": "2026-11-12",
+   "story": "Andhra Pradesh 512 MW AM AI Factory data centre (Hindusthan Samachar 11 Nov)",
+   "reason": "same 10 Nov cabinet decision already covered (andhra-cabinet-ai-data-centres-2026-11-10)",
+   "run": "morning news 08:00"
+  },
+  {
+   "date": "2026-11-12",
+   "story": "NY Hochul Center for AI Responsibility and Research at Binghamton",
+   "reason": "already mentioned in ai-news-2026-11-11 (RAISE Act item)",
+   "run": "morning news 08:00"
+  },
+  {
+   "date": "2026-11-12",
+   "story": "IndiaAI EKA-1 / Dhir models comparison (Gadgets Now 11 Nov)",
+   "reason": "event 3 Nov, already covered",
+   "run": "morning news 08:00"
+  },
+  {
+   "date": "2026-11-12",
+   "story": "YoLearn.ai Pragya K-12 LLM",
+   "reason": "sponsored spotlight/press-release only, no independent source",
+   "run": "morning news 08:00"
+  },
+  {
+   "date": "2026-11-12",
+   "story": "Gemini 4 Carbon, Muse Ember, Gemini Robotics 2.5, AlphaProof Code, Mercor",
+   "reason": "already covered",
+   "run": "morning news 08:00"
+  },
+  {
+   "date": "2026-11-12",
+   "story": "Torus $500M + Foundry; Plurai $13M seed; Blue J $176M; Daylight $80M",
+   "reason": "roundup-level, lower relevance; candidates for later",
+   "run": "morning news 08:00"
+  },
+  {
+   "date": "2026-11-12",
+   "story": "MiniMax H3-Image, Qwen4 Max preview, Antigravity swarm, ElevenLabs Scribe v3",
+   "reason": "covered by Daily Blog guides live 11-12 Nov",
+   "run": "morning news 08:00"
+  },
+  {
+   "date": "2026-11-12",
+   "story": "Follow-ups Gemini Robotics 2.5 API / AlphaProof Code group messaging",
+   "reason": "no new development found (still partner-only waitlist; group messaging out of scope)",
+   "run": "morning news 08:00"
   }
  ],
  "runs": [
@@ -9260,6 +9548,49 @@
    "sitemap_urls": 542,
    "status": "ok, all 200",
    "notes": "Keyword research via Google autocomplete: openai medicare hack/portal; tpu 8i max (8tx no suggestions); meta muse price in india, muse ai india me kab aayega, meta muse kya hai. Gap vs competitors: AP/Reuters/ABC short news -> table of 18-rec measures + builder checklist + timeline; Google/Verge/DCD -> four-TPU comparison table; Hindu/Gadgets360/Digit -> India vs US plan table + what does not work in India. Unsplash covers KeDdztmEqVc, klWUhr-wPJ8, xxGyLaY4v14 (VHmBX7FnXw0 rejected: already live). Note: local news-log lacked the 10 Nov 08:30 morning run entries (box files appear restored at 08:25); morning posts verified live 200. Favicon links added manually."
+  },
+  {
+   "run_at": "2026-11-12T08:25:00+05:30",
+   "run": "morning news 08:00",
+   "result": "published 4 posts (roundup + Railway security breach, Fractile AI chip funding, OpenAI Q3 revenue/loss)",
+   "published": [
+    "ai-news-2026-11-12",
+    "railway-security-breach-ai-keys",
+    "fractile-ai-chip-funding",
+    "openai-q3-revenue-loss"
+   ],
+   "backup": "/workspace/aiuseflow-backups/blog-2026-11-12/",
+   "deploy": "ssh tar (4 posts, 12 cover webps, patched blog/index.html + sitemap.xml)",
+   "sitemap_urls": 659,
+   "commit": "96b6ef6",
+   "notes": "Pre-check: no news posts from 11 Nov 16:00 or 20:00 runs were live or logged (last live news = 11 Nov 12:10 run); Daily Blog guides live 11-12 Nov avoided as standalones. Autocomplete (gl=in): railway security breach/railway hacked/railway api keys; fractile ai chip/valuation/funding/chip architecture; openai q3 revenue/openai revenue vs anthropic revenue/openai losses 2026; ai news today in hindi. Hinglish 'kya hai' queries returned no suggestions; added as FAQ phrasing. Unsplash covers ZGAvMni8iSU, C5pXRFEjq3w, bN5XdU-bap4, 8wLZi9OhsWU (not yet on credits.html). CDN (hcdn, max-age 3600) served the old /sitemap.xml right after upload; origin verified with cache-buster.",
+   "research": {
+    "competitors": {
+     "railway-security-breach-ai-keys": [
+      "BleepingComputer",
+      "The Hacker News",
+      "iTnews",
+      "Cybersecurity News"
+     ],
+     "fractile-ai-chip-funding": [
+      "TechCrunch",
+      "Sifted",
+      "GOV.UK",
+      "AI Affairs"
+     ],
+     "openai-q3-revenue-loss": [
+      "Computing",
+      "Quartz",
+      "Bloomberg Law",
+      "Hindustan Times"
+     ],
+     "ai-news-2026-11-12": [
+      "The Neuron",
+      "TLDR AI",
+      "ToolSift"
+     ]
+    }
+   }
   }
  ]
 }
