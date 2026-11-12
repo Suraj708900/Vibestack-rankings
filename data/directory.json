@@ -28373,6 +28373,278 @@
     "list_id": "Y8JGG",
     "checked": "2026-11-10"
    }
+  },
+  {
+   "name": "Blendra",
+   "slug": "blendra",
+   "url": "https://blendra.app/",
+   "department": "developer-tools",
+   "description": "Blendra records a user flow in Chrome and exports it as a Playwright (or Cypress) test project you own, with page objects, test data, checks and a GitHub Actions workflow.",
+   "description_source": "official site text",
+   "logo": "/assets/logos/blendra.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-11-12",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://blendra.app/pricing",
+    "checked": "2026-11-12",
+    "starting_price": "$79 /month",
+    "amount": 79.0,
+    "currency": "USD",
+    "period": "month"
+   },
+   "key_features": [
+    "Record a flow once with the Blendra Recorder Chrome extension; each click and entry is saved with a locator chosen in a fixed order (test ids, then role and name, then text)",
+    "After each step you tick the outcomes your app showed (a message, a new URL, a heading) and each becomes a check holding the real value; an export in which no test checks anything is blocked",
+    "Exports a standalone project in Playwright TypeScript on every plan, plus Playwright Python and Cypress on Pro+ and Team, with page objects, locator files, scenario data and a GitHub Actions workflow",
+    "No language model writes the test code, so the same recording gives the same output, and the suite runs in your CI without Blendra",
+    "Scenarios for happy path, negative and edge cases, a cloud runner, API tests, failure explanations and a CLI (npx blendra pull) on paid plans"
+   ],
+   "key_features_source": "https://blendra.app/",
+   "overview": [
+    "Blendra is an end-to-end testing tool built around a Chrome recorder. You use your web app as normal while the extension records each action, then you tick the outcomes that must stay true, such as a success message or a new page heading. Blendra turns the recording into a test project in Playwright or Cypress that you download or pull into your own repository, complete with page objects, locator files, test data and a CI workflow. The company stresses that no LLM generates the code, so the same recording always produces the same output; optional AI requests are used for things like suggesting scenarios or explaining a failure. Blendra launched on Product Hunt on 11 Nov 2026. Like any recorder, it checks only what you chose to check, so it does not replace thinking about which outcomes matter.",
+    "Pricing, as stated on the official pricing page and checked on 12 Nov 2026 (US dollars, monthly): Free $0 with 1 project, 5 recordings, 10 scenarios, 10 checks, 60 cloud runner minutes and 5 AI requests a month, exporting Playwright TypeScript as a zip. Pro is $79 a month (1 seat, 2,000 cloud minutes, 50 AI requests, CLI pull), Pro+ $119 a month (3 projects, Python and Cypress export, 5,000 minutes) and Team $399 a month (5 seats, 15,000 shared minutes, roles). Yearly billing saves 20%. Pro has a 7-day free trial with no card, payments run through Paddle, and any payment can be refunded in full within 14 days. A founding discount of 30% is offered to the first 10 paying customers until 31 Dec 2026.",
+    "Best for: QA engineers and developers who want maintainable Playwright or Cypress suites in their own repository without hand-writing every sign-in and checkout test, and teams that don't want their tests locked inside a vendor's platform."
+   ],
+   "see_also": [
+    [
+     "Testifly",
+     "/t/testifly.html"
+    ],
+    [
+     "Wren by Seldon",
+     "/t/seldon-wren.html"
+    ],
+    [
+     "GitHub Copilot",
+     "/t/github-copilot.html"
+    ],
+    [
+     "Prompt tips for coding agents",
+     "/blog/prompt-tips-for-coding-agents.html"
+    ],
+    [
+     "All developer tools",
+     "/directory/developer-tools.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "blendra.app",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-11-12"
+   }
+  },
+  {
+   "name": "Foxpit",
+   "slug": "foxpit",
+   "url": "https://foxpit.dev/",
+   "department": "coding-agents",
+   "description": "Foxpit is a desktop app that runs Claude Code, Codex, OpenCode and Antigravity as one team: a lead agent splits the task, teammates work in their own git worktrees, and everyone shares one project memory.",
+   "description_source": "official site text",
+   "logo": "/assets/logos/foxpit.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-11-12",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "no",
+    "url": "https://foxpit.dev/#pricing",
+    "checked": "2026-11-12",
+    "starting_price": "$12 /month ($5 first month)",
+    "amount": 12.0,
+    "currency": "USD",
+    "period": "month"
+   },
+   "key_features": [
+    "A lead agent (Fox, on Claude Code by default) splits one task into pieces and hands them to other agents, then reviews and merges the results",
+    "Mix Claude Code, Codex, OpenCode and Antigravity in one team, using your own subscriptions; Foxpit does not resell model usage",
+    "Each agent can work in its own git worktree so parallel changes don't collide, and delivery cards show files changed, tests passed and cost",
+    "Shared project memory stored as markdown in .foxpit/memory, so a new session on any agent knows earlier decisions",
+    "Real terminals in a grid or a 3D office view, approval prompts that come to you, usage and quota tracking, and automatic resume after a usage limit resets"
+   ],
+   "key_features_source": "https://foxpit.dev/",
+   "overview": [
+    "Foxpit is an orchestrator for AI coding agents that you already use. Instead of juggling several terminal tabs, you give one task to a lead agent, which plans the work and delegates parts to teammates running on other agents, for example a cheaper model for tests or routine edits. Each teammate can run in an isolated git worktree, the lead reviews the changes before merging, and a shared memory folder in your repository carries decisions between sessions and agents. Projects appear as rooms in a 3D office, which you can switch off for a plain multi-terminal view. It runs on Windows 10 and 11, Apple Silicon Macs and Linux (AppImage), and the company says agent events stay on 127.0.0.1 with no telemetry. Foxpit was in public beta (v0.1.27) when it launched on Product Hunt on 11 Nov 2026, so expect rough edges; its built-in chat engine is Windows-only for now.",
+    "Pricing, as stated on the official site and checked on 12 Nov 2026: one plan, Foxpit Pro, at $5 for the first month and then $12 a month, cancellable anytime, with payments through Polar. There is no free trial and an account is required. You also need your own Claude Code, Codex, OpenCode or Antigravity access, or an API key or local model server for the built-in engine, which Foxpit does not include.",
+    "Best for: developers who already pay for more than one coding agent and want them working in parallel on the same project, and anyone trying to stretch a Claude Code quota by sending routine work to cheaper models."
+   ],
+   "see_also": [
+    [
+     "Claude Code",
+     "/t/claude-code.html"
+    ],
+    [
+     "OpenAI Codex",
+     "/t/openai-codex.html"
+    ],
+    [
+     "OpenCode",
+     "/t/opencode.html"
+    ],
+    [
+     "Claude Code vs Codex",
+     "/blog/claude-code-vs-codex.html"
+    ],
+    [
+     "Best AI coding agents",
+     "/blog/best-ai-coding-agents.html"
+    ],
+    [
+     "All coding agents",
+     "/directory/coding-agents.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "foxpit.dev",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-11-12"
+   }
+  },
+  {
+   "name": "Offstage Cloud",
+   "slug": "offstage-cloud",
+   "url": "https://offstage.cloud/",
+   "department": "developer-tools",
+   "description": "Offstage Cloud gives AI agents and CI a real Mac over an API: on-demand macOS sandboxes on Apple silicon for Xcode builds, GitHub Actions jobs and screen-agent runs, billed per second.",
+   "description_source": "official site text",
+   "logo": "/assets/logos/offstage-cloud.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-11-12",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "no",
+    "url": "https://offstage.cloud/",
+    "checked": "2026-11-12",
+    "starting_price": "$1.10 /hour (billed per second)",
+    "amount": 1.1,
+    "currency": "USD",
+    "period": "usage"
+   },
+   "key_features": [
+    "Each sandbox is a whole macOS user account on an Apple silicon Mac Studio, with Swift, clang, git, Xcode and the iOS Simulator",
+    "Headless sessions for builds and scripts, or GUI sessions for apps and screenshots; the Mac wipes the account before anyone else gets it",
+    "Set runs-on: offstage-macos in a GitHub Actions workflow to run each job on a fresh Mac",
+    "Hand a GUI sandbox a goal and Claude carries it out on the Mac's desktop using your own Anthropic API key, with a recorded replay",
+    "Works with Claude Code, Codex and Cursor through a SKILL.md setup prompt, or directly through a JSON HTTP API and SDK"
+   ],
+   "key_features_source": "https://offstage.cloud/docs",
+   "overview": [
+    "Offstage Cloud rents out macOS sandboxes for the parts of software work that need a real Mac: building and testing with Xcode, running macOS CI, or letting an AI agent click and type in Mac apps. You create a sandbox with one API call, run commands and read files back one call at a time, and close it when you're done; a sandbox lives one hour by default and at most 24 hours, and closes after 10 idle minutes. Up to 8 sandboxes share one Mac Studio M5 Max, so build speed depends on the project and other work on that machine. A team can hold 4 open sandboxes and 4 running CI jobs at once, with extra CI jobs queued. Offstage Cloud was shown on Hacker News and launched on Product Hunt on 11 Nov 2026. GUI work needs a free desktop slot, so check capacity before relying on it.",
+    "Pricing, as stated on the official site and checked on 12 Nov 2026: $1.10 an hour ($0.0183 a minute) for each sandbox or CI task, in US dollars, billed by the second with no minimum. New accounts get $5 in free credit with no card needed; after that you add credit by card in the console. Screen-agent runs also use your own Anthropic API key, which is billed by Anthropic.",
+    "Best for: developers on Linux or Windows who need to build or test Apple-platform code, teams that want cheaper per-second macOS CI than per-minute runners, and builders of AI agents that need a Mac desktop to work on."
+   ],
+   "see_also": [
+    [
+     "E2B",
+     "/t/e2b.html"
+    ],
+    [
+     "Modal",
+     "/t/modal.html"
+    ],
+    [
+     "Claude Code",
+     "/t/claude-code.html"
+    ],
+    [
+     "AI agent hosting options",
+     "/blog/ai-agent-hosting-options.html"
+    ],
+    [
+     "All developer tools",
+     "/directory/developer-tools.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "offstage.cloud",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-11-12"
+   }
+  },
+  {
+   "name": "Yogurt",
+   "slug": "yogurt",
+   "url": "https://www.yogurt.so/",
+   "department": "productivity",
+   "description": "Yogurt is a free, open-source desktop app for AI meeting notes that records your microphone and computer audio without joining the call, and transcribes and summarizes everything on your own computer.",
+   "description_source": "official site text",
+   "logo": "/assets/logos/yogurt.png",
+   "logo_generated": false,
+   "source": "official site",
+   "http_status": 200,
+   "verified": "2026-11-12",
+   "curated_page": "",
+   "promo_code": "",
+   "published_stats": "N/A",
+   "pricing": {
+    "free_plan": "yes",
+    "url": "https://github.com/FrigadeHQ/yogurt",
+    "checked": "2026-11-12"
+   },
+   "badges": [
+    "Open source",
+    "Actively maintained"
+   ],
+   "key_features": [
+    "No bot joins the meeting: Yogurt records your microphone and the audio playing on your computer",
+    "Live transcripts with whisper.cpp (and Apple SpeechAnalyzer on supported Macs), with a multi-language mode covering 99 languages",
+    "Meeting summaries and questions across meetings answered by a local open-weight model through llama.cpp, with links back to the source transcript",
+    "Recordings, transcripts and notes stay on your computer; it goes online only for model downloads and update checks, and no account is needed",
+    "Folders and search, Markdown export, recording reminders, automatic stop when the call ends, and a local MCP server so an assistant app can read your notes when you allow it"
+   ],
+   "key_features_source": "https://github.com/FrigadeHQ/yogurt",
+   "overview": [
+    "Yogurt is an open-source alternative to paid meeting-notes apps such as Granola. It runs in the background on your computer, captures both sides of a call from your microphone and system audio, writes a live transcript, and afterwards merges your own notes with an AI summary that you can question. All of the AI runs locally: transcription uses whisper.cpp, and summaries and answers come from an open-weight model that Yogurt downloads and sizes to your hardware. It is built by Frigade and was released in November 2026 (Show HN and Product Hunt on 11 Nov 2026). It needs at least 8 GB of memory and runs on Apple Silicon Macs (macOS 14.4+), Windows 10 version 2004+ (x64) and Linux (x64 AppImage); speaker names and calendar integration are Mac-only for now. Since nobody else on the call sees a bot, you should tell them you're recording.",
+    "Pricing, checked on the official site and GitHub repository on 12 Nov 2026: Yogurt is free and open source under the MIT licence, with no paid tier and no account required. Your only cost is the computer it runs on.",
+    "Best for: people who take many calls and want AI notes without uploading recordings to a cloud service, such as consultants, lawyers, founders and teams with sensitive conversations, and Windows or Linux users who can't use Mac-only note takers."
+   ],
+   "see_also": [
+    [
+     "Granola",
+     "/t/granola.html"
+    ],
+    [
+     "Otter.ai",
+     "/t/otter-ai.html"
+    ],
+    [
+     "Fathom",
+     "/t/fathom.html"
+    ],
+    [
+     "Ollama",
+     "/t/ollama.html"
+    ],
+    [
+     "All productivity tools",
+     "/directory/productivity.html"
+    ]
+   ],
+   "popularity": {
+    "tranco_rank": null,
+    "domain": "yogurt.so",
+    "note": "Not in top 1M",
+    "list_id": "Y8JGG",
+    "checked": "2026-11-12"
+   }
   }
  ],
  "aliases": {

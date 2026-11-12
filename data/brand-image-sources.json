@@ -3178,5 +3178,21 @@
 "protomap": {
 "kind": "og",
 "src": "https://protomap.ai/og.png"
+},
+"blendra": {
+"kind": "og",
+"src": "https://blendra.app/og/blendra-og-v3.png"
+},
+"foxpit": {
+"kind": "og",
+"src": "https://foxpit.dev/img/tanitim-poster.jpg"
+},
+"offstage-cloud": {
+"kind": "og",
+"src": "https://offstage.cloud/og.png?v=13"
+},
+"yogurt": {
+"kind": "og",
+"src": "https://yogurt.so/marketing/assets/og-image.png"
 }
 }
