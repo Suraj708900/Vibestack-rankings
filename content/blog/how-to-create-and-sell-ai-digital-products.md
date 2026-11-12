@@ -20,7 +20,7 @@ author: Suraj Kumar
 updated: 2026-11-12
 updated_at: 2026-11-12T14:30:00+05:30
 ---
-**To learn how to create and sell AI digital products, start small: pick one narrow problem, package a tested solution as a prompt library, template or mini guide, and sell it on a platform that handles payments and delivery.** AI makes the drafting fast. What buyers pay for is the testing, the structure and the niche knowledge you add on top. Platform fees in this guide were checked on official pages on 31 October 2026.
+**To learn how to create and sell AI digital products, start small: pick one narrow problem, package a tested solution as a prompt library (see my [AI Prompt Library](/product/ai-prompt-library.html)), template or mini guide, and sell it on a platform that handles payments and delivery.** AI makes the drafting fast. What buyers pay for is the testing, the structure and the niche knowledge you add on top. Platform fees in this guide were checked on official pages on 31 October 2026.
 
 We reviewed the guides ranking for this topic. Many promise passive income figures without evidence. We will not do that: there are no income claims here, only a process, real fees and the mistakes that sink most first products.
 
