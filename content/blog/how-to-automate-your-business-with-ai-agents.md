@@ -15,6 +15,8 @@ schema_type: Article
 date: 2026-10-31
 published_at: 2026-10-31T10:30:00+05:30
 author: Suraj Kumar
+updated: 2026-11-12
+updated_at: 2026-11-12T14:30:00+05:30
 ---
 **If you want to learn how to automate your business with AI agents, start with one repetitive process that has clear inputs and outputs, such as handling new enquiries, and let an AI agent do the reading, sorting and drafting while a person approves anything that goes to a customer.** This tutorial walks through exactly that workflow in n8n, explains each node, shows where things go wrong, and breaks down the cost using prices from official pages checked on 31 October 2026.
 
@@ -125,6 +127,8 @@ You can rebuild the workflow above from this guide. If you would rather have it 
 - Compare platforms in the [best AI agent builders of 2026](/blog/best-ai-agent-builders-2026.html).
 - Learn where to run agents in production: [AI agent hosting options](/blog/ai-agent-hosting-options.html).
 - Connect agents to your tools with [MCP explained](/blog/mcp-explained.html).
+
+**Related reading:** [Best AI Marketing Automation Tools for Startups (2026)](/blog/best-ai-marketing-automation-tools-for-startups.html), [Best AI Receptionist Tools for Small Businesses (2026)](/blog/best-ai-receptionist-tools-for-small-businesses.html) and [n8n Nod Guide: Set Up the Open-Source Personal Agent](/blog/n8n-nod-personal-agent-setup-guide.html).
 
 ## FAQ
 

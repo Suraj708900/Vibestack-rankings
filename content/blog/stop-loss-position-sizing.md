@@ -16,6 +16,8 @@ seo_description: Stop-loss and position sizing with worked examples: the sizing 
 date: 2026-10-25
 published_at: 2026-10-25T20:45:00+05:30
 author: Suraj Kumar
+updated: 2026-11-12
+updated_at: 2026-11-12T14:30:00+05:30
 ---
 **Most beginners ask "what should I buy?" The better first question is "how much can I lose on this trade?"** Stop-loss and position sizing answer that question with simple arithmetic. They do not make a trade good or bad, and they cannot guarantee anything. What they do is put a rough ceiling on the damage one decision can do to your account.
 
@@ -171,6 +173,8 @@ The best place to make sizing mistakes is somewhere they cost nothing. Use a sim
 - [Zerodha Varsity: Position Sizing](https://zerodha.com/varsity/chapter/position-sizing/)
 - [SEBI study: profits and losses in equity derivatives, FY22 to FY24 (Sep 2024)](https://www.sebi.gov.in/reports-and-statistics/research/sep-2024/study-analysis-of-profits-and-losses-in-the-equity-derivatives-segment-fy22-fy24-_86905.html)
 - [SEBI investor education portal](https://investor.sebi.gov.in/)
+
+**Related reading:** [ChatGPT for Stock Research: Safe Prompts + Checklist](/blog/chatgpt-for-stock-research.html).
 
 ## FAQ
 
