@@ -63,6 +63,8 @@ Any eligible business in a country where ChatGPT is available can claim its prof
 - [OpenAI Help Center: Setting up your business on ChatGPT](https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt)
 - [VentureBeat: OpenAI lets you claim your business in ChatGPT](https://venturebeat.com/technology/openai-lets-you-claim-your-business-in-chatgpt-and-set-up-a-custom-agentic-ai-customer-sales-rep)
 
+**Related reading:** [Claim Your Business in ChatGPT: Business Hub Guide](/blog/chatgpt-business-hub-claim-your-business-guide.html).
+
 ## FAQ
 ### What are ChatGPT Business Agents?
 They are AI agents that represent a specific business inside ChatGPT. Shoppers can open a labelled chat with the agent to ask about that business's products and policies, using information the business provides.

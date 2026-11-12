@@ -59,6 +59,8 @@ The Verge notes these tools follow what Google and OpenAI already offer: Gemini 
 - [The Verge: Anthropic has its own AI-powered office suite now](https://www.theverge.com/ai-artificial-intelligence/1030709/anthropic-has-its-own-ai-powered-office-suite-now)
 - [TechCrunch: Anthropic launches Claude Meetings](https://techcrunch.com/2026/11/10/anthropic-launches-claude-meetings-to-turn-workplace-discussions-into-plans-and-tasks/)
 
+**Related reading:** [Claude Sheets and Whiteboards: How to Use the Beta](/blog/claude-sheets-whiteboards-beta-guide.html).
+
 ## FAQ
 ### What is Claude Sheets?
 Claude Sheets is a spreadsheet inside Claude that Claude can create from a prompt, with tabs, formulas, formatting and drop-downs, and then edit together with you and your team. It launched in beta on 10 November 2026.
