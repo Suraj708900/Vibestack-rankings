@@ -1,0 +1,636 @@
+{
+ "repos": [
+  {
+   "repo": "anthropics/skills",
+   "spdx": "none",
+   "status": "skipped",
+   "reason": "no licence"
+  },
+  {
+   "repo": "anthropics/claude-plugins-official",
+   "spdx": "Apache-2.0",
+   "licenseFile": "LICENSE",
+   "skillFiles": 57,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 20,
+   "skippedSkills": {
+    "duplicate name in repo": 4
+   },
+   "capped": true
+  },
+  {
+   "repo": "vercel-labs/agent-skills",
+   "spdx": "none",
+   "status": "skipped",
+   "reason": "no licence"
+  },
+  {
+   "repo": "openai/skills",
+   "spdx": "none",
+   "status": "skipped",
+   "reason": "no licence"
+  },
+  {
+   "repo": "huggingface/skills",
+   "spdx": "Apache-2.0",
+   "licenseFile": "LICENSE",
+   "skillFiles": 26,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 20,
+   "skippedSkills": {
+    "frontmatter licence not permissive": 1
+   },
+   "capped": true
+  },
+  {
+   "repo": "trailofbits/skills",
+   "spdx": "CC-BY-SA-4.0",
+   "status": "skipped",
+   "reason": "other licence (CC-BY-SA-4.0)"
+  },
+  {
+   "repo": "getsentry/skills",
+   "spdx": "Apache-2.0",
+   "licenseFile": "LICENSE",
+   "skillFiles": 31,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 20,
+   "skippedSkills": {
+    "frontmatter licence not permissive": 1,
+    "skill-level licence not permissive": 1
+   },
+   "capped": true
+  },
+  {
+   "repo": "cloudflare/skills",
+   "spdx": "Apache-2.0",
+   "licenseFile": "LICENSE",
+   "skillFiles": 22,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 20,
+   "skippedSkills": {},
+   "capped": true
+  },
+  {
+   "repo": "supabase/agent-skills",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 2,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 2,
+   "skippedSkills": {}
+  },
+  {
+   "repo": "expo/skills",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 24,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 20,
+   "skippedSkills": {},
+   "capped": true
+  },
+  {
+   "repo": "obra/superpowers",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 15,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 15,
+   "skippedSkills": {}
+  },
+  {
+   "repo": "addyosmani/agent-skills",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 26,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 20,
+   "skippedSkills": {},
+   "capped": true
+  },
+  {
+   "repo": "K-Dense-AI/scientific-agent-skills",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE.md",
+   "skillFiles": 177,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 20,
+   "skippedSkills": {
+    "frontmatter licence not permissive": 3
+   },
+   "capped": true
+  },
+  {
+   "repo": "obsidianmd/obsidian-skills",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 7,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 7,
+   "skippedSkills": {}
+  },
+  {
+   "repo": "coreyhaines31/marketingskills",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 53,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 20,
+   "skippedSkills": {},
+   "capped": true
+  },
+  {
+   "repo": "wshobson/agents",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 185,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 20,
+   "skippedSkills": {},
+   "capped": true
+  },
+  {
+   "repo": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 20,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 20,
+   "skippedSkills": {}
+  },
+  {
+   "repo": "Orchestra-Research/AI-Research-SKILLs",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 98,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 20,
+   "skippedSkills": {},
+   "capped": true
+  },
+  {
+   "repo": "janestreet/agent_skills",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE.md",
+   "skillFiles": 1,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 1,
+   "skippedSkills": {}
+  },
+  {
+   "repo": "github/awesome-copilot",
+   "status": "skipped",
+   "reason": "aggregator / list repo"
+  },
+  {
+   "repo": "morluto/rea",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 0,
+   "truncatedTree": false,
+   "status": "skipped",
+   "reason": "no SKILL.md found"
+  },
+  {
+   "repo": "affaan-m/ECC",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 984,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 20,
+   "skippedSkills": {},
+   "capped": true
+  },
+  {
+   "repo": "firecrawl/firecrawl",
+   "spdx": "AGPL-3.0",
+   "status": "skipped",
+   "reason": "copyleft licence (GPL family)"
+  },
+  {
+   "repo": "DietrichGebert/ponytail",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 6,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 6,
+   "skippedSkills": {}
+  },
+  {
+   "repo": "msitarzewski/agency-agents",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 0,
+   "truncatedTree": false,
+   "status": "skipped",
+   "reason": "no SKILL.md found"
+  },
+  {
+   "repo": "Graphify-Labs/graphify",
+   "spdx": "Apache-2.0",
+   "licenseFile": "LICENSE",
+   "skillFiles": 1,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 1,
+   "skippedSkills": {}
+  },
+  {
+   "repo": "harry0703/MoneyPrinterTurbo",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 1,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 1,
+   "skippedSkills": {}
+  },
+  {
+   "repo": "Leonxlnx/taste-skill",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 1,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 1,
+   "skippedSkills": {}
+  },
+  {
+   "repo": "thedotmack/claude-mem",
+   "spdx": "Apache-2.0",
+   "licenseFile": "LICENSE",
+   "skillFiles": 43,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 20,
+   "skippedSkills": {
+    "duplicate name in repo": 8,
+    "no name/description frontmatter": 3
+   },
+   "capped": true
+  },
+  {
+   "repo": "paperclipai/paperclip",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 45,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 20,
+   "skippedSkills": {
+    "duplicate name in repo": 6
+   },
+   "capped": true
+  },
+  {
+   "repo": "pbakaus/impeccable",
+   "spdx": "Apache-2.0",
+   "licenseFile": "LICENSE",
+   "skillFiles": 2,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 1,
+   "skippedSkills": {
+    "duplicate name in repo": 1
+   }
+  },
+  {
+   "repo": "nexu-io/open-design",
+   "spdx": "Apache-2.0",
+   "licenseFile": "LICENSE",
+   "skillFiles": 344,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 20,
+   "skippedSkills": {},
+   "capped": true
+  },
+  {
+   "repo": "tt-a1i/archify",
+   "spdx": "Apache-2.0",
+   "licenseFile": "LICENSE",
+   "skillFiles": 2,
+   "truncatedTree": false,
+   "status": "skipped",
+   "reason": "no qualifying skills",
+   "skills": 0,
+   "skippedSkills": {
+    "skill-level licence not permissive": 2
+   }
+  },
+  {
+   "repo": "punkpeye/awesome-mcp-servers",
+   "status": "skipped",
+   "reason": "aggregator / list repo"
+  },
+  {
+   "repo": "Egonex-AI/Understand-Anything",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 9,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 9,
+   "skippedSkills": {}
+  },
+  {
+   "repo": "heygen-com/hyperframes",
+   "spdx": "Apache-2.0",
+   "licenseFile": "LICENSE",
+   "skillFiles": 16,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 16,
+   "skippedSkills": {}
+  },
+  {
+   "repo": "lobehub/lobehub",
+   "spdx": "NOASSERTION",
+   "status": "skipped",
+   "reason": "licence not recognised (NOASSERTION/other)"
+  },
+  {
+   "repo": "career-ops-hq/career-ops",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 8,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 4,
+   "skippedSkills": {
+    "duplicate name in repo": 3,
+    "no name/description frontmatter": 1
+   }
+  },
+  {
+   "repo": "ComposioHQ/awesome-claude-skills",
+   "status": "skipped",
+   "reason": "aggregator / list repo"
+  },
+  {
+   "repo": "rohitg00/ai-engineering-from-scratch",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 24,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 20,
+   "skippedSkills": {},
+   "capped": true
+  },
+  {
+   "repo": "hugohe3/ppt-master",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 1,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 1,
+   "skippedSkills": {}
+  },
+  {
+   "repo": "usestrix/strix",
+   "spdx": "Apache-2.0",
+   "licenseFile": "LICENSE",
+   "status": "skipped",
+   "reason": "tree not readable (0)"
+  },
+  {
+   "repo": "ZhuLinsen/daily_stock_analysis",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 2,
+   "truncatedTree": false,
+   "status": "skipped",
+   "reason": "no qualifying skills",
+   "skills": 0,
+   "skippedSkills": {
+    "description not in English/Latin script": 2
+   }
+  },
+  {
+   "repo": "mvanhorn/last30days-skill",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 1,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 1,
+   "skippedSkills": {}
+  },
+  {
+   "repo": "ai-job-search-dev/ai-job-search",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 0,
+   "truncatedTree": false,
+   "status": "skipped",
+   "reason": "no SKILL.md found"
+  },
+  {
+   "repo": "blader/humanizer",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 1,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 1,
+   "skippedSkills": {}
+  },
+  {
+   "repo": "code-yeongyu/oh-my-openagent",
+   "spdx": "NOASSERTION",
+   "status": "skipped",
+   "reason": "licence not recognised (NOASSERTION/other)"
+  },
+  {
+   "repo": "cathrynlavery/diagram-design",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 1,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 1,
+   "skippedSkills": {}
+  },
+  {
+   "repo": "shanraisshan/claude-code-best-practice",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 0,
+   "truncatedTree": false,
+   "status": "skipped",
+   "reason": "no SKILL.md found"
+  },
+  {
+   "repo": "HKUDS/CLI-Anything",
+   "spdx": "Apache-2.0",
+   "licenseFile": "LICENSE",
+   "skillFiles": 151,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 20,
+   "skippedSkills": {},
+   "capped": true
+  },
+  {
+   "repo": "1c7/chinese-independent-developer",
+   "spdx": "none",
+   "status": "skipped",
+   "reason": "no licence"
+  },
+  {
+   "repo": "ayghri/i-have-adhd",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 1,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 1,
+   "skippedSkills": {}
+  },
+  {
+   "repo": "HKUDS/DeepTutor",
+   "spdx": "Apache-2.0",
+   "licenseFile": "LICENSE",
+   "skillFiles": 8,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 6,
+   "skippedSkills": {
+    "no name/description frontmatter": 2
+   }
+  },
+  {
+   "repo": "emilkowalski/skills",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 20,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 20,
+   "skippedSkills": {}
+  },
+  {
+   "repo": "hesreallyhim/awesome-claude-code",
+   "status": "skipped",
+   "reason": "aggregator / list repo"
+  },
+  {
+   "repo": "Imbad0202/academic-research-skills",
+   "spdx": "NOASSERTION",
+   "status": "skipped",
+   "reason": "licence not recognised (NOASSERTION/other)"
+  },
+  {
+   "repo": "alibaba/open-code-review",
+   "spdx": "Apache-2.0",
+   "licenseFile": "LICENSE",
+   "skillFiles": 4,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 2,
+   "skippedSkills": {
+    "duplicate name in repo": 2
+   }
+  },
+  {
+   "repo": "Yuan1z0825/nature-skills",
+   "spdx": "Apache-2.0",
+   "licenseFile": "LICENSE",
+   "skillFiles": 24,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 19,
+   "skippedSkills": {
+    "description not in English/Latin script": 5
+   }
+  },
+  {
+   "repo": "VoltAgent/awesome-openclaw-skills",
+   "status": "skipped",
+   "reason": "aggregator / list repo"
+  },
+  {
+   "repo": "CherryHQ/cherry-studio",
+   "spdx": "AGPL-3.0",
+   "status": "skipped",
+   "reason": "copyleft licence (GPL family)"
+  },
+  {
+   "repo": "sickn33/agentic-awesome-skills",
+   "status": "skipped",
+   "reason": "aggregator / list repo"
+  },
+  {
+   "repo": "DeusData/codebase-memory-mcp",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 0,
+   "truncatedTree": false,
+   "status": "skipped",
+   "reason": "no SKILL.md found"
+  },
+  {
+   "repo": "prisma/orm",
+   "spdx": "Apache-2.0",
+   "licenseFile": "LICENSE",
+   "skillFiles": 21,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 20,
+   "skippedSkills": {},
+   "capped": true
+  },
+  {
+   "repo": "luongnv89/claude-howto",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 41,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 6,
+   "skippedSkills": {
+    "description not in English/Latin script": 25,
+    "no name/description frontmatter": 6,
+    "duplicate name in repo": 4
+   }
+  },
+  {
+   "repo": "reactive-resume/reactive-resume",
+   "spdx": "MIT",
+   "licenseFile": "LICENSE",
+   "skillFiles": 32,
+   "truncatedTree": false,
+   "status": "included",
+   "skills": 18,
+   "skippedSkills": {},
+   "capped": true
+  }
+ ],
+ "skippedSkills": {
+  "duplicate name in repo": 28,
+  "frontmatter licence not permissive": 5,
+  "skill-level licence not permissive": 3,
+  "no name/description frontmatter": 12,
+  "description not in English/Latin script": 32
+ }
+}
