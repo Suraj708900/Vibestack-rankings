@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><script>(function(){try{var t=localStorage.getItem("vs-theme");var m=matchMedia("(prefers-color-scheme: light)").matches;document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:(m?"light":"dark");document.documentElement.dataset.themePref=(t==="light"||t==="dark")?t:"auto"}catch(e){}})()</script>
+<title>How to Write AI Prompts: A Beginner’s Guide With Examples</title>
+<meta name="description" content="How to write AI prompts that work: a simple goal, context, format and limits structure, before-and-after examples, image prompt tips and a reusable template.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://www.google.com">
+<link rel="dns-prefetch" href="https://www.google.com">
+<link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.min.css?v=e877414890">
+<link rel="canonical" href="https://aiuseflow.com/blog/how-to-write-ai-prompts.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIUseFlow">
+<meta property="og:title" content="How to Write AI Prompts: A Beginner’s Guide With Examples">
+<meta property="og:description" content="How to write AI prompts that work: a simple goal, context, format and limits structure, before-and-after examples, image prompt tips and a reusable template.">
+<meta property="og:url" content="https://aiuseflow.com/blog/how-to-write-ai-prompts.html">
+<meta property="og:image" content="https://aiuseflow.com/img/photos/grok-how-to-write-ai-prompts-cover-1280.webp">
+<meta property="og:image:alt" content="Hands type on a laptop at a dark navy desk while a stack of glowing translucent violet blocks rises from the keyboard, the top block clicking into place with a gold spark.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Write AI Prompts: A Beginner’s Guide With Examples">
+<meta name="twitter:description" content="How to write AI prompts that work: a simple goal, context, format and limits structure, before-and-after examples, image prompt tips and a reusable template.">
+<meta name="twitter:image" content="https://aiuseflow.com/img/photos/grok-how-to-write-ai-prompts-cover-1280.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://aiuseflow.com/blog/how-to-write-ai-prompts.html#article","headline":"How to Write AI Prompts: A Beginner’s Guide With Examples","description":"How to write AI prompts that work: a simple goal, context, format and limits structure, before-and-after examples, image prompt tips and a reusable template.","image":["https://aiuseflow.com/img/photos/grok-how-to-write-ai-prompts-cover-1280.webp"],"author":{"@type":"Person","name":"Suraj Kumar","url":"https://aiuseflow.com/about.html"},"publisher":{"@type":"Organization","@id":"https://aiuseflow.com/#org","name":"AIUseFlow","url":"https://aiuseflow.com/","logo":{"@type":"ImageObject","url":"https://aiuseflow.com/img/logo.png","width":512,"height":512}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://aiuseflow.com/blog/how-to-write-ai-prompts.html"},"keywords":"how to write AI prompts, prompt engineering for beginners, ChatGPT prompts, AI prompt examples, image prompts","wordCount":1140,"inLanguage":"en","articleSection":"Guides"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aiuseflow.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aiuseflow.com/blog/"},{"@type":"ListItem","position":3,"name":"How to Write AI Prompts: A Beginner’s Guide With Examples"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is prompt engineering?","acceptedAnswer":{"@type":"Answer","text":"Prompt engineering is the practice of writing and refining instructions so an AI model gives useful, reliable results. For everyday use it mostly means being clear about the goal, context, format and limits."}},{"@type":"Question","name":"Do the same prompts work in ChatGPT, Claude and Gemini?","acceptedAnswer":{"@type":"Answer","text":"The same principles work across them. Results differ between models, so test an important prompt in the tool you will actually use and adjust from there."}},{"@type":"Question","name":"How long should a prompt be?","acceptedAnswer":{"@type":"Answer","text":"As long as it needs to be. A quick question can be one line; a task you will publish or send may need several short paragraphs of context and rules."}},{"@type":"Question","name":"Should I use role prompts like “act as an expert”?","acceptedAnswer":{"@type":"Answer","text":"A role can help set tone and focus, but it does not add knowledge the model lacks. Clear context and examples usually matter more than the role line."}},{"@type":"Question","name":"Why does the AI ignore part of my prompt?","acceptedAnswer":{"@type":"Answer","text":"Usually the prompt asks for too many things at once, or the instructions conflict. Split the task, put the most important rule near the end, and check for contradictions."}}]}</script>
+<link rel="preload" as="image" imagesrcset="/img/photos/grok-how-to-write-ai-prompts-cover-480.webp 480w, /img/photos/grok-how-to-write-ai-prompts-cover-960.webp 960w, /img/photos/grok-how-to-write-ai-prompts-cover-1280.webp 1280w" imagesizes="(max-width:900px) 100vw, 900px">
+<meta property="article:author" content="Suraj Kumar">
+<meta name="google-adsense-account" content="ca-pub-5844991183992728">
+<link rel="stylesheet" href="/assets/smart-tools-v4/motion-global.css?v=6aa73a442925" data-aiuf-motion>
+<link rel="stylesheet" href="/assets/aiuseflow-home-v4/professional.css?v=4f059cf67797" data-auf-professional>
+<meta name="aiuf-ads-eligible" content="true"></head>
+<body data-page="post"><header class="site-hdr"><nav class="nav" aria-label="Main"><a class="logo" href="/">AIUseFlow</a><div class="nav-menu" id="nav-menu"><a class="np" href="/">Rankings</a><a class="np" href="/new.html">New this week</a><a class="np" href="/blog/">Blog</a><a class="np" href="/directory/">Directory</a><a class="np" href="/open-source/">Open Source</a><a class="np" href="/ai-playground">Playground</a><a class="np" href="/compare.html">Compare</a><div class="nav-more"><button type="button" class="np nav-more-btn" aria-expanded="false" aria-controls="nav-more-list">More <svg viewBox="0 0 24 24" aria-hidden="true" class="chev"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-more-list" id="nav-more-list"><a class="np" href="/#free-tools" data-smart-tools-nav>Free tools · use on homepage</a><a class="np" href="/agent-tools.html">Agent Tools</a><a class="np" href="/products.html">Products</a><a class="np" href="/free-apis/">Free APIs</a><a class="np" href="/alternatives/">Alternatives</a><a class="np" href="/recently-added.html">Recently added</a><a class="np" href="/deals/">Deals</a><a class="np" href="/submit.html">Submit a tool</a><a class="np" href="/hosting/hostinger.html">Hosting</a><a class="np" href="/featured.html">Get featured</a><a class="np" href="https://devresources-showcase.vercel.app" rel="noopener">Showcase</a><a class="np" href="/#newsletter">Newsletter</a></div></div><a class="np nav-auth" href="/login">Log in</a></div><div class="nav-tools"><button type="button" class="sx-btn" data-search aria-label="Search AI tools, guides and categories (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="sx-ph">Search AI tools, guides…</span><kbd>Ctrl K</kbd></button><button type="button" class="theme-btn" data-theme-btn aria-label="Theme: follow system (click for light)" title="Theme"><svg class="ti ti-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="ti ti-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg><svg class="ti ti-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" class="fill"/></svg></button><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button></div></nav></header><main><nav class="crumbs sub" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a></nav>
+<article class="post">
+<figure class="post-hero"><picture><source type="image/webp" srcset="/img/photos/grok-how-to-write-ai-prompts-cover-480.webp 480w, /img/photos/grok-how-to-write-ai-prompts-cover-960.webp 960w, /img/photos/grok-how-to-write-ai-prompts-cover-1280.webp 1280w" sizes="(max-width:900px) 100vw, 900px"><img class="ph-img" style="max-width:100%;height:auto" src="/img/photos/grok-how-to-write-ai-prompts-cover-960.webp" width="960" height="540" alt="Hands type on a laptop at a dark navy desk while a stack of glowing translucent violet blocks rises from the keyboard, the top block clicking into place with a gold spark." fetchpriority=high decoding="async"></picture><figcaption class="sub">Image generated with Grok AI. See <a href="/credits.html">photo credits</a>.</figcaption></figure>
+<h1>How to Write AI Prompts: A Beginner’s Guide With Examples</h1>
+<p class="sub byline">By <a href="/about.html">Suraj Kumar</a> · 6 min read</p>
+<div class="share" aria-label="Share"><span class="sub">Share:</span> <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Faiuseflow.com%2Fblog%2Fhow-to-write-ai-prompts.html&text=How%20to%20Write%20AI%20Prompts%3A%20A%20Beginner%E2%80%99s%20Guide%20With%20Examples" target="_blank" rel="noopener">X</a> <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Faiuseflow.com%2Fblog%2Fhow-to-write-ai-prompts.html" target="_blank" rel="noopener">LinkedIn</a> <a href="https://wa.me/?text=How%20to%20Write%20AI%20Prompts%3A%20A%20Beginner%E2%80%99s%20Guide%20With%20Examples%20https%3A//aiuseflow.com/blog/how-to-write-ai-prompts.html" target="_blank" rel="noopener">WhatsApp</a> <button class="s" data-copy>Copy link</button></div>
+<p>A good AI prompt is not a magic phrase. It is a clear handoff, the kind you would give a smart new colleague who knows nothing about your project: what you want, why, what to use, and what the result should look like.</p>
+<p>This guide gives you a simple four-part structure that works across ChatGPT, Claude, Gemini and most other assistants, shows before-and-after examples, covers image prompts, and ends with a template you can copy. If you write prompts for coding tools specifically, pair it with our <a href="/blog/prompt-tips-for-coding-agents.html">prompt tips for coding agents</a>.</p>
+
+<nav class="toc card" aria-label="Table of contents"><b>In this post</b><ol>
+<li><a href="#parts">The four parts of a good prompt</a></li>
+<li><a href="#examples">Before and after examples</a></li>
+<li><a href="#habits">Habits that improve results</a></li>
+<li><a href="#images">How to write image prompts</a></li>
+<li><a href="#check">Check the answer before you use it</a></li>
+<li><a href="#template">A reusable prompt template</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#sources">Sources</a></li>
+</ol></nav>
+
+<h2 id="parts">The four parts of a good prompt</h2>
+<p>Most weak prompts are missing the same things: who it is for, what format is needed, and what “good” means. Official guidance from OpenAI and Anthropic says much the same: be clear and explicit, give the context that matters, and describe the result you want. In practice that comes down to four parts:</p>
+<ol>
+<li><b>Goal</b>: what you want made or done. “Write a 120-word reply to this customer” beats “help with this email”.</li>
+<li><b>Context</b>: the facts the AI cannot guess. Who the audience is, what happened, the source text, your notes.</li>
+<li><b>Output</b>: format, length, tone, structure. “A table with three columns”, “five bullet points”, “plain, friendly English”.</li>
+<li><b>Limits</b>: what must not change or happen. “Keep the prices exactly as written”, “use only the notes below and say if something is missing”, “do not invent quotes”.</li>
+</ol>
+<p>You do not need all four every time. A quick question can be one line. For anything you will publish, send or rely on, the four parts save several rounds of fixing.</p>
+
+<h2 id="examples">Before and after examples</h2>
+<p><b>Email</b></p>
+<p><i>Before:</i> “Write an email about the delay.”</p>
+<p><i>After:</i> “Write a short email to customers who ordered the blue backpack. Their delivery is delayed by about a week because of a supplier issue. Tone: calm and apologetic, no excuses. Include the new expected week and a link placeholder for tracking. Under 120 words. Do not offer a discount.”</p>
+<p><b>Summary</b></p>
+<p><i>Before:</i> “Summarise this.”</p>
+<p><i>After:</i> “Summarise the meeting notes below for a manager who was not there. Put decisions first, then action items with an owner for each. Bullet points, under 150 words. If an action item has no owner, write ‘owner missing’ instead of guessing.”</p>
+<p><b>Learning</b></p>
+<p><i>Before:</i> “Explain machine learning.”</p>
+<p><i>After:</i> “Explain machine learning to a first-year commerce student in India. Use one everyday example, avoid maths, and end with three questions I can answer to check I understood.” Students can find more ideas in our <a href="/blog/best-free-ai-tools-for-students-2026.html">free AI tools for students</a> guide.</p>
+
+<h2 id="habits">Habits that improve results</h2>
+<ul>
+<li><b>One deliverable per prompt.</b> Asking for ten things at once gets you ten thin answers. Split big jobs into a sequence.</li>
+<li><b>Show an example.</b> Paste a sample of the style or format you like and say “match this”. One good example often does more than a paragraph of description.</li>
+<li><b>Let it ask first.</b> For bigger tasks, end with “Before you start, ask me up to three questions if anything important is unclear.”</li>
+<li><b>Ask for a plan.</b> “Outline your approach in five bullets, then wait” lets you correct the direction before it writes 1,000 words.</li>
+<li><b>Iterate, do not restart.</b> Treat the first answer as a draft: “Make the opening more direct”, “cut this by a third”, “turn section two into a table”.</li>
+<li><b>Use structure for long prompts.</b> Simple headings such as <code># Context</code>, <code># Task</code> and <code># Rules</code> make long prompts easier for you and the model to follow.</li>
+<li><b>Start a fresh chat</b> when a conversation gets long and confused; paste in only what still matters.</li>
+</ul>
+
+<h2 id="images">How to write image prompts</h2>
+<p>Image generators respond to visual detail rather than instructions about tone. A reliable order is:</p>
+<ol>
+<li><b>Subject</b>: who or what, doing what. “A small robot watering a plant”.</li>
+<li><b>Setting</b>: where. “On a sunny balcony in a city apartment”.</li>
+<li><b>Style</b>: photo, illustration, 3D render, watercolour, flat vector.</li>
+<li><b>Light and colour</b>: “soft morning light, pastel colours”.</li>
+<li><b>Composition</b>: close-up, wide shot, top-down, aspect ratio such as 16:9.</li>
+<li><b>Exclusions</b>: “no text, no logos” if your tool supports them.</li>
+</ol>
+<p>Change one thing at a time between attempts so you learn what each word does. Check each tool’s rules on commercial use before using images in a product; our <a href="/blog/ai-tool-free-tier-what-to-check.html">free tier checklist</a> lists what to look for. You can practise with the image tools in the <a href="/ai-playground">AI Playground</a> without signing up, and compare generators in our <a href="/blog/best-ai-image-generators-2026.html">AI image generators</a> guide.</p>
+
+<h2 id="check">Check the answer before you use it</h2>
+<p>Even a perfect prompt does not guarantee a correct answer. Language models predict likely text, and likely is not always true; <a href="/blog/what-is-an-llm.html">what is an LLM</a> explains why. Before you rely on a result:</p>
+<ul>
+<li>Verify names, numbers, dates, prices and quotes against an original source.</li>
+<li>Ask “Which parts of your answer are you least sure about?” and check those first.</li>
+<li>For questions about your own documents, give the AI the documents, or use a tool built on <a href="/blog/what-is-rag-in-ai.html">RAG</a>, instead of trusting its memory.</li>
+<li>Read anything customer-facing yourself before it goes out.</li>
+</ul>
+
+<h2 id="template">A reusable prompt template</h2>
+<pre style="overflow-x:auto;white-space:pre-wrap;background:#06080d;color:#d6dcf0;border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.55"><code style="color:#d6dcf0;background:none;padding:0;font-size:inherit"># Goal
+[What you want made or done, in one sentence.]
+
+# Context
+[Audience, background, and any source text or notes.]
+
+# Output
+[Format, length, tone, structure. Paste an example if you have one.]
+
+# Limits
+[What must not change, what to avoid, and: "If information is missing, say so instead of guessing."]
+
+Before you start, ask me up to three questions if anything important is unclear.</code></pre>
+<p>Save it somewhere handy and fill it in for any task that matters. When you are ready to choose an assistant to use it with, browse <a href="/directory/chatbots.html">AI chatbots</a> or read our <a href="/blog/best-ai-chatbots-2026.html">best AI chatbots</a> roundup, and <a href="/compare.html">compare</a> the ones on your short list. If your team needs prompts built into a repeatable business workflow, <a href="https://aiuseflow.com/#ai-solutions-business">Contact Here</a> on the homepage.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3>What is prompt engineering?</h3>
+<p>Prompt engineering is the practice of writing and refining instructions so an AI model gives useful, reliable results. For everyday use it mostly means being clear about the goal, context, format and limits.</p>
+<h3>Do the same prompts work in ChatGPT, Claude and Gemini?</h3>
+<p>The same principles work across them. Results differ between models, so test an important prompt in the tool you will actually use and adjust from there.</p>
+<h3>How long should a prompt be?</h3>
+<p>As long as it needs to be. A quick question can be one line; a task you will publish or send may need several short paragraphs of context and rules.</p>
+<h3>Should I use role prompts like “act as an expert”?</h3>
+<p>A role can help set tone and focus, but it does not add knowledge the model lacks. Clear context and examples usually matter more than the role line.</p>
+<h3>Why does the AI ignore part of my prompt?</h3>
+<p>Usually the prompt asks for too many things at once, or the instructions conflict. Split the task, put the most important rule near the end, and check for contradictions.</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://learn.chatgpt.com/docs/prompting" target="_blank" rel="noopener">OpenAI: Prompting overview (ChatGPT Learn)</a></li>
+<li><a href="https://help.openai.com/en/articles/4936848-how-do-i-create-a-good-prompt-for-an-ai-model" target="_blank" rel="noopener">OpenAI Help Center: How do I create a good prompt?</a></li>
+<li><a href="https://claude.com/resources/articles/best-practices-for-prompt-engineering" target="_blank" rel="noopener">Anthropic: Prompt engineering best practices</a></li>
+</ul>
+
+<section class="card author-box"><h2>About the author</h2><p><b>Suraj Kumar</b> builds and edits AIUseFlow, a directory of AI tools for vibe coders, agent builders and creators. Guides like this one walk through a practical workflow with cited sources — not a news wire rewrite. <a href="/about.html">How we rank tools</a>.</p></section>
+<div class="share" aria-label="Share"><span class="sub">Share:</span> <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Faiuseflow.com%2Fblog%2Fhow-to-write-ai-prompts.html&text=How%20to%20Write%20AI%20Prompts%3A%20A%20Beginner%E2%80%99s%20Guide%20With%20Examples" target="_blank" rel="noopener">X</a> <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Faiuseflow.com%2Fblog%2Fhow-to-write-ai-prompts.html" target="_blank" rel="noopener">LinkedIn</a> <a href="https://wa.me/?text=How%20to%20Write%20AI%20Prompts%3A%20A%20Beginner%E2%80%99s%20Guide%20With%20Examples%20https%3A//aiuseflow.com/blog/how-to-write-ai-prompts.html" target="_blank" rel="noopener">WhatsApp</a> <button class="s" data-copy>Copy link</button></div>
+</article>
+<section id="post-newsletter" class="card nl-box"><h2>Get the weekly stack</h2><p class="sub">Rank movers and new AI tools for builders, once a week. Free, no spam, unsubscribe anytime.</p><form class="bar nlf"><input type="email" name="email" placeholder="you@example.com" required aria-label="Email"><input name="company" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button type="submit">Subscribe</button><span class="nlmsg sub" style="align-self:center"></span></form></section>
+<div data-promo="sidebar-card"></div>
+<section class="related"><h2>Related guides</h2><ul>
+<li><a href="/blog/what-is-an-llm.html">What Is an LLM? How Large Language Models Work</a></li>
+<li><a href="/blog/what-is-an-ai-agent.html">What Is an AI Agent?</a></li>
+<li><a href="/blog/prompt-tips-for-coding-agents.html">Prompt Tips for Coding Agents</a></li>
+<li><a href="/blog/try-ai-in-your-browser.html">Try AI in Your Browser Before You Sign Up</a></li>
+<li><a href="/ai-playground">AI Playground</a></li>
+</ul></section>
+</main><footer class="ft"><div class="ft-in"><div class="ft-grid"><div class="ft-brand"><a class="logo" href="/">AIUseFlow</a><p>Opinionated, hands-on picks of AI tools for vibe coders and indie builders: honest verdicts, pricing notes and official links.</p></div><div class="ft-col"><h2>Explore</h2><ul><li><a href="/">Rankings</a></li><li><a href="/new.html">New this week</a></li><li><a href="/directory/">Directory</a></li><li><a href="/agent-tools.html">Agent Tools</a></li><li><a href="/open-source/">Open source</a></li><li><a href="/free-apis/">Free APIs</a></li><li><a href="/ai-playground">AI Playground</a></li><li><a href="/alternatives/">Alternatives</a></li><li><a href="/recently-added.html">Recently added</a></li><li><a href="/compare.html">Compare</a></li><li><a href="/deals/">Deals</a></li></ul></div><div class="ft-col"><h2>Categories</h2><ul><li><a href="/category/coding-agents.html">Coding agents</a></li><li><a href="/category/app-builders.html">AI app builders</a></li><li><a href="/category/databases.html">Databases &amp; backends</a></li><li><a href="/category/hosting.html">Hosting &amp; deploy</a></li><li><a href="/category/ai-apis.html">AI APIs &amp; models</a></li><li><a href="/category/agent-frameworks.html">Agent frameworks</a></li><li><a href="/category/vibe-coding.html">Best for vibe coding</a></li><li><a href="/category/video.html">Video</a></li><li><a href="/category/voice.html">Voice</a></li></ul></div><div class="ft-col"><h2>Resources</h2><ul><li><a href="/blog/">Blog</a></li><li><a href="/products.html">Products</a></li><li><a href="/hosting/hostinger.html">Hosting</a></li><li><a href="/submit.html">Submit a tool</a></li><li><a href="/advertise.html">Advertise / Get featured</a></li></ul></div><div class="ft-col"><h2>Company</h2><ul><li><a href="/about.html">About &amp; how we rank</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms</a></li><li><a href="/refund">Refund policy</a></li><li><a href="/disclaimer">Disclaimer</a></li></ul></div></div><p class="ft-disc"><b>Affiliate disclosure:</b> some links may be affiliate links, so we may earn a commission at no extra cost to you. Rankings are never sold; sponsored listings are always labeled.</p><div class="ft-bot"><span>© 2026 AIUseFlow by Suraj Kumar</span><a href="mailto:contact@aiuseflow.com">contact@aiuseflow.com</a></div></div></footer><script src="/auth.js?v=3cba98de8c" defer></script><script src="/site.min.js?v=5ad6315f63" defer></script><script src="/features.min.js?v=20261101-3" defer></script><script src="/promos.min.js?v=de39cb51e6" defer></script><script src="/feed.min.js?v=59072197ce" defer></script><script src="/consent.js?v=20261101-3" defer></script><script src="/smart-experience.js?v=20261101-2" defer></script></body></html>

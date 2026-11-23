@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><script>(function(){try{var t=localStorage.getItem("vs-theme");var m=matchMedia("(prefers-color-scheme: light)").matches;document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:(m?"light":"dark");document.documentElement.dataset.themePref=(t==="light"||t==="dark")?t:"auto"}catch(e){}})()</script>
+<title>What Is RAG in AI? Retrieval-Augmented Generation Explained</title>
+<meta name="description" content="RAG in AI explained simply: what retrieval-augmented generation means, how it works step by step, a worked example, RAG vs fine-tuning, and common mistakes.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://www.google.com">
+<link rel="dns-prefetch" href="https://www.google.com">
+<link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.min.css?v=e877414890">
+<link rel="canonical" href="https://aiuseflow.com/blog/what-is-rag-in-ai.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIUseFlow">
+<meta property="og:title" content="What Is RAG in AI? Retrieval-Augmented Generation Explained">
+<meta property="og:description" content="RAG in AI explained simply: what retrieval-augmented generation means, how it works step by step, a worked example, RAG vs fine-tuning, and common mistakes.">
+<meta property="og:url" content="https://aiuseflow.com/blog/what-is-rag-in-ai.html">
+<meta property="og:image" content="https://aiuseflow.com/img/photos/grok-what-is-rag-in-ai-cover-1280.webp">
+<meta property="og:image:alt" content="A beam of violet light pulls three blank glowing pages from a wall of filing drawers in a dark library toward a translucent glass orb.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Is RAG in AI? Retrieval-Augmented Generation Explained">
+<meta name="twitter:description" content="RAG in AI explained simply: what retrieval-augmented generation means, how it works step by step, a worked example, RAG vs fine-tuning, and common mistakes.">
+<meta name="twitter:image" content="https://aiuseflow.com/img/photos/grok-what-is-rag-in-ai-cover-1280.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://aiuseflow.com/blog/what-is-rag-in-ai.html#article","headline":"What Is RAG in AI? Retrieval-Augmented Generation Explained","description":"RAG in AI explained simply: what retrieval-augmented generation means, how it works step by step, a worked example, RAG vs fine-tuning, and common mistakes.","image":["https://aiuseflow.com/img/photos/grok-what-is-rag-in-ai-cover-1280.webp"],"author":{"@type":"Person","name":"Suraj Kumar","url":"https://aiuseflow.com/about.html"},"publisher":{"@type":"Organization","@id":"https://aiuseflow.com/#org","name":"AIUseFlow","url":"https://aiuseflow.com/","logo":{"@type":"ImageObject","url":"https://aiuseflow.com/img/logo.png","width":512,"height":512}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://aiuseflow.com/blog/what-is-rag-in-ai.html"},"keywords":"what is RAG in AI, retrieval augmented generation, RAG meaning, RAG example, RAG vs fine-tuning","wordCount":1168,"inLanguage":"en","articleSection":"Guides"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aiuseflow.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aiuseflow.com/blog/"},{"@type":"ListItem","position":3,"name":"What Is RAG in AI? Retrieval-Augmented Generation Explained"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the full form of RAG in AI?","acceptedAnswer":{"@type":"Answer","text":"RAG stands for retrieval-augmented generation: the system retrieves relevant information, augments the prompt with it, and the model generates an answer from it."}},{"@type":"Question","name":"Does RAG stop AI hallucinations?","acceptedAnswer":{"@type":"Answer","text":"It reduces them for questions your documents cover, because the model works from real passages. It does not remove them completely, so instruct the model to admit gaps and test answers against the sources."}},{"@type":"Question","name":"Do I need a vector database for RAG?","acceptedAnswer":{"@type":"Answer","text":"Not always. Small projects can use keyword search or a simple local store. Vector databases become useful as the number of documents grows and questions are phrased differently from the text."}},{"@type":"Question","name":"Is RAG better than fine-tuning?","acceptedAnswer":{"@type":"Answer","text":"They solve different problems. RAG is better for adding or updating knowledge; fine-tuning is better for teaching a consistent style or narrow task. Many teams use RAG first."}},{"@type":"Question","name":"Can I use RAG without coding?","acceptedAnswer":{"@type":"Answer","text":"Yes. Several chatbot and assistant builders let you upload documents and answer from them. Coding gives you more control over chunking, search and testing."}}]}</script>
+<link rel="preload" as="image" imagesrcset="/img/photos/grok-what-is-rag-in-ai-cover-480.webp 480w, /img/photos/grok-what-is-rag-in-ai-cover-960.webp 960w, /img/photos/grok-what-is-rag-in-ai-cover-1280.webp 1280w" imagesizes="(max-width:900px) 100vw, 900px">
+<meta property="article:author" content="Suraj Kumar">
+<meta name="google-adsense-account" content="ca-pub-5844991183992728">
+<link rel="stylesheet" href="/assets/smart-tools-v4/motion-global.css?v=6aa73a442925" data-aiuf-motion>
+<link rel="stylesheet" href="/assets/aiuseflow-home-v4/professional.css?v=4f059cf67797" data-auf-professional>
+<meta name="aiuf-ads-eligible" content="true"></head>
+<body data-page="post"><header class="site-hdr"><nav class="nav" aria-label="Main"><a class="logo" href="/">AIUseFlow</a><div class="nav-menu" id="nav-menu"><a class="np" href="/">Rankings</a><a class="np" href="/new.html">New this week</a><a class="np" href="/blog/">Blog</a><a class="np" href="/directory/">Directory</a><a class="np" href="/open-source/">Open Source</a><a class="np" href="/ai-playground">Playground</a><a class="np" href="/compare.html">Compare</a><div class="nav-more"><button type="button" class="np nav-more-btn" aria-expanded="false" aria-controls="nav-more-list">More <svg viewBox="0 0 24 24" aria-hidden="true" class="chev"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-more-list" id="nav-more-list"><a class="np" href="/#free-tools" data-smart-tools-nav>Free tools · use on homepage</a><a class="np" href="/agent-tools.html">Agent Tools</a><a class="np" href="/products.html">Products</a><a class="np" href="/free-apis/">Free APIs</a><a class="np" href="/alternatives/">Alternatives</a><a class="np" href="/recently-added.html">Recently added</a><a class="np" href="/deals/">Deals</a><a class="np" href="/submit.html">Submit a tool</a><a class="np" href="/hosting/hostinger.html">Hosting</a><a class="np" href="/featured.html">Get featured</a><a class="np" href="https://devresources-showcase.vercel.app" rel="noopener">Showcase</a><a class="np" href="/#newsletter">Newsletter</a></div></div><a class="np nav-auth" href="/login">Log in</a></div><div class="nav-tools"><button type="button" class="sx-btn" data-search aria-label="Search AI tools, guides and categories (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="sx-ph">Search AI tools, guides…</span><kbd>Ctrl K</kbd></button><button type="button" class="theme-btn" data-theme-btn aria-label="Theme: follow system (click for light)" title="Theme"><svg class="ti ti-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="ti ti-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg><svg class="ti ti-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" class="fill"/></svg></button><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button></div></nav></header><main><nav class="crumbs sub" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a></nav>
+<article class="post">
+<figure class="post-hero"><picture><source type="image/webp" srcset="/img/photos/grok-what-is-rag-in-ai-cover-480.webp 480w, /img/photos/grok-what-is-rag-in-ai-cover-960.webp 960w, /img/photos/grok-what-is-rag-in-ai-cover-1280.webp 1280w" sizes="(max-width:900px) 100vw, 900px"><img class="ph-img" style="max-width:100%;height:auto" src="/img/photos/grok-what-is-rag-in-ai-cover-960.webp" width="960" height="540" alt="A beam of violet light pulls three blank glowing pages from a wall of filing drawers in a dark library toward a translucent glass orb." fetchpriority=high decoding="async"></picture><figcaption class="sub">Image generated with Grok AI. See <a href="/credits.html">photo credits</a>.</figcaption></figure>
+<h1>What Is RAG in AI? Retrieval-Augmented Generation Explained</h1>
+<p class="sub byline">By <a href="/about.html">Suraj Kumar</a> · 6 min read</p>
+<div class="share" aria-label="Share"><span class="sub">Share:</span> <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Faiuseflow.com%2Fblog%2Fwhat-is-rag-in-ai.html&text=What%20Is%20RAG%20in%20AI%3F%20Retrieval-Augmented%20Generation%20Explained" target="_blank" rel="noopener">X</a> <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Faiuseflow.com%2Fblog%2Fwhat-is-rag-in-ai.html" target="_blank" rel="noopener">LinkedIn</a> <a href="https://wa.me/?text=What%20Is%20RAG%20in%20AI%3F%20Retrieval-Augmented%20Generation%20Explained%20https%3A//aiuseflow.com/blog/what-is-rag-in-ai.html" target="_blank" rel="noopener">WhatsApp</a> <button class="s" data-copy>Copy link</button></div>
+<p><b>RAG</b> stands for <b>retrieval-augmented generation</b>. It is a way of making an AI model look things up before it answers. The system first <i>retrieves</i> the most relevant passages from a set of documents, <i>augments</i> the prompt by adding those passages, and then the model <i>generates</i> an answer based on them.</p>
+<p>The easiest way to picture it is an open-book exam. A plain language model answers from memory. A RAG system flips to the right pages first. This guide explains why that matters, how it works step by step, when to use it, and the mistakes that make RAG answers worse.</p>
+
+<nav class="toc card" aria-label="Table of contents"><b>In this post</b><ol>
+<li><a href="#why">Why RAG exists</a></li>
+<li><a href="#how">How RAG works, step by step</a></li>
+<li><a href="#example">A simple RAG example</a></li>
+<li><a href="#vs">RAG vs fine-tuning vs a long prompt</a></li>
+<li><a href="#agents">RAG and AI agents</a></li>
+<li><a href="#pitfalls">Common RAG mistakes</a></li>
+<li><a href="#start">How to start with RAG</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#sources">Sources</a></li>
+</ol></nav>
+
+<h2 id="why">Why RAG exists</h2>
+<p>A <a href="/blog/what-is-an-llm.html">large language model</a> learns from a huge amount of text during training, then its knowledge is fixed. It has not seen your company’s policies, your product manual, last week’s price list or your private notes. Ask it about them and it either says it does not know or, worse, produces a confident guess.</p>
+<p>RAG fixes the “it has never seen this” problem without retraining the model. You keep your documents in a searchable store, and at question time the system hands the model the few passages that matter. The model still does the reading and writing; it just works from your sources. A good RAG answer can also point to the passage it used, so a person can check it.</p>
+
+<h2 id="how">How RAG works, step by step</h2>
+<p>There are two phases: preparing your documents once, then answering each question.</p>
+<p><b>Preparing (indexing)</b></p>
+<ol>
+<li><b>Collect</b> the documents: help articles, PDFs, web pages, notes.</li>
+<li><b>Split</b> them into chunks, such as one section under each heading.</li>
+<li><b>Embed</b> each chunk: an embedding model turns the text into a list of numbers that captures its meaning, so similar ideas end up close together.</li>
+<li><b>Store</b> the chunks and their embeddings in a vector database or search index.</li>
+</ol>
+<p><b>Answering (retrieval and generation)</b></p>
+<ol>
+<li><b>Retrieve</b>: the question is embedded the same way and the closest chunks are found. Many systems also use keyword search alongside, which helps with names and codes.</li>
+<li><b>Augment</b>: the best chunks are added to the prompt with instructions such as “answer only from these passages and say if they do not cover the question”.</li>
+<li><b>Generate</b>: the model writes the answer, ideally citing which passage supports each point.</li>
+</ol>
+
+<h2 id="example">A simple RAG example</h2>
+<p>A small online shop wants a website assistant that answers return questions correctly.</p>
+<ul>
+<li>Without RAG, a customer asks “Can I return a sale item after two weeks?” and a general model replies with what return policies <i>usually</i> say, which may be wrong for this shop.</li>
+<li>With RAG, the system searches the shop’s own returns page, finds the section on sale items, adds it to the prompt, and the model answers from that text, linking to the policy. If the policy does not mention sale items, a well-built assistant says so and offers a human contact instead of guessing.</li>
+</ul>
+<p>That last behaviour is as important as the answer. A RAG system has two correct outcomes: a cited answer, or an honest “the documents do not say”. If you are planning an assistant like this for a business, our guide to <a href="/blog/ai-chatbots-for-business.html">AI chatbots for business</a> covers scope and hand-off to people.</p>
+
+<h2 id="vs">RAG vs fine-tuning vs a long prompt</h2>
+<div style="overflow-x:auto"><table class="tbl">
+<thead><tr><th>Approach</th><th>What it does</th><th>Good for</th><th>Watch out for</th></tr></thead>
+<tbody>
+<tr><td>Long prompt</td><td>Paste the whole document into the chat</td><td>One-off questions on a few files</td><td>Context limits, cost per question, does not scale to many documents</td></tr>
+<tr><td>RAG</td><td>Look up relevant passages per question</td><td>Facts that change, large or private document sets, answers with sources</td><td>Retrieval quality decides answer quality</td></tr>
+<tr><td>Fine-tuning</td><td>Further train the model on examples</td><td>A consistent style, format or narrow task</td><td>Not a good way to keep facts current; needs data and retraining</td></tr>
+</tbody></table></div>
+<p>A common rule of thumb: use RAG for <i>knowledge</i> and fine-tuning for <i>behaviour</i>. Plenty of projects need neither and do fine with a clear prompt; see <a href="/blog/how-to-write-ai-prompts.html">how to write AI prompts</a>. If you are curious about fine-tuning anyway, our <a href="/blog/unsloth-fine-tune-lora-free-colab-gguf-guide.html">Unsloth fine-tuning tutorial</a> shows a small hands-on example.</p>
+
+<h2 id="agents">RAG and AI agents</h2>
+<p>RAG is often one of the tools an <a href="/blog/what-is-an-ai-agent.html">AI agent</a> can use. Instead of always searching once, an agent can decide to search, read the results, search again with a better query, and only then answer, sometimes called agentic RAG. That helps with harder questions, at the cost of more steps and more room for error. The difference between the two styles of AI is covered in <a href="/blog/agentic-ai-vs-generative-ai.html">agentic AI vs generative AI</a>.</p>
+
+<h2 id="pitfalls">Common RAG mistakes</h2>
+<ul>
+<li><b>Messy source documents.</b> Outdated pages, duplicates and scanned PDFs without text lead to wrong or missing answers. Clean the sources first.</li>
+<li><b>Bad chunking.</b> Chunks that are too small lose context; chunks that are too large bury the answer. Splitting by headings is a sensible start.</li>
+<li><b>Right chunk, wrong rank.</b> The answer is retrieved but sits too low to be used. Adding a reranking step can help; see our <a href="/blog/voyage-ai-rerank-rag-search-results-guide.html">reranking guide</a>.</li>
+<li><b>Meaning-only search.</b> Pure embedding search can miss exact product codes or names. Combining it with keyword search is covered in our <a href="/blog/qdrant-hybrid-search-dense-sparse-rrf-guide.html">hybrid search tutorial</a>.</li>
+<li><b>No “I don’t know”.</b> Without an instruction to admit gaps, the model may fill them with guesses.</li>
+<li><b>No testing.</b> Keep a short list of real questions with known answers and re-run it whenever you change documents, chunking or the model.</li>
+</ul>
+
+<h2 id="start">How to start with RAG</h2>
+<p>You do not need a large project to learn RAG. A sensible path:</p>
+<ol>
+<li>Pick 10 to 30 documents you know well, so you can tell when answers are wrong.</li>
+<li>Turn web pages into clean text first; our <a href="/blog/firecrawl-website-to-markdown-rag-guide.html">Firecrawl tutorial</a> shows one way.</li>
+<li>Store them in a simple local vector database; the <a href="/blog/chroma-persistent-local-vector-database-rag-guide.html">Chroma tutorial</a> walks through it.</li>
+<li>Write ten test questions and check every answer against the source.</li>
+</ol>
+<p>If you prefer ready-made tools, browse <a href="/category/agent-frameworks.html">agent frameworks</a> and the <a href="/directory/">AI tools directory</a>, and check model costs with our <a href="/blog/ai-api-pricing-guide.html">AI API pricing guide</a>. For a business knowledge assistant built around your own documents, <a href="https://aiuseflow.com/#ai-solutions-business">Contact Here</a> on the homepage to talk it through.</p>
+<p><a class="cta-aff" href="https://aiuseflow.com/#ai-solutions-business">Contact Here</a> if you want help planning an assistant that answers from your own documents.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3>What is the full form of RAG in AI?</h3>
+<p>RAG stands for retrieval-augmented generation: the system retrieves relevant information, augments the prompt with it, and the model generates an answer from it.</p>
+<h3>Does RAG stop AI hallucinations?</h3>
+<p>It reduces them for questions your documents cover, because the model works from real passages. It does not remove them completely, so instruct the model to admit gaps and test answers against the sources.</p>
+<h3>Do I need a vector database for RAG?</h3>
+<p>Not always. Small projects can use keyword search or a simple local store. Vector databases become useful as the number of documents grows and questions are phrased differently from the text.</p>
+<h3>Is RAG better than fine-tuning?</h3>
+<p>They solve different problems. RAG is better for adding or updating knowledge; fine-tuning is better for teaching a consistent style or narrow task. Many teams use RAG first.</p>
+<h3>Can I use RAG without coding?</h3>
+<p>Yes. Several chatbot and assistant builders let you upload documents and answer from them. Coding gives you more control over chunking, search and testing.</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://www.ibm.com/think/topics/retrieval-augmented-generation" target="_blank" rel="noopener">IBM: What is retrieval augmented generation?</a></li>
+<li><a href="https://hai.stanford.edu/ai-definitions/what-is-rag" target="_blank" rel="noopener">Stanford HAI: What is RAG?</a></li>
+</ul>
+
+<section class="card author-box"><h2>About the author</h2><p><b>Suraj Kumar</b> builds and edits AIUseFlow, a directory of AI tools for vibe coders, agent builders and creators. Guides like this one walk through a practical workflow with cited sources — not a news wire rewrite. <a href="/about.html">How we rank tools</a>.</p></section>
+<div class="share" aria-label="Share"><span class="sub">Share:</span> <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Faiuseflow.com%2Fblog%2Fwhat-is-rag-in-ai.html&text=What%20Is%20RAG%20in%20AI%3F%20Retrieval-Augmented%20Generation%20Explained" target="_blank" rel="noopener">X</a> <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Faiuseflow.com%2Fblog%2Fwhat-is-rag-in-ai.html" target="_blank" rel="noopener">LinkedIn</a> <a href="https://wa.me/?text=What%20Is%20RAG%20in%20AI%3F%20Retrieval-Augmented%20Generation%20Explained%20https%3A//aiuseflow.com/blog/what-is-rag-in-ai.html" target="_blank" rel="noopener">WhatsApp</a> <button class="s" data-copy>Copy link</button></div>
+</article>
+<section id="post-newsletter" class="card nl-box"><h2>Get the weekly stack</h2><p class="sub">Rank movers and new AI tools for builders, once a week. Free, no spam, unsubscribe anytime.</p><form class="bar nlf"><input type="email" name="email" placeholder="you@example.com" required aria-label="Email"><input name="company" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button type="submit">Subscribe</button><span class="nlmsg sub" style="align-self:center"></span></form></section>
+<div data-promo="sidebar-card"></div>
+<section class="related"><h2>Related guides</h2><ul>
+<li><a href="/blog/what-is-an-llm.html">What Is an LLM? How Large Language Models Work</a></li>
+<li><a href="/blog/what-is-an-ai-agent.html">What Is an AI Agent?</a></li>
+<li><a href="/blog/agentic-ai-vs-generative-ai.html">Agentic AI vs Generative AI</a></li>
+<li><a href="/blog/chroma-persistent-local-vector-database-rag-guide.html">Chroma Tutorial: A Local Vector Database for RAG</a></li>
+<li><a href="/category/agent-frameworks.html">Agent frameworks</a></li>
+</ul></section>
+</main><footer class="ft"><div class="ft-in"><div class="ft-grid"><div class="ft-brand"><a class="logo" href="/">AIUseFlow</a><p>Opinionated, hands-on picks of AI tools for vibe coders and indie builders: honest verdicts, pricing notes and official links.</p></div><div class="ft-col"><h2>Explore</h2><ul><li><a href="/">Rankings</a></li><li><a href="/new.html">New this week</a></li><li><a href="/directory/">Directory</a></li><li><a href="/agent-tools.html">Agent Tools</a></li><li><a href="/open-source/">Open source</a></li><li><a href="/free-apis/">Free APIs</a></li><li><a href="/ai-playground">AI Playground</a></li><li><a href="/alternatives/">Alternatives</a></li><li><a href="/recently-added.html">Recently added</a></li><li><a href="/compare.html">Compare</a></li><li><a href="/deals/">Deals</a></li></ul></div><div class="ft-col"><h2>Categories</h2><ul><li><a href="/category/coding-agents.html">Coding agents</a></li><li><a href="/category/app-builders.html">AI app builders</a></li><li><a href="/category/databases.html">Databases &amp; backends</a></li><li><a href="/category/hosting.html">Hosting &amp; deploy</a></li><li><a href="/category/ai-apis.html">AI APIs &amp; models</a></li><li><a href="/category/agent-frameworks.html">Agent frameworks</a></li><li><a href="/category/vibe-coding.html">Best for vibe coding</a></li><li><a href="/category/video.html">Video</a></li><li><a href="/category/voice.html">Voice</a></li></ul></div><div class="ft-col"><h2>Resources</h2><ul><li><a href="/blog/">Blog</a></li><li><a href="/products.html">Products</a></li><li><a href="/hosting/hostinger.html">Hosting</a></li><li><a href="/submit.html">Submit a tool</a></li><li><a href="/advertise.html">Advertise / Get featured</a></li></ul></div><div class="ft-col"><h2>Company</h2><ul><li><a href="/about.html">About &amp; how we rank</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms</a></li><li><a href="/refund">Refund policy</a></li><li><a href="/disclaimer">Disclaimer</a></li></ul></div></div><p class="ft-disc"><b>Affiliate disclosure:</b> some links may be affiliate links, so we may earn a commission at no extra cost to you. Rankings are never sold; sponsored listings are always labeled.</p><div class="ft-bot"><span>© 2026 AIUseFlow by Suraj Kumar</span><a href="mailto:contact@aiuseflow.com">contact@aiuseflow.com</a></div></div></footer><script src="/auth.js?v=3cba98de8c" defer></script><script src="/site.min.js?v=5ad6315f63" defer></script><script src="/features.min.js?v=20261101-3" defer></script><script src="/promos.min.js?v=de39cb51e6" defer></script><script src="/feed.min.js?v=59072197ce" defer></script><script src="/consent.js?v=20261101-3" defer></script><script src="/smart-experience.js?v=20261101-2" defer></script></body></html>
