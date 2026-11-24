@@ -7,7 +7,10 @@
 declare(strict_types=1);
 $HOME = getenv('HOME') ?: '/home/u788467405';
 if (!is_dir($HOME . '/domains')) $HOME = '/home/u788467405';
-$DIR = getenv('AGENT_STARS_CACHE_DIR') ?: $HOME . '/aiuseflow-cache/agent-skills';
+// Live owns the cache (~/aiuseflow-cache/agent-skills-live/) and is the only copy that calls GitHub. The preview copy only
+// READS the live cache: preview + live share one server IP and GitHub's anonymous limit is 60 requests/hour per IP.
+$IS_PREVIEW = strpos(__DIR__, '/public_html/preview/') !== false;
+$DIR = getenv('AGENT_STARS_CACHE_DIR') ?: $HOME . '/aiuseflow-cache/agent-skills-live';
 $CACHE = $DIR . '/stars.json';
 $TTL = 3600;
 
@@ -28,8 +31,8 @@ foreach ($cache['stars'] as $repo => $v) { $st[$repo] = ['n' => (int)$v['n'], 'a
 if ($st) $out['stars'] = $st;
 echo json_encode($out, JSON_UNESCAPED_SLASHES);
 
-// Refresh after the response is sent: at most once per hour, one refresh at a time.
-if (time() - (int)$cache['triedAt'] < $TTL) exit;
+// Refresh after the response is sent: at most once per hour, one refresh at a time (live copy only).
+if ($IS_PREVIEW || time() - (int)$cache['triedAt'] < $TTL) exit;
 $lock = @fopen($DIR . '/stars.lock', 'c');
 if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) exit;
 if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();

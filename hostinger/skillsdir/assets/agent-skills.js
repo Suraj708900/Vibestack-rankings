@@ -71,13 +71,30 @@
     banner.hidden = false; catGrid.hidden = true; // one image per category, shown once at a time
   }
   function starsOf(s) { var v = stars[s.repo]; return typeof v === 'number' && v >= 0 ? v : null; }
+  function initials(o) { return ((o || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 2) || '?').toUpperCase(); }
+  function logo(s) {
+    var w = el('span', 'ask-logo'); w.style.width = w.style.height = '40px';
+    var alt = (s.ownerName || s.owner) + ' logo';
+    if (s.logo && /^\/agent-skills\/img\/logos\/[a-z0-9_.-]+\.webp$/.test(s.logo)) {
+      var i = new Image(40, 40); i.loading = 'lazy'; i.decoding = 'async'; i.alt = alt; i.src = s.logo;
+      i.addEventListener('error', function () { w.textContent = initials(s.owner); w.className = 'ask-logo ask-logo-fb'; w.setAttribute('role', 'img'); w.setAttribute('aria-label', alt); });
+      w.appendChild(i);
+    } else { w.textContent = initials(s.owner); w.className = 'ask-logo ask-logo-fb'; w.setAttribute('role', 'img'); w.setAttribute('aria-label', alt); }
+    return w;
+  }
+  function safePage(u) { return /^\/agent-skills\/[a-z0-9-]+\/$/.test(u || '') ? u : null; }
   function card(s) {
     var c = el('article', 'ask-card');
     var top = el('div', 'ask-top');
     top.appendChild(el('span', 'ask-cat', label(s.category)));
+    var n0 = starsOf(s);
+    if (n0 !== null && n0 >= 50000) { var pb = el('span', 'ask-pop', '\uD83D\uDD25 Popular repo'); pb.title = 'This repository has 50k+ GitHub stars'; top.appendChild(pb); }
     var lic = el('span', 'ask-lic', s.licenseLabel || s.license); lic.title = 'Repository licence (SPDX: ' + s.license + ')'; top.appendChild(lic);
     c.appendChild(top);
-    c.appendChild(el('h2', null, s.name));
+    var head = el('div', 'ask-head'); head.appendChild(logo(s));
+    var h = el('h3'), pg = safePage(s.page);
+    if (pg) { var ha = el('a', null, s.name); ha.href = pg; h.appendChild(ha); } else h.textContent = s.name;
+    head.appendChild(h); c.appendChild(head);
     c.appendChild(el('p', null, s.description));
     var rr = el('div', 'ask-repo'); rr.appendChild(el('span', null, s.repo));
     var n = starsOf(s), r0 = safeGh(s.repoUrl);
@@ -86,14 +103,14 @@
       st.title = n.toLocaleString() + ' GitHub stars (whole repository)'; st.dataset.repo = s.repo; rr.appendChild(st);
     }
     c.appendChild(rr);
-    var links = el('div', 'ask-links');
-    var u = safeGh(s.url), r = safeGh(s.repoUrl);
-    if (u) links.appendChild(link(u, 'p', 'View skill on GitHub', 'View ' + s.name + ' on GitHub'));
-    if (r) links.appendChild(link(r, 's', 'Repository', 'Repository ' + s.repo));
+    var links = el('div', 'ask-links'), u = safeGh(s.url);
+    if (pg) { var d = el('a', 'p', 'Skill details'); d.href = pg; links.appendChild(d); }
+    if (u) links.appendChild(link(u, 's', 'GitHub', 'View ' + s.name + ' on GitHub'));
     c.appendChild(links);
     return c;
   }
   function render() {
+    var ts = document.getElementById('ask-topstar'); if (ts) ts.hidden = !!(q || cat !== 'all');
     var list = filtered();
     if (sort === 'stars') list = list.map(function (s, i) { return [s, i]; }).sort(function (a, b) {
       var x = starsOf(a[0]), y = starsOf(b[0]); x = x === null ? -1 : x; y = y === null ? -1 : y; return (y - x) || (a[1] - b[1]);
@@ -121,8 +138,9 @@
   function loadLiveStars() {
     var u = root.getAttribute('data-stars'); if (!u || !window.fetch) return;
     fetch(u, { credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
-      var live = d && d.stars ? d.stars : {}, got = 0;
-      Object.keys(live).forEach(function (k) { var v = live[k]; if (v && typeof v.n === 'number' && Object.prototype.hasOwnProperty.call(stars, k)) { stars[k] = v.n; got++; } });
+      var live = d && d.stars ? d.stars : {}, got = 0, known = {};
+      all.forEach(function (s) { known[s.repo] = 1; });
+      Object.keys(live).forEach(function (k) { var v = live[k]; if (v && typeof v.n === 'number' && v.n >= 0 && known[k]) { stars[k] = v.n; got++; } });
       if (got && d.updatedAt) { starsNote = 'Stars updated ' + ago(d.updatedAt) + ' from GitHub.'; showStarsInfo(); render(); }
     }).catch(function () {});
   }

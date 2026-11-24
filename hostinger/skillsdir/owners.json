@@ -1,0 +1,202 @@
+{
+ "DietrichGebert": {
+  "logo": "logos/dietrichgebert.webp",
+  "name": "DietrichGebert",
+  "type": "User"
+ },
+ "Egonex-AI": {
+  "logo": "logos/egonex-ai.webp",
+  "name": "EgonexAI",
+  "type": "Organization"
+ },
+ "Graphify-Labs": {
+  "logo": "logos/graphify-labs.webp",
+  "name": "Graphify Labs",
+  "type": "Organization"
+ },
+ "HKUDS": {
+  "logo": "logos/hkuds.webp",
+  "name": "✨Data Intelligence Lab@HKU✨",
+  "type": "Organization"
+ },
+ "K-Dense-AI": {
+  "logo": "logos/k-dense-ai.webp",
+  "name": "K-Dense",
+  "type": "Organization"
+ },
+ "Leonxlnx": {
+  "logo": "logos/leonxlnx.webp",
+  "name": "Leon Lin",
+  "type": "User"
+ },
+ "Orchestra-Research": {
+  "logo": "logos/orchestra-research.webp",
+  "name": "Orchestra Research",
+  "type": "Organization"
+ },
+ "Yuan1z0825": {
+  "logo": "logos/yuan1z0825.webp",
+  "name": "Yuan Yizhe",
+  "type": "User"
+ },
+ "addyosmani": {
+  "logo": "logos/addyosmani.webp",
+  "name": "Addy Osmani",
+  "type": "User"
+ },
+ "affaan-m": {
+  "logo": "logos/affaan-m.webp",
+  "name": "Affaan Mustafa",
+  "type": "User"
+ },
+ "alibaba": {
+  "logo": "logos/alibaba.webp",
+  "name": "Alibaba",
+  "type": "Organization"
+ },
+ "anthropics": {
+  "logo": "logos/anthropics.webp",
+  "name": "Anthropic",
+  "type": "Organization"
+ },
+ "ayghri": {
+  "logo": "logos/ayghri.webp",
+  "name": "Ayoub Ghriss",
+  "type": "User"
+ },
+ "blader": {
+  "logo": "logos/blader.webp",
+  "name": "Siqi Chen",
+  "type": "User"
+ },
+ "career-ops-hq": {
+  "logo": "logos/career-ops-hq.webp",
+  "name": "career-ops",
+  "type": "Organization"
+ },
+ "cathrynlavery": {
+  "logo": "logos/cathrynlavery.webp",
+  "name": "Cathryn Lavery",
+  "type": "User"
+ },
+ "cloudflare": {
+  "logo": "logos/cloudflare.webp",
+  "name": "Cloudflare",
+  "type": "Organization"
+ },
+ "coreyhaines31": {
+  "logo": "logos/coreyhaines31.webp",
+  "name": "Corey Haines",
+  "type": "User"
+ },
+ "emilkowalski": {
+  "logo": "logos/emilkowalski.webp",
+  "name": "Emil Kowalski",
+  "type": "User"
+ },
+ "expo": {
+  "logo": "logos/expo.webp",
+  "name": "Expo",
+  "type": "Organization"
+ },
+ "getsentry": {
+  "logo": "logos/getsentry.webp",
+  "name": "Sentry",
+  "type": "Organization"
+ },
+ "harry0703": {
+  "logo": "logos/harry0703.webp",
+  "name": "Harry",
+  "type": "User"
+ },
+ "heygen-com": {
+  "logo": "logos/heygen-com.webp",
+  "name": "HeyGen",
+  "type": "Organization"
+ },
+ "huggingface": {
+  "logo": "logos/huggingface.webp",
+  "name": "Hugging Face",
+  "type": "Organization"
+ },
+ "hugohe3": {
+  "logo": "logos/hugohe3.webp",
+  "name": "HugoHe",
+  "type": "User"
+ },
+ "janestreet": {
+  "logo": "logos/janestreet.webp",
+  "name": "Jane Street",
+  "type": "Organization"
+ },
+ "luongnv89": {
+  "logo": "logos/luongnv89.webp",
+  "name": "Luong NGUYEN",
+  "type": "User"
+ },
+ "muratcankoylan": {
+  "logo": "logos/muratcankoylan.webp",
+  "name": "Muratcan Koylan",
+  "type": "User"
+ },
+ "mvanhorn": {
+  "logo": "logos/mvanhorn.webp",
+  "name": "Matt Van Horn",
+  "type": "User"
+ },
+ "nexu-io": {
+  "logo": "logos/nexu-io.webp",
+  "name": "OpenDesign",
+  "type": "Organization"
+ },
+ "obra": {
+  "logo": "logos/obra.webp",
+  "name": "Jesse Vincent",
+  "type": "User"
+ },
+ "obsidianmd": {
+  "logo": "logos/obsidianmd.webp",
+  "name": "Obsidian",
+  "type": "Organization"
+ },
+ "paperclipai": {
+  "logo": "logos/paperclipai.webp",
+  "name": "Paperclip",
+  "type": "Organization"
+ },
+ "pbakaus": {
+  "logo": "logos/pbakaus.webp",
+  "name": "Paul Bakaus",
+  "type": "User"
+ },
+ "prisma": {
+  "logo": "logos/prisma.webp",
+  "name": "Prisma",
+  "type": "Organization"
+ },
+ "reactive-resume": {
+  "logo": "logos/reactive-resume.webp",
+  "name": "Reactive Resume",
+  "type": "Organization"
+ },
+ "rohitg00": {
+  "logo": "logos/rohitg00.webp",
+  "name": "Rohit Ghumare",
+  "type": "User"
+ },
+ "supabase": {
+  "logo": "logos/supabase.webp",
+  "name": "Supabase",
+  "type": "Organization"
+ },
+ "thedotmack": {
+  "logo": "logos/thedotmack.webp",
+  "name": "Alex Newman",
+  "type": "User"
+ },
+ "wshobson": {
+  "logo": "logos/wshobson.webp",
+  "name": "Seth Hobson",
+  "type": "User"
+ }
+}
