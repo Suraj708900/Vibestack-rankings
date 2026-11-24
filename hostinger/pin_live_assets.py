@@ -2,7 +2,7 @@
 """Pin HTML refs to the CURRENT LIVE style.min.css / site.min.js (hostinger/live-assets/).
 usage: pin_live_assets.py <dir-or-html>... [--copy-assets DIR]
 Rewrites /style.min.css?v=<hex> and /site.min.js?v=<hex> to md5[:10] of the live copies; nothing else.
-Update live-assets/ whenever live style.min.css / site.min.js change (2026-10-31: e877414890 / 5ad6315f63)."""
+Update live-assets/ whenever live style.min.css / site.min.js change (2026-10-31: e877414890 / 5ad6315f63; 2026-11-24 site.min.js -> f364d85a30, +Agent Skills nav link)."""
 import hashlib,os,re,sys,shutil,glob
 H=os.path.join(os.path.dirname(os.path.abspath(__file__)),'live-assets')
 V={a:hashlib.md5(open(os.path.join(H,a),'rb').read()).hexdigest()[:10] for a in ('style.min.css','site.min.js') if os.path.exists(os.path.join(H,a))}
