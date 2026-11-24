@@ -55,5 +55,7 @@ for pid in ('ai-learning-kit','content-creator-ai-pack'):
     rep(f'<article class="card sc-card p-card pe" id="{pid}"><div class="ph">',f'<article class="card sc-card p-card pe pd-featured" id="{pid}"><div class="ph"><span class="pd-feat">★ Featured</span>')
 # 6 keep theme dark if any script flips it
 rep('<script src="/smart-experience.js?v=20261101-2" defer></script></body>','<script src="/smart-experience.js?v=20261101-2" defer></script><script>(function(){var d=document.documentElement;new MutationObserver(function(){if(d.dataset.theme!=="dark")d.dataset.theme="dark"}).observe(d,{attributes:true,attributeFilter:["data-theme"]})})()</script></body>')
+# site.min.js was updated 24 Nov (Agent Skills nav); point at its current md5[:10]
+rep('/site.min.js?v=5ad6315f63','/site.min.js?v=f364d85a30')
 open('products.html','w').write(s)
 print(cssname,len(src),len(s))

@@ -43,6 +43,7 @@ with sync_playwright() as p:
         r['robots']=pg.evaluate("[...document.querySelectorAll('meta[name=robots]')].map(m=>m.content)")
         r['gtag']=pg.evaluate("!!document.querySelector('script[src*=\"googletagmanager\"]')||typeof window.gtag")
         r['adsense_meta']=pg.evaluate("document.querySelector('meta[name=google-adsense-account]')?.content")
+        r['skills_nav']=pg.evaluate("[...document.querySelectorAll('a[href*=agent-skills]')].map(a=>a.textContent.trim()).slice(0,3)")
         r['bg']=pg.evaluate("getComputedStyle(document.body).backgroundColor")
         pg.screenshot(path=f"{OUT}/{k}-top.png")
         pg.locator('#featured').scroll_into_view_if_needed(); pg.evaluate("document.querySelector('#featured').scrollIntoView()"); pg.wait_for_timeout(500)
