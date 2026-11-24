@@ -1,0 +1,92 @@
+/* AIUseFlow site-wide premium dark theme (matches /products.html "Everything AI. One Marketplace").
+   Layered on existing markup via html.sd-dark; tokens only + light component polish. No new font loads (self-hosted Inter var). */
+html.sd-dark,html.sd-dark[data-theme],html.sd-dark[data-theme=light]{
+ --bg:#070b22;--bg2:#060920;--card:#10183b;--card2:#151f49;--elev:#1a2552;--bd:#25305f;--bd2:#33427c;
+ --tx:#f5f6ff;--tx2:#b4bde0;--tx3:#939fca;--ac:#8c52ff;--ac-h:#a274ff;--ac-tx:#fff;--ac-soft:#8c52ff26;--ac2:#3dd6ff;
+ --link:#9fd8ff;--hdr:#070b22d9;
+ --sd-violet:#8c52ff;--sd-indigo:#5b5cff;--sd-blue:#2f8bff;--sd-cyan:#59e1ff;--sd-magenta:#e044ff;
+ --sd-grad:linear-gradient(135deg,#6a4dff 0%,#a745ff 55%,#e044ff 100%);
+ --sd-grad-text:linear-gradient(92deg,#ffffff 8%,#c9b6ff 48%,#73e7ff 100%);
+ --sd-grad-line:linear-gradient(90deg,#59e1ff,#8c52ff 50%,#e044ff);
+ --sh:0 1px 0 #ffffff0d inset,0 2px 6px #02041a66,0 10px 28px #02041a59;
+ --sh2:0 1px 0 #ffffff14 inset,0 8px 20px #02041a80,0 22px 48px #02041a66;
+ --sd-glow:0 0 0 1px #8c52ff66,0 10px 30px #8c52ff4d,0 0 42px #e044ff2e;
+ --ring:0 0 0 3px #8c52ff70;
+ --fs-base:16px;--r:12px;--r-lg:18px;--r-xl:24px;
+ --sd-ease:cubic-bezier(.2,.8,.2,1);
+ color-scheme:dark;background:#070b22}
+html.sd-dark body{background:radial-gradient(ellipse 1200px 720px at 50% -200px,#26388a 0,#0c1335 45%,transparent 75%) no-repeat,radial-gradient(ellipse 700px 500px at 100% 30%,#5b2bb01f,transparent 70%) no-repeat,#070b22;color:var(--tx);
+ font-family:var(--font);font-size:var(--fs-base);line-height:1.65;letter-spacing:-.003em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html.sd-dark .theme-btn{display:none!important}
+html.sd-dark ::selection{background:#8c52ff66;color:#fff}
+
+/* Typography scale */
+html.sd-dark h1,html.sd-dark h2,html.sd-dark h3,html.sd-dark h4{color:#fff;letter-spacing:-.022em;font-weight:800;line-height:1.15}
+html.sd-dark h1{font-weight:850;letter-spacing:-.03em;line-height:1.06}
+html.sd-dark main h1,html.sd-dark .post h1,html.sd-dark .hero h1{background:var(--sd-grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.06em}
+html.sd-dark h3,html.sd-dark h4{letter-spacing:-.012em;font-weight:750}
+html.sd-dark p,html.sd-dark li{color:inherit}
+html.sd-dark .sub,html.sd-dark .crumbs,html.sd-dark .byline{color:var(--tx2)}
+html.sd-dark .post p,html.sd-dark .post li,html.sd-dark article p{line-height:1.75;color:#dfe3f7}
+html.sd-dark a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+html.sd-dark code,html.sd-dark pre{background:#0c1433;border:1px solid var(--bd);border-radius:10px}
+html.sd-dark blockquote{border-left:3px solid var(--sd-violet);background:#10183b99;border-radius:0 12px 12px 0;padding:10px 16px}
+html.sd-dark hr{border:0;height:1px;background:linear-gradient(90deg,transparent,#3a4a87,transparent)}
+html.sd-dark table{border-color:var(--bd)}
+html.sd-dark th{background:#151f49;color:#fff}
+html.sd-dark td,html.sd-dark th{border-color:var(--bd)!important}
+
+/* Header / nav */
+html.sd-dark .site-hdr{background:var(--hdr);border-bottom:1px solid #1d2756;box-shadow:0 1px 0 #ffffff08 inset,0 8px 30px #02041a66}
+html.sd-dark .site-hdr:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--sd-grad-line);opacity:.55;pointer-events:none}
+html.sd-dark .nav-menu a,html.sd-dark .nav-more-btn{border-radius:10px;transition:background-color .2s var(--sd-ease),color .2s var(--sd-ease)}
+html.sd-dark .nav-menu a:hover,html.sd-dark .nav-more-btn:hover{background:#8c52ff22;color:#fff}
+html.sd-dark .nav-more-list,html.sd-dark .lang-list{background:#10183b;border:1px solid var(--bd2);box-shadow:var(--sh2);border-radius:14px}
+html.sd-dark .logo-ic{filter:drop-shadow(0 0 10px #8c52ff66)}
+
+/* Cards */
+html.sd-dark .card,html.sd-dark .ask-card,html.sd-dark .at-card,html.sd-dark .sh-card,html.sd-dark .hpg-card,html.sd-dark .dsec,html.sd-dark .faq-it,html.sd-dark .toc,html.sd-dark details{
+ background:linear-gradient(180deg,#141e47 0%,#0f1738 100%);border:1px solid var(--bd);border-radius:var(--r-lg);box-shadow:var(--sh)}
+html.sd-dark .tool-hero,html.sd-dark .post-hero{border-radius:var(--r-xl)}
+html.sd-dark .tag,html.sd-dark .bdg,html.sd-dark .at-tag{background:#8c52ff22;color:#d6c8ff;border:1px solid #8c52ff44;border-radius:999px}
+
+/* Buttons */
+html.sd-dark .cta-aff,html.sd-dark .at-btn.pri,html.sd-dark .abtn.pri,html.sd-dark .svc-btn:not(.alt),html.sd-dark .g-btn,html.sd-dark button[type=submit],html.sd-dark input[type=submit],html.sd-dark .btn:not(.ghost),html.sd-dark .pri{
+ background:var(--sd-grad);color:#fff!important;border:1px solid #ffffff1f;border-radius:12px;font-weight:750;letter-spacing:-.005em;
+ box-shadow:0 1px 0 #ffffff33 inset,0 6px 18px #8c52ff4d,0 2px 6px #02041a80}
+html.sd-dark .btn.ghost,html.sd-dark .at-btn:not(.pri),html.sd-dark .abtn:not(.pri),html.sd-dark .svc-btn.alt,html.sd-dark .sx-btn,html.sd-dark .lang-btn{
+ background:#151f49;border:1px solid #3a4a87;color:#e6eaff;border-radius:12px}
+
+/* Forms (no animation, just clear focus) */
+html.sd-dark input:not([type=checkbox]):not([type=radio]):not([type=submit]),html.sd-dark select,html.sd-dark textarea{background:#0d1536;border:1px solid #33427c;color:#fff;border-radius:10px}
+html.sd-dark input::placeholder,html.sd-dark textarea::placeholder{color:#8792bd}
+html.sd-dark input:focus,html.sd-dark select:focus,html.sd-dark textarea:focus{outline:none;border-color:#8c52ff;box-shadow:0 0 0 3px #8c52ff40}
+
+/* Footer */
+html.sd-dark .ft{background:linear-gradient(180deg,#070b22,#050818);border-top:1px solid #1d2756;position:relative}
+html.sd-dark .ft:before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--sd-grad-line);opacity:.5}
+html.sd-dark .ft a{color:#c3cbee}
+html.sd-dark .ft a:hover{color:#fff}
+
+/* Micro-interactions: transform/opacity/box-shadow only */
+html.sd-dark .card,html.sd-dark .ask-card,html.sd-dark .at-card,html.sd-dark .sh-card,html.sd-dark .hpg-card,html.sd-dark .faq-it,
+html.sd-dark .cta-aff,html.sd-dark .at-btn,html.sd-dark .abtn,html.sd-dark .svc-btn,html.sd-dark .g-btn,html.sd-dark .btn,html.sd-dark button[type=submit],html.sd-dark .pri,
+html.sd-dark .tag,html.sd-dark .bdg,html.sd-dark .logo-ic,html.sd-dark .fav-btn,html.sd-dark .sx-btn{
+ transition:transform .2s var(--sd-ease),box-shadow .2s var(--sd-ease),border-color .2s var(--sd-ease),filter .2s var(--sd-ease)}
+@media (hover:hover) and (pointer:fine){
+ html.sd-dark .card:hover,html.sd-dark .ask-card:hover,html.sd-dark .at-card:hover,html.sd-dark .sh-card:hover,html.sd-dark .hpg-card:hover,html.sd-dark .faq-it:hover{transform:translateY(-4px) scale(1.015);border-color:#8c52ffaa;box-shadow:var(--sh2),var(--sd-glow)}
+ html.sd-dark .cta-aff:hover,html.sd-dark .at-btn:hover,html.sd-dark .abtn:hover,html.sd-dark .svc-btn:hover,html.sd-dark .g-btn:hover,html.sd-dark .btn:hover,html.sd-dark button[type=submit]:hover,html.sd-dark .pri:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 1px 0 #ffffff40 inset,0 12px 30px #8c52ff70,0 0 28px #e044ff55;filter:saturate(1.15) brightness(1.06)}
+ html.sd-dark .tag:hover,html.sd-dark .bdg:hover,html.sd-dark .fav-btn:hover,html.sd-dark .sx-btn:hover{transform:scale(1.08);box-shadow:0 0 18px #8c52ff66}
+ html.sd-dark .logo:hover .logo-ic{transform:rotate(-6deg) scale(1.1);filter:drop-shadow(0 0 16px #a274ffcc)}
+ html.sd-dark main a:not([class]):hover,html.sd-dark .post a:not([class]):hover{color:#fff;text-shadow:0 0 14px #8c52ffcc}
+}
+html.sd-dark .card:active,html.sd-dark .ask-card:active,html.sd-dark .at-card:active,html.sd-dark .sh-card:active{transform:scale(.985);box-shadow:var(--sh2),var(--sd-glow)}
+html.sd-dark .cta-aff:active,html.sd-dark .at-btn:active,html.sd-dark .abtn:active,html.sd-dark .svc-btn:active,html.sd-dark .g-btn:active,html.sd-dark .btn:active,html.sd-dark button[type=submit]:active,html.sd-dark .pri:active{transform:scale(.96);box-shadow:0 0 0 1px #ffffff33 inset,0 0 26px #e044ff77}
+html.sd-dark a:focus-visible,html.sd-dark button:focus-visible,html.sd-dark [tabindex]:focus-visible{outline:2px solid #a274ff;outline-offset:3px;box-shadow:0 0 0 5px #8c52ff33,0 0 24px #8c52ff66;border-radius:10px}
+/* Never animate ad slots */
+html.sd-dark ins.adsbygoogle,html.sd-dark [id^=aswift],html.sd-dark .ad-slot{transform:none!important;transition:none!important;filter:none!important}
+@media (prefers-reduced-motion:reduce){html.sd-dark *,html.sd-dark *:before,html.sd-dark *:after{transition:none!important;animation:none!important}
+ html.sd-dark .card:hover,html.sd-dark .card:active,html.sd-dark .ask-card:hover,html.sd-dark .at-card:hover,html.sd-dark .cta-aff:hover,html.sd-dark .cta-aff:active,html.sd-dark .btn:hover,html.sd-dark .pri:hover,html.sd-dark button[type=submit]:hover,html.sd-dark .tag:hover{transform:none!important;box-shadow:var(--sh)!important;filter:none!important}}
+@media (max-width:700px){html.sd-dark{--fs-base:15.5px}html.sd-dark h1{letter-spacing:-.025em}}
+html.sd-dark [class*=crumb],html.sd-dark [class*=crumb] a,html.sd-dark nav[aria-label*=readcrumb] a,html.sd-dark nav[aria-label*=readcrumb]{color:#aeb8dc}
+html.sd-dark [class*=crumb] a:hover,html.sd-dark nav[aria-label*=readcrumb] a:hover{color:#fff}
