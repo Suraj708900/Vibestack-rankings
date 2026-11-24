@@ -4,9 +4,25 @@
   if (!root) return;
   var $ = function (s) { return root.querySelector(s); };
   var grid = $('#ask-grid'), chips = $('#ask-chips'), meta = $('#ask-meta'), more = $('#ask-more'), input = $('#ask-q'), clear = $('#ask-clear');
-  var PAGE = 24, shown = PAGE, all = [], cats = [], cat = 'all', q = '';
+  var PAGE = 24, shown = PAGE, all = [], cats = [], cat = 'all', q = '', sort = 'default', stars = {}, starsNote = '';
+  var sortSel = $('#ask-sort'), starsInfo = $('#ask-starsinfo'), banner = $('#ask-banner'), catGrid = $('#ask-cats');
+  var catInfo = {}; try { catInfo = JSON.parse(document.getElementById('ask-catinfo').textContent) || {}; } catch (e) {}
+  var IMG = root.getAttribute('data-img') || '';
   var params = new URLSearchParams(location.search);
   q = (params.get('q') || '').slice(0, 80); cat = params.get('cat') || 'all'; input.value = q;
+  if (params.get('sort') === 'stars') sort = 'stars'; sortSel.value = sort;
+  function fmt(n) {
+    if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M';
+    if (n >= 1e3) return (n / 1e3).toFixed(n >= 1e5 ? 0 : 1).replace(/\.0$/, '') + 'k';
+    return String(n);
+  }
+  function ago(iso) {
+    var t = Date.parse(iso); if (!t) return '';
+    var m = Math.round((Date.now() - t) / 60000);
+    if (m < 1) return 'just now'; if (m < 60) return m + ' min ago';
+    var h = Math.round(m / 60); if (h < 48) return h + (h === 1 ? ' hour ago' : ' hours ago');
+    return new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  }
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function link(href, cls, text, label) {
@@ -26,7 +42,7 @@
     });
   }
   function syncUrl() {
-    var p = new URLSearchParams(); if (q) p.set('q', q); if (cat !== 'all') p.set('cat', cat);
+    var p = new URLSearchParams(); if (q) p.set('q', q); if (cat !== 'all') p.set('cat', cat); if (sort === 'stars') p.set('sort', 'stars');
     var s = p.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
   }
   function renderChips() {
@@ -36,10 +52,25 @@
       var b = el('button', 'ask-chip', c.label); b.type = 'button'; b.dataset.cat = c.slug;
       b.setAttribute('aria-pressed', String(c.slug === cat));
       var n = el('span', null, String(c.count)); b.appendChild(n);
-      b.addEventListener('click', function () { cat = c.slug; shown = PAGE; renderChips(); render(); syncUrl(); });
+      b.addEventListener('click', function () { setCat(c.slug); });
       chips.appendChild(b);
     });
   }
+  function setCat(slug, noScroll) {
+    cat = slug; shown = PAGE; renderChips(); renderBanner(); render(); syncUrl();
+    if (!noScroll && slug !== 'all') { var t = $('.ask-bar'); if (t && t.scrollIntoView) t.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+  }
+  function renderBanner() {
+    var info = catInfo[cat];
+    if (cat === 'all' || !info) { banner.hidden = true; catGrid.hidden = false; return; }
+    var b = IMG + cat, img = $('#ask-banner-img');
+    img.srcset = b + '-480.webp 480w, ' + b + '-960.webp 960w, ' + b + '-1280.webp 1280w';
+    img.sizes = '(max-width:900px) 100vw, 420px'; img.src = b + '-960.webp'; img.alt = info.alt;
+    var n = 0; all.forEach(function (s) { if (s.category === cat) n++; });
+    $('#ask-banner-h').textContent = label(cat); $('#ask-banner-p').textContent = info.blurb + ' ' + n + ' skills.';
+    banner.hidden = false; catGrid.hidden = true; // one image per category, shown once at a time
+  }
+  function starsOf(s) { var v = stars[s.repo]; return typeof v === 'number' && v >= 0 ? v : null; }
   function card(s) {
     var c = el('article', 'ask-card');
     var top = el('div', 'ask-top');
@@ -48,7 +79,13 @@
     c.appendChild(top);
     c.appendChild(el('h2', null, s.name));
     c.appendChild(el('p', null, s.description));
-    c.appendChild(el('div', 'ask-repo', s.repo));
+    var rr = el('div', 'ask-repo'); rr.appendChild(el('span', null, s.repo));
+    var n = starsOf(s), r0 = safeGh(s.repoUrl);
+    if (n !== null && r0) {
+      var st = link(r0, 'ask-stars', '\u2605 ' + fmt(n), s.repo + ': ' + n.toLocaleString() + ' GitHub stars for the repository');
+      st.title = n.toLocaleString() + ' GitHub stars (whole repository)'; st.dataset.repo = s.repo; rr.appendChild(st);
+    }
+    c.appendChild(rr);
     var links = el('div', 'ask-links');
     var u = safeGh(s.url), r = safeGh(s.repoUrl);
     if (u) links.appendChild(link(u, 'p', 'View skill on GitHub', 'View ' + s.name + ' on GitHub'));
@@ -58,6 +95,9 @@
   }
   function render() {
     var list = filtered();
+    if (sort === 'stars') list = list.map(function (s, i) { return [s, i]; }).sort(function (a, b) {
+      var x = starsOf(a[0]), y = starsOf(b[0]); x = x === null ? -1 : x; y = y === null ? -1 : y; return (y - x) || (a[1] - b[1]);
+    }).map(function (p) { return p[0]; });
     grid.textContent = '';
     if (!list.length) {
       var e = el('div', 'ask-empty', all.length ? 'No skills match your search. Try another word or pick “All”.' : 'No skills to show right now.');
@@ -74,13 +114,27 @@
   input.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { q = input.value.trim().slice(0, 80); shown = PAGE; render(); syncUrl(); }, 120); });
   clear.addEventListener('click', function () { input.value = ''; q = ''; shown = PAGE; render(); syncUrl(); input.focus(); });
   more.addEventListener('click', function () { shown += PAGE; render(); });
+  sortSel.addEventListener('change', function () { sort = sortSel.value === 'stars' ? 'stars' : 'default'; shown = PAGE; render(); syncUrl(); });
+  $('#ask-banner-x').addEventListener('click', function () { setCat('all', true); var g = $('#ask-cats'); if (g.scrollIntoView) g.scrollIntoView({ block: 'start' }); });
+  Array.prototype.forEach.call(root.querySelectorAll('.ask-tile'), function (t) { t.addEventListener('click', function () { setCat(t.getAttribute('data-cat')); }); });
+  function showStarsInfo() { starsInfo.textContent = starsNote ? '\u2605 = GitHub stars of the whole repository. ' + starsNote : ''; }
+  function loadLiveStars() {
+    var u = root.getAttribute('data-stars'); if (!u || !window.fetch) return;
+    fetch(u, { credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+      var live = d && d.stars ? d.stars : {}, got = 0;
+      Object.keys(live).forEach(function (k) { var v = live[k]; if (v && typeof v.n === 'number' && Object.prototype.hasOwnProperty.call(stars, k)) { stars[k] = v.n; got++; } });
+      if (got && d.updatedAt) { starsNote = 'Stars updated ' + ago(d.updatedAt) + ' from GitHub.'; showStarsInfo(); render(); }
+    }).catch(function () {});
+  }
 
   fetch(root.getAttribute('data-src'), { credentials: 'omit' }).then(function (r) {
     if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
   }).then(function (d) {
     all = Array.isArray(d.skills) ? d.skills : []; cats = Array.isArray(d.categories) ? d.categories : [];
+    if (d.repoStars && typeof d.repoStars === 'object') Object.keys(d.repoStars).forEach(function (k) { if (typeof d.repoStars[k] === 'number') stars[k] = d.repoStars[k]; });
+    if (d.starsAt) { starsNote = 'Stars as of ' + ago(d.starsAt) + ' (saved copy).'; showStarsInfo(); }
     if (cat !== 'all' && !cats.some(function (c) { return c.slug === cat; })) cat = 'all';
-    renderChips(); render();
+    renderChips(); renderBanner(); render(); loadLiveStars();
     var act = chips.querySelector('[aria-pressed=true]');
     if (act && cat !== 'all') chips.scrollLeft = act.offsetLeft - 12;
   }).catch(function () {
