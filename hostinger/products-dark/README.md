@@ -9,3 +9,7 @@ with live content and prices unchanged.
 - `products-dark.css`: scoped to `html.pd-dark`, which only products.html sets. Deployed as `/assets/products-dark/products-dark-<sha12>.css` (versioned file name).
 - `test_cand.py`: Playwright checks (route mode = exact bytes against live assets; live mode = real URL).
 - Rollback: see /workspace/aiuseflow-backups/ROLLBACK.md (2026-11-24 products dark entry).
+
+## 2026-11-25: LIVE products.html is now LIGHT (homepage-matched)
+- `build_light.py` builds `products-light.css` from `products-dark.css` by mapping colours rule by rule, then appends an ALIGN block that copies the homepage's light tokens. Output: `assets/products-light/products-light-<sha12>.css`.
+- `live/products-light.html` is the deployed page: the CSS link swapped, the site-light tag added, and the theme scripts set to "light". Future builds: run transform.py, then build_light.py, then apply these same 3 edits. Do not deploy the dark output.
