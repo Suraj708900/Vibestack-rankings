@@ -90,3 +90,69 @@ html.sd-dark ins.adsbygoogle,html.sd-dark [id^=aswift],html.sd-dark .ad-slot{tra
 @media (max-width:700px){html.sd-dark{--fs-base:15.5px}html.sd-dark h1{letter-spacing:-.025em}}
 html.sd-dark [class*=crumb],html.sd-dark [class*=crumb] a,html.sd-dark nav[aria-label*=readcrumb] a,html.sd-dark nav[aria-label*=readcrumb]{color:#aeb8dc}
 html.sd-dark [class*=crumb] a:hover,html.sd-dark nav[aria-label*=readcrumb] a:hover{color:#fff}
+
+/* ===== 25 Nov polish (preview) ===== */
+/* Premium depth: deeper base, layered surfaces, crisper text */
+html.sd-dark,html.sd-dark[data-theme],html.sd-dark[data-theme=light]{--bg:#050819;--bg2:#040614;--card:#0f1636;--card2:#141d45;--elev:#1a2452;--tx:#f8f9ff;--tx2:#bcc4e6;
+ --sh:0 1px 0 #ffffff0f inset,0 1px 2px #01030f99,0 8px 24px #01030f80,0 24px 56px -24px #2a1a6b66;
+ --sh2:0 1px 0 #ffffff17 inset,0 4px 10px #01030fa6,0 18px 40px #01030f8c,0 36px 80px -30px #5b2bb08c}
+html.sd-dark body{background:radial-gradient(ellipse 1200px 720px at 50% -220px,#24358a 0,#0b1233 42%,transparent 72%) no-repeat,radial-gradient(ellipse 800px 600px at 105% 35%,#6a2bc01c,transparent 70%) no-repeat,radial-gradient(ellipse 700px 500px at -10% 75%,#1d6bff12,transparent 70%) no-repeat,#050819}
+html.sd-dark main>section,html.sd-dark main>.wrap>section{margin-block:clamp(28px,4vw,56px)}
+html.sd-dark h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.025em;margin-bottom:.5em}
+html.sd-dark p{text-wrap:pretty}
+html.sd-dark h1,html.sd-dark h2{text-wrap:balance}
+html.sd-dark hr,html.sd-dark main section+section{border:0}
+html.sd-dark hr{height:1px;background:linear-gradient(90deg,transparent,#59e1ff66 20%,#8c52ffaa 50%,#e044ff66 80%,transparent);margin:clamp(24px,4vw,44px) 0}
+html.sd-dark main>section+section{position:relative}
+html.sd-dark main>section+section:before{content:"";position:absolute;left:8%;right:8%;top:calc(-1 * clamp(14px,2vw,28px));height:1px;background:linear-gradient(90deg,transparent,#8c52ff55,#59e1ff44,transparent);pointer-events:none}
+/* Link underline grow (content links only) */
+html.sd-dark .post a:not([class]),html.sd-dark article a:not([class]),html.sd-dark main p a:not([class]){text-decoration:none;background:linear-gradient(90deg,#8c52ff,#59e1ff) left bottom/0 1.5px no-repeat,linear-gradient(#9fd8ff55,#9fd8ff55) left bottom/100% 1px no-repeat;transition:background-size .3s var(--sd-ease),color .2s var(--sd-ease)}
+html.sd-dark .post a:not([class]):hover,html.sd-dark article a:not([class]):hover,html.sd-dark main p a:not([class]):hover{background-size:100% 1.5px,100% 1px}
+/* Button shine */
+html.sd-dark .cta-aff,html.sd-dark .auf-cta-main,html.sd-dark .pri,html.sd-dark button[type=submit]{position:relative;overflow:hidden;isolation:isolate}
+html.sd-dark .cta-aff:after,html.sd-dark .auf-cta-main:after,html.sd-dark .pri:after,html.sd-dark button[type=submit]:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,#ffffff40 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s var(--sd-ease);pointer-events:none}
+@media (hover:hover){html.sd-dark .cta-aff:hover:after,html.sd-dark .auf-cta-main:hover:after,html.sd-dark .pri:hover:after,html.sd-dark button[type=submit]:hover:after{transform:translateX(120%)}}
+
+/* 3) Remove hero decorative arc */
+html.sd-dark .auf-home-hero:before{display:none!important}
+html.sd-dark .auf-home-hero{border-color:#3a3f86;background:radial-gradient(ellipse at 85% 15%,#6a2bc044,transparent 60%),radial-gradient(ellipse at 0% 100%,#1d6bff22,transparent 55%),linear-gradient(135deg,#0e1338,#151046 60%,#0f1236);box-shadow:var(--sh2)}
+/* 2) Coloured glowing icon badges on the 4 hero cards */
+html.sd-dark .auf-hero-cards .sh-ic{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:21px;line-height:1;margin-bottom:10px;--g:#8c52ff;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--g) 55%,#fff 0%),color-mix(in srgb,var(--g) 30%,#0b1033) 70%);border:1px solid color-mix(in srgb,var(--g) 70%,#fff 0%);box-shadow:0 0 0 4px color-mix(in srgb,var(--g) 14%,transparent),0 0 22px color-mix(in srgb,var(--g) 60%,transparent);transition:transform .25s var(--sd-ease),box-shadow .25s var(--sd-ease)}
+html.sd-dark .auf-hero-cards .sh-card:nth-child(1) .sh-ic{--g:#8c52ff}
+html.sd-dark .auf-hero-cards .sh-card:nth-child(2) .sh-ic{--g:#22c8ee}
+html.sd-dark .auf-hero-cards .sh-card:nth-child(3) .sh-ic{--g:#e044ff}
+html.sd-dark .auf-hero-cards .sh-card:nth-child(4) .sh-ic{--g:#2f8bff}
+/* 8) Hero card hover: explicit, beats reveal animations */
+html.sd-dark .auf-hero-cards .sh-card{transition:transform .22s var(--sd-ease),box-shadow .22s var(--sd-ease),border-color .22s var(--sd-ease)!important;will-change:transform}
+@media (hover:hover) and (pointer:fine){html.sd-dark .auf-hero-cards .sh-card:hover{transform:translateY(-4px) scale(1.02)!important;border-color:#8c52ffaa!important;box-shadow:var(--sh2),var(--sd-glow)!important;animation:none!important}
+ html.sd-dark .auf-hero-cards .sh-card:hover .sh-ic{transform:scale(1.12);box-shadow:0 0 0 5px color-mix(in srgb,var(--g) 20%,transparent),0 0 34px color-mix(in srgb,var(--g) 85%,transparent)}}
+html.sd-dark .auf-hero-cards .sh-card:active{transform:scale(.985)!important;box-shadow:var(--sh2),var(--sd-glow)!important}
+/* 4) Glass secondary hero buttons */
+html.sd-dark .auf-cta-alt{background:rgba(255,255,255,.07)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16)!important;color:#fff!important;box-shadow:0 1px 0 #ffffff1a inset;transition:transform .2s var(--sd-ease),box-shadow .2s var(--sd-ease),border-color .2s var(--sd-ease)}
+@media (hover:hover){html.sd-dark .auf-cta-alt:hover{transform:translateY(-2px);border-color:rgba(200,180,255,.45)!important;box-shadow:0 1px 0 #ffffff26 inset,0 0 0 1px #8c52ff55,0 10px 28px #8c52ff40,0 0 24px #59e1ff26}}
+html.sd-dark .auf-cta-alt:active{transform:scale(.97)}
+html.sd-dark .auf-cta-main{background:var(--sd-grad)!important;border-color:#ffffff1f!important;box-shadow:0 1px 0 #ffffff33 inset,0 8px 22px #8c52ff55}
+/* 1) Desktop hero showcase (real products, real prices) */
+html.sd-dark .sd-showcase{display:none}
+@media (min-width:1024px){html.sd-dark .sd-showcase{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:22px;background:linear-gradient(160deg,#ffffff0f,#ffffff05);border:1px solid #ffffff1f;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:var(--sh2)}
+ html.sd-dark .sd-showcase .sd-sc-h{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9de8ff;margin:0 0 4px;font-weight:800}
+ html.sd-dark .sd-showcase a.sd-sc-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:#0b1236cc;border:1px solid #2a3570;color:#eef1ff;text-decoration:none;font-weight:650;font-size:14px;transition:transform .2s var(--sd-ease),box-shadow .2s var(--sd-ease),border-color .2s var(--sd-ease)}
+ html.sd-dark .sd-showcase a.sd-sc-item b{flex:none;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--sd-grad);color:#fff}
+ html.sd-dark .sd-showcase a.sd-sc-item:hover{transform:translateX(4px);border-color:#8c52ffaa;box-shadow:0 0 0 1px #8c52ff44,0 8px 24px #8c52ff3d}
+ html.sd-dark .sd-showcase a.sd-sc-all{color:#9fd8ff;font-size:13px;font-weight:700;text-decoration:none;margin-top:2px}
+ html.sd-dark .sd-showcase a.sd-sc-all:hover{color:#fff}}
+/* 5) Tool pages: readable "Free · not offered" + no white logo box */
+html.sd-dark .pp-f.off{color:#b8c0e0!important;background:#1a2350!important;border:1px solid #3a4a87!important;opacity:1!important}
+html.sd-dark .ph-logo{background:#0d1433e6!important;border:1px solid #ffffff2e;box-shadow:0 6px 20px #01030fa6,0 0 0 4px #0d143366!important}
+/* 6) Blog meta line */
+html.sd-dark .post .byline,html.sd-dark p.byline{font-size:14px!important;color:#9aa3c7!important;letter-spacing:0}
+html.sd-dark .post .byline a{color:#b9c2ea}
+/* 7) Nav: highlight only the real current page */
+html.sd-dark .site-hdr a.auf-utilities-nav:not([aria-current=page]){color:inherit!important;background:transparent!important;border-color:transparent!important}
+html.sd-dark .site-hdr .nav-menu>a.np[href="/"][aria-current=page]{background:transparent!important;border-color:transparent!important;color:inherit!important}
+@media (prefers-reduced-motion:reduce){html.sd-dark .auf-hero-cards .sh-card:hover,html.sd-dark .auf-hero-cards .sh-card:active,html.sd-dark .auf-cta-alt:hover,html.sd-dark .sd-showcase a.sd-sc-item:hover{transform:none!important}html.sd-dark .cta-aff:after,html.sd-dark .auf-cta-main:after,html.sd-dark .pri:after,html.sd-dark button[type=submit]:after{display:none}}
+/* 25 Nov fix: showcase in the hero's right column on desktop; uniform nav text colour */
+@media (min-width:1024px){html.sd-dark .auf-home-hero:has(.sd-showcase){grid-template-columns:minmax(0,1fr) minmax(260px,300px)!important;gap:28px;align-items:center}
+ html.sd-dark .auf-home-hero:has(.sd-showcase) .auf-hero-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+html.sd-dark .site-hdr .nav-menu>a.np:not([aria-current=page]),html.sd-dark .site-hdr .nav-menu>a.np[href="/"][aria-current=page]{color:#c9d1f2!important}
+html.sd-dark .site-hdr .nav-menu>a.np:not([aria-current=page]):hover{color:#fff!important}
