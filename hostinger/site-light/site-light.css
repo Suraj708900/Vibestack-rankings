@@ -89,3 +89,15 @@ html.sl-light ins.adsbygoogle,html.sl-light [id^=aswift]{transform:none!importan
 /* contrast fixes found by scan */
 html.sl-light .hpg-cta2{color:#14151f!important;background:#fff!important;border:1px solid #e4e4e8!important}
 html.sl-light .pp .pp-f.on,html.sl-light .pp-f.on{background:#ecfdf3!important;border-color:#86d9a8!important;color:#11703a!important}
+html.sl-light .ask-cat{color:#3a3fd6!important}
+html.sl-light .pp .pp-u,html.sl-light .pp-u{color:#4a4c59!important}
+/* Agent Skills: hardcoded dark hero/banner/top section -> light */
+html.sl-light :is(.ask-hero,.ask-banner,.ask-top-sec){background:linear-gradient(180deg,#f8f8f9,#fff)!important;border:1px solid #f0f0f1!important;color:#14151f!important;box-shadow:var(--sh)!important}
+html.sl-light .ask-hero:after{opacity:.35}
+html.sl-light :is(.ask-hero,.ask-banner,.ask-top-sec) :is(h1,h2,h3,h4,b,strong){color:#14151f!important;-webkit-text-fill-color:#14151f!important;background:none!important}
+html.sl-light :is(.ask-hero,.ask-banner,.ask-top-sec) :is(p,span,small,li,em):not(figure *):not(.ask-cat):not(.ask-tile-t *){color:#5b5d6b!important}
+html.sl-light :is(.ask-hero,.ask-banner,.ask-top-sec) a:not(figure *):not(.ask-tile-t *):not([class*=card]){color:#3339f1!important}
+html.sl-light :is(.ask-hero,.ask-banner,.ask-top-sec) .ask-eyebrow{color:#3339f1!important}
+html.sl-light .ask-stat{background:#fff!important;border:1px solid #f0f0f1!important;color:#14151f!important}
+html.sl-light .ask-stat b{color:#14151f!important}
+html.sl-light .ask-tile-t,html.sl-light .ask-tile-t *{color:#fff!important;-webkit-text-fill-color:#fff!important}
