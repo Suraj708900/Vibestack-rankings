@@ -1,0 +1,916 @@
+{
+"Hero Start-here cards": [
+[
+"/directory/",
+""
+],
+[
+"/compare.html",
+""
+],
+[
+"/ai-playground",
+""
+],
+[
+"/products.html",
+""
+]
+],
+"Our own AI products": [
+[
+"/products.html#ai-learning-kit",
+"AI Learning Kit"
+],
+[
+"/products.html#ai-prompt-library",
+"AI Prompt Library"
+],
+[
+"/products.html#ai-knowledge-membership",
+"AI Knowledge Membership"
+],
+[
+"/products.html#live-ai-training",
+"Live AI Training"
+],
+[
+"/products.html#ai-business-toolkit",
+"AI Business Toolkit"
+],
+[
+"/products.html#vibe-coding-starter-kit",
+"Vibe Coding Starter Kit"
+]
+],
+"Editor's picks this week": [
+[
+"/tools/claude-code.html",
+"Claude Code"
+],
+[
+"/go/claude-code",
+"Visit Official Site \u2192"
+],
+[
+"/tools/lovable.html",
+"Lovable"
+],
+[
+"/go/lovable",
+"Visit Official Site \u2192"
+],
+[
+"/tools/supabase.html",
+"Supabase"
+],
+[
+"/go/supabase",
+"Visit Official Site \u2192"
+],
+[
+"/tools/vercel.html",
+"Vercel"
+],
+[
+"/go/vercel",
+"Visit Official Site \u2192"
+],
+[
+"/tools/openai-api.html",
+"OpenAI API"
+],
+[
+"/go/openai-api",
+"Visit Official Site \u2192"
+],
+[
+"/tools/openai-agents-sdk.html",
+"OpenAI Agents SDK"
+],
+[
+"/go/openai-agents-sdk",
+"Visit Official Site \u2192"
+]
+],
+"Coding agents: top 5": [
+[
+"/tools/claude-code.html",
+"Claude Code"
+],
+[
+"/go/claude-code",
+"Visit Official Site \u2192"
+],
+[
+"/tools/cursor.html",
+"Cursor"
+],
+[
+"/go/cursor",
+"Visit Official Site \u2192"
+],
+[
+"/tools/github-copilot.html",
+"GitHub Copilot"
+],
+[
+"/go/github-copilot",
+"Visit Official Site \u2192"
+],
+[
+"/tools/openai-codex.html",
+"OpenAI Codex"
+],
+[
+"/go/openai-codex",
+"Visit Official Site \u2192"
+],
+[
+"/tools/windsurf.html",
+"Windsurf"
+],
+[
+"/go/windsurf",
+"Visit Official Site \u2192"
+],
+[
+"/t/ai-kernel-explorer.html",
+"AI Kernel Explorer"
+],
+[
+"/go/ai-kernel-explorer",
+"Visit Official Site \u2192"
+],
+[
+"/t/apidna.html",
+"APIDNA"
+],
+[
+"/go/apidna",
+"Visit Official Site \u2192"
+],
+[
+"/t/augment-code.html",
+"Augment Code"
+],
+[
+"/go/augment-code",
+"Visit Official Site \u2192"
+],
+[
+"/t/automata.html",
+"Automata"
+],
+[
+"/go/automata",
+"Visit Official Site \u2192"
+],
+[
+"/t/autopr.html",
+"AutoPR"
+],
+[
+"/go/autopr",
+"Visit Official Site \u2192"
+],
+[
+"/t/babycommandagi.html",
+"BabyCommandAGI"
+],
+[
+"/go/babycommandagi",
+"Visit Official Site \u2192"
+],
+[
+"/t/blackbox-ai.html",
+"Blackbox AI"
+],
+[
+"/go/blackbox-ai",
+"Visit Official Site \u2192"
+],
+[
+"/t/blinky.html",
+"Blinky"
+],
+[
+"/go/blinky",
+"Visit Official Site \u2192"
+],
+[
+"/t/bumpgen.html",
+"bumpgen"
+],
+[
+"/go/bumpgen",
+"Visit Official Site \u2192"
+],
+[
+"/t/chatdev.html",
+"ChatDev"
+],
+[
+"/go/chatdev",
+"Visit Official Site \u2192"
+],
+[
+"/t/cline.html",
+"Cline"
+],
+[
+"/go/cline",
+"Visit Official Site \u2192"
+],
+[
+"/t/clippy.html",
+"Clippy"
+],
+[
+"/go/clippy",
+"Visit Official Site \u2192"
+],
+[
+"/t/codefuse-chatbot.html",
+"CodeFuse-ChatBot"
+],
+[
+"/go/codefuse-chatbot",
+"Visit Official Site \u2192"
+],
+[
+"/t/coderabbit.html",
+"CodeRabbit"
+],
+[
+"/go/coderabbit",
+"Visit Official Site \u2192"
+],
+[
+"/t/codewp.html",
+"CodeWP"
+],
+[
+"/go/codewp",
+"Visit Official Site \u2192"
+],
+[
+"/t/cody-by-ajhous44.html",
+"Cody by ajhous44"
+],
+[
+"/go/cody-by-ajhous44",
+"Visit Official Site \u2192"
+],
+[
+"/t/cody-by-sourcegraph.html",
+"Cody by Sourcegraph"
+],
+[
+"/go/cody-by-sourcegraph",
+"Visit Official Site \u2192"
+],
+[
+"/t/contextqa.html",
+"ContextQA"
+],
+[
+"/go/contextqa",
+"Visit Official Site \u2192"
+],
+[
+"/t/continue.html",
+"Continue"
+],
+[
+"/go/continue",
+"Visit Official Site \u2192"
+],
+[
+"/t/davika.html",
+"Davika"
+],
+[
+"/go/davika",
+"Visit Official Site \u2192"
+],
+[
+"/t/devgpt.html",
+"DevGPT"
+],
+[
+"/go/devgpt",
+"Visit Official Site \u2192"
+],
+[
+"/t/devin.html",
+"Devin"
+],
+[
+"/go/devin",
+"Visit Official Site \u2192"
+],
+[
+"/t/devon.html",
+"Devon"
+],
+[
+"/go/devon",
+"Visit Official Site \u2192"
+],
+[
+"/t/devopsgpt.html",
+"DevOpsGPT"
+],
+[
+"/go/devopsgpt",
+"Visit Official Site \u2192"
+],
+[
+"/t/dosu.html",
+"Dosu"
+],
+[
+"/go/dosu",
+"Visit Official Site \u2192"
+],
+[
+"/t/ellipsis.html",
+"Ellipsis"
+],
+[
+"/go/ellipsis",
+"Visit Official Site \u2192"
+],
+[
+"/t/english-compiler.html",
+"English Compiler"
+],
+[
+"/go/english-compiler",
+"Visit Official Site \u2192"
+],
+[
+"/t/factory.html",
+"Factory"
+],
+[
+"/go/factory",
+"Visit Official Site \u2192"
+],
+[
+"/t/fleet.html",
+"Fleet"
+],
+[
+"/go/fleet",
+"Visit Official Site \u2192"
+],
+[
+"/t/friday.html",
+"Friday"
+],
+[
+"/go/friday",
+"Visit Official Site \u2192"
+],
+[
+"/t/gemini-cli.html",
+"Gemini CLI"
+],
+[
+"/go/gemini-cli",
+"Visit Official Site \u2192"
+],
+[
+"/t/genia.html",
+"GeniA"
+],
+[
+"/go/genia",
+"Visit Official Site \u2192"
+],
+[
+"/t/gitlab-duo.html",
+"GitLab Duo"
+],
+[
+"/go/gitlab-duo",
+"Visit Official Site \u2192"
+],
+[
+"/t/gito.html",
+"Gito"
+],
+[
+"/go/gito",
+"Visit Official Site \u2192"
+],
+[
+"/t/gitwit.html",
+"GitWit"
+],
+[
+"/go/gitwit",
+"Visit Official Site \u2192"
+],
+[
+"/t/gocodeo.html",
+"GoCodeo"
+],
+[
+"/go/gocodeo",
+"Visit Official Site \u2192"
+],
+[
+"/t/gpt-engineer.html",
+"GPT Engineer"
+],
+[
+"/go/gpt-engineer",
+"Visit Official Site \u2192"
+],
+[
+"/t/gpt-migrate.html",
+"GPT Migrate"
+],
+[
+"/go/gpt-migrate",
+"Visit Official Site \u2192"
+],
+[
+"/t/gpt-pilot.html",
+"GPT Pilot"
+],
+[
+"/go/gpt-pilot",
+"Visit Official Site \u2192"
+],
+[
+"/t/gpt-code-ui.html",
+"GPT-Code UI"
+],
+[
+"/go/gpt-code-ui",
+"Visit Official Site \u2192"
+],
+[
+"/t/greptile.html",
+"Greptile"
+],
+[
+"/go/greptile",
+"Visit Official Site \u2192"
+],
+[
+"/t/grit.html",
+"Grit"
+],
+[
+"/go/grit",
+"Visit Official Site \u2192"
+],
+[
+"/t/jetbrains.html",
+"JetBrains"
+],
+[
+"/go/jetbrains",
+"Visit Official Site \u2192"
+],
+[
+"/t/jules.html",
+"Jules"
+],
+[
+"/go/jules",
+"Visit Official Site \u2192"
+],
+[
+"/t/jupyter-ai.html",
+"Jupyter AI"
+],
+[
+"/go/jupyter-ai",
+"Visit Official Site \u2192"
+],
+[
+"/t/kilo-code.html",
+"Kilo Code"
+],
+[
+"/go/kilo-code",
+"Visit Official Site \u2192"
+],
+[
+"/t/kiro.html",
+"Kiro"
+],
+[
+"/go/kiro",
+"Visit Official Site \u2192"
+],
+[
+"/t/kusho.html",
+"Kusho"
+],
+[
+"/go/kusho",
+"Visit Official Site \u2192"
+],
+[
+"/t/l2mac.html",
+"L2MAC"
+],
+[
+"/go/l2mac",
+"Visit Official Site \u2192"
+],
+[
+"/t/lemon-agent.html",
+"Lemon Agent"
+],
+[
+"/go/lemon-agent",
+"Visit Official Site \u2192"
+],
+[
+"/t/llm-agents.html",
+"LLM Agents"
+],
+[
+"/go/llm-agents",
+"Visit Official Site \u2192"
+],
+[
+"/t/magic-loops.html",
+"Magic Loops"
+],
+[
+"/go/magic-loops",
+"Visit Official Site \u2192"
+],
+[
+"/t/maige.html",
+"Maige"
+],
+[
+"/go/maige",
+"Visit Official Site \u2192"
+],
+[
+"/t/makedraft.html",
+"Makedraft"
+],
+[
+"/go/makedraft",
+"Visit Official Site \u2192"
+],
+[
+"/t/manaflow.html",
+"Manaflow"
+],
+[
+"/go/manaflow",
+"Visit Official Site \u2192"
+]
+],
+"AI app builders": [
+[
+"/tools/lovable.html",
+"Lovable"
+],
+[
+"/go/lovable",
+"Visit Official Site \u2192"
+],
+[
+"/tools/bolt.html",
+"Bolt"
+],
+[
+"/go/bolt",
+"Visit Official Site \u2192"
+],
+[
+"/tools/replit.html",
+"Replit"
+],
+[
+"/go/replit",
+"Visit Official Site \u2192"
+],
+[
+"/tools/v0.html",
+"v0"
+],
+[
+"/go/v0",
+"Visit Official Site \u2192"
+]
+],
+"Databases &amp; backends": [
+[
+"/tools/supabase.html",
+"Supabase"
+],
+[
+"/go/supabase",
+"Visit Official Site \u2192"
+],
+[
+"/tools/firebase.html",
+"Firebase"
+],
+[
+"/go/firebase",
+"Visit Official Site \u2192"
+],
+[
+"/tools/neon.html",
+"Neon"
+],
+[
+"/go/neon",
+"Visit Official Site \u2192"
+],
+[
+"/tools/convex.html",
+"Convex"
+],
+[
+"/go/convex",
+"Visit Official Site \u2192"
+]
+],
+"Hosting &amp; deploy": [
+[
+"/tools/vercel.html",
+"Vercel"
+],
+[
+"/go/vercel",
+"Visit Official Site \u2192"
+],
+[
+"/tools/netlify.html",
+"Netlify"
+],
+[
+"/go/netlify",
+"Visit Official Site \u2192"
+],
+[
+"/tools/cloudflare-pages.html",
+"Cloudflare Pages"
+],
+[
+"/go/cloudflare-pages",
+"Visit Official Site \u2192"
+],
+[
+"/tools/render.html",
+"Render"
+],
+[
+"/go/render",
+"Visit Official Site \u2192"
+]
+],
+"AI APIs &amp; models": [
+[
+"/tools/openai-api.html",
+"OpenAI API"
+],
+[
+"/go/openai-api",
+"Visit Official Site \u2192"
+],
+[
+"/tools/anthropic-api.html",
+"Anthropic API"
+],
+[
+"/go/anthropic-api",
+"Visit Official Site \u2192"
+],
+[
+"/tools/google-gemini-api.html",
+"Google Gemini API"
+],
+[
+"/go/google-gemini-api",
+"Visit Official Site \u2192"
+],
+[
+"/tools/openrouter.html",
+"OpenRouter"
+],
+[
+"/go/openrouter",
+"Visit Official Site \u2192"
+],
+[
+"/tools/groq.html",
+"Groq"
+],
+[
+"/go/groq",
+"Visit Official Site \u2192"
+]
+],
+"Agent frameworks": [
+[
+"/tools/openai-agents-sdk.html",
+"OpenAI Agents SDK"
+],
+[
+"/go/openai-agents-sdk",
+"Visit Official Site \u2192"
+],
+[
+"/tools/langgraph.html",
+"LangGraph"
+],
+[
+"/go/langgraph",
+"Visit Official Site \u2192"
+],
+[
+"/tools/vercel-ai-sdk.html",
+"Vercel AI SDK"
+],
+[
+"/go/vercel-ai-sdk",
+"Visit Official Site \u2192"
+],
+[
+"/tools/crewai.html",
+"CrewAI"
+],
+[
+"/go/crewai",
+"Visit Official Site \u2192"
+],
+[
+"/tools/n8n.html",
+"n8n"
+],
+[
+"/go/n8n",
+"Visit Official Site \u2192"
+]
+],
+"Best for vibe coding": [
+[
+"/tools/lovable.html",
+"Lovable"
+],
+[
+"/go/lovable",
+"Visit Official Site \u2192"
+],
+[
+"/tools/replit.html",
+"Replit"
+],
+[
+"/go/replit",
+"Visit Official Site \u2192"
+],
+[
+"/tools/cursor.html",
+"Cursor"
+],
+[
+"/go/cursor",
+"Visit Official Site \u2192"
+],
+[
+"/tools/bolt.html",
+"Bolt"
+],
+[
+"/go/bolt",
+"Visit Official Site \u2192"
+]
+],
+"Video": [
+[
+"/tools/runway.html",
+"Runway"
+],
+[
+"/go/runway",
+"Visit Official Site \u2192"
+],
+[
+"/tools/google-veo-flow.html",
+"Google Veo (Flow)"
+],
+[
+"/go/google-veo-flow",
+"Visit Official Site \u2192"
+],
+[
+"/tools/kling-ai.html",
+"Kling AI"
+],
+[
+"/go/kling-ai",
+"Visit Official Site \u2192"
+],
+[
+"/tools/heygen.html",
+"HeyGen"
+],
+[
+"/go/heygen",
+"Visit Official Site \u2192"
+]
+],
+"Voice": [
+[
+"/tools/elevenlabs.html",
+"ElevenLabs"
+],
+[
+"/go/elevenlabs",
+"Visit Official Site \u2192"
+],
+[
+"/tools/openai-realtime-api.html",
+"OpenAI Realtime API"
+],
+[
+"/go/openai-realtime-api",
+"Visit Official Site \u2192"
+],
+[
+"/tools/vapi.html",
+"Vapi"
+],
+[
+"/go/vapi",
+"Visit Official Site \u2192"
+],
+[
+"/tools/deepgram.html",
+"Deepgram"
+],
+[
+"/go/deepgram",
+"Visit Official Site \u2192"
+]
+],
+"Agent Tools": [
+[
+"https://github.com/modelcontextprotocol/servers/blob/main/README.md",
+"README"
+],
+[
+"https://github.com/modelcontextprotocol/servers",
+"GitHub repo \u2197"
+],
+[
+"https://github.com/upstash/context7/blob/master/README.md",
+"README"
+],
+[
+"https://github.com/upstash/context7",
+"GitHub repo \u2197"
+],
+[
+"https://github.com/cli/cli/blob/trunk/README.md",
+"README"
+],
+[
+"https://github.com/cli/cli",
+"GitHub repo \u2197"
+],
+[
+"https://github.com/microsoft/playwright-mcp/blob/main/README.md",
+"README"
+],
+[
+"https://github.com/microsoft/playwright-mcp",
+"GitHub repo \u2197"
+],
+[
+"https://github.com/github/github-mcp-server/blob/main/README.md",
+"README"
+],
+[
+"https://github.com/github/github-mcp-server",
+"GitHub repo \u2197"
+],
+[
+"https://github.com/ComposioHQ/composio/blob/next/README.md",
+"README"
+],
+[
+"https://github.com/ComposioHQ/composio",
+"GitHub repo \u2197"
+]
+]
+}
