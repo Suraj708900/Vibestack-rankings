@@ -13,3 +13,34 @@ html.sl-light .auf-uc-logo[src*="klap-tile"]{padding:0;border:0}
 html.sl-light a.auf-uc-card{color:#14151f}
 html.sl-light a.auf-uc-card .auf-uc-use{color:#14151f}
 html.sl-light a.auf-uc-card .auf-uc-with{color:#3339f1}
+/* AI Solutions for Business (dark section + modal): keep white headings and readable links on the light theme */
+html.sl-light .ai-sol :is(h1,h2,h3,strong),html.sl-light .ai-sol-modal :is(h2,h3,strong){color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important}
+html.sl-light .ai-sol-sub{color:rgba(255,255,255,.8)!important}
+html.sl-light .ai-sol-privacy a{color:#c4b4ff!important}
+/* Editor's picks orbit (preview): same tools as the cards below, slow linear rotation like the Advertise ticker (40s linear) */
+html.sl-light .sd-orbit{--sz:300px;--r:112px;--it:50px;--dur:48s;position:relative;width:var(--sz);height:var(--sz);margin:8px auto 22px;max-width:100%}
+html.sl-light .sd-orbit:before,html.sl-light .sd-orbit:after{content:"";position:absolute;inset:calc(50% - var(--r));border:1px dashed #9598fa66;border-radius:50%;pointer-events:none}
+html.sl-light .sd-orbit:after{inset:calc(50% - var(--r) * .55);border:1px solid #f0f0f1}
+html.sl-light .sd-orbit-core{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#fff;border:1px solid #f0f0f1;display:grid;place-items:center;box-shadow:0 0 0 6px #fff,0 0 0 7px #9598fa55,0 10px 36px rgba(149,152,250,.45)}
+html.sl-light .sd-orbit-core img{width:46px;height:46px}
+html.sl-light .sd-orbit-ring{position:absolute;inset:0;animation:sd-orbit-spin var(--dur) linear infinite}
+html.sl-light .sd-orbit-item{position:absolute;left:50%;top:50%;width:var(--it);height:var(--it);margin:calc(var(--it) / -2) 0 0 calc(var(--it) / -2);transform:rotate(calc(var(--i) * 60deg)) translateY(calc(var(--r) * -1)) rotate(calc(var(--i) * -60deg));text-decoration:none;color:#14151f}
+html.sl-light .sd-orbit-up{display:flex;flex-direction:column;align-items:center;gap:4px;animation:sd-orbit-spin var(--dur) linear infinite reverse}
+html.sl-light .sd-orbit-up img{width:var(--it);height:var(--it);border-radius:14px;background:#fff;border:1px solid #f0f0f1;padding:6px;object-fit:contain;box-shadow:0 1px 2px rgba(20,21,31,.04),0 8px 24px rgba(20,21,31,.08);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+html.sl-light .sd-orbit-up span{font-size:11px;font-weight:650;line-height:1.2;text-align:center;white-space:nowrap;color:#14151f;background:#ffffffe6;border:1px solid #f0f0f1;border-radius:999px;padding:2px 7px}
+html.sl-light .sd-orbit-item:hover img,html.sl-light .sd-orbit-item:focus-visible img{transform:scale(1.08);box-shadow:0 2px 4px rgba(20,21,31,.05),0 14px 34px rgba(149,152,250,.35)}
+html.sl-light .sd-orbit:hover .sd-orbit-ring,html.sl-light .sd-orbit:hover .sd-orbit-up,html.sl-light .sd-orbit:active .sd-orbit-ring,html.sl-light .sd-orbit:active .sd-orbit-up,html.sl-light .sd-orbit:focus-within .sd-orbit-ring,html.sl-light .sd-orbit:focus-within .sd-orbit-up{animation-play-state:paused}
+@keyframes sd-orbit-spin{to{transform:rotate(360deg)}}
+@media (min-width:800px){html.sl-light .sd-orbit{--sz:440px;--r:168px;--it:58px}html.sl-light .sd-orbit-core{width:96px;height:96px;margin:-48px 0 0 -48px}html.sl-light .sd-orbit-core img{width:58px;height:58px}html.sl-light .sd-orbit-up span{font-size:12px}}
+/* "Our AI products" hero button: slow rotating gradient ring (text stays still) */
+@property --sd-ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+html.sl-light .auf-cta-alt[href="/products.html"]{border:2px solid transparent!important;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--sd-ang),#3339f1,#9598fa 25%,#e4e4e8 50%,#9598fa 75%,#3339f1) border-box!important;animation:sd-ring 40s linear infinite}
+html.sl-light .auf-cta-alt[href="/products.html"]:hover,html.sl-light .auf-cta-alt[href="/products.html"]:focus-visible{animation-play-state:paused}
+@keyframes sd-ring{to{--sd-ang:360deg}}
+@media (prefers-reduced-motion:reduce){html.sl-light .sd-orbit-ring,html.sl-light .sd-orbit-up,html.sl-light .auf-cta-alt[href="/products.html"]{animation:none!important}}
+/* light-bg contrast: dark-theme accents darkened */
+html.sl-light #tool-of-the-day .price,html.sl-light :is(#at-teaser,.at-teaser) b{color:#0b6e65!important;opacity:1!important}
+html.sl-light .pp-p.off{color:#5b6475!important;opacity:1!important}
+html.sl-light :is(#at-teaser,.at-teaser) .at-tag,html.sl-light :is(#at-teaser,.at-teaser) .at-code summary{color:#4a33c9!important;opacity:1!important}
+html.sl-light :is(#at-teaser,.at-teaser) .at-copy{color:#3a3f55!important;opacity:1!important}
+@media (max-width:799px){html.sl-light .sd-orbit-up span{white-space:normal;max-width:78px;border-radius:10px}}
