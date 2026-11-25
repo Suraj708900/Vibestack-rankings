@@ -1,0 +1,15 @@
+
+/* 25 Nov 23:05 preview: dark featured sections keep white text on the light theme (Klap feature etc.) */
+html.sl-light :is(.klap-feature,.v4-tools-launch){color:#fff!important}
+html.sl-light :is(.klap-feature,.v4-tools-launch) :is(h1,h2,h3,h4,b,strong),html.sl-light .klap-feature-mark{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important}
+html.sl-light .klap-feature-label,html.sl-light .v4-tools-launch span{color:rgba(255,255,255,.85)!important}
+html.sl-light :is(.klap-feature,.v4-tools-launch) :is(p,small){color:rgba(255,255,255,.75)!important}
+html.sl-light .klap-feature-secondary{color:#fff!important;border:1px solid rgba(255,255,255,.55)!important;background:transparent!important}
+html.sl-light .klap-feature-secondary:hover{background:rgba(255,255,255,.1)!important}
+html.sl-light .klap-feature-primary,html.sl-light .v4-tools-launch a{background:#fff!important;color:#14151f!important}
+html.sl-light .klap-feature-mark{border-color:rgba(255,255,255,.45)!important;white-space:nowrap}
+/* Use-case cards: wordmark tiles fill the 40px tile so the name is readable */
+html.sl-light .auf-uc-logo[src*="klap-tile"]{padding:0;border:0}
+html.sl-light a.auf-uc-card{color:#14151f}
+html.sl-light a.auf-uc-card .auf-uc-use{color:#14151f}
+html.sl-light a.auf-uc-card .auf-uc-with{color:#3339f1}
