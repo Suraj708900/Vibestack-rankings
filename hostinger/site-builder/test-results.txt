@@ -1,0 +1,26 @@
+PASS
+placement prev=auf-uc #auf-usecases next=ai-sol #ai-solutions-business
+chips ok
+4 prompts visually distinct
+bakery ok
+law premium ok
+photo pages ok
+saas dark ok
+gallery tab ok
+cta went to Contact
+form preview-only ok
+view toggle ok
+edit prompt ok
+add page ok
+fix changed title to 'Mira Kapoor Studio in Jaipur'
+robots.txt updates ok
+sitemap lists domain and pages
+redirect row added
+zip has expected files
+zip SEO files all checked out
+tool links 200 (8)
+no mobile hscroll
+console 404s not from builder: ['https://preview.aiuseflow.com/api/business-lead.php?geo=1']
+no desktop hscroll
+no js errors desktop (404/405 ignored if pre-existing)
+php stub disabled 503 ok

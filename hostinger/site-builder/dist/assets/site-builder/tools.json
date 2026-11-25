@@ -1,0 +1,94 @@
+{
+  "builders": [
+    {
+      "slug": "10web",
+      "name": "10Web"
+    },
+    {
+      "slug": "durable",
+      "name": "Durable"
+    },
+    {
+      "slug": "framer",
+      "name": "Framer"
+    },
+    {
+      "slug": "webflow",
+      "name": "Webflow"
+    },
+    {
+      "slug": "lovable",
+      "name": "Lovable"
+    },
+    {
+      "slug": "hostinger",
+      "name": "Hostinger"
+    }
+  ],
+  "image": [
+    {
+      "slug": "canva",
+      "name": "Canva"
+    },
+    {
+      "slug": "midjourney",
+      "name": "Midjourney"
+    },
+    {
+      "slug": "ideogram",
+      "name": "Ideogram"
+    },
+    {
+      "slug": "looka",
+      "name": "Looka"
+    },
+    {
+      "slug": "brandmark",
+      "name": "Brandmark"
+    }
+  ],
+  "seo": [
+    {
+      "slug": "ahrefs",
+      "name": "Ahrefs"
+    },
+    {
+      "slug": "semrush",
+      "name": "Semrush"
+    },
+    {
+      "slug": "surfer-seo",
+      "name": "Surfer SEO"
+    },
+    {
+      "slug": "frase",
+      "name": "Frase"
+    },
+    {
+      "slug": "clearscope",
+      "name": "Clearscope"
+    }
+  ],
+  "copy": [
+    {
+      "slug": "copy-ai",
+      "name": "Copy.ai"
+    },
+    {
+      "slug": "jasper",
+      "name": "Jasper"
+    },
+    {
+      "slug": "writesonic",
+      "name": "Writesonic"
+    },
+    {
+      "slug": "anyword",
+      "name": "Anyword"
+    },
+    {
+      "slug": "hyperwrite",
+      "name": "HyperWrite"
+    }
+  ]
+}
