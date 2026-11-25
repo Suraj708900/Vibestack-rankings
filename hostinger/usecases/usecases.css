@@ -1,0 +1,29 @@
+/* AIUseFlow rotating use-case cards — preview only */
+.auf-uc{background:#f8f8f9;border-top:1px solid #f0f0f1;border-bottom:1px solid #f0f0f1;color:#14151f;padding:28px 0 32px}
+.auf-uc-in{width:min(1120px,calc(100% - 32px));margin:0 auto}
+.auf-uc-title{margin:0 0 6px;font-size:1.35rem;line-height:1.25;letter-spacing:-.02em;color:#14151f;font-weight:700}
+.auf-uc-sub{margin:0 0 18px;color:#3a3c4a;font-size:.95rem;line-height:1.45}
+.auf-uc-viewport{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent)}
+.auf-uc-track{display:flex;gap:14px;width:max-content;animation:auf-uc-scroll 45s linear infinite;will-change:transform}
+.auf-uc-viewport:hover .auf-uc-track,
+.auf-uc-viewport:focus-within .auf-uc-track,
+.auf-uc-viewport.is-paused .auf-uc-track{animation-play-state:paused}
+.auf-uc-card{flex:0 0 260px;display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid #f0f0f1;border-radius:16px;padding:16px;text-decoration:none;color:#14151f;box-shadow:0 1px 2px rgba(20,21,31,.04);min-height:132px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.auf-uc-card:hover,.auf-uc-card:focus-visible{border-color:#9598fa88;box-shadow:0 2px 4px rgba(20,21,31,.05),0 14px 34px rgba(149,152,250,.30);transform:translateY(-2px)}
+.auf-uc-card:focus-visible{outline:2px solid #3339f1;outline-offset:3px}
+.auf-uc-logo{width:40px;height:40px;border-radius:10px;border:1px solid #f0f0f1;background:#fff;object-fit:contain;padding:5px;flex:none}
+.auf-uc-mono{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:#3339f1;color:#fff;font-weight:700;font-size:1.05rem;flex:none}
+.auf-uc-use{font-weight:650;line-height:1.35;flex:1}
+.auf-uc-with{font-size:.85rem;color:#3339f1;font-weight:600}
+@keyframes auf-uc-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (min-width:800px){
+  .auf-uc{padding:36px 0 40px}
+  .auf-uc-title{font-size:1.6rem}
+  .auf-uc-card{flex-basis:280px;min-height:140px;padding:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .auf-uc-viewport{-webkit-mask-image:none;mask-image:none;overflow:visible}
+  .auf-uc-track{animation:none;flex-wrap:wrap;width:auto;will-change:auto}
+  .auf-uc-track .auf-uc-card[data-dup]{display:none}
+  .auf-uc-card:hover,.auf-uc-card:focus-visible{transform:none}
+}
