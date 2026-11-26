@@ -1,0 +1,71 @@
+Q: क्लॉड कोड क्या है | tool
+Maine 26 Nov 2026 ko Claude Code ki official site (claude.com) check ki: wahan likha hai “Claude Code understands your codebase, edits files, runs commands, and helps you ship faster. It’s Anthropic’s agentic coding tool for your terminal and IDE.”
+Pricing page par: “$100 a month in API credits to build on the Claude Platform” · “$200 a month in API credits, up from $100 on Max”
+Source: claude.com (checked 26 Nov 2026)
+Yeh is hafte ke Editor's picks mein se hai.
+links: [('Source: claude.com pricing', 'https://claude.com/pricing'), ('AIUseFlow par Claude Code', '/tools/claude-code.html')]
+
+Q: Cursor kitne ka hai | tool
+Maine 26 Nov 2026 ko Cursor ki official site (cursor.com) check ki: wahan likha hai “Built to make you extraordinarily productive, agents turn ideas into code. Accelerate development by handing off tasks to Cursor.”
+Jo page maine check kiya, us par pricing saaf nahi likhi thi; latest price ke liye official pricing page dekhein.
+Source: cursor.com (checked 26 Nov 2026)
+links: [('Source: cursor.com', 'https://cursor.com/'), ('AIUseFlow par Cursor', '/t/cursor.html')]
+
+Q: 10web kya karta hai | tool
+Maine 26 Nov 2026 ko 10Web ki official site (10web.io) check ki: wahan likha hai “Start from files, links, social profiles or an idea. 10Web's AI builds a real website, store or app. Hosting and payments included. Free to build.”
+Pricing page par: “Free forever, no card required” · “Get 12 months for $120”
+Source: 10web.io (checked 26 Nov 2026)
+links: [('Source: 10web.io pricing', 'https://10web.io/pricing-platform/'), ('AIUseFlow par 10Web', '/t/10web.html')]
+
+Q: runway ki pricing batao | tool
+Maine 26 Nov 2026 ko Runway ki official site (runway.com) check ki: wahan likha hai “Runway is building foundational Real-World Intelligence that is changing how the world’s top brands, companies, agencies and studios are able to tell their stories.”
+Pricing page par: “Billed annually. Save $36/year.” · “Billed annually. Save $84/year.”
+Source: runway.com (checked 26 Nov 2026)
+links: [('Source: runway.com pricing', 'https://runway.com/pricing'), ('AIUseFlow par Runway', '/t/runway.html')]
+
+Q: What is Ahrefs? | tool
+I checked Ahrefs' official site (ahrefs.com) on 26 Nov 2026. It says: “We help marketers drive visibility across AI search, SEO, content, and social – with the largest AI and search databases online.”
+On its pricing page: “Add 2 more users at $40/mo each” · “Add 5 more users at $60/mo each”
+Source: ahrefs.com (checked 26 Nov 2026)
+links: [('Source: ahrefs.com pricing', 'https://ahrefs.com/pricing'), ('Our page: Ahrefs', '/t/ahrefs.html')]
+
+Q: How much does AgentMail cost? | tool
+I checked AgentMail's official site (agentmail.to) on 26 Nov 2026. It says: “Give your agent an inbox of its own. AgentMail is the email infrastructure built for AI agents: send, receive and act on email at scale.”
+On its pricing page: “Developer plan, $20/mo”
+Source: agentmail.to (checked 26 Nov 2026)
+links: [('Source: agentmail.to pricing', 'https://www.agentmail.to/pricing'), ('Our page: AgentMail', '/t/agentmail.html')]
+
+Q: Tell me about Adobe Firefly | tool
+I checked Adobe Firefly's official site (adobe.com) on 26 Nov 2026. It says: “Create and edit images, audio, and video with Adobe Firefly’s Generative AI, plus try top models from Google, OpenAI, and more.”
+The page I checked didn't clearly list pricing.
+Source: adobe.com (checked 26 Nov 2026)
+links: [('Source: adobe.com', 'https://www.adobe.com/products/firefly.html'), ('Our page: Adobe Firefly', '/t/adobe-firefly.html')]
+
+Q: cursor vs claude code | compare
+Claude Code (claude.com): “Claude Code understands your codebase, edits files, runs commands, and helps you ship faster. It’s Anthropic’s agentic coding tool for your terminal…”
+Cursor (cursor.com): “Built to make you extraordinarily productive, agents turn ideas into code. Accelerate development by handing off tasks to Cursor.”
+From their official sites (checked 26 Nov 2026). Open Compare to see pricing and free plans side by side.
+links: [('Compare side by side', '/compare.html'), ('Source: claude.com', 'https://claude.com/product/claude-code'), ('Source: cursor.com', 'https://cursor.com/')]
+
+Q: lovable kya hai | tool
+Yeh AIUseFlow ke Lovable page se hai: Polished full-stack apps from chat, with Supabase built in. Best pick for non-coders shipping an MVP.
+(Official site automatically check nahi ho payi, isliye hamare page ki jaankari di hai.)
+Yeh is hafte ke Editor's picks mein se hai.
+links: [('AIUseFlow par Lovable', '/tools/lovable.html')]
+
+Q: windsurf kya hai | tool
+Yeh AIUseFlow ke Windsurf page se hai: Manage fleets of local and cloud agents from one surface.
+(Official link ab doosri site par redirect hota hai, isliye hamare page ki jaankari di hai.)
+links: [('AIUseFlow par Windsurf', '/t/windsurf.html')]
+
+Q: chatarena kya hai | tool
+Yeh AIUseFlow ke ChatArena page se hai: is tool ka page hamari directory mein hai.
+(Official link ab doosri site par redirect hota hai, isliye hamare page ki jaankari di hai.)
+links: [('AIUseFlow par ChatArena', '/t/chatarena.html')]
+
+Q: Activepieces free hai kya | tool
+Maine 26 Nov 2026 ko Activepieces ki official site (activepieces.com) check ki: wahan likha hai “Chat, agents, flows, tables, and 770+ apps in one workspace for your team and their AI assistants, like Claude, ChatGPT, and Gemini. Open source at the core.”
+Pricing page par: “Free forever, no card” · “10× the Free plan”
+Source: activepieces.com (checked 26 Nov 2026)
+links: [('Source: activepieces.com pricing', 'https://www.activepieces.com/pricing'), ('AIUseFlow par Activepieces', '/t/activepieces.html')]
+

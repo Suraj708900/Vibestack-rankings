@@ -1,0 +1,64 @@
+/t/airkit-ai.html	https://www.airkit.ai	redirects to another site -> salesforce.com
+/t/aomni.html	https://www.aomni.com/	redirects to another site -> heybento.ai
+/t/bing-image-creator.html	https://www.bing.com/images/create	blocked by robots.txt
+/t/bluehost.html	https://www.bluehost.com/	HTTP 403
+/t/cal-ai.html	https://cal.ai	redirects to another site -> cal.com
+/t/cald-ai.html	https://cald.ai	HTTP 403
+/t/character-ai.html	https://character.ai/	HTTP 403
+/t/chatarena.html	https://www.chatarena.org/	redirects to another site -> linkf7fire138.com
+/t/chatwithcloud.html	https://chatwithcloud.ai/	HTTP 403
+/t/code-to-flow.html	https://codetoflow.com	ReadTimeout
+/t/codewp.html	https://codewp.ai/	redirects to another site -> telex.automattic.ai
+/t/daruy.html	https://daruy.space/	SSLError
+/t/dear-ai.html	https://www.dearai.online	redirects to another site -> shipflow.ai
+/t/dreamstudio.html	https://beta.dreamstudio.ai/	redirects to another site -> brandstudio.com
+/t/excelmatic.html	https://excelmatic.ai	redirects to another site -> rowspeak.ai
+/t/fixie.html	https://www.fixie.ai/	redirects to another site -> ultravox.ai
+/t/flexapp.html	https://flexapp.ai/	redirects to another site -> gendesigns.ai
+/t/forefront.html	https://www.forefront.ai/	blocked by robots.txt
+/t/galileo-ai.html	https://www.usegalileo.ai	redirects to another site -> stitch.google.com
+/t/gamma.html	https://gamma.app/	HTTP 403
+/t/gensbot.html	https://gensbot.com	ReadTimeout
+/t/ifttt.html	https://ifttt.com	redirects to another site -> ifttt.ai
+/t/kompas-ai.html	https://kompas.ai/	HTTP 403
+/t/laika.html	https://www.writewithlaika.com/	redirects to another site -> cleverhumanizer.ai
+/t/langfa-st.html	https://langfa.st/	empty page (probably needs JavaScript)
+/t/langmagic.html	https://easytolearn.io	redirects to another site -> langmagic.com
+/t/leonardo-ai.html	https://leonardo.ai/	HTTP 403
+/t/looka.html	https://looka.com/	HTTP 403
+/t/lovable.html	https://lovable.dev/	HTTP 403
+/t/magnific.html	https://www.magnific.com/	HTTP 403
+/t/marketmuse.html	https://www.marketmuse.com	redirects to another site -> siteimprove.com
+/t/microsoft-copilot.html	https://copilot.microsoft.com	redirects to another site -> copilot.com
+/t/midjourney.html	https://www.midjourney.com/	HTTP 403
+/t/multion.html	https://multion.ai/	redirects to another site -> theagi.company
+/t/naut.html	https://www.naut.ai/	redirects to another site -> chat.ruliad.co
+/t/nexus-ai.html	https://mynexusai.com/	HTTP 402
+/t/nexusgpt.html	https://gpt.nexus/	empty page (probably needs JavaScript)
+/t/notebooklm.html	https://notebooklm.google/	redirects to another site -> notebook.google
+/t/pearai.html	https://trypear.ai	HTTP 402
+/t/perplexity.html	https://www.perplexity.ai/	HTTP 403
+/t/proficient-ai.html	https://proficientai.com	empty page (probably needs JavaScript)
+/t/promethai.html	https://www.prometh.ai	redirects to another site -> cognee.ai
+/t/quizlet.html	https://quizlet.com/	HTTP 403
+/t/rabbitholes-ai.html	https://www.rabbitholes.ai/	redirects to another site -> slashspace.ai
+/t/rehydra.html	https://playground.rehydra.ai	empty page (probably needs JavaScript)
+/t/roo-code.html	https://roocode.com	redirects to another site -> roomote.dev
+/t/room-reinvented.html	https://roomreinvented.com	placeholder page
+/t/scite.html	https://scite.ai	HTTP 403
+/t/selfies-with-sama.html	https://selfies-with-sama.vost.ai	blocked by robots.txt
+/t/singlebasecloud.html	https://singlebase.cloud	redirects to another site -> singlebase.io
+/t/siteground.html	https://www.siteground.com	HTTP 403
+/t/snowflake.html	https://www.snowflake.com	HTTP 403
+/t/stenography.html	https://stenography.dev/	SSLError
+/t/storm.html	https://storm.genie.stanford.edu/	empty page (probably needs JavaScript)
+/t/surfer-seo.html	https://surferseo.com	redirects to another site -> surfer.ai
+/t/tableau.html	https://www.tableau.com/	HTTP 403
+/t/tabnine.html	https://www.tabnine.com	blocked by robots.txt
+/t/trolly-ai.html	https://trolly.ai/	redirects to another site -> netus.ai
+/t/udemy.html	https://www.udemy.com/	HTTP 403
+/t/windsurf.html	https://windsurf.com	redirects to another site -> devin.ai
+/t/workbot.html	https://workhub.ai/	HTTP 403
+/tools/google-gemini-api.html	https://ai.google.dev	redirects to another site -> ai.google
+/tools/lovable.html	https://lovable.dev	HTTP 403
+/tools/windsurf.html	https://windsurf.com	redirects to another site -> devin.ai
