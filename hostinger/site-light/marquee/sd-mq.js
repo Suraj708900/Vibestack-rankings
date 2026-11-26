@@ -4,7 +4,7 @@
   function reduce(){ return !!(RM && RM.matches); }
   var PX = 42; /* px per second */
   var RESUME = 500;
-  var THRESH = 8;
+  var THRESH = 20;
   var rows = [];
 
   function origsOf(track){
@@ -23,7 +23,6 @@
   function stamp(c, kind){
     c.setAttribute('data-sd-mq-clone', kind||'');
     c.setAttribute('aria-hidden','true');
-    c.setAttribute('inert','');
     c.removeAttribute('id');
     c.querySelectorAll('[id]').forEach(function(n){ n.removeAttribute('id'); });
     c.querySelectorAll('a,button,input,select,textarea,[tabindex]').forEach(function(n){ n.setAttribute('tabindex','-1'); });
