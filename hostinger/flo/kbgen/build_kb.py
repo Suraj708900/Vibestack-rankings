@@ -9,6 +9,16 @@ def ex(p): return os.path.exists(os.path.join(D, p))
 def clean(s): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s or ''))).strip()
 def meta(s, n):
     m = re.search(r'<meta (?:name|property)="%s" content="([^"]*)"' % re.escape(n), s); return html.unescape(m.group(1)).strip() if m else ''
+DEFAULT_OG = ('og-default', 'aiuseflow-icon', 'favicon')
+def small(path):
+    # prefer an existing smaller variant of the same image; only return paths that exist on disk
+    if not path: return None
+    path = re.sub(r'^https?://(www\.)?aiuseflow\.com', '', path).split('?')[0]
+    if not path.startswith('/') or any(d in path for d in DEFAULT_OG): return None
+    for a, b in (('-1600.', '-480.'), ('-1600.', '-600.'), ('-1200.', '-600.'), ('-1600.', '-960.'), ('-960.', '-480.')):
+        if a in path and ex(path.replace(a, b)[1:]): return path.replace(a, b)
+    return path if ex(path[1:]) else None
+def ogimg(s): return small(meta(s, 'og:image'))
 def title(s):
     m = re.search(r'<title>([^<]*)', s); return html.unescape(m.group(1)).strip() if m else ''
 def first_sentence(t, n=220):
@@ -26,7 +36,7 @@ for blk in re.findall(r'<script type="application/ld\+json">(.*?)</script>', ps,
         if o.get('@type') == 'Product' and isinstance(o.get('offers'), dict) and 'checkout' in str(o['offers'].get('url', '')):
             url = o.get('url', ''); pid = re.sub(r'.*/product/([a-z0-9-]+)\.html.*', r'\1', url)
             if pid and pid not in seen:
-                seen.add(pid); products.append({'id': pid, 'name': html.unescape(o['name']), 'inr': o['offers'].get('price'), 'features': html.unescape(o.get('description', '')),
+                seen.add(pid); products.append({'id': pid, 'img': small(o.get('image') if isinstance(o.get('image'), str) else ''), 'name': html.unescape(o['name']), 'inr': o['offers'].get('price'), 'features': html.unescape(o.get('description', '')),
                                                 'url': '/product/%s.html' % pid, 'checkout': '/checkout.html?p=%s' % pid})
         for v in o.values():
             if isinstance(v, (dict, list)): stack.append(v)
@@ -72,7 +82,12 @@ for f in sorted(glob.glob(os.path.join(D, 't', '*.html'))) + sorted(glob.glob(os
     nm = re.split(r'\s*[:|–—]\s*', title(s))[0].strip()
     if not nm or nm.lower() in ('moved', 'redirecting') or 'http-equiv="refresh"' in s[:3000]: continue
     c = re.search(r'"applicationCategory":\s*"([^"]*)"', s)
-    tools.append({'name': nm, 'url': '/' + rel, 'cat': html.unescape(c.group(1)) if c else '', 'desc': first_sentence(meta(s, 'description'))})
+    slug = os.path.basename(rel)[:-5]
+    img = None
+    for cand in ('/img/tools/%s-logo.webp' % slug, '/img/photos/b-%s-480.webp' % slug):
+        if ex(cand[1:]): img = cand; break
+    img = img or ogimg(s)
+    tools.append({'name': re.sub(r'\s+Review$', '', nm), 'url': '/' + rel, 'cat': html.unescape(c.group(1)) if c else '', 'desc': first_sentence(meta(s, 'description')), 'img': img})
 # ---------- newest batch ----------
 newest = {'date': None, 'count': None, 'items': []}
 if ex('recently-added.html'):
@@ -92,7 +107,7 @@ if ex('recently-added.html'):
 # ---------- main pages ----------
 PAGES = [('home', 'index.html', '/', 'home homepage aiuseflow about site'), ('directory', 'directory/index.html', '/directory/', 'directory categories browse all tools'),
  ('compare', 'compare.html', '/compare.html', 'compare comparison side by side vs versus'), ('playground', 'ai-playground.html', '/ai-playground', 'playground demo try ai image voice ocr chat free demos'),
- ('free-tools', 'free-tools.html', '/free-tools.html', 'free tools free ai tools'), ('agent-skills', 'agent-skills/index.html', '/agent-skills/', 'skills skill mcp claude'),
+ ('free-tools', 'free-tools.html', '/free-tools.html', 'free tools free ai tools'), ('agent-skills', 'agent-skills/index.html', '/agent-skills/', 'skills skill mcp'),
  ('blog', 'blog/index.html', '/blog/', 'blog guides articles news'), ('newsletter', 'newsletter/index.html', '/newsletter/', 'newsletter weekly email subscribe stack'),
  ('contact', 'contact.html', '/contact.html', 'contact email reach support message'), ('about', 'about.html', '/about.html', 'about who runs owner team suraj'),
  ('privacy', 'privacy.html', '/privacy.html', 'privacy data cookies personal'), ('terms', 'terms.html', '/terms.html', 'terms conditions legal'),
@@ -109,8 +124,37 @@ for key, f, url, kw in PAGES:
         if not m: continue
         sec = m.group(0); tt = clean(re.search(r'<h2[^>]*>(.*?)</h2>', sec, re.S).group(1)); d = clean(re.search(r'<p class="ai-sol-sub"[^>]*>(.*?)</p>', sec, re.S).group(1)) if 'ai-sol-sub' in sec else ''
         cards = [clean(x) for x in re.findall(r'<h3[^>]*>(.*?)</h3>', sec, re.S)]; d = (d + ' Services: ' + ', '.join(cards) + '.').strip()
-    pages.append({'key': key, 'title': tt, 'desc': d, 'url': url, 'kw': kw})
+    pages.append({'key': key, 'title': tt, 'desc': d, 'url': url, 'kw': kw, 'img': ogimg(s)})
 c = rd('contact.html'); emails = sorted(set(re.findall(r'mailto:([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+)', c)))
+# ---------- blog posts ----------
+blog = []
+for f in sorted(glob.glob(os.path.join(D, 'blog', '*.html'))):
+    rel = os.path.relpath(f, D)
+    if rel.endswith('index.html'): continue
+    s2 = open(f, encoding='utf-8', errors='replace').read()
+    if 'noindex' in meta(s2, 'robots') or 'http-equiv="refresh"' in s2[:3000]: continue
+    tt = re.sub(r'\s*[|·]\s*AIUseFlow.*$', '', title(s2)).strip()
+    if tt: blog.append({'title': tt, 'url': '/' + rel, 'desc': first_sentence(meta(s2, 'description'), 200), 'img': ogimg(s2)})
+# ---------- homepage rankings (category sections) ----------
+rankings = []
+for sid, h2, body in re.findall(r'<section class="showcase" id="(sc-[a-z0-9-]+)"><h2[^>]*>(.*?)</h2>(.*?)</section>', idx, re.S):
+    items = [{'name': html.unescape(n), 'url': u} for u, n in re.findall(r'<h3><a href="([^"]+)">([^<]+)</a></h3>', body)][:5]
+    more = re.search(r'<a href="(/directory/[^"]+)"', body)
+    rankings.append({'id': sid, 'title': clean(h2), 'items': items, 'more': more.group(1) if more else '/directory/'})
+# ---------- full-site page index (everything else) ----------
+site = []
+skipdirs = ('preview', 't', 'tools', 'blog', 'product', 'assets', 'api', 'img', 'node_modules', 'public_html')
+for r, ds, fs in os.walk(D):
+    rr = os.path.relpath(r, D)
+    if rr != '.' and (rr.split(os.sep)[0] in skipdirs or rr.startswith('.')): ds[:] = []; continue
+    for fn in fs:
+        if not fn.endswith('.html') or fn.startswith('google'): continue
+        rel = os.path.normpath(os.path.join(rr, fn)); s2 = open(os.path.join(r, fn), encoding='utf-8', errors='replace').read()
+        if 'noindex' in meta(s2, 'robots') or 'http-equiv="refresh"' in s2[:3000]: continue
+        tt = re.sub(r'\s*[|·]\s*AIUseFlow.*$', '', title(s2)).strip()
+        if not tt: continue
+        u = '/' + rel.replace('index.html', '') if rel != 'index.html' else '/'
+        site.append({'title': tt, 'url': u, 'desc': first_sentence(meta(s2, 'description'), 200)})
 # ---------- builder (facts asserted against the live builder JS) ----------
 bjs = sys.argv[3] if len(sys.argv) > 3 else sorted(glob.glob(os.path.join(D, 'assets', 'site-builder', 'site-builder-*.js')))[-1]
 sb = open(bjs, encoding='utf-8').read()
@@ -126,8 +170,8 @@ builder = {'title': re.search(r'id="auf-sb-title">([^<]+)<', sb).group(1), 'url'
     fact('It uses placeholder text and layout blocks, not real photos or reviews.', 'These are layout blocks, not stock photos', 'not a real review'),
     fact('It does not load Google Maps or any map API.', 'does not load Google Maps')]}
 kb = {'built_from': os.path.abspath(D), 'products': products, 'homepage_products': homepage_products, 'payment': payment, 'faqs': faqs, 'picks': picks,
-      'tools': tools, 'newest': newest, 'pages': pages, 'contact': {'emails': emails, 'url': '/contact.html'}, 'builder': builder,
+      'tools': tools, 'newest': newest, 'blog': blog, 'rankings': rankings, 'site': site, 'pages': pages, 'contact': {'emails': emails, 'url': '/contact.html'}, 'builder': builder,
       'links': {'products': '/products.html', 'directory': '/directory/', 'recent': '/recently-added.html', 'contact': '/contact.html', 'builder': '/#auf-site-builder', 'faq': '/faq.html'}}
 with open(OUT, 'w', encoding='utf-8') as f: json.dump(kb, f, ensure_ascii=False, separators=(',', ':'))
 print('products', len(products), [(p['name'], p['price_text'], p['usd']) for p in products])
-print('home', homepage_products, 'faqs', len(faqs), 'picks', len(picks), 'tools', len(tools), 'newest', newest['date'], len(newest['items']), 'pages', [p['key'] for p in pages], 'emails', emails, 'bytes', os.path.getsize(OUT))
+print('blog', len(blog), 'rankings', [r['title'] for r in rankings], 'site', len(site), 'img tools', sum(1 for t in tools if t['img']), 'img products', sum(1 for p in products if p['img']));print('home', homepage_products, 'faqs', len(faqs), 'picks', len(picks), 'tools', len(tools), 'newest', newest['date'], len(newest['items']), 'pages', [p['key'] for p in pages], 'emails', emails, 'bytes', os.path.getsize(OUT))
