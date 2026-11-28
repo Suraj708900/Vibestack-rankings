@@ -6,9 +6,9 @@
       "id": "example-hero",
       "tool": "Your tool here",
       "logo": "",
-      "headline": "Feature your AI tool in front of builders deciding what to use.",
+      "headline": "Homepage slot: $99 / \u20b98,499 for 30 days. Labelled Sponsored. Rankings are not sold.",
       "cta": "Book this slot",
-      "link": "/featured.html",
+      "link": "/advertise.html#homepage-slot",
       "placement": "homepage-hero",
       "category": "",
       "start": "2026-10-01",
@@ -16,8 +16,9 @@
       "priority": 1,
       "active": true,
       "example": false,
-      "sponsor_contact": "kamdevsuraj03@gmail.com",
-      "house": true
+      "sponsor_contact": "contact@aiuseflow.com",
+      "house": true,
+      "offer": "$99 / \u20b98,499 for 30 days"
     },
     {
       "id": "example-category-top",
