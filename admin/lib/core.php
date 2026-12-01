@@ -105,7 +105,7 @@ function a_security_headers(): void {
   header('X-Robots-Tag: noindex, nofollow, noarchive');
   header('Cache-Control: no-store, max-age=0'); header('Pragma: no-cache');
   header('X-Content-Type-Options: nosniff'); header('X-Frame-Options: DENY'); header('Referrer-Policy: same-origin');
-  header("Content-Security-Policy: default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: https:; connect-src 'self' https://accounts.google.com/gsi/; frame-src 'self' https://accounts.google.com/gsi/; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'");
+  header("Content-Security-Policy: default-src 'self'; script-src 'self' https://analytics.ahrefs.com https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: https:; connect-src 'self' https://analytics.ahrefs.com https://accounts.google.com/gsi/; frame-src 'self' https://accounts.google.com/gsi/; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'");
   header('Permissions-Policy: camera=(), geolocation=(), payment=(), microphone=(self)');
 }
 function a_json(int $code, $obj): void { if (!headers_sent()) { http_response_code($code); header('Content-Type: application/json; charset=utf-8'); } echo json_encode($obj, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); exit; }

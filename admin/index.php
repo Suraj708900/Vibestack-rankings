@@ -8,6 +8,7 @@ $v = substr(hash_file('sha256', __DIR__ . '/assets/admin.js') . hash_file('sha25
 <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="same-origin"><meta name="color-scheme" content="dark light">
 <title>AIUseFlow Admin</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="assets/admin.css?v=<?= $v ?>">
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="32WqaAOpL+odQDPEU5ujHA" async></script>
 </head><body><div id="app" aria-live="polite"><div class="boot">Loading admin…</div></div>
 <noscript><p class="boot">The admin center needs JavaScript.</p></noscript>
 <script src="assets/admin.js?v=<?= $v ?>" defer></script></body></html>
