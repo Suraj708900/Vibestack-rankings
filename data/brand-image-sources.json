@@ -3194,5 +3194,57 @@
 "yogurt": {
 "kind": "og",
 "src": "https://yogurt.so/marketing/assets/og-image.png"
+},
+"paperclip": {
+"kind": "og",
+"src": "https://paperclip.ing/og-v4.jpg"
+},
+"nano-banana": {
+"kind": "og",
+"src": "https://lh3.googleusercontent.com/1E500rkSh8Gqkz2l12tkrKkMgsDmbQot0h3afeiRukXNficphb2zEE8o6J3dSKkiDGOOCcQ8WtRYzEYudgiYK9FkoQeYg_SP92-C=e365-pa-nu-w1200-rj"
+},
+"gpt-oss": {
+"kind": "og",
+"src": "https://images.ctfassets.net/kftzwdyauwt9/1qconCL35vLK9SMASUgpKl/b42ddf6889e3d04edc82d8e12408fcb0/OpenModels_LP_SEO_16x9.png?w=1600&h=900&fit=fill"
+},
+"microsoft-agent-framework": {
+"kind": "og",
+"src": "https://opengraph.githubassets.com/dd44b15a8dc75e4b928a36d2c8ca8afb7c9db25357895ef835b713a3d48ee183/microsoft/agent-framework"
+},
+"ibm-granite": {
+"kind": "og",
+"src": "https://www.ibm.com/granite/docs/images/hero-light.png"
+},
+"olmo": {
+"kind": "og",
+"src": "https://www.datocms-assets.com/64837/1763593598-olmoblogthumbnail.jpg"
+},
+"gptzero": {
+"kind": "og",
+"src": "https://gptzero.me/opengraph-image.png?opengraph-image.3mrin5_o443ms.png"
+},
+"speechify": {
+"kind": "og",
+"src": "https://website.cdn.speechify.com/speechify-og-image.jpg?quality=95"
+},
+"bland-ai": {
+"kind": "og",
+"src": "https://www.bland.ai/images/og/bland-wordmark-og.png"
+},
+"eleven-music": {
+"kind": "og",
+"src": "https://eleven-public-cdn.elevenlabs.io/payloadcms/wlrjawv00nq-OG_image.webp"
+},
+"bonsai": {
+"kind": "og",
+"src": "https://cdn.prod.website-files.com/697a3312d33c2cc715ec3899/69cae04a19115963ea13d12d_prism-og-img%20(2).png"
+},
+"arcee-trinity": {
+"kind": "og",
+"src": "https://cdn.sanity.io/images/qmhg7q8j/prod/8e5f6254d5149100189410ba222cd5d1412f8444-1200x630.jpg?w=1200&h=630&q=80&auto=format"
+},
+"topaz-ai": {
+"kind": "og",
+"src": "https://cdn.prod.website-files.com/6005fac27a49a9cd477afb63/68ca92ea67ef60d728ed80d0_opengraph-topazlabs-r.jpg"
 }
 }
