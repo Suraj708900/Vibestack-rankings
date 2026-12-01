@@ -9,7 +9,7 @@ const all=d=>{const m={};d.categories.forEach(c=>c.tools.forEach((t,i)=>{const s
 // ---- tool of the day (homepage)
 if(document.body.dataset.page==='home'){tj().then(d=>{const L=Object.values(all(d)).sort((a,b)=>a.s<b.s?-1:1);
  const day=new Date();const k=day.getFullYear()*10000+(day.getMonth()+1)*100+day.getDate();
- let h=k;h=((h^61)^(h>>>16))*9;h=h^(h>>>4);h=Math.imul(h,0x27d4eb2d);h=h^(h>>>15);const p=L[(h>>>0)%L.length];
+ let h=k;h=((h^61)^(h>>>16))*9;h=h^(h>>>4);h=Math.imul(h,0x27d4eb2d);h=h^(h>>>15);const todayIN=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(day);const chosen=document.body.dataset.totdDate===todayIN?document.body.dataset.totd:'';const p=L.find(x=>x.s===chosen)||L[(h>>>0)%L.length];
  const dom=p.t.url.split('/')[2];const el=document.createElement('section');el.className='card totd';el.id='tool-of-the-day';
  fetch('/data/photo-map.json').then(r=>r.json()).catch(()=>({})).then(pm=>{const m=pm[p.s]||[];el.classList.add('sc-card','totd-ph');
  el.innerHTML=`<div class="ph">${m[0]?`<picture><source type="image/webp" srcset="/img/photos/${m[0]}-480.webp 480w, /img/photos/${m[0]}-960.webp 960w, /img/photos/${m[0]}-1600.webp 1600w" sizes="(max-width:900px) 100vw, 1100px"><img class="ph-img" src="/img/photos/${m[0]}-960.webp" width="960" height="540" alt="" decoding="async"></picture>`:''}<span class="ph-ov"></span>${m[1]?`<img class="ph-logo" src="${m[1]}" width="56" height="56" alt="${H(p.t.name)} logo">`:''}<span class="rank-badge r1">⭐ Tool of the day</span></div><div class="sc-body"><span class="sub">${day.toISOString().slice(0,10)} · ${p.ranks.map(([c,r])=>`#${r} in ${H(c.name)}`).join(' · ')}</span><h2 style="margin:.2em 0"><a href="/tools/${p.s}.html">${H(p.t.name)}</a></h2><p>${H(p.t.verdict)}</p><p class="price">${H(p.t.price)}</p><p>${m[2]||`<a class="cta-aff" href="/go/${p.s}" data-tool="${p.s}" target="_blank" rel="sponsored nofollow noopener">Visit Official Site →</a>`} <a href="/tools/${p.s}.html">Full review</a></p></div>`});
@@ -68,12 +68,13 @@ if(location.pathname==='/admin-stats.html'){const box=document.createElement('se
  fetch('/api/stats?days=30').then(r=>r.json()).then(j=>{const ids=[...new Set([...Object.keys(j.aff||{}),...Object.keys(j.codes||{}),...Object.keys(j.links||{})])].sort((a,b)=>((j.aff||{})[b]||0)-((j.aff||{})[a]||0));
   document.getElementById('aff-tbl').innerHTML=ids.length?'<table class="tbl"><tr><th>Tool</th><th>/go clicks</th><th>Code copies</th><th>Link copies</th></tr>'+ids.map(k=>`<tr><td>${H(k)}</td><td>${(j.aff||{})[k]||0}</td><td>${(j.codes||{})[k]||0}</td><td>${(j.links||{})[k]||0}</td></tr>`).join('')+'</table>':'No affiliate activity yet.'}).catch(()=>{document.getElementById('aff-tbl').textContent='Stats unavailable.'})}
 })();
-/* pricing pills (Free / Paid · AI Plus) under each card CTA and tool hero; data = verified pricing only */
+/* pricing pills (Free / Paid) under card CTAs; skip tool hero when a verified Pricing block exists */
 (function(){var PM=null;function E(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function pills(s){var d=PM[s],w=document.createElement('div');w.className='pp';var pr='/go/'+s+'?to=pricing',at=' target="_blank" rel="sponsored nofollow noopener"';
- if(!d||(d[0]==null&&d[1]==null)){var h=d&&d[3]?pr:'/go/'+s;w.innerHTML='<a class="pp-f pp-u" href="'+h+'"'+at+'>Free: check pricing</a><a class="pp-p pp-u" href="'+h+'"'+at+'>Paid: check pricing</a>';return w}
- var f=d[0]===1?'<a class="pp-f on" href="/go/'+s+'"'+at+' data-tool="'+s+'">✓ Free</a>':'<span class="pp-f off" title="No free plan found on the official pricing page">Free · not offered</span>';
- var p=d[1]===1?'<a class="pp-p on" href="'+(d[3]?pr:'/go/'+s)+'"'+at+'>Paid · AI Plus'+(d[2]?' · from '+E(d[2]):'')+'</a>':(d[3]?'<a class="pp-p pp-u" href="'+pr+'"'+at+'>Paid · check pricing</a>':'<span class="pp-p off">Paid · not listed</span>');
- w.innerHTML=f+p;return w}
-function scan(root){if(!PM)return;(root||document).querySelectorAll('a.cta-aff[data-tool], .card a[data-tool][href^="/go/"]').forEach(function(a){if(a.closest('.sticky-cta,.pp,.p-card,.deal-box'))return;var host=a.parentNode;if(host.querySelector(':scope > .pp'))return;var w=pills(a.dataset.tool);a.after(w)})}
+ if(d&&!(d[0]==null&&d[1]==null)){var f=d[0]===1?'<a class="pp-f on" href="/go/'+s+'"'+at+' data-tool="'+s+'">Free plan</a>':'<span class="pp-f off" title="No free plan found on the official pricing page">Free · not offered</span>';
+  var p=d[1]===1?'<a class="pp-p on" href="'+(d[3]?pr:'/go/'+s)+'"'+at+'>Paid'+(d[2]?' · from '+E(d[2]):'')+'</a>':(d[3]?'<a class="pp-p pp-u" href="'+pr+'"'+at+'>See official pricing</a>':'<span class="pp-p off">Paid · not listed</span>');
+  w.innerHTML=f+p;return w}
+ var href='/go/'+s+(d&&d[3]?'?to=pricing':'');
+ w.innerHTML='<a class="pp-p pp-u" href="'+href+'"'+at+'>Check official plans &amp; pricing ↗</a>';return w}
+function scan(root){if(!PM)return;var hasVerified=!!document.getElementById('pricing');(root||document).querySelectorAll('a.cta-aff[data-tool], .card a[data-tool][href^="/go/"]').forEach(function(a){if(a.closest('.sticky-cta,.pp,.p-card,.deal-box'))return;if(hasVerified&&a.closest('.tool-hero'))return;if(a.parentNode.querySelector(':scope > .pp'))return;a.after(pills(a.dataset.tool))})}
 fetch('/data/pricing-map.json').then(function(r){return r.json()}).then(function(j){PM=j;scan();new MutationObserver(function(m){m.forEach(function(x){x.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n)})})}).observe(document.body,{childList:true,subtree:true})}).catch(function(){})})();
