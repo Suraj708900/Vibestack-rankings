@@ -1,0 +1,848 @@
+backup dir /home/u788467405/backups/aiuseflow-live-ahrefs-20261201-0721
+=== NOTES ===
+sitemap drop orphan verification https://aiuseflow.com/google90f201efb6ea8dc1.html
+sitemap drop overlap https://aiuseflow.com/tools/
+sitemap drop overlap https://aiuseflow.com/tools/ai-blog-title/
+sitemap drop overlap https://aiuseflow.com/tools/ai-cover-letter/
+sitemap drop overlap https://aiuseflow.com/tools/ai-email/
+sitemap drop overlap https://aiuseflow.com/tools/ai-grammar/
+sitemap drop overlap https://aiuseflow.com/tools/ai-product-description/
+sitemap drop overlap https://aiuseflow.com/tools/ai-prompt/
+sitemap drop overlap https://aiuseflow.com/tools/ai-resume/
+sitemap drop overlap https://aiuseflow.com/tools/ai-social-caption/
+sitemap drop overlap https://aiuseflow.com/tools/ai-summarizer/
+sitemap drop overlap https://aiuseflow.com/tools/ai-youtube-description/
+sitemap drop overlap https://aiuseflow.com/tools/background-remover/
+sitemap drop overlap https://aiuseflow.com/tools/barcode/
+sitemap drop overlap https://aiuseflow.com/tools/business-name/
+sitemap drop overlap https://aiuseflow.com/tools/compress-pdf/
+sitemap drop overlap https://aiuseflow.com/tools/discount-calculator/
+sitemap drop overlap https://aiuseflow.com/tools/freelance-rate/
+sitemap drop overlap https://aiuseflow.com/tools/gst-calculator/
+sitemap drop overlap https://aiuseflow.com/tools/gst-invoice/
+sitemap drop overlap https://aiuseflow.com/tools/image-color-picker/
+sitemap drop overlap https://aiuseflow.com/tools/image-compressor/
+sitemap drop overlap https://aiuseflow.com/tools/image-cropper/
+sitemap drop overlap https://aiuseflow.com/tools/image-resizer/
+sitemap drop overlap https://aiuseflow.com/tools/image-watermark/
+sitemap drop overlap https://aiuseflow.com/tools/invoice-generator/
+sitemap drop overlap https://aiuseflow.com/tools/jpg-to-pdf/
+sitemap drop overlap https://aiuseflow.com/tools/jpg-to-png/
+sitemap drop overlap https://aiuseflow.com/tools/json-formatter/
+sitemap drop overlap https://aiuseflow.com/tools/merge-pdf/
+sitemap drop overlap https://aiuseflow.com/tools/meta-tags/
+sitemap drop overlap https://aiuseflow.com/tools/passport-photo/
+sitemap drop overlap https://aiuseflow.com/tools/password-generator/
+sitemap drop overlap https://aiuseflow.com/tools/pdf-page-numbers/
+sitemap drop overlap https://aiuseflow.com/tools/pdf-signature/
+sitemap drop overlap https://aiuseflow.com/tools/pdf-to-jpg/
+sitemap drop overlap https://aiuseflow.com/tools/pdf-watermark/
+sitemap drop overlap https://aiuseflow.com/tools/photo-size-kb/
+sitemap drop overlap https://aiuseflow.com/tools/photo-to-pdf/
+sitemap drop overlap https://aiuseflow.com/tools/png-to-webp/
+sitemap drop overlap https://aiuseflow.com/tools/privacy/
+sitemap drop overlap https://aiuseflow.com/tools/profit-margin/
+sitemap drop overlap https://aiuseflow.com/tools/purchase-order/
+sitemap drop overlap https://aiuseflow.com/tools/qr-code/
+sitemap drop overlap https://aiuseflow.com/tools/quotation-generator/
+sitemap drop overlap https://aiuseflow.com/tools/receipt-generator/
+sitemap drop overlap https://aiuseflow.com/tools/robots-generator/
+sitemap drop overlap https://aiuseflow.com/tools/rotate-pdf/
+sitemap drop overlap https://aiuseflow.com/tools/schema-generator/
+sitemap drop overlap https://aiuseflow.com/tools/sitemap-generator/
+sitemap drop overlap https://aiuseflow.com/tools/split-pdf/
+sitemap drop overlap https://aiuseflow.com/tools/terms/
+sitemap drop overlap https://aiuseflow.com/tools/utm-builder/
+sitemap drop overlap https://aiuseflow.com/tools/word-counter/
+sitemap.xml removed 53 /tools/ URLs and 1 verification URL
+robots.txt already lists tools-sitemap.xml
+LONG advertise.html 171 -> 151
+LONG ai-trading-flow.html 175 -> 155
+LONG blog/find-the-best-ai-for-you-chat.html 162 -> 151
+LONG blog/ubersuggest-pricing.html 163 -> 153
+LONG blog/how-to-trade-stock-market-with-ai.html 173 -> 147
+LONG blog/lovable-alternatives.html 162 -> 153
+LONG categories/index.html 207 -> 155
+REDIR product/industry-ai-kits.html (1)
+REDIR product/ai-knowledge-membership.html (1)
+REDIR product/ai-business-toolkit.html (1)
+REDIR product/ai-learning-kit.html (1)
+REDIR product/vibe-coding-starter-kit.html (1)
+REDIR product/freelancer-ai-proposal-kit.html (1)
+REDIR product/content-creator-ai-pack.html (1)
+REDIR product/live-ai-training.html (1)
+REDIR product/resume-job-hunt-ai-pack.html (1)
+REDIR product/ai-receptionist-setup.html (1)
+REDIR product/ai-prompt-library.html (1)
+REDIR files=11 replacements=11
+CRUMB fixed=686 skipped=520 json_fail=0
+OG/TW ai-trading-flow.html
+OG/TW blog/crop-image-pixels-vs-file-size.html
+OG/TW blog/merge-pdf-files-correct-order-checklist.html
+OG/TW blog/freelance-invoice-pdf-checklist.html
+OG/TW blog/utm-links-naming-convention-small-business.html
+OG/TW blog/make-photo-50kb-without-losing-readability.html
+OG/TW blog/qr-code-for-business-scan-test-guide.html
+OG/TW blog/klap-ai-video-shorts-guide.html
+OG/TW blog/json-formatting-vs-validation-explained.html
+OG/TW blog/combine-photos-into-one-pdf-step-by-step.html
+OG/TW blog/add-pdf-watermark-without-covering-text.html
+OG/TW blog/generate-strong-password-browser-safely.html
+OG/TW ai/code.html
+OG/TW ai/index.html
+OG/TW ai/builder.html
+OG/TW ai/chat.html
+OG/TW newsletter/index.html
+OG/TW newsletter/issue-2026-11-19.html
+OG/TW newsletter/issue-2026-11-05.html
+OG/TW newsletter/issue-2026-10-22.html
+OG/TW newsletter/issue-2026-10-29.html
+OG/TW newsletter/issue-2026-11-12.html
+OG no </head> product/support-macro-library.html
+OG no </head> product/ai-startup-validation-kit.html
+OG no </head> product/ai-sales-followup-pack.html
+OG no </head> product/landing-page-starter.html
+OG no </head> product/ai-customer-support-pack.html
+OG no </head> product/faq-support-chatbot.html
+OG no </head> product/ai-ecommerce-ops-kit.html
+OG no </head> product/sales-discovery-workbook.html
+OG no </head> product/local-campaign-planner.html
+OG no </head> product/research-brief-agent.html
+OG no </head> product/ai-real-estate-content-pack.html
+OG no </head> product/recruiter-scorecard-kit.html
+OG no </head> product/lead-routing-workflow.html
+OG no </head> product/catalog-search-api.html
+OG no </head> product/ai-freelancer-operations-kit.html
+OG no </head> product/saas-dashboard-starter.html
+OG no </head> product/ai-agency-brief-kit.html
+OG no </head> product/ai-recruiter-interview-pack.html
+OG no </head> product/ai-local-business-marketing-pack.html
+OG no </head> product/invoice-reminder-workflow.html
+OG no </head> product/ai-course-creator-pack.html
+OG no </head> product/meeting-notes-agent.html
+OG/TW pages=22
+free-tools footer + /tools/privacy/ and /tools/terms/
+=== FILES 722 ===
+sitemap.xml
+advertise.html
+ai-trading-flow.html
+blog/find-the-best-ai-for-you-chat.html
+blog/ubersuggest-pricing.html
+blog/how-to-trade-stock-market-with-ai.html
+blog/lovable-alternatives.html
+categories/index.html
+product/industry-ai-kits.html
+product/ai-knowledge-membership.html
+product/ai-business-toolkit.html
+product/ai-learning-kit.html
+product/vibe-coding-starter-kit.html
+product/freelancer-ai-proposal-kit.html
+product/content-creator-ai-pack.html
+product/live-ai-training.html
+product/resume-job-hunt-ai-pack.html
+product/ai-receptionist-setup.html
+product/ai-prompt-library.html
+recommend.html
+ai-playground.html
+faq.html
+terms.html
+recently-added.html
+contact.html
+trending.html
+about.html
+disclaimer.html
+free.html
+blog/hi-coolify-deploy-github-app-own-vps-guide.html
+blog/ai-productivity-paradox-apollo.html
+blog/hi-microsoft-copilot-connector-write-actions-jira-notion-guide.html
+blog/best-database-for-side-projects.html
+blog/tether-botpsy-on-device-ai-agent.html
+blog/hi-openbot-1-0-self-hosted-agent-workspace-setup-guide.html
+blog/deep-principle-hydrogen-1-open-weight-science-model.html
+blog/recraft-vector-icon-set-svg-export-guide.html
+blog/gemini-notebook-flashcards-quizzes-exam-revision-guide.html
+blog/hi-jina-reader-url-to-markdown-for-llm-guide.html
+blog/figma-code-layers-agent-prototype-guide.html
+blog/claude-sheets-whiteboards-beta.html
+blog/custom-ai-solutions-for-business.html
+blog/huawei-macaq-gguf-quantization-llama-cpp-guide.html
+blog/hi-suno-visuals-lip-sync-music-video-guide.html
+blog/meta-muse-ember-model.html
+blog/ai-news-2026-10-30.html
+blog/cursor-rules-examples.html
+blog/lovable-agents-md-subfolders-project-memory-guide.html
+blog/stop-loss-position-sizing.html
+blog/hi-harvey-outlook-agents-legal-inbox-guide.html
+blog/hi-napkin-ai-text-to-diagram-export-guide.html
+blog/hi-elevenlabs-scribe-v3-live-transcription-guide.html
+blog/ai-solutions-for-business.html
+blog/hi-coderabbit-yaml-config-reduce-noisy-reviews-guide.html
+blog/gao-report-ai-chatbots-attack-plans.html
+blog/hi-antigravity-swarm-parallel-agents-guide.html
+blog/crewai-json-crew-two-agents-guide.html
+blog/hi-browserbase-cloud-browser-ai-agent-playwright-guide.html
+blog/best-ai-agent-builders-2026.html
+blog/twil-8b-local-math-coding-guide.html
+blog/hi-chatgpt-business-hub-claim-your-business-guide.html
+blog/aws-infinity-ai-agent-runtime.html
+blog/what-is-an-llm.html
+blog/sarvam-prism-decision-model.html
+blog/krisp-noise-cancellation-zoom-meet-setup-fix-guide.html
+blog/ai-kill-switch.html
+blog/mcp-explained.html
+blog/openai-safety-researchers-fired.html
+blog/elevenlabs-unity-sdk-voice-npc-guide.html
+blog/hi-snap-easy-lens-cli-build-snapchat-lens-ai-agent-guide.html
+blog/hi-resend-domain-verification-dns-fix-guide.html
+blog/amazon-bedrock-agentcore-web-search-api-guide.html
+blog/continue-dev-local-ai-coding-setup.html
+blog/ai-news-2026-10-24.html
+blog/railway-security-breach-ai-keys.html
+blog/deepseek-minimax-export-registration-china.html
+blog/netlify-server-express-websockets-guide.html
+blog/minimax-h3-image-4k-open-weights-guide.html
+blog/stock-trading-mistakes-beginners.html
+blog/grok-api-watermark-november-7-claude-text-watermark.html
+blog/ripple-65b-preview-agent-coding-guide.html
+blog/chatgpt-search-20-percent-of-google.html
+blog/ai-for-everything-website.html
+blog/neon-read-only-role-ai-agents-guide.html
+blog/vercel-eve-1-0-build-first-agent-guide.html
+blog/n8n-nod-personal-agent-setup-guide.html
+blog/lm-studio-local-openai-compatible-api-server-guide.html
+blog/best-mcp-servers-for-cursor.html
+blog/hi-langfuse-ai-gateway-claude-code-codex-cost-tracking.html
+blog/openai-q3-revenue-loss.html
+blog/ai-news-2026-11-01.html
+blog/nvidia-gr00t-2-robot-model.html
+blog/hi-gamma-export-powerpoint-google-slides-guide.html
+blog/how-to-write-ai-prompts.html
+blog/depa-for-ai-training.html
+blog/openai-agents-disabled-safety-monitoring.html
+blog/iota-decide-4b-structured-decisions-guide.html
+blog/hi-fathom-ai-meeting-notes-action-items-guide.html
+blog/neon-vs-supabase.html
+blog/vercel-ui-sdk-agent-operate-components-guide.html
+blog/goldman-sachs-restricts-ai-coding-tools.html
+blog/clerk-nextjs-auth-protect-pages-api-server-actions-guide.html
+blog/how-to-build-an-ai-agent.html
+blog/how-to-build-a-saas-with-ai.html
+blog/what-is-an-ai-agent.html
+blog/hi-iota-decide-4b-structured-decisions-guide.html
+blog/anthropic-amended-s1-q3-results.html
+blog/hi-qwen-code-1-0-preview-install-headless-guide.html
+blog/tavily-search-api-ai-agent-web-search-guide.html
+blog/paper-trading-india.html
+blog/hi-posthog-ai-observability-llm-cost-per-user-guide.html
+blog/cursor-projects-multiplayer-team-agents-guide.html
+blog/coderabbit-yaml-config-reduce-noisy-reviews-guide.html
+blog/furiosaai-funding.html
+blog/hi-gemini-cli-terminal-coding-tutorial.html
+blog/chroma-persistent-local-vector-database-rag-guide.html
+blog/nvidia-new-ceo-colette-kress.html
+blog/medium-tk-ai-writing-notebook-guide.html
+blog/perplexity-teammates-ongoing-work-agents-guide.html
+blog/photoshop-relight-generative-restyle-guide.html
+blog/qdrant-hybrid-search-dense-sparse-rrf-guide.html
+blog/minimax-m3-1-flash-open-weights.html
+blog/ai-chip-stocks-explained.html
+blog/ads-in-ai-mode.html
+blog/hi-photoshop-relight-generative-restyle-guide.html
+blog/elevenlabs-scribe-v3-live-transcription-guide.html
+blog/sweden-government-blocks-chatgpt-claude.html
+blog/hi-anthropic-flashprove-provable-inference.html
+blog/anthropic-hacked.html
+blog/windsurf-vs-cursor.html
+blog/what-is-rag-in-ai.html
+blog/free-ai-that-can-do-anything.html
+blog/ernie-5-5-flash-base-fine-tuning-guide.html
+blog/gemini-robotics-2-5.html
+blog/hi-kling-4-0-flash-open-to-everyone-guide.html
+blog/hi-premiere-enhance-audio-separate-crosstalk-guide.html
+blog/github-copilot-jetbrains-air-cloud-tasks-guide.html
+blog/best-ai-tools-for-real-estate-agents.html
+blog/hi-comfy-cloud-chatgpt-plugin-guide.html
+blog/ai-news-2026-10-27.html
+blog/activepieces-self-host-docker-guide.html
+blog/replicate-webhook-save-outputs-before-deleted-guide.html
+blog/microsoft-copilot-harness.html
+blog/hi-sensenova-loop-9b-local-4bit-guide.html
+blog/hi-google-antigravity-knowledge-work-layout-guide.html
+blog/pennsylvania-ai-advertising-law.html
+blog/memory-chip-shortage-2027.html
+blog/hi-qdrant-hybrid-search-dense-sparse-rrf-guide.html
+blog/best-ai-avatar-video-generators.html
+blog/anthropic-aegis-act-draft-ai-safety-bill.html
+blog/taiwan-ai-chip-export-controls-china.html
+blog/drizzle-orm-postgres-schema-migrations-guide.html
+blog/best-free-ai-tools-for-developers.html
+blog/openai-control-room-kill-switch.html
+blog/cert-in-anthropic-mythos-access-india.html
+blog/inngest-durable-ai-workflow-steps-retries-guide.html
+blog/granola-voice-typing-any-app-guide.html
+blog/best-ai-video-generators-for-content-creators.html
+blog/inkling-2-small-tinker-guide.html
+blog/hi-tavily-search-api-ai-agent-web-search-guide.html
+blog/ai-chatbot-cost-for-website.html
+blog/hi-open-webui-0-13-tabbed-workspace-upgrade-guide.html
+blog/anthropic-employment-report-agent-hours.html
+blog/vapi-phone-voice-assistant-setup-guide.html
+blog/hi-cursor-projects-multiplayer-team-agents-guide.html
+blog/hi-google-ai-studio-google-maps-app-guide.html
+blog/open-webui-0-13-tabbed-workspace-upgrade-guide.html
+blog/chatgpt-teen-safety-features.html
+blog/nvidia-openshell-reference-architecture-agents.html
+blog/gemini-computer-use-api.html
+blog/what-to-build-with-ai.html
+blog/how-to-find-the-right-ai-tool.html
+blog/best-ai-code-editor-2026.html
+blog/github-copilot-vs-cursor.html
+blog/spacex-40-billion-gpu-debt.html
+blog/hi-inkling-2-small-tinker-guide.html
+blog/hi-together-compiler-agent-driven-inference-guide.html
+blog/hi-antigravity-browser-use-test-web-app-guide.html
+blog/marvell-lumentum-115-billion-deal.html
+blog/gemini-cli-terminal-coding-tutorial.html
+blog/salesforce-sov-transcribe-1-open-speech-model-guide.html
+blog/hi-recraft-vector-icon-set-svg-export-guide.html
+blog/hi-deepl-translate-documents-keep-formatting-guide.html
+blog/hi-crewai-json-crew-two-agents-guide.html
+blog/hi-drizzle-orm-postgres-schema-migrations-guide.html
+blog/prompt-tips-for-coding-agents.html
+blog/langfuse-ai-gateway-claude-code-codex-cost-tracking.html
+blog/hi-activepieces-self-host-docker-guide.html
+blog/hi-kiro-cli-3-v3-default-migration-guide.html
+blog/nyt-sues-brave-ai-scraping.html
+blog/hi-yogurt-private-ai-meeting-notes-setup-guide.html
+blog/claude-ultra-plan.html
+blog/vibe-coding-kya-hai.html
+blog/deepgram-acquires-daily-pipecat.html
+blog/block-dessa-speech-to-speech-model.html
+blog/ai-news-2026-10-25.html
+blog/assemblyai-speaker-labels-who-said-what-transcript-guide.html
+blog/photoroom-batch-product-photos-marketplace-guide.html
+blog/ai-news-2026-11-03.html
+blog/meta-acquires-conductor-ai-coding-agents.html
+blog/uk-budget-2026-ai.html
+blog/openai-abu-dhabi-deals.html
+blog/php2shell-exploited-before-patch-amazon.html
+blog/how-to-vibe-code-an-app.html
+blog/storm-0940-artex-agentic-ai-connectwise-attack.html
+blog/project-brief-for-ai-coding-agents.html
+blog/meta-95-billion-stock-offering.html
+blog/best-ai-tools-for-streamers-and-gamers.html
+blog/tsmc-invests-anthropic-openai.html
+blog/hi-cline-vs-code-autonomous-agent-guide.html
+blog/best-ai-research-tools.html
+blog/hi-chatgpt-dots-connect-local-computer-guide.html
+blog/gpt-6-1-terra.html
+blog/cline-vs-code-autonomous-agent-guide.html
+blog/ai-news-2026-10-22.html
+blog/ai-lead-management.html
+blog/hi-square-cli-mcp-ai-agent-seller-account-guide.html
+blog/andtruth-formal-verification-ai-funding.html
+blog/best-ai-ui-design-tools.html
+blog/kling-4-0-flash-open-to-everyone-guide.html
+blog/hi-voyage-ai-rerank-rag-search-results-guide.html
+blog/hi-gemini-2-5-deprecation-migration-guide.html
+blog/ai-training-opt-out-robots-txt.html
+blog/hi-ideogram-vector-editable-svg-logo-guide.html
+blog/fathom-ai-meeting-notes-action-items-guide.html
+blog/hi-expo-exact-agent-native-app-runtime-guide.html
+blog/hi-claude-sheets-whiteboards-beta-guide.html
+blog/hi-longcat-2-5-api-agent-guide.html
+blog/find-the-ai-tool.html
+blog/hi-twil-8b-local-math-coding-guide.html
+blog/claude-code-alternatives.html
+blog/firecrawl-website-to-markdown-rag-guide.html
+blog/instagram-ai-age-detection-teen-accounts.html
+blog/chatgpt-dots-connect-local-computer-guide.html
+blog/langchain-deep-agents-async-subagents-guide.html
+blog/posthog-ai-observability-llm-cost-per-user-guide.html
+blog/hi-hemingway-editor-lower-readability-grade-guide.html
+blog/ai-news-2026-11-04.html
+blog/anthropic-ipo-price-band-date.html
+blog/hi-ripple-65b-preview-agent-coding-guide.html
+blog/japan-ai-principle-code.html
+blog/does-anthropic-have-a-free-api.html
+blog/comfy-cloud-chatgpt-plugin-guide.html
+blog/ai-news-2026-11-13.html
+blog/grammarly-authorship-report-prove-your-writing-guide.html
+blog/wordtune-rewrite-shorten-clunky-sentences-guide.html
+blog/best-ai-tools-for-beginners-to-build-apps.html
+blog/hi-gemini-notebook-flashcards-quizzes-exam-revision-guide.html
+blog/meta-muse-spark-open-weights.html
+blog/replit-alternatives.html
+blog/china-ai-employment-policy.html
+blog/qantas-accenture-deal-jobs-india.html
+blog/coolify-deploy-github-app-own-vps-guide.html
+blog/chatgpt-for-stock-research.html
+blog/hi-seedream-5-5-transparent-png-multi-turn-editing-guide.html
+blog/gemini-live-apple-carplay-setup-guide.html
+blog/gemini-notebook-free-textbooks-study-guide-india.html
+blog/nvidia-nemotron-3-5-bolt-e4b.html
+blog/hi-assemblyai-speaker-labels-who-said-what-transcript-guide.html
+blog/openai-models-google-cloud.html
+blog/yogurt-private-ai-meeting-notes-setup-guide.html
+blog/modal-python-cloud-gpu-function-endpoint-guide.html
+blog/hemingway-editor-lower-readability-grade-guide.html
+blog/ai-tool-free-tier-what-to-check.html
+blog/hi-suno-midi-upload-create-guide.html
+blog/browserbase-cloud-browser-ai-agent-playwright-guide.html
+blog/hi-daisyrose-27b-open-agent-model-serve-guide.html
+blog/hi-a2ui-1-0-agent-interactive-ui-guide.html
+blog/hidden-deepfake-apps-wired-app-store.html
+blog/e2b-sandbox-run-ai-generated-code-safely-guide.html
+blog/hi-lm-studio-local-openai-compatible-api-server-guide.html
+blog/apple-intelligence-usage-packs-logic-pro-guide.html
+blog/mistral-nvidia-ai-industrial-engineering.html
+blog/canva-brush.html
+blog/hi-pan-2-open-world-model-guide.html
+blog/chatgpt-business-hub-claim-your-business-guide.html
+blog/alphagenome-2.html
+blog/chatgpt-images-2-6-animated-gifs.html
+blog/hi-gemini-notebook-free-textbooks-study-guide-india.html
+blog/groq-api-429-rate-limit-fix-guide.html
+blog/tencent-hy4-release-pricing-benchmarks.html
+blog/hi-amazon-bedrock-agentcore-web-search-api-guide.html
+blog/best-ai-tools-for-game-developers.html
+blog/git-for-vibe-coders.html
+blog/voyage-ai-rerank-rag-search-results-guide.html
+blog/devin-swe-2-flash-code-review-guide.html
+blog/hi-elevenlabs-sfx-v3-sound-effects-guide.html
+blog/hi-turso-sqlite-vector-search-rag-guide.html
+blog/hi-framer-convert-agent-ab-test-country-triggers-guide.html
+blog/openai-decisions-api.html
+blog/goa-ai-policy-2026.html
+blog/hi-pinecone-semantic-and-keyword-search-one-index-guide.html
+blog/how-much-does-an-ai-api-cost.html
+blog/hi-gemini-omni-1-2-flash-15-second-video-cost-guide.html
+blog/trump-robot-tariffs-section-232.html
+blog/gemini-4-neon.html
+blog/ai-avatar-video-generator-pricing.html
+blog/how-to-deploy-a-vibe-coded-app.html
+blog/gemini-notebook-api-mcp-server-agents-guide.html
+blog/hi-apple-intelligence-usage-packs-logic-pro-guide.html
+blog/ollama-change-model-location-context-length-guide.html
+blog/hi-descript-edit-podcast-by-text-remove-filler-words.html
+blog/elevenlabs-dubbing-youtube-video-hindi.html
+blog/sensenova-loop-9b-local-4bit-guide.html
+blog/hi-lovable-agents-md-subfolders-project-memory-guide.html
+blog/metr-redwood-openai-monitoring-red-team.html
+blog/recursive-flint-local-coding-model.html
+blog/claude-sheets-whiteboards-beta-guide.html
+blog/coding-agent-vs-app-builder-vs-custom-ai.html
+blog/exponential-time-hypothesis-false.html
+blog/ai-news-2026-11-11.html
+blog/hi-perplexity-decider-v1-3-classify-extract-guide.html
+blog/spacex-ai-data-centers-texas-arizona.html
+blog/ai-news-2026-10-18.html
+blog/snap-easy-lens-cli-build-snapchat-lens-ai-agent-guide.html
+blog/hi-buffer-ai-assistant-repurpose-schedule-posts-guide.html
+blog/daisyrose-27b-open-agent-model-serve-guide.html
+blog/hi-figma-code-layers-agent-prototype-guide.html
+blog/1password-for-agents.html
+blog/resend-domain-verification-dns-fix-guide.html
+blog/is-qwen-safe.html
+blog/openai-cathedral-security-sprint-bug-bounty.html
+blog/best-mcp-servers-for-claude-code.html
+blog/ncert-ai-module-class-9-to-12.html
+blog/expo-exact-agent-native-app-runtime-guide.html
+blog/gemini-2-5-deprecation-migration-guide.html
+blog/cohere-funding.html
+blog/sarvam-ai-defence.html
+blog/sarvam-indic-ai-funding-tracxn.html
+blog/panasonic-data-breach-generative-ai.html
+blog/tata-communications-ai-superhighway.html
+blog/anthropic-rsi-warning-s1a.html
+blog/tutor-intelligence-75-million-series-b.html
+blog/fractile-ai-chip-funding.html
+blog/new-ai-law-in-india-consultation-paper.html
+blog/kimi-hosted-agents-kha-cli-guide.html
+blog/best-ai-marketing-automation-tools-for-startups.html
+blog/hi-kimi-hosted-agents-kha-cli-guide.html
+blog/genie-4.html
+blog/how-to-compare-ai-tools.html
+blog/cert-in-ai-agents-advisory-india.html
+blog/perplexity-decider-v1-3-classify-extract-guide.html
+blog/hi-n8n-nod-personal-agent-setup-guide.html
+blog/china-ai-export-controls-draft.html
+blog/runway-praxis-1-open-weights.html
+blog/gemini-decisions-api.html
+blog/hi-vapi-phone-voice-assistant-setup-guide.html
+blog/ai-api-pricing-guide.html
+blog/nemotron-3-5-transcribe.html
+blog/longcat-2-5-api-agent-guide.html
+blog/intel-stock-crash.html
+blog/together-compiler-agent-driven-inference-guide.html
+blog/claude-fable-5-2-mythos-5-2.html
+blog/best-ai-music-generators.html
+blog/hi-krisp-noise-cancellation-zoom-meet-setup-fix-guide.html
+blog/anthropic-ap-licensing-deal-claude-election.html
+blog/mercor-series-d-funding-20-billion.html
+blog/squarespace-layoffs-19-percent-suse-ai-job-cuts.html
+blog/anthropic-ipo-price-range.html
+blog/ai-news-2026-11-10.html
+blog/github-copilot-fusion.html
+blog/hi-groq-api-429-rate-limit-fix-guide.html
+blog/hi-qwen4-max-preview-how-to-try-guide.html
+blog/rumble-2-flash-open-speech-recognition-guide.html
+blog/best-ai-chatbots-2026.html
+blog/am-intelligence-nvidia-rubin-3-billion.html
+blog/dhs-deepseek-federal-ban.html
+blog/iit-madras-ai-jobs-study.html
+blog/cursor-claude-code-extension-malicious.html
+blog/how-to-automate-your-business-with-ai-agents.html
+blog/ai-tools-for-solo-founders.html
+blog/kiro-cli-3-v3-default-migration-guide.html
+blog/smart-work-ai-productivity.html
+blog/gemini-omni-1-2-flash-15-second-video-cost-guide.html
+blog/hi-granola-voice-typing-any-app-guide.html
+blog/sarvam-token-factory-chinese-models.html
+blog/claude-vs-gpt-for-coding.html
+blog/best-ai-customer-support-agents.html
+blog/pan-2-open-world-model-guide.html
+blog/microsoft-copilot-connector-write-actions-jira-notion-guide.html
+blog/ai-chatbot-political-bias-grok-gpt.html
+blog/deepl-translate-documents-keep-formatting-guide.html
+blog/opencode-vs-claude-code.html
+blog/hi-huawei-macaq-gguf-quantization-llama-cpp-guide.html
+blog/hi-inngest-durable-ai-workflow-steps-retries-guide.html
+blog/mistral-studio-managed-agents-deploy-guide.html
+blog/hi-supabase-cli-v3-upgrade-ci-guide.html
+blog/turso-sqlite-vector-search-rag-guide.html
+blog/data-centers-midterms-2026-ai-backlash.html
+blog/hi-perplexity-computer-local-mac-private-files-guide.html
+blog/free-hosting-for-side-projects.html
+blog/hi-affinity-for-ipad-free-canva-guide.html
+blog/unsloth-fine-tune-lora-free-colab-gguf-guide.html
+blog/suno-visuals-lip-sync-music-video-guide.html
+blog/hi-clerk-nextjs-auth-protect-pages-api-server-actions-guide.html
+blog/hi-aws-emulator-local-testing-guide.html
+blog/ideogram-vector-editable-svg-logo-guide.html
+blog/openai-training-pause-no-internet.html
+blog/hi-elevenlabs-unity-sdk-voice-npc-guide.html
+blog/elvis-presley-anthropic-lawsuit.html
+blog/openbot-1-0-self-hosted-agent-workspace-setup-guide.html
+blog/chatgpt-codex-usage-limits.html
+blog/hi-upstash-ratelimit-ai-api-route-guide.html
+blog/cursor-voice-chat-agents-guide.html
+blog/claude-duet-proactive-agent-preview.html
+blog/how-to-read-candlestick-charts.html
+blog/hi-oumi-faie-build-train-ai-agents-guide.html
+blog/premiere-enhance-audio-separate-crosstalk-guide.html
+blog/lawsuit-to-stop-ai-development.html
+blog/arcjet-himalia-1-prompt-injection-detection-guide.html
+blog/best-tools-to-run-llms-locally.html
+blog/ai-news-2026-11-12.html
+blog/best-ai-tools-for-ecommerce-store-owners.html
+blog/best-ai-website-builders.html
+blog/vibe-coding-security-checklist.html
+blog/openai-usage-policy-update-model-routers.html
+blog/hi-gemini-live-apple-carplay-setup-guide.html
+blog/agentic-ai-vs-generative-ai.html
+blog/treasury-outbound-investment-rule-ai-china.html
+blog/ai-se-app-kaise-banaye.html
+blog/spacefast-publish-ai-built-website-guide.html
+blog/warp-sciences-215-million-ai-chemistry-labs.html
+blog/openai-misalignment-reports-rogue-agents.html
+blog/hi-devin-swe-2-flash-code-review-guide.html
+blog/india-eka-1-dhir-sovereign-ai-models.html
+blog/hi-cursor-voice-chat-agents-guide.html
+blog/best-ai-voice-tools.html
+blog/ai-news-2026-10-31.html
+blog/framer-convert-agent-ab-test-country-triggers-guide.html
+blog/zonos3-mini-voice-cloning-tts-guide.html
+blog/kling-ai-funding-round.html
+blog/minicpm-ocr-open-source-ocr.html
+blog/hi-spacefast-publish-ai-built-website-guide.html
+blog/hi-vercel-eve-1-0-build-first-agent-guide.html
+blog/openai-data-residency-india.html
+blog/perplexity-computer-local-mac-private-files-guide.html
+blog/cursor-vs-claude-code.html
+blog/hi-runway-dev-plugin-claude-code-codex-cursor-guide.html
+blog/openai-grid-protectors-program.html
+blog/debug-ai-generated-code.html
+blog/baidu-world-2026-ernie-lightning.html
+blog/hi-rumble-2-flash-open-speech-recognition-guide.html
+blog/ai-music-generators-for-commercial-use.html
+blog/elevenlabs-sfx-v3-sound-effects-guide.html
+blog/best-ai-image-generators-2026.html
+blog/trigger-dev-long-running-ai-tasks-no-timeout-guide.html
+blog/hi-ollama-change-model-location-context-length-guide.html
+blog/hi-whisper-cpp-transcribe-hindi-audio-offline-guide.html
+blog/hi-elevenlabs-dubbing-youtube-video-hindi.html
+blog/try-ai-in-your-browser.html
+blog/hi-mastra-typescript-ai-agent-custom-tool-guide.html
+blog/hi-modal-python-cloud-gpu-function-endpoint-guide.html
+blog/ai-video-generation-api-pricing.html
+blog/hi-mistral-studio-managed-agents-deploy-guide.html
+blog/ai-news-2026-11-19.html
+blog/buffer-ai-assistant-repurpose-schedule-posts-guide.html
+blog/glm-5-3-firefox-patch-gap.html
+blog/hi-botpsy-0-8b-on-device-tool-calling-guide.html
+blog/planassist-ai-planning-tool.html
+blog/anthropic-claude-formal-verification-123-libraries.html
+blog/ai-news-2026-11-05.html
+blog/hi-unsloth-fine-tune-lora-free-colab-gguf-guide.html
+blog/hi-github-copilot-jetbrains-air-cloud-tasks-guide.html
+blog/hi-otter-ai-new-languages-transcription-settings-guide.html
+blog/liquid-ai-lfm3.html
+blog/australia-ai-safety-regulator-openai-medicare-breach.html
+blog/seedream-5-5-transparent-png-multi-turn-editing-guide.html
+blog/spotify-ai-dj-voices-less-commentary-guide.html
+blog/luma-ai-pricing.html
+blog/ai-agent-mouse-brain-surgery.html
+blog/pinecone-semantic-and-keyword-search-one-index-guide.html
+blog/alphaproof-code-signal.html
+blog/ai-chatbots-for-business.html
+blog/ai-news-2026-10-29.html
+blog/descript-edit-podcast-by-text-remove-filler-words.html
+blog/hi-langchain-deep-agents-async-subagents-guide.html
+blog/napkin-ai-text-to-diagram-export-guide.html
+blog/vibe-coding-tools-list.html
+blog/hi-cursor-live-apps-build-share-internal-tools-guide.html
+blog/harvey-outlook-agents-legal-inbox-guide.html
+blog/hi-gemini-notebook-api-mcp-server-agents-guide.html
+blog/how-to-create-and-sell-ai-digital-products.html
+blog/hi-wordtune-rewrite-shorten-clunky-sentences-guide.html
+blog/claude-code-vs-codex.html
+blog/gamma-export-powerpoint-google-slides-guide.html
+blog/hi-trigger-dev-long-running-ai-tasks-no-timeout-guide.html
+blog/hi-github-copilot-xcode-public-preview-guide.html
+blog/fireworks-ai-security-breach.html
+blog/meta-muse-price-in-india.html
+blog/hi-neon-read-only-role-ai-agents-guide.html
+blog/hi-gemini-4-hydrogen-migrate-from-3-8-flash-guide.html
+blog/microsoft-mai-dxo-science-diagnosis-study.html
+blog/uk-aisi-incident-claude-mythos-5.html
+blog/deepseek-super-agent.html
+blog/best-ai-video-generators.html
+blog/ai-automation-for-business.html
+blog/botpsy-0-8b-on-device-tool-calling-guide.html
+blog/hi-arcjet-himalia-1-prompt-injection-detection-guide.html
+blog/dify-agent-knowledge-base-golden-questions-guide.html
+blog/hi-zonos3-mini-voice-cloning-tts-guide.html
+blog/antigravity-swarm-parallel-agents-guide.html
+blog/github-copilot-xcode-public-preview-guide.html
+blog/kimi-k3-1-pro-open-weights.html
+blog/cursor-live-apps-build-share-internal-tools-guide.html
+blog/php2shell-critical-php-vulnerabilities.html
+blog/meta-commercial-terms-cma-investigation.html
+blog/palo-alto-networks-applied-compute-acquisition.html
+blog/affinity-for-ipad-free-canva-guide.html
+blog/hi-minimax-h3-image-4k-open-weights-guide.html
+blog/square-cli-mcp-ai-agent-seller-account-guide.html
+blog/claude-code-tutorial-for-beginners.html
+blog/best-ai-receptionist-tools-for-small-businesses.html
+blog/thrive-holdings-adt-acquisition.html
+blog/aramco-humain-investment.html
+blog/supabase-vs-firebase.html
+blog/openai-948-linux-kernel-privilege-escalation-exploits.html
+blog/best-free-ai-tools-for-students-2026.html
+blog/hi-grammarly-authorship-report-prove-your-writing-guide.html
+blog/best-ai-coding-agents.html
+blog/hostinger-connector-pricing.html
+blog/qwen-code-1-0-preview-install-headless-guide.html
+blog/aws-uaef-agent-evaluation-regression-guide.html
+blog/supabase-cli-v3-upgrade-ci-guide.html
+blog/gemini-4-hydrogen-migrate-from-3-8-flash-guide.html
+blog/what-is-a-coding-agent.html
+blog/blacksmith-flapping-airplanes-ai-funding.html
+blog/anthropic-usage-policy-update.html
+blog/claude-georgia-voter-data.html
+blog/whisper-cpp-transcribe-hindi-audio-offline-guide.html
+blog/project-suncatcher.html
+blog/canva-craft-image-model-api.html
+blog/openai-30-billion-funding-1-25-trillion.html
+blog/hi-aws-uaef-agent-evaluation-regression-guide.html
+blog/free-ai-image-generators-for-indie-games.html
+blog/pr-agent-guide.html
+blog/runway-dev-plugin-claude-code-codex-cursor-guide.html
+blog/upstash-ratelimit-ai-api-route-guide.html
+blog/hi-continue-dev-local-ai-coding-setup.html
+blog/oracle-20-billion-stock-bond-sale.html
+blog/anthropic-flashprove-provable-inference.html
+blog/hi-dify-agent-knowledge-base-golden-questions-guide.html
+blog/tokio-marine-ai-robot-insurance.html
+blog/aws-emulator-local-testing-guide.html
+blog/hi-photoroom-batch-product-photos-marketplace-guide.html
+blog/hi-perplexity-teammates-ongoing-work-agents-guide.html
+blog/antigravity-browser-use-test-web-app-guide.html
+blog/hi-salesforce-sov-transcribe-1-open-speech-model-guide.html
+blog/floot-review-plans-hosting-guide.html
+blog/hi-e2b-sandbox-run-ai-generated-code-safely-guide.html
+blog/openai-dan-driscoll-national-security.html
+blog/jina-reader-url-to-markdown-for-llm-guide.html
+blog/hi-netlify-server-express-websockets-guide.html
+blog/hi-replicate-webhook-save-outputs-before-deleted-guide.html
+blog/hi-google-ai-educator-series-india-teachers-free-training-guide.html
+blog/suno-midi-upload-create-guide.html
+blog/hi-vercel-ui-sdk-agent-operate-components-guide.html
+blog/ai-agent-hosting-options.html
+blog/best-ai-app-builders.html
+blog/mistral-large-4.html
+blog/trai-ai-guidelines-telecom.html
+blog/gemini-memory-summary-view-edit-delete-guide.html
+blog/cleanmax-neysa-ai-data-center-andhra-pradesh.html
+blog/tesla-autopilot-fsd-news.html
+blog/mastra-typescript-ai-agent-custom-tool-guide.html
+blog/chatgpt-business-agents-business-hub.html
+blog/anthropic-ipo.html
+blog/gemini-4-carbon.html
+blog/otter-ai-new-languages-transcription-settings-guide.html
+blog/hi-chroma-persistent-local-vector-database-rag-guide.html
+blog/anthropic-ipo-priced-83.html
+blog/agent-skills-agentic-ai-foundation.html
+blog/a2ui-1-0-agent-interactive-ui-guide.html
+blog/claude-message-threads-api.html
+blog/oumi-faie-build-train-ai-agents-guide.html
+blog/hi-gemini-memory-summary-view-edit-delete-guide.html
+blog/qwen4-max-preview-how-to-try-guide.html
+blog/gpt-6-2-astra-sol.html
+blog/claude-code-vs-antigravity.html
+blog/ai-news-2026-10-26.html
+blog/hi-medium-tk-ai-writing-notebook-guide.html
+blog/deepseek-15-billion-funding-round.html
+blog/hi-firecrawl-website-to-markdown-rag-guide.html
+blog/hi-spotify-ai-dj-voices-less-commentary-guide.html
+blog/dsci-agentic-ai-liability.html
+blog/theresanaiforthat-guide.html
+blog/hi-ernie-5-5-flash-base-fine-tuning-guide.html
+tutorials/index.html
+hi/index.html
+hosting/hostinger.html
+alternatives/anthropic-api.html
+alternatives/github-copilot.html
+alternatives/neon.html
+alternatives/cloudflare-pages.html
+alternatives/kling-ai.html
+alternatives/index.html
+alternatives/crewai.html
+alternatives/openai-codex.html
+alternatives/supabase.html
+alternatives/windsurf.html
+alternatives/runway.html
+alternatives/render.html
+alternatives/openai-realtime-api.html
+alternatives/vapi.html
+alternatives/cursor.html
+alternatives/vercel-ai-sdk.html
+alternatives/vercel.html
+alternatives/heygen.html
+alternatives/firebase.html
+alternatives/langgraph.html
+alternatives/convex.html
+alternatives/openrouter.html
+alternatives/groq.html
+alternatives/v0.html
+alternatives/elevenlabs.html
+alternatives/openai-api.html
+alternatives/bolt.html
+alternatives/netlify.html
+alternatives/n8n.html
+alternatives/openai-agents-sdk.html
+alternatives/lovable.html
+alternatives/claude-code.html
+alternatives/deepgram.html
+alternatives/replit.html
+open-source/index.html
+open-source/agent-frameworks/index.html
+open-source/speech-audio/index.html
+open-source/self-hosted/index.html
+open-source/ai-search/index.html
+open-source/rag/index.html
+open-source/alternatives/github-copilot/index.html
+open-source/alternatives/vercel/index.html
+open-source/alternatives/notebooklm/index.html
+open-source/alternatives/chatgpt/index.html
+open-source/alternatives/perplexity/index.html
+open-source/alternatives/lovable/index.html
+open-source/alternatives/notion/index.html
+open-source/alternatives/cursor/index.html
+open-source/alternatives/claude-code/index.html
+open-source/mcp/index.html
+open-source/coding-agents/index.html
+open-source/chat-ui/index.html
+open-source/llm-ops/index.html
+open-source/local-llm/index.html
+open-source/image-video/index.html
+compare/vercel-vs-netlify.html
+compare/openai-api-vs-anthropic-api.html
+compare/lovable-vs-bolt.html
+free-apis/index.html
+free-apis/email/index.html
+free-apis/dev-tools/index.html
+free-apis/database/index.html
+free-apis/scraping/index.html
+free-apis/auth/index.html
+free-apis/search/index.html
+free-apis/llm/index.html
+free-apis/speech/index.html
+free-apis/embeddings-image/index.html
+deals/anthropic-api.html
+deals/github-copilot.html
+deals/neon.html
+deals/cloudflare-pages.html
+deals/kling-ai.html
+deals/index.html
+deals/crewai.html
+deals/openai-codex.html
+deals/supabase.html
+deals/windsurf.html
+deals/runway.html
+deals/render.html
+deals/openai-realtime-api.html
+deals/vapi.html
+deals/cursor.html
+deals/vercel-ai-sdk.html
+deals/vercel.html
+deals/heygen.html
+deals/firebase.html
+deals/langgraph.html
+deals/convex.html
+deals/openrouter.html
+deals/groq.html
+deals/v0.html
+deals/elevenlabs.html
+deals/openai-api.html
+deals/bolt.html
+deals/netlify.html
+deals/n8n.html
+deals/openai-agents-sdk.html
+deals/lovable.html
+deals/claude-code.html
+deals/deepgram.html
+deals/replit.html
+category/hosting.html
+category/video.html
+category/ai-apis.html
+category/databases.html
+category/app-builders.html
+category/agent-frameworks.html
+category/vibe-coding.html
+category/coding-agents.html
+category/voice.html
+blog/crop-image-pixels-vs-file-size.html
+blog/merge-pdf-files-correct-order-checklist.html
+blog/freelance-invoice-pdf-checklist.html
+blog/utm-links-naming-convention-small-business.html
+blog/make-photo-50kb-without-losing-readability.html
+blog/qr-code-for-business-scan-test-guide.html
+blog/klap-ai-video-shorts-guide.html
+blog/json-formatting-vs-validation-explained.html
+blog/combine-photos-into-one-pdf-step-by-step.html
+blog/add-pdf-watermark-without-covering-text.html
+blog/generate-strong-password-browser-safely.html
+ai/code.html
+ai/index.html
+ai/builder.html
+ai/chat.html
+newsletter/index.html
+newsletter/issue-2026-11-19.html
+newsletter/issue-2026-11-05.html
+newsletter/issue-2026-10-22.html
+newsletter/issue-2026-10-29.html
+newsletter/issue-2026-11-12.html
+free-tools.html
+DONE files=722 dry=False
