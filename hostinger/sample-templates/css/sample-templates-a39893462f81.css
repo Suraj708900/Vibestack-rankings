@@ -1,0 +1,121 @@
+/* AIUseFlow preview-only sample website templates. Light theme, mobile-first. */
+@font-face{
+  font-family:Inter;
+  src:url("/fonts/inter-var-latin.woff2") format("woff2");
+  font-weight:100 900;
+  font-display:swap;
+  font-style:normal;
+}
+:root{
+  --font:Inter,system-ui,-apple-system,Segoe UI,sans-serif;
+  --text:#14151f;
+  --muted:#5b5d6b;
+  --line:#ececef;
+  --bg:#fff;
+  --accent:#3339f1;
+  --accent-ink:#fff;
+  --max:1100px;
+  --radius:16px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55;-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid #9598fa;outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#14151f;padding:8px 12px;z-index:20}
+.skip:focus{left:8px}
+.sample-banner{background:#eef0ff;color:#14151f;border-bottom:3px solid #3339f1;padding:10px 16px;font-size:.9rem;line-height:1.5}
+.sample-banner p{margin:0 auto;max-width:var(--max)}
+.sample-banner strong{font-weight:750}
+.sample-banner a{font-weight:650;text-underline-offset:2px}
+.wrap{width:min(100% - 32px,var(--max));margin-inline:auto}
+.site-header{padding:0}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;flex-wrap:wrap}
+.mark{font-weight:750;letter-spacing:.04em;text-decoration:none;color:inherit;font-size:1.05rem}
+.nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:.92rem}
+.nav a{color:inherit;text-decoration:none;font-weight:600}
+.nav a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:12px;background:var(--accent);color:var(--accent-ink)!important;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{filter:brightness(.95)}
+.btn-ghost{background:transparent;color:var(--text)!important;border:1px solid #d8d8de}
+.hero{position:relative;margin:0 0 28px}
+.hero-img{width:100%;height:auto;object-fit:cover;border-radius:0}
+.hero-copy{width:min(100% - 32px,var(--max));margin:-72px auto 0;position:relative;background:#fff;border-radius:var(--radius);padding:20px 20px 8px;box-shadow:0 8px 28px rgba(20,21,31,.08)}
+.kicker{margin:0 0 6px;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.hero-copy h1{margin:0 0 10px;font-size:clamp(1.7rem,5.5vw,2.6rem);line-height:1.15;letter-spacing:-.03em}
+.hero-copy p.lead{margin:0 0 16px;color:var(--muted);font-size:1.05rem;max-width:40rem}
+.section{padding:12px 0 28px}
+.section h2{margin:0 0 8px;font-size:clamp(1.3rem,3.4vw,1.8rem);letter-spacing:-.02em}
+.section .sub{margin:0 0 16px;color:var(--muted);max-width:40rem}
+.grid-2{display:grid;gap:14px;grid-template-columns:1fr}
+.grid-3{display:grid;gap:14px;grid-template-columns:1fr}
+.card{background:#fff;border:1px solid #f0f0f1;border-radius:var(--radius);overflow:hidden}
+.card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.card .pad{padding:12px 14px 16px}
+.card h3{margin:0 0 4px;font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.fig{margin:0}
+.fig img{width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover}
+.fig figcaption{margin:8px 0 0;color:var(--muted);font-size:.9rem}
+.note{margin:8px 0 0;color:var(--muted);font-size:.88rem}
+.site-footer{border-top:1px solid #f0f0f1;padding:22px 0 36px;margin-top:12px;background:#fafafa;color:var(--muted);font-size:.92rem}
+.site-footer p{margin:0 0 8px;max-width:46rem}
+.tpl-index{background:#f7f7f8}
+.idx-grid{display:grid;gap:16px;grid-template-columns:1fr;list-style:none;margin:0;padding:0}
+.idx-card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #f0f0f1;border-radius:var(--radius);overflow:hidden}
+.idx-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.idx-card .pad{padding:12px 14px 16px}
+.idx-card h2{margin:0 0 4px;font-size:1.1rem}
+@media (min-width:640px){
+  .grid-2,.idx-grid{grid-template-columns:1fr 1fr}
+  .hero-copy{margin-top:-88px;padding:24px 28px 12px}
+}
+@media (min-width:900px){
+  .grid-3{grid-template-columns:1fr 1fr 1fr}
+  .hero-img{max-height:520px;object-position:center}
+}
+
+/* Restaurant */
+.tpl-restaurant{--accent:#c45c26;--bg:#fbf6ef}
+.tpl-restaurant .site-header,.tpl-restaurant .hero-copy{background:#fbf6ef}
+.tpl-restaurant .mark{color:#c45c26}
+.tpl-restaurant .btn{background:#3a2418;color:#fbf6ef!important}
+
+/* Clinic */
+.tpl-clinic{--accent:#0e7c7b;--bg:#fff}
+.tpl-clinic .mark{color:#0e7c7b}
+.tpl-clinic .btn{background:#0e7c7b}
+
+/* Coaching */
+.tpl-coaching{--accent:#c9a227;--bg:#f7f4ec;--text:#15233a}
+.tpl-coaching .sample-banner{background:#15233a;color:#f6f3ea;border-bottom-color:#c9a227}
+.tpl-coaching .sample-banner a{color:#f0d87a}
+.tpl-coaching .site-header{background:#15233a;color:#f6f3ea;margin:0;padding:14px 16px}
+.tpl-coaching .site-header .wrap{width:min(100%,var(--max));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tpl-coaching .mark{color:#c9a227;letter-spacing:.12em;text-transform:uppercase;font-size:.86rem}
+.tpl-coaching .nav a{color:#f6f3ea}
+.tpl-coaching .btn{background:#c9a227;color:#15233a!important}
+.tpl-coaching .hero-copy{background:#f7f4ec}
+
+/* Salon */
+.tpl-salon{--accent:#b76e79;--bg:#fdf6f4}
+.tpl-salon .mark{color:#b76e79;letter-spacing:.14em;text-transform:uppercase;font-size:.92rem}
+.tpl-salon .site-header,.tpl-salon .hero-copy{background:#fdf6f4}
+.tpl-salon .btn{background:#b76e79}
+.tpl-salon .hero-copy{text-align:center}
+.tpl-salon .hero-copy p.lead{margin-inline:auto}
+
+/* Shop */
+.tpl-shop{--accent:#2f6b3c;--bg:#fff9f0}
+.tpl-shop .mark{color:#2f6b3c}
+.tpl-shop .site-header,.tpl-shop .hero-copy{background:#fff9f0}
+.tpl-shop .btn{background:#2f6b3c}
+.hours{font-size:.8rem;font-weight:700;color:#2f6b3c;background:#e7f0e4;padding:4px 8px;border-radius:999px}
+
+/* Portfolio — light paper theme */
+.tpl-portfolio{--accent:#14151f;--bg:#f6f1e8;--text:#1a1814}
+.tpl-portfolio .mark{letter-spacing:.1em;text-transform:uppercase;font-size:.86rem}
+.tpl-portfolio .btn{background:#14151f;color:#f6f1e8!important}
+.tpl-portfolio .site-header,.tpl-portfolio .hero-copy{background:#f6f1e8}
+.tpl-portfolio .hero-copy h1{font-weight:650}

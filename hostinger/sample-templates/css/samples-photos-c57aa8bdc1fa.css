@@ -1,0 +1,68 @@
+/* Preview only: photos inside the six sample-template gallery cards. */
+.auf-ab-card-link{display:block;color:inherit;text-decoration:none}
+.auf-ab-card-link:focus-visible{outline:3px solid #9598fa;outline-offset:3px;border-radius:16px}
+.auf-ab-site{height:236px}
+.auf-ab-site img{display:block;width:100%;object-fit:cover}
+.abp-hero{position:relative;overflow:hidden}
+.abp-hero>img,.abp-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.abp-hero-copy{position:relative;z-index:1;height:100%}
+.abp-rest .abp-hero{min-height:96px;padding:0;background:#c45c26;margin:0 0 8px;border-radius:12px}
+.abp-rest .abp-hero-copy{padding:10px 12px 12px;background:linear-gradient(180deg,rgba(42,24,16,.12),rgba(42,24,16,.78));color:#fbf6ef;border-radius:12px}
+.abp-rest .abp-hero-copy .abp-kicker,.abp-rest .abp-hero-copy h4{color:#fbf6ef}
+.abp-rest .abp-pill{background:#fbf6ef;color:#3a2418}
+.abp-rest .abp-menu div{padding:0 0 7px;overflow:hidden}
+.abp-rest .abp-menu img{height:44px;object-fit:cover}
+.abp-rest .abp-menu b,.abp-rest .abp-menu i{padding:0 8px}
+.abp-rest .abp-menu b{margin-top:5px}
+html.sl-light .auf-ab .abp-rest .abp-hero-copy h4{color:#fbf6ef!important;-webkit-text-fill-color:#fbf6ef!important}
+
+.abp-clinic .abp-hero{position:relative;min-height:86px;padding:0;margin:0 0 8px;border-radius:10px;overflow:hidden;background:#e6f4f3}
+.abp-clinic .abp-hero-copy{padding:10px 10px 8px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(22,52,51,.72));color:#fff;border-radius:10px}
+.abp-clinic .abp-hero-copy h4,.abp-clinic .abp-hero-copy p{color:#fff}
+html.sl-light .auf-ab .abp-clinic .abp-hero-copy h4{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.abp-clinic .abp-depts span{position:relative;overflow:hidden;padding:0;height:58px;color:#fff}
+.abp-clinic .abp-depts img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.abp-clinic .abp-depts b{position:relative;z-index:1;display:grid;place-items:center;height:100%;background:rgba(14,124,123,.45);font-size:9px;font-weight:700;color:#fff}
+
+.abp-coach{grid-template-columns:1fr .9fr}
+.abp-coach .abp-side{position:relative;overflow:hidden;background:#15233a}
+.abp-coach .abp-side>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.abp-coach .abp-side .abp-side-copy{position:relative;z-index:1}
+.abp-coach .abp-courses div{padding:0 0 8px;overflow:hidden}
+.abp-coach .abp-courses img{height:46px;object-fit:cover}
+.abp-coach .abp-courses b,.abp-coach .abp-courses i{padding:0 10px}
+
+.abp-salon{position:relative;padding:0;align-items:stretch}
+.abp-salon>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.abp-salon .abp-salon-copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;height:100%;padding:12px 12px 0;background:linear-gradient(180deg,rgba(253,246,244,.82),rgba(253,246,244,.42) 40%,rgba(42,30,26,.28));}
+.abp-salon .abp-services span{overflow:hidden;position:relative;background:#fff}
+.abp-salon .abp-services img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.abp-salon .abp-services b{position:relative;z-index:1;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);font-size:8px}
+
+.abp-shop .p{position:relative;overflow:hidden;padding:0;align-items:stretch;color:#fff}
+.abp-shop .p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.abp-shop .p span{position:relative;z-index:1;display:flex;align-items:flex-end;width:100%;height:100%;padding:8px;background:linear-gradient(180deg,transparent,rgba(20,21,31,.7));font-size:10px;font-weight:700;color:#fff}
+
+.abp-port .abp-shots{gap:5px}
+.abp-port .abp-shots img{height:56px;border-radius:6px;object-fit:cover}
+.abp-port h4{margin-bottom:8px}
+
+@media (min-width:640px){
+  .auf-ab-site{height:240px}
+}
+
+/* Keep portfolio mini-site type readable against the dark card, even under site-light heading rules */
+.auf-ab .abp-port,
+.auf-ab .abp-port h4,
+.auf-ab .abp-port .abp-mark,
+html.sl-light .auf-ab .abp-port,
+html.sl-light .auf-ab .abp-port :is(h4,.abp-mark),
+html.sd-dark .auf-ab .abp-port,
+html.sd-dark .auf-ab .abp-port :is(h4,.abp-mark){
+  color:#f3ede4!important;-webkit-text-fill-color:#f3ede4!important;background:none!important
+}
+.auf-ab .abp-port header>span:last-child,
+html.sl-light .auf-ab .abp-port header>span:last-child,
+html.sd-dark .auf-ab .abp-port header>span:last-child{
+  color:#b9b1a4!important;-webkit-text-fill-color:#b9b1a4!important
+}
