@@ -1,0 +1,104 @@
+/* Patna / Bihar website service page. Light theme tokens: white, #14151F, #3339F1, #9598FA */
+html,body{max-width:100%;overflow-x:clip}
+.patna-page{color:var(--tx,#14151F);background:var(--bg,#fff)}
+.patna-page a:focus-visible,
+.patna-page button:focus-visible,
+.patna-page input:focus-visible,
+.patna-page select:focus-visible,
+.patna-page textarea:focus-visible{outline:3px solid #9598fa66;outline-offset:2px}
+.patna-wa-banner{position:relative;z-index:9998;padding:8px 14px;background:#f4f4ff;color:#14151F;border-bottom:1px solid #e4e4e8;font:600 13px/1.45 system-ui,sans-serif;text-align:center}
+.patna-wa-banner strong{font-weight:700}
+.patna-wrap{width:min(1120px,calc(100% - 32px));margin:0 auto}
+.patna-hero{padding:28px 0 12px}
+.patna-kicker{display:inline-block;margin:0 0 10px;padding:4px 10px;border-radius:999px;background:#3339f114;color:#3339F1;font:650 12px/1.3 system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.patna-hero h1{font-size:clamp(1.55rem,5vw,2.35rem);line-height:1.2;margin:0 0 12px;color:#14151F;max-width:22ch}
+.patna-lead{font-size:1.05rem;line-height:1.55;color:#5b5d6b;margin:0 0 20px;max-width:62ch}
+.patna-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.patna-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;font:650 15px/1.2 system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.patna-btn-primary{background:#3339F1;color:#fff}
+.patna-btn-primary:hover{background:#2329d6;color:#fff}
+.patna-btn-ghost{background:#fff;color:#14151F;border-color:#e4e4e8}
+.patna-btn-ghost:hover{border-color:#9598FA;color:#14151F}
+.patna-btn-wa{background:#fff;color:#14151F;border-color:#9598FA}
+.patna-btn-wa.is-pending{opacity:.85}
+.patna-btn-wa small{display:block;font:500 11px/1.2 system-ui,sans-serif;color:#5b5d6b}
+.patna-btn-wa{flex-direction:column;align-items:flex-start;padding-top:8px;padding-bottom:8px}
+.patna-section{padding:36px 0;border-top:1px solid #f0f0f1}
+.patna-section h2{font-size:clamp(1.25rem,3.2vw,1.7rem);line-height:1.25;margin:0 0 8px;color:#14151F}
+.patna-section .patna-sub{margin:0 0 22px;color:#5b5d6b;max-width:62ch;line-height:1.55}
+.patna-types{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.patna-types{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.patna-types{grid-template-columns:repeat(3,1fr)}}
+.patna-type{background:#fff;border:1px solid #f0f0f1;border-radius:16px;padding:16px 16px 18px;box-shadow:0 1px 2px rgba(20,21,31,.04)}
+.patna-type h3{margin:0 0 8px;font-size:1.05rem;color:#14151F}
+.patna-type p{margin:0;color:#5b5d6b;line-height:1.5;font-size:.95rem}
+.patna-include{display:grid;grid-template-columns:1fr;gap:10px;padding:0;margin:0;list-style:none}
+@media(min-width:700px){.patna-include{grid-template-columns:1fr 1fr}}
+.patna-include li{background:#f8f8f9;border-radius:12px;padding:14px 14px 14px 40px;position:relative;color:#14151F;line-height:1.45}
+.patna-include li::before{content:"";position:absolute;left:14px;top:1.05em;width:10px;height:10px;border-radius:50%;background:#3339F1}
+.patna-include li b{display:block;margin-bottom:2px}
+.patna-include li span{display:block;color:#5b5d6b;font-size:.92rem;font-weight:400}
+.patna-draft{display:inline-block;margin:0 0 12px;padding:3px 8px;border-radius:6px;background:#fff6e5;color:#7a4b00;font:650 12px/1.3 system-ui,sans-serif}
+.patna-prices{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:800px){.patna-prices{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+.patna-price{background:#fff;border:1px solid #e4e4e8;border-radius:16px;padding:20px 18px;display:flex;flex-direction:column;min-width:0}
+.patna-price.is-mid{border-color:#9598FA;box-shadow:0 0 0 3px #9598fa33}
+.patna-price h3{margin:0 0 4px;font-size:1.1rem}
+.patna-price .patna-amt{font-size:1.7rem;font-weight:750;color:#14151F;margin:8px 0 4px;letter-spacing:-.02em}
+.patna-price .patna-amt-note{margin:0 0 12px;color:#5b5d6b;font-size:.9rem}
+.patna-price ul{margin:0 0 16px;padding:0 0 0 18px;color:#5b5d6b;line-height:1.5;flex:1}
+.patna-price li{margin:0 0 6px}
+.patna-note{margin:16px 0 0;color:#5b5d6b;font-size:.92rem;line-height:1.5;max-width:70ch}
+.patna-host{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.patna-disclose{margin:8px 0 0;font-size:.88rem;color:#5b5d6b;line-height:1.5;max-width:62ch}
+.patna-form{background:#f8f8f9;border:1px solid #f0f0f1;border-radius:16px;padding:18px;max-width:560px}
+.patna-form .patna-hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.patna-form label.patna-fl{display:block;margin:0 0 14px;font:600 14px/1.3 system-ui,sans-serif;color:#14151F}
+.patna-form input[type="text"],
+.patna-form input[type="email"],
+.patna-form input[type="tel"],
+.patna-form select,
+.patna-form textarea{display:block;width:100%;max-width:100%;margin-top:6px;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid #e4e4e8;border-radius:10px;background:#fff;color:#14151F;font:400 16px/1.4 system-ui,sans-serif}
+.patna-form textarea{min-height:120px;resize:vertical}
+.patna-form .is-inv{border-color:#b42318}
+.patna-err{display:block;min-height:0;margin-top:4px;color:#b42318;font:500 13px/1.35 system-ui,sans-serif}
+.patna-phone{display:flex;gap:8px;margin-top:6px}
+.patna-phone select{flex:0 1 52%;min-width:0}
+.patna-phone input{flex:1;min-width:0}
+.patna-req{color:#3339F1}
+.patna-status{margin:8px 0 0;min-height:1.4em;font-size:.95rem}
+.patna-status.is-err{color:#b42318}
+.patna-status.is-ok{color:#0f6b3c}
+.patna-privacy{margin:12px 0 0;font-size:.85rem;color:#5b5d6b;line-height:1.45}
+.patna-faq{display:grid;gap:8px}
+.patna-faq details{background:#fff;border:1px solid #f0f0f1;border-radius:12px;padding:4px 14px}
+.patna-faq summary{cursor:pointer;font-weight:650;padding:12px 0;color:#14151F;list-style:none}
+.patna-faq summary::-webkit-details-marker{display:none}
+.patna-faq summary::after{content:"+";float:right;color:#3339F1;font-weight:700}
+.patna-faq details[open] summary::after{content:"–"}
+.patna-faq details p{margin:0 0 14px;color:#5b5d6b;line-height:1.55}
+.patna-crumbs{padding:16px 0 0;font-size:.9rem;color:#5b5d6b}
+.patna-crumbs a{color:#3339F1;text-decoration:none}
+.patna-crumbs a:hover{text-decoration:underline}
+.patna-templates .auf-ab{padding:0;margin:0;background:transparent}
+.patna-templates .auf-ab-intro{display:none}
+@media(max-width:639px){
+  .patna-wrap{width:min(1120px,calc(100% - 20px))}
+  .patna-phone{flex-direction:column}
+  .patna-phone select{flex-basis:auto}
+}
+
+
+a.patna-btn-primary,
+a.patna-btn-primary:link,
+a.patna-btn-primary:visited,
+a.patna-btn-primary:hover,
+a.patna-btn-primary:active,
+button.patna-btn-primary{
+  color:#fff !important;
+}
+a.patna-btn-primary:hover,
+button.patna-btn-primary:hover{background:#2329d6}
+.patna-section, #quote, #pricing, #faq, #patna-h1{scroll-margin-top:84px}
+
+.patna-templates .auf-ab-gallery-label,.patna-templates .auf-ab-gallery-note{display:none}
