@@ -29,7 +29,7 @@ rm -f ~/domains/aiuseflow.com/public_html/preview/assets/app-build/app-build-c18
 
 ## Checks
 - Preview stays `noindex, nofollow` (meta + `X-Robots-Tag`).
-- AdSense `ca-pub-5844991183992728`, Bing `msvalidate.01`, `consent.js` untouched.
+- AdSense `ca-pub-2883658344475339`, Bing `msvalidate.01`, `consent.js` untouched.
 - Live `public_html/index.html` checksum unchanged (`fdcca3b23a7e280a43fda38dd893daea`).
 - Playwright at 390px and 1280px: layout holds, no new console errors. One pre-existing 404 remains: `/api/business-lead.php?geo=1` (AI Solutions form, not introduced here).
 - Screenshots: `/workspace/app-build-section/shots/`

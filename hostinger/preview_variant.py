@@ -58,7 +58,7 @@ for dp,ds,fs in os.walk(P):
         if 'staging-ribbon' not in s: s=re.sub(r'(<body[^>]*>)',lambda m:m.group(1)+RIB,s,count=1)
         if GH_URL not in s: s=GH_FOOT.sub(lambda m:m.group(1)+GH_LI+m.group(2),s,count=1)  # preview-only footer link to the awesome-list repo
         if s!=o: open(p,'w',encoding='utf-8',errors='surrogateescape').write(s); n+=1
-left=[os.path.join(dp,f) for dp,_,fs in os.walk(P) for f in fs if f.endswith('.html') and 'ca-pub-5844991183992728' in open(os.path.join(dp,f),errors='ignore').read()]
+left=[os.path.join(dp,f) for dp,_,fs in os.walk(P) for f in fs if f.endswith('.html') and 'ca-pub-2883658344475339' in open(os.path.join(dp,f),errors='ignore').read()]
 assert not left, f'AdSense still present: {left[:3]}'
 left=[os.path.join(dp,f) for dp,_,fs in os.walk(P) for f in fs if f.endswith('.html') and 'googletagmanager.com/gtag' in open(os.path.join(dp,f),errors='ignore').read()]
 assert not left, f'GA still present: {left[:3]}'

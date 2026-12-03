@@ -122,7 +122,7 @@ with sync_playwright() as p:
         rec(f"{tag} noindex header", "noindex" in (resp.headers.get("x-robots-tag") or "").lower(), str(resp.headers.get("x-robots-tag")))
         robots = page.locator('meta[name="robots"]').first.get_attribute("content") if page.locator('meta[name="robots"]').count() else None
         rec(f"{tag} noindex meta", robots is not None and "noindex" in robots, str(robots))
-        rec(f"{tag} adsense meta", page.locator('meta[name="google-adsense-account"]').get_attribute("content") == "ca-pub-5844991183992728")
+        rec(f"{tag} adsense meta", page.locator('meta[name="google-adsense-account"]').get_attribute("content") == "ca-pub-2883658344475339")
         rec(f"{tag} bing meta", page.locator('meta[name="msvalidate.01"]').get_attribute("content") == "8B2EBE938D4C8508A6C5F6930240B19B")
         rec(f"{tag} consent.js", page.evaluate("() => !!document.querySelector('script[src*=\"consent.js\"]')"))
         rec(f"{tag} css linked", page.evaluate("() => !!document.querySelector('link[href*=\"app-build-c18210923b0b.css\"]')"))

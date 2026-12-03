@@ -223,7 +223,7 @@ for p in pages:
     c, t, h = req(p); s = t.decode()
     ti = re.search(r'<title>(.*?)</title>', s).group(1); de = re.search(r'<meta name="description" content="([^"]*)"', s).group(1)
     ok(f'page {p}: 200, noindex, one h1, ld+json valid, unique title', c == 200 and 'content="noindex' in s and s.count('<h1') == 1 and ti not in titles and de not in descs
-       and all(json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s)) and 'ca-pub-5844991183992728' not in s.replace('ca-pub-5844991183992728', '') , (c, ti))
+       and all(json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s)) and 'ca-pub-2883658344475339' not in s.replace('ca-pub-2883658344475339', '') , (c, ti))
     titles.add(ti); descs.add(de)
     ok(f'page {p}: canonical aiuseflow.com', f'<link rel="canonical" href="https://aiuseflow.com{p}">' in s)
 php.terminate()
