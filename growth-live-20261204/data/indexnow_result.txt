@@ -1,0 +1,6 @@
+    "https://aiuseflow.com/newsletter/issue-2026-11-05.html",
+    "https://aiuseflow.com/newsletter/issue-2026-11-12.html",
+    "https://aiuseflow.com/newsletter/issue-2026-11-19.html"
+  ]
+}
+sent 594 urls -> HTTP 200
