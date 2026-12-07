@@ -93,10 +93,14 @@ _TJS=r"""<script>(function(){var secs=document.querySelectorAll('.pt-sec');funct
 secs.forEach(function(sec){sec.querySelectorAll('.pt-chips button').forEach(function(b){b.onclick=function(){sec.querySelectorAll('.pt-chips button').forEach(function(x){x.classList.toggle('on',x===b)});sec.dataset.dep=b.dataset.dep;sec.dataset.lim=24;apply(sec)}});sec.querySelector('.pt-more').onclick=function(){sec.dataset.lim=(+(sec.dataset.lim||24))+24;apply(sec)};apply(sec)});
 function tab(){var h=location.hash==='#ai-plus'?'ai-plus':'ai-free';document.querySelectorAll('.pt-tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.tab===h)})}window.addEventListener('hashchange',tab);tab()})();</script>"""
 
+_IL=ld({"@context":"https://schema.org","@type":"ItemList","name":"AIUseFlow Products and Services",
+ "itemListElement":[{"@type":"ListItem","position":i+1,"item":{"@type":"Product","name":p[1],"description":p[7],"image":_pimg(p),"url":_purl(p),
+   "offers":[{"@type":"Offer","price":str(_PC[p[0]]["price"]),"priceCurrency":"INR"},
+             {"@type":"Offer","price":str(_PC[p[0]]["price_usd"]),"priceCurrency":"USD"}]}} for i,p in enumerate(P_LIST)]})
 page('/products.html',f'AI Kits, Prompt Libraries & Toolkits · {SITE}','AI learning kits, prompt libraries, vibe coding starter kit, business toolkits, live training and AI receptionist setup. Pay by UPI or PayPal.',
  '<section class="p-hero"><h1>AI products for learners and small businesses</h1><p class="p-hi">Practical AI tools and training, in plain English.</p>'
  '<p class="sub">Our own products, built by Suraj Kumar. All products are paid; each includes its guide book. Pay by UPI (India) or PayPal (international), then submit your transaction ID and we email your download link after confirming the payment.</p></section>'
- '<h2>Our paid AI products</h2><div class="sc-grid p-grid">'+''.join(_pcard(p,i<2) for i,p in enumerate(P_LIST))+'</div>'+_TOOLSEC+_TJS+(_PEJS if _PE else ''),extra=_LD+(_PCSS if _PE else ''))
+ '<h2>Our paid AI products</h2><div class="sc-grid p-grid">'+''.join(_pcard(p,i<2) for i,p in enumerate(P_LIST))+'</div>'+_TOOLSEC+_TJS+(_PEJS if _PE else ''),extra=_LD+_IL+(_PCSS if _PE else ''))
 if _PE:
     _ENG=('<section class="card pe-box" id="pe" data-pe-slug="{s}" data-pe-name="{n}"><h2>Comments &amp; reviews</h2>'
       '<div class="pe-bar"><button class="pe-like" type="button" aria-pressed="false" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.3 3.3 5 6.6 5c2 0 3.4 1.1 4.4 2.6 1-1.5 2.4-2.6 4.4-2.6 3.3 0 5.5 3.3 4.1 6.7C19.5 16.4 12 21 12 21z"/></svg><span>Like</span> <span class="pe-n" data-k="likes"></span></button>'

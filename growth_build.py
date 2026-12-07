@@ -90,7 +90,7 @@ for k,n,cs,intro in _OGROUPS:
     body=(f'<nav class="crumbs sub" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/open-source/">Open source</a> › {E(n)}</nav><h1>Open-source {E(n[0].lower()+n[1:])}</h1>'
       f'<p class="sub">{E(intro)} {len(L)} projects, sorted by GitHub stars.</p>'+share(path,f'Open-source {n}')+_ochips(k)+f'<h2>{len(L)} open-source {E(n.lower())}</h2><div class="oc-grid">'+''.join(_ocard(t) for t in L)+'</div>'+_osrc
       +('<h2>Related alternatives pages</h2><ul>'+''.join(f'<li><a href="/open-source/alternatives/{a[0]}/">Open-source alternatives to {E(a[1])}</a></li>' for a in rel)+'</ul>' if rel else ''))
-    il={"@context":"https://schema.org","@type":"ItemList","name":f'Open-source {n}',"itemListElement":[{"@type":"ListItem","position":i+1,"item":{"@type":"SoftwareApplication","name":t['name'],"url":t['url'],"applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}} for i,t in enumerate(L)]}
+    il={"@context":"https://schema.org","@type":"ItemList","name":f'Open-source {n}',"itemListElement":[{"@type":"ListItem","position":i+1,"item":{"@type":"Thing","name":t['name'],"url":t['url'],"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}} for i,t in enumerate(L)]}
     page(path,fit(f'Open-Source {n} ({_OSSD[:4]}) · {SITE}',f'{len(L)} Open-Source {n} ({_OSSD[:4]})',f'Open-Source {n}',f'Open-Source {n.split(" ")[0]} Tools'),
          clip(f'{len(L)} open-source {n.lower()}: '+', '.join(t['name'] for t in L[:5])+'. GitHub stars, licence, last commit and install command for each.'),body+_GJS,
          extra=ld(il)+ld(bcld([('Home','/'),('Open source','/open-source/'),(n,None)])))
@@ -216,13 +216,25 @@ for s,v in tools.items():
       +(f'<section class="card g-callout"><h2>Open-source alternatives to {E(N)}</h2><p>Prefer something you can self-host or fork? <a href="/open-source/alternatives/{oa}/">See open-source {E(N)} alternatives</a> with real GitHub stars and licences.</p></section>' if oa else '')
       +f'<p><a href="/tools/{s}.html">Read our full {E(N)} review</a> · <a href="/compare.html?tools={s},{L[0][1]}">Compare {E(N)} with {E(L[0][2])}</a></p>'
       +'<section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">FAQ</h2>'+''.join(f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in faq)+'</section>')
+    _ail={"@context":"https://schema.org","@type":"ItemList","name":f'{N} alternatives',"numberOfItems":len(L),
+          "itemListElement":[{"@type":"ListItem","position":i+1,"name":xn,
+            "url":BASE+(f'/tools/{xs}.html' if kind=='r' else f'/t/{xs}.html')} for i,(kind,xs,xn,_,_) in enumerate(L)]}
     page(path,fit(f'{N} Alternatives ({UPD[:4]}): {len(L)} Options Compared · {SITE}',f'{N} Alternatives ({UPD[:4]}): {len(L)} Options Compared',f'{N} Alternatives ({UPD[:4]})',f'{N} Alternatives'),
          clip(f'The best {N} alternatives: '+', '.join(x[2] for x in L[:5])+'. Verified free plans, starting prices and popularity, with links to compare each one.'),body,
-         extra=ld(fl)+ld(bcld([('Home','/'),('Alternatives','/alternatives/'),(N,None)])))
-_altidx=('<nav class="crumbs sub" aria-label="Breadcrumb"><a href="/">Home</a> › Alternatives</nav><h1>AI tool alternatives</h1><p class="sub">Alternatives for every tool in our rankings, with verified free plans, prices and popularity. Prefer self-hosting? See <a href="/open-source/">open-source alternatives</a>.</p>'
+         extra=ld(fl)+ld(bcld([('Home','/'),('Alternatives','/alternatives/'),(N,None)]))+ld(_ail))
+_altidx=('<nav class="crumbs sub" aria-label="Breadcrumb"><a href="/">Home</a> › Alternatives</nav><h1>AI tool alternatives</h1><p class="sub">Alternatives for every tool in our rankings, with verified free plans, prices and popularity. Prefer self-hosting? See <a href="/open-source/">open-source alternatives</a>. You can also browse every listing in the <a href="/directory/">AI tool directory</a>, grouped by department.</p>'
   +''.join(f'<h2>{E(c["name"])}</h2><div class="g-list">'+''.join(f'<a class="card g-li" href="/alternatives/{slug(t["name"])}.html"><b>{E(t["name"])} alternatives</b><span class="sub">{_ALTN[slug(t["name"])]} options compared</span></a>' for t in c['tools'] if slug(t['name']) in _ALTN)+'</div>' for c in cats if any(slug(t['name']) in _ALTN for t in c['tools']))
   +'<h2>Open-source alternatives</h2><div class="g-list">'+''.join(f'<a class="card g-li" href="/open-source/alternatives/{a[0]}/"><b>Open-source {E(a[1])} alternatives</b><span class="sub">{E(a[2])}</span></a>' for a in _OALTS)+'</div>')
-page('/alternatives/',f'AI Tool Alternatives: Compare Free & Paid Options · {SITE}','Find alternatives to popular AI tools like Cursor, Claude Code, Lovable, Supabase and ElevenLabs, with verified free plans, starting prices and compare links.',_altidx,extra=ld(bcld([('Home','/'),('Alternatives',None)])))
+_altitems=[]
+for c in cats:
+    for t0 in c['tools']:
+        s0=slug(t0['name'])
+        if s0 in _ALTN: _altitems.append((f"{t0['name']} alternatives", f'/alternatives/{s0}.html'))
+for a in _OALTS:
+    _altitems.append((f'Open-source {a[1]} alternatives', f'/open-source/alternatives/{a[0]}/'))
+_altil={"@context":"https://schema.org","@type":"ItemList","name":"AI tool alternatives","numberOfItems":len(_altitems),
+        "itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"url":BASE+u} for i,(n,u) in enumerate(_altitems)]}
+page('/alternatives/',f'AI Tool Alternatives: Compare Free & Paid Options · {SITE}','Find alternatives to popular AI tools like Cursor, Claude Code, Lovable, Supabase and ElevenLabs, with verified free plans, starting prices and compare links.',_altidx,extra=ld(bcld([('Home','/'),('Alternatives',None)]))+ld(_altil))
 urls.append('/alternatives/')
 # ---------------- recently added (real first-seen dates) + Atom feed ----------------
 _FSP='data/first-seen.json'; _FS=json.load(open(_FSP)) if os.path.exists(_FSP) else {}

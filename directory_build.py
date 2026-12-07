@@ -65,10 +65,54 @@ def run(g):
     by={}
     for t in T: by.setdefault(t['department'],[]).append(t)
     order=sorted(by,key=lambda k:-len(by[k]))
-    CSS='<style>.dmeta{margin:.4em 0}.dmeta p{margin:.15em 0;font-size:.82em}.bdg{display:inline-block;font-size:.72em;padding:2px 8px;margin:0 4px 4px 0;border-radius:99px;border:1px solid #7c5cff66;background:#7c5cff1a}.dsec{margin-top:14px}.dsec ul{padding-left:1.1em}.kv{list-style:none;padding-left:0!important}.kv li{margin:.35em 0;overflow-wrap:anywhere}a.src{text-decoration:none;opacity:.6;font-size:.85em}a.src:hover{opacity:1}@media(max-width:600px){.dsec{padding:12px}}.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.dcard{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:inherit}.dcard img{border-radius:8px;flex:none}.dcard p{margin:.3em 0 0;font-size:.9em}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.chips a,.chips button{padding:4px 10px;border:1px solid #333a4d;border-radius:99px;background:none;color:inherit;cursor:pointer;font:inherit;text-decoration:none}.chips .on{border-color:#7c5cff;background:#7c5cff33}</style>'
+    CSS='<style>.dmeta{margin:.4em 0}.dmeta p{margin:.15em 0;font-size:.82em}.bdg{display:inline-block;font-size:.72em;padding:2px 8px;margin:0 4px 4px 0;border-radius:99px;border:1px solid #7c5cff66;background:#7c5cff1a}.dsec{margin-top:14px}.dsec ul{padding-left:1.1em}.kv{list-style:none;padding-left:0!important}.kv li{margin:.35em 0;overflow-wrap:anywhere}a.src{text-decoration:none;opacity:.6;font-size:.85em}a.src:hover{opacity:1}@media(max-width:600px){.dsec{padding:12px}}.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.dcard{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:inherit}.dcard img{border-radius:8px;flex:none}.dcard p{margin:.3em 0 0;font-size:.9em}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.chips a,.chips button{padding:4px 10px;border:1px solid #333a4d;border-radius:99px;background:none;color:inherit;cursor:pointer;font:inherit;text-decoration:none}.chips .on{border-color:#7c5cff;background:#7c5cff33}.d-intro{max-width:52rem;line-height:1.6;margin:0 0 16px}.d-intro p{margin:0 0 .85em}.d-az{margin:18px 0 22px}.d-az h3{margin:1.05em 0 .35em;font-size:1.05em}.d-az ul{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;padding:0;margin:0}.d-az li{margin:0}.d-az a{font-size:.92em}</style>'
     def card(t): return (f'<article class="card sc-card dcard2">'+PH.banner(t['department'],t['slug'],t['logo'],t['name'])
                          +f'<div class="sc-body"><h3><a href="/t/{t["slug"]}.html">{E(t["name"])}</a></h3><p class="sub l1">{E(t["description"][:140])}</p>{meta_html(t,E)}{PH.cta(t["slug"],t["name"],A.get(t["slug"]),"cta-aff sm")}</div></article>')
     chips=lambda cur:'<nav class="chips" aria-label="Departments"><a href="/directory/"'+(' class="on"' if cur is None else '')+'>All</a>'+''.join(f'<a href="/directory/{k}.html"'+(' class="on"' if k==cur else '')+f'>{E(DN[k])} ({len(by[k])})</a>' for k in order)+'</nav>'
+
+    def _fmt_vdate(iso):
+        try:
+            y,m,d=iso.split('-'); months='January February March April May June July August September October November December'.split()
+            return f'{int(d)} {months[int(m)-1]} {y}'
+        except Exception:
+            return iso
+    def intro_html():
+        n=len(T); nd=len(by)
+        free=sum(1 for t in T if isinstance(t.get('pricing'),dict) and t['pricing'].get('free_plan')=='yes')
+        priced=sum(1 for t in T if isinstance(t.get('pricing'),dict) and t['pricing'].get('starting_price'))
+        from collections import Counter as _C
+        dates=_C(t.get('verified') for t in T if t.get('verified'))
+        most,mc=dates.most_common(1)[0] if dates else ('',0)
+        bits=[]
+        for i,k in enumerate(order):
+            bits.append(f'<a href="/directory/{k}.html">{E(DN[k])}</a> ({len(by[k])}{" tools" if i==0 else ""})')
+        dept_list=bits[0] if len(bits)==1 else ', '.join(bits[:-1])+' and '+bits[-1]
+        p1=(f'The AIUseFlow directory is a department-by-department catalogue of {n} AI tools. '
+            f'It is not the same as our <a href="/">homepage rankings</a> or the 16 editorial '
+            f'<a href="/categories/">category pages</a>: those are short, opinionated shortlists. '
+            f'This page lists every tool we currently include, grouped into {nd} departments.')
+        p2=(f'The departments, from the largest group to the smallest, are {dept_list}. '
+            f'Each department has its own page with every tool in that group. '
+            f'The same department links appear as the chips below this introduction.')
+        p3=(f'Each listing shows the tool&rsquo;s name, a short description taken from the tool&rsquo;s own website, '
+            f'a link to its official site, and, where we have the data, a free-plan or starting-price note and a Tranco top-1M rank. '
+            f'Each tool page records when we last checked the official site and pricing page'
+            + (f'; most listings were last checked on {_fmt_vdate(most)}' if most else '') + '. '
+            f'{free} listings are marked as having a verified free plan, and {priced} have a listed starting price. '
+            f'Prices can change, so confirm them on the official site.')
+        p4=(f'Use the search box, department chips and filters to narrow or sort the list. '
+            f'The card grid starts with the first 48 tools in the default order. A complete list of all {n} tool names, each linking to its tool page, '
+            f'is in the &ldquo;All {n} tools by department&rdquo; section further down, in the page HTML.')
+        return '<div class="d-intro">'+''.join(f'<p>{p}</p>' for p in (p1,p2,p3,p4))+'</div>'
+    def all_tools_html():
+        parts=[f'<section class="d-az" id="all-tools"><h2>All {len(T)} tools by department</h2><p class="sub">Every name links to its tool page. This complete list is in the page HTML.</p>']
+        for k in order:
+            L=sorted(by[k], key=lambda t: t['name'].lower())
+            parts.append(f'<h3><a href="/directory/{k}.html">{E(DN[k])}</a> ({len(L)})</h3><ul>')
+            parts.append(''.join(f'<li><a href="/t/{t["slug"]}.html">{E(t["name"])}</a></li>' for t in L))
+            parts.append('</ul>')
+        parts.append('</section>')
+        return ''.join(parts)
     # browse page (client-side filter/search/pagination over data/directory-index.json)
     js='''<script>(function(){var D=[],dep="",q="",n=48,DN=%s,g=document.getElementById("dg"),m=document.getElementById("dm"),i=document.getElementById("dq"),f=document.getElementById("df");
 function H(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -81,10 +125,14 @@ var p=new URLSearchParams(location.search);if(p.get("q")){i.value=p.get("q");q=i
 fetch("/data/directory-index.json").then(function(r){return r.json()}).then(function(j){D=j;R()})})()</script>'''%json.dumps(DN)
     opts=''.join(f'<option value="{k}">{E(DN[k])} ({len(by[k])})</option>' for k in order)
     body=(CSS+f'<p class="sub"><a href="/">Rankings</a> › Directory</p><h1>AI tool directory: {len(T)} tools by department</h1>'
-      f'<p class="sub">Every listing links to a verified, live official site (checked {D["updated"]}). Descriptions come from each tool\'s own site. Looking for opinionated picks? See our <a href="/">curated rankings</a>.</p>'
+      +intro_html()
       +chips(None)+f'<div class="bar"><input id="dq" type="search" placeholder="Search {len(T)} AI tools…" aria-label="Search tools"><select id="df" aria-label="Department"><option value="">All departments</option>{opts}</select> <span id="dc" class="sub" style="align-self:center"></span></div><div class="bar g-facets" aria-label="Filters and sort"><select id="dfr" aria-label="Pricing"><option value="">Any pricing</option><option value="yes">Free plan (verified)</option><option value="priced">Has a listed price</option><option value="unknown">Pricing unknown</option></select><select id="dmx" aria-label="Max price"><option value="">Any price</option><option value="10">Up to $10/mo</option><option value="25">Up to $25/mo</option><option value="50">Up to $50/mo</option></select><label class="g-check"><input type="checkbox" id="ddl"> Has a verified deal</label><select id="dso" aria-label="Sort"><option value="">Sort: default</option><option value="tr">Most popular (Tranco rank)</option><option value="price">Cheapest listed price (USD/mo)</option><option value="ver">Recently verified</option><option value="az">A–Z</option></select></div><p class="sub g-fnote">Free plan and prices are read from each official pricing page (date on each tool page). &ldquo;Most popular&rdquo; uses the public Tranco top-1M site list, not our traffic. Tools with unknown values sort last.</p>'
-      +'<h2>Browse all tools</h2><div class="sc-grid" id="dg">'+''.join(card(t) for t in T[:48])+'</div><p style="text-align:center"><button id="dm">Load more</button></p>'+js)
-    page('/directory/',f'AI tool directory: {len(T)} AI tools by department · {SITE}',f'Browse {len(T)} AI tools across {len(by)} departments: coding agents, app builders, hosting, image, video, voice, writing and more. Verified official links.',body); urls.append('/directory/')
+      +'<h2>Browse all tools</h2><div class="sc-grid" id="dg">'+''.join(card(t) for t in T[:48])+'</div><p style="text-align:center"><button id="dm">Load more</button></p>'+all_tools_html()+js)
+    _dil={"@context":"https://schema.org","@type":"CollectionPage","name":f"AI tool directory: {len(T)} tools by department","url":BASE+"/directory/",
+          "description":f"Browse {len(T)} AI tools across {len(by)} departments: coding agents, app builders, hosting, image, video, voice, writing and more. Verified official links.",
+          "mainEntity":{"@type":"ItemList","name":"AI tool departments","numberOfItems":len(order),
+            "itemListElement":[{"@type":"ListItem","position":i+1,"name":DN[k],"url":BASE+f"/directory/{k}.html"} for i,k in enumerate(order)]}}
+    page('/directory/',f'AI tool directory: {len(T)} AI tools by department · {SITE}',f'Browse {len(T)} AI tools across {len(by)} departments: coding agents, app builders, hosting, image, video, voice, writing and more. Verified official links.',body,extra=g['ld'](_dil)); urls.append('/directory/')
     for k in order:
         L=by[k]; path=f'/directory/{k}.html'; urls.append(path)
         il={"@context":"https://schema.org","@type":"ItemList","name":DN[k],"itemListElement":[{"@type":"ListItem","position":i+1,"name":t['name'],"url":BASE+f'/t/{t["slug"]}.html'} for i,t in enumerate(L)]}
@@ -110,7 +158,9 @@ fetch("/data/directory-index.json").then(function(r){return r.json()}).then(func
           +detail_html(t,E)+PH.dealbox(s,t['name'],a)
           +(f'<p class="alt-link"><a href="/alternatives/{s}.html">See all {E(t["name"])} alternatives compared →</a></p>' if s in g['tools'] else '')+g['COMMUNITY'](s,t['name'])
           +('<h2>More in '+E(DN[t['department']])+'</h2><div class="sc-grid">'+''.join(card(x) for x in rel)+'</div>' if rel else ''))
-        ld_={"@context":"https://schema.org","@type":"SoftwareApplication","name":t['name'],"url":t['url'],"description":t['description'],"applicationCategory":DN[t['department']]}
+        # WebPage+Thing: do not emit SoftwareApplication without real reviews (Google rich-result requirement).
+        ld_={"@context":"https://schema.org","@type":"WebPage","name":t['name'],"url":BASE+path,"description":t['description'],
+             "mainEntity":{"@type":"Thing","name":t['name'],"url":t['url'],"description":t['description']}}
         nm=t['name']+(f' ({t["url"].split("/")[2].replace("www.","")})' if NAMECOUNT[t['name'].lower()]>1 else '')
         fit,clip,bcld=g['fit'],g['clip'],g['bcld']
         dsc=f'{nm}: {t["description"].rstrip(".")}.'

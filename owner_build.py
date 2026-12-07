@@ -179,7 +179,7 @@ def _cat_cards(lang):
                   '<ul class="trows">'+''.join(_row(t) for t in ts)+'</ul></article>')
     return out
 page('/categories/','AI Tool Categories: 16 Categories from Coding to Business','Browse AI tools by category: coding agents, app builders, chatbots, models, image, video, voice & audio, writing, research, productivity, marketing, design, automation, presentations, education and business.',
- _crumb([('Home','/'),('Categories',None)])+'<h1>AI tool categories</h1><p class="sub">16 categories covering every tool in the directory. Want our ranked shortlists instead? See the <a href="#ranked">ranked categories</a>.</p>'
+ _crumb([('Home','/'),('Categories',None)])+'<h1>AI tool categories</h1><p class="sub">16 categories covering every tool in the <a href="/directory/">AI tool directory</a>. Want our ranked shortlists instead? See the <a href="#ranked">ranked categories</a>.</p>'
  '<div class="cat16-grid">'+_cat_cards('en')+'</div><h2 id="ranked">Ranked categories</h2><p class="sub">Our editorial top picks with verdicts.</p><div class="chips">'+''.join(f'<a class="chip" href="/category/{c["id"]}.html">{E(c["name"])}</a>' for c in cats)+'</div>',
  extra=ld({"@context":"https://schema.org","@type":"CollectionPage","name":"AI tool categories","url":BASE+"/categories/"})+ld(bcld([('Home','/'),('Categories',None)])),alts=_alts('/categories/'))
 urls.append('/categories/')

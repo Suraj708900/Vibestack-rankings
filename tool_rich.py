@@ -21,8 +21,11 @@ def rich_tool(s,v,rk,alts,rel):
     pros,cons=det.get('pros') or [],det.get('cons') or []
     pc=('<div class="grid"><div class="card"><h2>Pros</h2><ul>'+''.join(f'<li>{E(x)}</li>' for x in pros)+'</ul></div><div class="card"><h2>Cons</h2><ul>'+''.join(f'<li>{E(x)}</li>' for x in cons)+'</ul></div></div>') if (pros or cons) else \
        f'<div class="card"><h2>Pros &amp; cons</h2><p><b>Why we picked it:</b> {E(t["verdict"])}</p><p class="sub">A detailed pros/cons breakdown has not been written yet.</p></div>'
+    _CAT_DIR={'ai-apis':('AI APIs & models','/directory/ai-apis-models.html'),'app-builders':('App builders','/directory/app-builders.html'),'coding-agents':('Coding agents','/directory/coding-agents.html'),'hosting':('Hosting & deployment','/directory/hosting.html'),'databases':('Databases & backend','/directory/databases-backend.html'),'voice':('Audio & voice','/directory/audio-voice.html'),'video':('Video','/directory/video.html')}
+    _cd=_CAT_DIR.get(v['ranks'][0][0]['id'])
+    _dirp=(f'<p class="sub">Browse the matching department in the <a href="/directory/">AI tool directory</a>: <a href="{_cd[1]}">{E(_cd[0])}</a>.</p>' if _cd else '<p class="sub">Browse every listing in the <a href="/directory/">AI tool directory</a>, grouped by department.</p>')
     return (f'<p class="sub"><a href="/">Rankings</a> › <a href="/category/{v["ranks"][0][0]["id"]}.html">{E(v["ranks"][0][0]["name"])}</a> › {E(t["name"])}</p>'
-      +hero+share(f'/tools/{s}.html',t["name"]+' review · '+SITE)
+      +_dirp+hero+share(f'/tools/{s}.html',t["name"]+' review · '+SITE)
       +f'<div class="card"><h2>Features</h2>{fh}</div>'+pricing+promo+pc
       +('<h2>Alternatives</h2><ul>'+''.join(f'<li><a href="/tools/{slug(x["name"])}.html">{E(x["name"])}</a>: {E(x["verdict"])} <a class="sub" href="/compare.html?tools={s},{slug(x["name"])}">compare</a></li>' for x in alts)+'</ul>' if alts else '')
       +('<h2>Related guides</h2><ul>'+''.join(f'<li><a href="/blog/{p["slug"]}.html">{E(p["title"])}</a></li>' for p in rel)+'</ul>' if rel else '')

@@ -145,7 +145,10 @@ for c in cats:
     rel=''.join(f'<li><a href="/blog/{p["slug"]}.html">{E(p["title"])}</a></li>' for p in pbycat.get(c['id'],[]))
     faq_html='<section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">FAQ</h2>'+''.join(
       f'<details class="faq-item"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in faq_pairs)+'</section>'
-    body=(f'<nav class="crumbs sub" aria-label="Breadcrumb"><a href="/">Home</a> › {E(c["name"])}</nav><h1>{E(c["name"])}</h1><p class="sub">{E(c["q"])} Updated {UPD}.</p>'+((lambda _u:f'<figure class="cat-hero">'+__import__('photos').picture(_u['key'],(_u['alt'][:1].upper()+_u['alt'][1:]) if _u['alt'] else c['name'],eager=True,sizes='(max-width:1100px) 100vw, 1100px')+f'<figcaption class="sub">{__import__("photos").credit_html(_u["key"])}</figcaption></figure>' if _u else '')(__import__('photos').us('cat:'+c['id'])))
+    _CAT_DIR={'ai-apis':('AI APIs & models','/directory/ai-apis-models.html'),'app-builders':('App builders','/directory/app-builders.html'),'coding-agents':('Coding agents','/directory/coding-agents.html'),'hosting':('Hosting & deployment','/directory/hosting.html'),'databases':('Databases & backend','/directory/databases-backend.html'),'voice':('Audio & voice','/directory/audio-voice.html'),'video':('Video','/directory/video.html')}
+    _cd=_CAT_DIR.get(c['id'])
+    _dirp=(f'<p class="sub">This is a ranked shortlist. See also the matching department in the <a href="/directory/">AI tool directory</a>: <a href="{_cd[1]}">{E(_cd[0])}</a>.</p>' if _cd else '<p class="sub">This is a ranked shortlist. See also every listing in the <a href="/directory/">AI tool directory</a>, grouped by department.</p>')
+    body=(f'<nav class="crumbs sub" aria-label="Breadcrumb"><a href="/">Home</a> › {E(c["name"])}</nav><h1>{E(c["name"])}</h1><p class="sub">{E(c["q"])} Updated {UPD}.</p>'+_dirp+((lambda _u:f'<figure class="cat-hero">'+__import__('photos').picture(_u['key'],(_u['alt'][:1].upper()+_u['alt'][1:]) if _u['alt'] else c['name'],eager=True,sizes='(max-width:1100px) 100vw, 1100px')+f'<figcaption class="sub">{__import__("photos").credit_html(_u["key"])}</figcaption></figure>' if _u else '')(__import__('photos').us('cat:'+c['id'])))
       +share(path,title)+'<div data-promo="category-top" data-cat="'+c['id']+'"></div><h2>Ranked picks: top '+str(len(c['tools']))+' '+E(c['name'])+'</h2><div class="grid">'+''.join(tcard(t,i+1) for i,t in enumerate(c['tools']))+'</div>'
       +faq_html+(f'<h2>Guides</h2><ul>{rel}</ul>' if rel else '')+'<h2>Other categories</h2><p>'+' · '.join(f'<a href="/category/{x["id"]}.html">{E(x["name"])}</a>' for x in cats if x is not c)+'</p><aside data-promo="sidebar-card"></aside>')
     page(path,title,desc,body,extra=ld(faq)+ld(il)+ld(bcld([('Home','/'),(c['name'],None)])))
@@ -157,7 +160,9 @@ for s,v in tools.items():
     alts=[x for c,_ in v['ranks'] for x in c['tools'] if x['name']!=t['name']][:5]
     rel=[p for c,_ in v['ranks'] for p in pbycat.get(c['id'],[])][:4]
     dom=t['url'].split('/')[2]
-    sw={"@context":"https://schema.org","@type":"SoftwareApplication","name":t['name'],"url":t['url'],"applicationCategory":"DeveloperApplication","description":t['verdict']}
+    # WebPage+Thing (not SoftwareApplication): Google app rich results require review/aggregateRating, which we never invent.
+    sw={"@context":"https://schema.org","@type":"WebPage","name":t['name'],"url":BASE+path,"description":t['verdict'],
+        "mainEntity":{"@type":"Thing","name":t['name'],"url":t['url'],"description":t['verdict']}}
     body=rich_tool(s,v,rk,alts,rel)+f'<p class="alt-link"><a href="/alternatives/{s}.html">See all {E(t["name"])} alternatives compared →</a></p>'+COMMUNITY(s,t['name'])
     _n=t['name']; _d=f'{_n} review: {t["verdict"]} Ranked {", ".join(f"#{r} in {c["name"]}" for c,r in v["ranks"])}.'
     if len(_d)<140: _d+=f' Pricing notes, free plan, pros and cons, and the best {_n} alternatives.'
@@ -272,7 +277,7 @@ for p in posts:
     extra+=f'<meta property="article:published_time" content="{pub}"><meta property="article:modified_time" content="{mod}"><meta property="article:author" content="Suraj Kumar">'
     same=[x for x in posts if x is not p and x['category']==p['category']]; other=[x for x in posts if x is not p and x['category']!=p['category']]
     more=(same+other)[:5]
-    extra+=f'<link rel="preload" as="image" imagesrcset="/img/photos/{ck}-480.webp 480w, /img/photos/{ck}-960.webp 960w, /img/photos/{ck}-1600.webp 1600w" imagesizes="(max-width:900px) 100vw, 900px">'
+    extra+=f'<link rel="preload" as="image" fetchpriority="high" imagesrcset="/img/photos/{ck}-480.webp 480w, /img/photos/{ck}-960.webp 960w, /img/photos/{ck}-1600.webp 1600w" imagesizes="(max-width:900px) 100vw, 900px">'
     hero=f'<figure class="post-hero">'+PH.picture(ck,p.get('cover_alt') or p['title'],eager=True,sizes='(max-width:900px) 100vw, 900px')+f'<figcaption class="sub">{PH.credit_html(ck) if ck in PH.US_BY_KEY else E(p.get("cover_credit") or PH.credit(ck))} · <a href="/credits.html">credits</a></figcaption></figure>'
     upd=p.get('updated')
     byline=(f'<p class="sub byline">By <a href="/about.html">Suraj Kumar</a> · Published <time datetime="{pub}">{_fmtd(pub)}</time>'
