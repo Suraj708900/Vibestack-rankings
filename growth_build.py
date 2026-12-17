@@ -260,7 +260,10 @@ for t in _OT: _FS.setdefault('o:'+t['slug'],_OSSD[:10])
 for x in _AL: _FS.setdefault('a:'+x['slug'],_FA['generated'][:10])
 json.dump(_FS,open(_FSP,'w'),indent=0,sort_keys=True)
 _ENT=[]
-for p in posts: _ENT.append((p.get('published_at',p['date'])[:10],0,'guide',p['title'],f'/blog/{p["slug"]}.html',p['description'],p.get('published_at') or p['date']+'T00:00:00+05:30'))
+for p in posts:
+    published = p.get('published_at') or p['date']
+    if published:
+        _ENT.append((published[:10],0,'guide',p['title'],f'/blog/{p["slug"]}.html',p['description'],_TZ_(published)))
 for t in _OT: _ENT.append((_FS['o:'+t['slug']],1,'oss',t['name'],f'/open-source/{t["grp"]}/#{t["slug"]}',t['description'],None))
 for x in _AL: _ENT.append((_FS['a:'+x['slug']],2,'api',x['name'],f'/free-apis/{x["grp"]}/#{x["slug"]}',clip(x['free_tier'],140),None))
 _rk={slug(t['name']) for c in cats for t in c['tools']}
