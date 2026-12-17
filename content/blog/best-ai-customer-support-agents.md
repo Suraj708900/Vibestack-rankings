@@ -57,6 +57,8 @@ Write a clear refund and escalation policy first, because the agent will repeat 
 
 Related: [AI tools for solo founders](/blog/ai-tools-for-solo-founders.html), [best AI voice tools](/blog/best-ai-voice-tools.html).
 
+Give shortlisted vendors the same sample conversations. Include a question outside your help center and a request to reach a human. Check whether the handoff preserves the history and reaches the correct queue. Record who maintains the integration and what happens at your expected ticket volume in the [vendor scorecard](/blog/ai-tools-decision-guide.html#business-vendors-and-service-comparisons).
+
 ## FAQ
 
 ### What is the best AI chatbot for customer support?

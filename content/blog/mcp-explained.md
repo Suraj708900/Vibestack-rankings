@@ -67,6 +67,8 @@ Next: [best MCP servers for Cursor](/blog/best-mcp-servers-for-cursor.html) and 
 
 **Related reading:** [best MCP servers for Claude Code](/blog/best-mcp-servers-for-claude-code.html).
 
+For an external event such as a payment status change, begin with the provider's webhook. For a model-driven tool request, check whether the client supports the MCP server's transport and authentication. Use the [integration decision and configuration checklist](/blog/ai-tools-decision-guide.html#software-integrations-and-configuration) to document who owns the connection and what should happen on retries.
+
 ## FAQ
 
 ### Who created MCP?

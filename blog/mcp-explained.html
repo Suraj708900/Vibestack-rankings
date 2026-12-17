@@ -40,7 +40,8 @@
 <p>Function calling is the model-level ability to request a tool call. MCP sits a layer above it: a standard way to package and discover tools so they work across applications. If you are building one agent with three custom tools, plain function calling is fine. If you want your tools usable in many AI apps, or want to use the growing ecosystem of existing servers, MCP is the better fit. See <a href="/blog/how-to-build-an-ai-agent.html">how to build an AI agent</a> for the broader picture.</p>
 <p>Next: <a href="/blog/best-mcp-servers-for-cursor.html">best MCP servers for Cursor</a> and <a href="/blog/cursor-rules-examples.html">Cursor rules examples</a>.</p>
 <p><strong>See also:</strong> <a href="/blog/best-ai-research-tools.html">Best AI Research Tools: Top 5 for Builders and Agents</a></p>
-<p><strong>Related reading:</strong> <a href="/blog/best-mcp-servers-for-claude-code.html">best MCP servers for Claude Code</a>.</p><h2 id="faq">FAQ</h2>
+<p><strong>Related reading:</strong> <a href="/blog/best-mcp-servers-for-claude-code.html">best MCP servers for Claude Code</a>.</p><p>For an external event such as a payment status change, begin with the provider's webhook. For a model-driven tool request, check whether the client supports the MCP server's transport and authentication. Use the <a href="/blog/ai-tools-decision-guide.html#software-integrations-and-configuration">integration decision and configuration checklist</a> to document who owns the connection and what should happen on retries.</p>
+<h2 id="faq">FAQ</h2>
 <h3 id="who-created-mcp">Who created MCP?</h3>
 <p>Anthropic introduced the Model Context Protocol as an open standard, and it has since been adopted by many AI tools and companies.</p>
 <h3 id="do-i-need-to-code-to-use-mcp">Do I need to code to use MCP?</h3>
