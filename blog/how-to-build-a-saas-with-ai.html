@@ -22,6 +22,7 @@
 <li><strong>Payments:</strong> a mainstream payment provider with subscription support and hosted checkout.</li>
 <li><strong>AI features (if any):</strong> an API such as <a href="/tools/openai-api.html">OpenAI</a> or <a href="/tools/anthropic-api.html">Anthropic</a>, or <a href="/tools/openrouter.html">OpenRouter</a> for flexibility.</li>
 </ul>
+<p>Before you pick the stack, write one acceptance test for the core workflow and one for access between accounts. If a job can be retried, add a test that repeats it and checks for duplicate results. Use the <a href="/blog/ai-tools-decision-guide.html#software-architecture-and-product-planning">product brief and architecture worksheet</a> to record the decision.</p>
 <h2 id="step-3-build-the-core-loop-first">Step 3: Build the core loop first</h2>
 <p>Every SaaS has a core loop: the one thing users come back to do. Build only that, plus sign-up and billing, for version one. Use an AI builder if you are not a developer, or an AI editor like <a href="/tools/cursor.html">Cursor</a> or an agent like <a href="/tools/claude-code.html">Claude Code</a> if you are. Work in small, testable steps and commit after each. See <a href="/blog/prompt-tips-for-coding-agents.html">prompt tips for coding agents</a>.</p>
 <h2 id="step-4-multi-tenancy-and-access-control">Step 4: Multi-tenancy and access control</h2>

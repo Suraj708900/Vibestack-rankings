@@ -25,7 +25,15 @@ def detail_html(t,E):
     p=t.get('pricing'); o='<section class="card dsec"><h2>Pricing</h2>'
     if isinstance(p,dict):
         o+=f'<ul class="kv"><li><b>Free plan:</b> {E(p.get("free_plan","unknown"))}</li>'
-        o+=(f'<li><b>{E(p["price_note_label"])}:</b> {E(p["price_note"])}</li>' if p.get('price_note') else (f'<li><b>Lowest listed paid price:</b> {E(p["starting_price"])} ({E(p["currency"])}, per {E(p["period"])})</li>' if p.get('starting_price') else '<li><b>Starting price:</b> N/A</li>'))
+        if p.get('price_note'):
+            o += f'<li><b>{E(p.get("price_note_label") or "Pricing note")}:</b> {E(p["price_note"])}</li>'
+        elif p.get('starting_price'):
+            if p.get('currency') and p.get('period'):
+                o += f'<li><b>Lowest listed paid price:</b> {E(p["starting_price"])} ({E(p["currency"])}, per {E(p["period"])})</li>'
+            else:
+                o += f'<li><b>Pricing details:</b> {E(p["starting_price"])}</li>'
+        else:
+            o += '<li><b>Starting price:</b> N/A</li>'
         o+=f'<li><b>Pricing page:</b> <a href="{E(p["url"])}" target="_blank" rel="nofollow noopener">{E(p["url"])}</a></li><li class="sub">Read from the pricing page on {E(p["checked"])}; prices change, confirm on the official site.</li></ul>'
     else: o+='<p>N/A</p>'
     o+='</section>'+('<p class="related-inline">Related: '+', '.join(f'<a href="{u}">{a}</a>' for u,a in t['related_links'])+'.</p>' if t.get('related_links') else '')+'<section class="card dsec"><h2>Key features</h2>'

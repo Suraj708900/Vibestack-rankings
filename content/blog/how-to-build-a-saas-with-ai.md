@@ -34,6 +34,8 @@ AI agents produce the best results on mainstream stacks with lots of public exam
 - **Payments:** a mainstream payment provider with subscription support and hosted checkout.
 - **AI features (if any):** an API such as [OpenAI](/tools/openai-api.html) or [Anthropic](/tools/anthropic-api.html), or [OpenRouter](/tools/openrouter.html) for flexibility.
 
+Before you pick the stack, write one acceptance test for the core workflow and one for access between accounts. If a job can be retried, add a test that repeats it and checks for duplicate results. Use the [product brief and architecture worksheet](/blog/ai-tools-decision-guide.html#software-architecture-and-product-planning) to record the decision.
+
 ## Step 3: Build the core loop first
 
 Every SaaS has a core loop: the one thing users come back to do. Build only that, plus sign-up and billing, for version one. Use an AI builder if you are not a developer, or an AI editor like [Cursor](/tools/cursor.html) or an agent like [Claude Code](/tools/claude-code.html) if you are. Work in small, testable steps and commit after each. See [prompt tips for coding agents](/blog/prompt-tips-for-coding-agents.html).

@@ -45,6 +45,8 @@ Best for: front-end work and developers who want great UI fast.
 
 All four have free tiers with usage limits; check each official site for current plans.
 
+Before choosing a builder for a real project, test the handover too. Check who controls the domain, who can deploy updates, and how to export code and any customer records. If your project is mainly a public site, start with the [website and web app decision guide](/blog/ai-tools-decision-guide.html#app-website-and-digital-resource-recommendations).
+
 ## When to graduate from a builder
 
 Builders are fantastic until your project gets complex: custom integrations, unusual data models, or a growing codebase the builder's agent struggles to keep consistent. That is the moment to export your code and continue in an AI editor such as [Cursor](/tools/cursor.html). Read [best AI coding agents](/blog/best-ai-coding-agents.html) for options, and [how to vibe code an app](/blog/how-to-vibe-code-an-app.html) for a workflow that works in both worlds.

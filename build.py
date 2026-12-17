@@ -116,7 +116,28 @@ def tcard(t,i):
 # blog parse
 posts=[]
 for f in sorted(glob.glob('content/blog/*.md')):
-    raw=open(f).read(); fm,body=raw.split('\n---\n',1); meta=dict(l.split(': ',1) for l in fm.strip().splitlines())
+    with open(f, encoding='utf-8') as article:
+        raw = article.read().removeprefix('---\n')
+    fm, separator, body = raw.partition('\n---\n')
+    if not separator:
+        raise ValueError(f'{f}: missing article metadata separator')
+    meta = {}
+    for line in fm.splitlines():
+        if not line.strip():
+            continue
+        key, colon, value = line.partition(':')
+        if not colon or not key.strip():
+            raise ValueError(f'{f}: invalid article metadata line {line!r}')
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in ('"', "'"):
+            value = value[1:-1]
+        meta[key.strip()] = value
+    for key in ('title', 'description'):
+        if not meta.get(key):
+            raise ValueError(f'{f}: missing required article metadata {key!r}')
+    meta.setdefault('category', '')
+    meta.setdefault('keyword', '')
+    meta['date'] = meta.get('date') or meta.get('published_at', '')[:10]
     meta['slug']=os.path.basename(f)[:-3]; meta['md']=body; posts.append(meta)
 for p in posts:  # Unsplash API cover (unsplash_fetch.py) replaces generic/shared theme photos
     _u=__import__('photos').us('blog:'+p['slug'])
@@ -235,12 +256,17 @@ def _top_table(md):
         out.append(f'<tr><td>{n}</td><td>{nm}</td><td>{E(best[0].upper()+best[1:])}</td></tr>')
     return '<h2 id="at-a-glance">The top picks at a glance</h2><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>#</th><th>Tool</th><th>Best for</th></tr></thead><tbody>'+''.join(out)+'</tbody></table></div>'
 def _how(p):
+    pricing_date = p.get('updated_at') or p.get('updated') or p['date']
+    checked = f' ({_fmtd(pricing_date)})' if pricing_date else ''
     return ('<h2 id="how-we-ranked">How we ranked these tools</h2><p>Rankings are editorial and never sold; sponsored placements are always labelled. '
-      'We rank each tool for the specific job named in its heading, using what the tool\'s own website, docs and pricing page state. Pricing notes reflect the official pricing page at the time of writing ('+_fmtd(p.get('updated',p['date']))+'); prices and plans change, so confirm on the official site before you buy. '
+      'We rank each tool for the specific job named in its heading, using what the tool\'s own website, docs and pricing page state. Pricing notes reflect the official pricing page at the time of writing'+checked+'; prices and plans change, so confirm on the official site before you buy. '
       'Read more about <a href="/about.html">how AIUseFlow ranks tools</a>.</p>')
 for p in posts:
     path=f'/blog/{p["slug"]}.html'; urls.append(path)
     md=p['md']; faqs=[]
+    first_line, _, rest = md.lstrip().partition('\n')
+    if first_line == '# ' + p['title']:
+        md = rest.lstrip()
     if '## FAQ' in md:
         for q,a in re.findall(r'### (.+?)\n(.+?)(?=\n###|\Z)',md.split('## FAQ',1)[1],re.S): faqs.append((q.strip(),a.strip()))
     htmlbody=markdown.markdown(md,extensions=['extra','toc']) if markdown else '<p>'+E(md)+'</p>'
@@ -262,33 +288,43 @@ for p in posts:
     if len(h2s)>=5 or words>1200:
         toc='<nav class="toc card" aria-label="Table of contents"><b>In this guide</b><ol>'+''.join(f'<li><a href="#{i}">{t}</a></li>' for i,t in h2s)+'</ol></nav>'
         i=htmlbody.find('<h2'); htmlbody=htmlbody[:i]+toc+htmlbody[i:] if i>=0 else htmlbody
-    pub=_TZ_(p.get('published_at',p['date'])); mod=_TZ_(p.get('updated_at',p.get('published_at',p['date'])))
+    publication = p.get('published_at') or p['date']
+    update = p.get('updated_at') or p.get('updated')
+    pub = _TZ_(publication) if publication else ''
+    mod = _TZ_(update) if update else pub
+    lang = 'hi' if p['slug'].startswith('hi-') else 'en'
     c=next((c for c in cats if c['id']==p['category']),None)
     import photos as PH
     ck=p.get('cover') or PH.BLOG.get(p['slug']) or PH.pick(p['category'],p['slug'])
     img=f'{BASE}/img/photos/{ck}-1600.webp'
     stitle=p.get('seo_title',p['title']); sdesc=p.get('seo_description',p['description'])
-    art={"@type":"BlogPosting","@id":BASE+path+"#article","headline":p['title'][:110],"description":sdesc,"image":[img],"datePublished":pub,"dateModified":mod,
-         "author":AUTHOR,"publisher":ORG,"mainEntityOfPage":{"@type":"WebPage","@id":BASE+path},"keywords":p['keyword'],"wordCount":words,"inLanguage":"en",
+    art={"@type":"BlogPosting","@id":BASE+path+"#article","headline":p['title'][:110],"description":sdesc,"image":[img],
+         "author":AUTHOR,"publisher":ORG,"mainEntityOfPage":{"@type":"WebPage","@id":BASE+path},"wordCount":words,"inLanguage":lang,
          "articleSection":c['name'] if c else 'Guides'}
+    if pub: art['datePublished'] = pub
+    if mod: art['dateModified'] = mod
+    if p['keyword']: art['keywords'] = p['keyword']
     bc={"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE+"/"},{"@type":"ListItem","position":2,"name":"Blog","item":BASE+"/blog/"}]
         +([{"@type":"ListItem","position":3,"name":c['name'],"item":BASE+f"/category/{c['id']}.html"}] if c else [])+[{"@type":"ListItem","position":4 if c else 3,"name":p['title']}]}
     extra=ld({"@context":"https://schema.org","@graph":[art,bc]})+(ld({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub(r'\[(.+?)\]\(.+?\)',r'\1',a)}} for q,a in faqs]}) if faqs else '')
-    extra+=f'<meta property="article:published_time" content="{pub}"><meta property="article:modified_time" content="{mod}"><meta property="article:author" content="Suraj Kumar">'
+    if pub: extra += f'<meta property="article:published_time" content="{E(pub)}">'
+    if mod: extra += f'<meta property="article:modified_time" content="{E(mod)}">'
+    extra += '<meta property="article:author" content="Suraj Kumar">'
     same=[x for x in posts if x is not p and x['category']==p['category']]; other=[x for x in posts if x is not p and x['category']!=p['category']]
     more=(same+other)[:5]
     extra+=f'<link rel="preload" as="image" fetchpriority="high" imagesrcset="/img/photos/{ck}-480.webp 480w, /img/photos/{ck}-960.webp 960w, /img/photos/{ck}-1600.webp 1600w" imagesizes="(max-width:900px) 100vw, 900px">'
     hero=f'<figure class="post-hero">'+PH.picture(ck,p.get('cover_alt') or p['title'],eager=True,sizes='(max-width:900px) 100vw, 900px')+f'<figcaption class="sub">{PH.credit_html(ck) if ck in PH.US_BY_KEY else E(p.get("cover_credit") or PH.credit(ck))} · <a href="/credits.html">credits</a></figcaption></figure>'
-    upd=p.get('updated')
-    byline=(f'<p class="sub byline">By <a href="/about.html">Suraj Kumar</a> · Published <time datetime="{pub}">{_fmtd(pub)}</time>'
-            +(f' · Updated <time datetime="{mod}">{_fmtd(mod)}</time>' if upd else '')+f' · {max(1,words//220)} min read</p>')
+    byline='<p class="sub byline">By <a href="/about.html">Suraj Kumar</a>'
+    if pub: byline += f' · Published <time datetime="{E(pub)}">{_fmtd(pub)}</time>'
+    if update: byline += f' · Updated <time datetime="{E(mod)}">{_fmtd(mod)}</time>'
+    byline += f' · {max(1,words//220)} min read</p>'
     crumbs=f'<nav class="crumbs sub" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a>'+(f' › <a href="/category/{c["id"]}.html">{E(c["name"])}</a>' if c else '')+'</nav>'
     body=(crumbs+'<article class="post">'+hero+f'<h1>{E(p["title"])}</h1>'+byline
       +share(path,p['title'])+htmlbody
       +(f'<p class="pillar">See the full ranking: <a href="/category/{c["id"]}.html">best {E(c["name"])} tools, ranked</a>.</p>' if c else '')
       +'<section class="card author-box"><h2>About the author</h2><p><b>Suraj Kumar</b> builds and edits AIUseFlow, a directory of AI tools for vibe coders, agent builders and creators. <a href="/about.html">How we rank tools</a>.</p></section>'
       +share(path,p['title'])+'</article>'+_prodbox(p)+NL+'<div data-promo="sidebar-card"></div><section class="related"><h2>Related guides</h2><ul>'+''.join(f'<li><a href="/blog/{x["slug"]}.html">{E(x["title"])}</a></li>' for x in more)+'</ul></section>')
-    page(path,stitle,sdesc,body,typ='article',extra=extra,bodyattr=' data-page="post"',image=f'/img/photos/{ck}-1600.webp')
+    page(path,stitle,sdesc,body,typ='article',extra=extra,bodyattr=' data-page="post"',image=f'/img/photos/{ck}-1600.webp',lang=lang)
 urls.append('/blog/')
 page('/blog/',f'AI Tools Blog: Guides for Vibe Coders · {SITE}','Practical, honest guides on AI coding agents, app builders, MCP, databases, hosting, AI APIs, agents, video, voice and music tools for builders and creators.',
   '<nav class="crumbs sub" aria-label="Breadcrumb"><a href="/">Home</a> › Blog</nav><h1>AI tools blog: guides for vibe coders and builders</h1><p class="sub">Practical guides for vibe coders and builders. No invented stats; prices always point to official pages.</p><h2 class="vh">All guides</h2><div class="sc-grid">'

@@ -28,6 +28,7 @@
 - [Liquid AI releases LFM2.5-24B-A2B open-weight model for on-device agents](https://www.liquid.ai/blog/lfm2-5-24b-a2b) (2026-10-13, via Liquid AI)
 
 ## Guides
+- [How to Choose an AI Software Stack](https://aiuseflow.com/blog/ai-tools-decision-guide.html): MVP architecture, business vendor comparisons, app and website recommendations, integrations, and model evaluation worksheets.
 - [AI Agent Hosting Options: Where to Run Your Agents in Production](https://vibestack-rankings.vercel.app/blog/ai-agent-hosting-options.html): Where to host AI agents: serverless functions, long-running servers, background workers and queues, durable workflows, and self-hosted automation, with trade-offs for each.
 - [AI API Pricing Explained: How to Estimate Your Model Costs](https://vibestack-rankings.vercel.app/blog/ai-api-pricing-guide.html): How AI API pricing works (tokens, input vs output, caching, batch) and how to estimate and control costs across OpenAI, Anthropic, Gemini, OpenRouter and Groq.
 - [AI Tools for Solo Founders: A Practical Stack to Build, Launch and Grow](https://vibestack-rankings.vercel.app/blog/ai-tools-for-solo-founders.html): The AI tools solo founders actually need: building the product, backend and hosting, automation, content and video, support and voice, with a lean starter stack.

@@ -58,6 +58,8 @@ For a deeper look at costs, read our [AI API pricing guide](/blog/ai-api-pricing
 
 Choosing a model is easier with a routine. Collect 15–30 real prompts from your app, including tricky ones. Run each through three candidate models via OpenRouter, then score outputs blind (hide which model produced which) on correctness and usefulness. Record cost and latency alongside. Often a smaller, cheaper model is good enough for most requests, and you can route only hard cases to a larger model.
 
+Record the exact model and access route for each trial. Along with quality and latency, track schema failures, retries and cost per acceptable result. The [model evaluation worksheet](/blog/ai-tools-decision-guide.html#ai-models-tools-and-capabilities) works for direct APIs, gateways and local runners.
+
 ## Production hygiene
 
 If you keep OpenRouter in production, treat it like any dependency: set timeouts, retry with backoff on transient errors, log the model and token usage per request, and alert on error spikes. Pin model identifiers explicitly rather than relying on aliases that might change what they point to, so a silent upgrade does not change your app's behaviour.
